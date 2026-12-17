@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.spaghoooooter.sudokrimental",
+        "sha256_cert_fingerprints": ["26:EB:90:9F:33:E8:A0:B1:35:39:36:17:F3:2F:E4:0D:39:C3:74:8F:D8:E8:8E:22:0A:D6:AA:39:8A:49:60:1A"]
+      }
+    }]
