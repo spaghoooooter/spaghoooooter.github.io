@@ -748,6 +748,11 @@
   #ch-reward9 { color: var(--text-muted); }
   #ch-go9 { margin-top: .3rem; }
   .auto9 .auto-into9 { margin-top: .7rem; }
+  #cloud9 { display: flex; flex-direction: column; gap: .4rem; padding: .7rem; border: 1.5px solid var(--border); border-radius: 10px; }
+  #cloud9 p { margin: 0; font-size: .82rem; color: var(--text-muted); overflow-wrap: anywhere; }
+  #cloud-row9 { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+  #cloud-row9:has(button:not([hidden])) { display: grid; }
+  #cloud-row9 button[hidden] { display: none; }
   /* ---------- Leaderboard ---------- */
   #view-leaderboard9 { gap: .5rem; }
   #lb-status9 { margin: 0 .2rem; font-size: .82rem; color: var(--text-muted); }
@@ -919,6 +924,7 @@
       <div class="view9" id="view-settings9" hidden>
         <h2 class="page-title9">Settings</h2>
         <button class="set-btn" id="set-calm" type="button"></button>
+        <div id="cloud9"><b>Cloud save</b><p id="cloud-status9"></p><p id="cloud-note9" hidden></p><button class="set-btn" id="cloud-in9" type="button">Sign in with Google</button><div id="cloud-row9"><button class="set-btn" id="cloud-sync9" type="button" hidden>Sync now</button><button class="set-btn" id="cloud-out9" type="button" hidden>Sign out</button></div></div>
         <button class="set-btn" id="set-export" type="button">Copy save code</button>
         <button class="set-btn" id="set-import" type="button">Load save code</button>
         <div id="save-box" hidden><textarea id="save-text" aria-label="Save code"></textarea><button class="set-btn" id="save-load" type="button">Load this save</button></div>
@@ -3922,8 +3928,8 @@
         const [app, auth, fs] = await Promise.all(['firebase-app.js', 'firebase-auth.js', 'firebase-firestore.js'].map((f) => import(FIREBASE_SDK9 + f)));
         const a = app.initializeApp(FIREBASE_CONFIG9), au = auth.getAuth(a);
         if (au.authStateReady) await au.authStateReady(); // the same phone keeps the same line
-        const user = au.currentUser || (await auth.signInAnonymously(au)).user;
-        fb9 = { fs, db: fs.getFirestore(a), uid: user.uid };
+        if (!au.currentUser) await auth.signInAnonymously(au);
+        fb9 = { fs, auth, au, db: fs.getFirestore(a), get uid() { return au.currentUser.uid; } };
         return fb9;
       })();
       fbLoading9.catch(() => { fbLoading9 = null; }); // try again next time
@@ -3941,7 +3947,7 @@
     if (!force && (Date.now() - lbSent9.at < LB_EVERY9 || boards <= lbSent9.boards)) return false;
     lbSent9.at = Date.now();
     try {
-      const { fs, db, uid } = await firebase9();
+      const { fs, db } = await firebase9(), uid = fb9.uid;
       await fs.setDoc(fs.doc(db, 'scores', uid), { name, boards, updated: fs.serverTimestamp() });
       lbSent9.boards = boards;
       return true;
@@ -3951,7 +3957,7 @@
   async function loadBoard9() {
     lb9.error = ''; lb9.loading = true; refreshBoard9();
     try {
-      const { fs, db, uid } = await firebase9(), col = fs.collection(db, 'scores');
+      const { fs, db } = await firebase9(), uid = fb9.uid, col = fs.collection(db, 'scores');
       const snap = await fs.getDocs(fs.query(col, fs.orderBy('boards', 'desc'), fs.limit(LB_SHOWN9)));
       lb9.rows = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
       lb9.uid = uid; lb9.me = null;
@@ -3997,13 +4003,78 @@
   $('lb-input9').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveName9(); });
 
   // =====================================================================
+  //  CLOUD SAVE: sign in with Google on every device and they share one save.
+  //  The device that is further along (more boards in total) always wins, so an
+  //  old phone can never overwrite newer progress. Signing in links this device's
+  //  anonymous account, so its leaderboard line comes along.
+  // =====================================================================
+  const CLOUD_EVERY9 = 2 * 60 * 1000; // ms between uploads while playing
+  let cloud9 = { at: 0, busy: false, note: '' };
+  const googleUser9 = () => (fb9 && fb9.au.currentUser && !fb9.au.currentUser.isAnonymous ? fb9.au.currentUser : null);
+  const progress9 = (d) => (d && d.nine && d.nine.G ? +d.nine.G.allBoards || 0 : -1);
+  async function signInGoogle9() {
+    try {
+      const { auth, au } = await firebase9(), provider = new auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      try { await auth.linkWithPopup(au.currentUser, provider); } // keeps this device's leaderboard line
+      catch (err) {
+        if (err.code !== 'auth/credential-already-in-use') throw err;
+        await auth.signInWithCredential(au, auth.GoogleAuthProvider.credentialFromError(err)); // another device linked this account first
+      }
+      settings.cloud = true; saveGame();
+      await syncCloud9(true);
+    } catch (err) {
+      const why = { 'auth/popup-closed-by-user': 'Sign-in was closed', 'auth/popup-blocked': 'The sign-in window was blocked', 'auth/network-request-failed': 'No connection' }[err && err.code];
+      toast((why || 'Sign-in didn\u2019t work') + '. Try again.', 3500);
+    }
+    refreshCloud9();
+  }
+  async function signOutGoogle9() {
+    try { const { auth, au } = await firebase9(); await auth.signOut(au); await auth.signInAnonymously(au); } catch (_) {}
+    settings.cloud = false; saveGame(); cloud9.note = 'Signed out. This device keeps its progress.';
+    refreshCloud9();
+  }
+  // Pulls the cloud save if it is further along, otherwise pushes this one.
+  async function syncCloud9(announce) {
+    if (cloud9.busy || !googleUser9() || navigator.onLine === false) return;
+    cloud9.busy = true; refreshCloud9();
+    try {
+      const { fs, db } = fb9, ref = fs.doc(db, 'saves', fb9.uid), snap = await fs.getDoc(ref);
+      const theirs = snap.exists() ? JSON.parse(snap.data().save) : null, mine = saveData();
+      if (theirs && theirs.epoch >= SAVE_EPOCH9 && progress9(theirs) > progress9(mine)) { // a save from before the last reset never wins
+        cloud9.busy = false;
+        savingOff = true;
+        theirs.settings = Object.assign({}, theirs.settings, { cloud: true, lbName: settings.lbName || (theirs.settings || {}).lbName });
+        localStorage.setItem(SAVE_KEY, JSON.stringify(theirs));
+        toast('Loading your progress from another device\u2026', 3000);
+        setTimeout(() => location.reload(), 900);
+        return;
+      }
+      await fs.setDoc(ref, { save: JSON.stringify(mine), boards: progress9(mine), updated: fs.serverTimestamp() });
+      cloud9.at = Date.now(); cloud9.note = '';
+      if (announce) toast('Synced. This device has your newest progress.', 2500);
+    } catch (_) { cloud9.note = 'Couldn\u2019t sync. It will try again.'; }
+    cloud9.busy = false; refreshCloud9();
+  }
+  setInterval(() => { if (mode === 'nine' && settings.cloud && Date.now() - cloud9.at > CLOUD_EVERY9) syncCloud9(false); }, 30000);
+  function refreshCloud9() {
+    const user = googleUser9();
+    setText($('cloud-status9'), cloud9.busy ? 'Syncing\u2026' : user ? 'Signed in as ' + (user.email || user.displayName || 'Google account') + (cloud9.at ? ' \u00b7 synced ' + fmtTime9((Date.now() - cloud9.at) / 1000) + ' ago' : '') : settings.cloud ? 'Connecting\u2026' : 'Sign in with Google on each device to share one save.');
+    setText($('cloud-note9'), cloud9.note); $('cloud-note9').hidden = !cloud9.note;
+    $('cloud-in9').hidden = !!user; $('cloud-out9').hidden = !user; $('cloud-sync9').hidden = !user;
+  }
+  $('cloud-in9').addEventListener('click', signInGoogle9);
+  $('cloud-out9').addEventListener('click', signOutGoogle9);
+  $('cloud-sync9').addEventListener('click', () => syncCloud9(true));
+
+  // =====================================================================
   //  SAVING
   // =====================================================================
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
   function saveData() {
-    return { version: 71, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
+    return { version: 72, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
       stage: mode === 'four' ? 'four' : 'nine', // quitting during the title card resumes in the 9x9
       four: { boardsSolved, insight, autoSolverOwned, singles4Level, singles4Relearns, autoBuy4Enabled, archive: solved4Archive },
       nine: { insight: insight9, owned: [...owned9], G: G9 } };
@@ -4069,6 +4140,8 @@
   function openSettings() {
     $('save-box').hidden = true;
     $('set-reset').textContent = 'Erase everything';
+    refreshCloud9();
+    if (settings.cloud && !fb9) firebase9().then(refreshCloud9, () => { cloud9.note = 'Offline: connect to sync.'; refreshCloud9(); });
     refreshSettings();
   }
   function refreshSettings() { $('set-calm').setAttribute('aria-pressed', String(settings.calm)); setText($('set-calm'), 'Reduce flashing: ' + (settings.calm ? 'on' : 'off')); }
@@ -4883,6 +4956,7 @@
       toast('Your save could not be loaded. It has not been changed.', 8000);
     }
   }
+  if (settings.cloud) setTimeout(() => firebase9().then(() => syncCloud9(false), () => {}), 1500); // signed in before: check the cloud on launch
   if (wiped9) { saveGame(); toast('Sudokrimental has been rebalanced. Your progress was reset.', 9000); }
   if (!PROLOGUE4) playTitle9();
   else {
