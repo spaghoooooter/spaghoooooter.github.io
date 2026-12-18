@@ -2092,24 +2092,24 @@
   // =====================================================================
   const BUILT_IN_BALANCE9 = {
     "techs": {
-      "rate": [0.72, 0.636, 0.562, 0.497, 0.439, 0.388, 0.343, 0.303, 0.268],
-      "growth": [0.04, 0.0448, 0.0502, 0.0562, 0.0629, 0.0705, 0.079, 0.0884, 0.099],
-      "cost": [0, 130, 4900, 240000, 14000000, 1000000000, 96000000000, 11000000000000, 1600000000000000],
-      "levelCost": [120, 6.7, 250, 12000, 730000, 52000000, 5000000000, 570000000000, 83000000000000],
-      "levelGrowth": 1.537,
-      "levelSpeed": 0.79
+      "rate": [0.704, 0.595, 0.502, 0.424, 0.358, 0.303, 0.256, 0.216, 0.183],
+      "growth": [0.059, 0.0693, 0.0814, 0.0957, 0.112, 0.132, 0.155, 0.182, 0.214],
+      "cost": [0, 210, 4600, 150000, 7800000, 610000000, 73000000000, 13000000000000, 3700000000000000],
+      "levelCost": [18, 35, 770, 25000, 1300000, 100000000, 12000000000, 2200000000000, 620000000000000],
+      "levelGrowth": 1.812,
+      "levelSpeed": 0.45
     },
     "relearn": {
       "every": 10,
-      "power": 1.129,
-      "wall": 1.0903
+      "power": 1.1,
+      "wall": 1.0162
     },
     "refactor": {
-      "min": 1200,
+      "min": 510,
       "mult": 3,
-      "exp": 0.893
+      "exp": 0.955
     },
-    "boosts": { "cost": 1.5, "costGrowth": 1.63, "processing": { "effect": 2 },
+    "boosts": { "cost": 1.5, "costGrowth": 1.66, "processing": { "effect": 2 },
       "practice": {
         "effect": 1.08
       },
@@ -4002,7 +4002,7 @@
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
   function saveData() {
-    return { version: 69, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
+    return { version: 70, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
       stage: mode === 'four' ? 'four' : 'nine', // quitting during the title card resumes in the 9x9
       four: { boardsSolved, insight, autoSolverOwned, singles4Level, singles4Relearns, autoBuy4Enabled, archive: solved4Archive },
       nine: { insight: insight9, owned: [...owned9], G: G9 } };
