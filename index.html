@@ -469,7 +469,7 @@
   .sr9 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .icon9 { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .icon9 .solid { fill: currentColor; stroke: none; }
-  #stack9[data-view="achievements"] #top-stats9, #stack9[data-view="shop"] #top-stats9 { display: none; }
+  #stack9[data-view="achievements"] #top-stats9, #stack9[data-view="shop"] #top-stats9, #stack9[data-view="help"] #top-stats9 { display: none; }
   #view-achievements9 { gap: 0; overflow: hidden; }
   #ach-head9 { display: flex; align-items: center; gap: .4rem; min-height: 52px; }
   #ach-head9 h2 { flex: 1; margin: 0; font-size: clamp(.9rem, 4.3vw, 1.2rem); font-weight: 650; text-align: center; }
@@ -506,6 +506,86 @@
   .ach-text9 .icon9 { width: 12px; height: 12px; vertical-align: -1px; }
   .earned .ach-text9 span { color: var(--text); }
   .ach-none9 { grid-column: 1 / -1; padding: 2rem; text-align: center; color: var(--text-muted); }
+  #view-help9 { gap: 0; overflow: hidden; }
+  #help-title9 { margin: 0; min-height: 52px; display: grid; place-items: center; font-size: 1.25rem; font-weight: 650; }
+  #help-tabs9 { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-width: 1px 0; }
+  #help-tabs9 button { min-height: 44px; border: 0; background: none; color: var(--text-muted); font: inherit; font-weight: 600; cursor: pointer; }
+  #help-tabs9 button + button { border-left: 1px solid var(--border); }
+  #help-tabs9 button[aria-pressed="true"] { background: var(--border); color: var(--text); }
+  #help-body9 { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: .4rem 2px 1.5rem; font-size: .9rem; line-height: 1.45; }
+  #help-body9 h3 { margin: .9rem 0 .7rem; font-size: 1.15rem; font-weight: 650; text-align: center; }
+  #help-body9 h4 { margin: .2rem 0 .5rem; font-size: .88rem; font-weight: 600; text-align: center; color: var(--text-muted); }
+  #help-body9 hr { margin: 1rem 0; border: 0; border-top: 3px dotted var(--border); }
+  .hp-box9 { margin: 0 0 .6rem; padding: .7rem .85rem; border-radius: 10px; background: var(--cell-bg); }
+  ul.hp-box9 { padding-left: 1.9rem; }
+  ul.hp-box9 li + li { margin-top: .3rem; }
+  .hp-tip9 { display: flex; gap: .65rem; align-items: center; margin: 0 0 .6rem; padding: .65rem .85rem; border: 1px solid var(--border-strong); border-radius: 10px; font-size: .84rem; }
+  .hp-tip9 span { flex: 0 0 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--text); color: var(--bg); font: italic 700 .8rem Georgia, serif; }
+  #help-body9 .icon9 { width: 1em; height: 1em; vertical-align: -2px; }
+  .hp-pic9 { display: flex; justify-content: center; margin: .2rem 0 .8rem; }
+  .hp-flow9 { display: flex; align-items: center; gap: .7rem; }
+  .hp-board9 { display: grid; grid-template-columns: repeat(4, 22px); grid-auto-rows: 22px; border: 2px solid var(--text); border-radius: 5px; overflow: hidden; }
+  .hp-board9 i { display: grid; place-items: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); font: normal 700 .72rem system-ui, sans-serif; color: var(--text-muted); }
+  .hp-board9 i:nth-child(4n+2) { border-right: 2px solid var(--text); }
+  .hp-board9 i:nth-child(n+5):nth-child(-n+8) { border-bottom: 2px solid var(--text); }
+  .hp-arrow9 { font-size: 1.4rem; color: var(--text-muted); }
+  .hp-sum9 { font-size: .9rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .hp-sum9 em { font-style: normal; font-weight: 650; }
+  .hp-side9 { display: grid; grid-template-columns: minmax(0, 44%) 1fr; gap: .6rem; align-items: center; margin-bottom: .6rem; }
+  .hp-side9 > div { display: flex; flex-direction: column; gap: 5px; }
+  .hp-side9 .hp-box9 { margin: 0; }
+  .hp-card9 { display: flex; flex-direction: column; gap: 3px; padding: 4px 7px; border: 1px solid var(--border-strong); border-radius: 7px; background: var(--cell-bg); font-size: .72rem; line-height: 1.1; }
+  .hp-card9 span { display: flex; justify-content: space-between; gap: .3rem; }
+  .hp-card9 small { color: var(--text-muted); }
+  .hp-card9.ready { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .hp-card9.ready small { color: var(--bg); }
+  .hp-card9.ready span:last-child small:last-child::after { content: 'Relearn'; font-weight: 700; }
+  .hp-ach9 { display: flex; gap: 8px; width: 200px; padding: 5px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--cell-bg); }
+  .hp-ach9 > div { position: relative; flex: 0 0 54px; height: 64px; display: grid; place-items: center; border-radius: 6px; background: var(--text); color: var(--bg); }
+  .hp-ach9 > div small { position: absolute; left: 4px; top: 2px; font-size: .55rem; font-weight: 600; }
+  .hp-ach9 > div .icon9 { width: 26px !important; height: 26px !important; margin-top: 6px; }
+  .hp-ach9 span { display: flex; flex-direction: column; gap: 2px; font-size: .74rem; line-height: 1.2; }
+  .hp-ach9 span small { color: var(--text-muted); }
+  .hp-ach9 strong { margin-top: auto; }
+  .hp-goal9 { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .7rem .9rem; border: 2px solid var(--text); border-radius: 10px; font-size: clamp(.95rem, 4.6vw, 1.3rem); font-weight: 700; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  .hp-goal9 small { font-size: .75rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0; }
+  .hp-abbr9 { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: .45rem .7rem; margin: 0; padding: .7rem .85rem; border-radius: 10px; background: var(--cell-bg); font-size: .85rem; }
+  .hp-abbr9 dt { font-weight: 700; color: var(--text-muted); }
+  .hp-abbr9 dd { margin: 0; }
+  #skill-tree9 { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
+  .skill9 { position: relative; width: min(100%, 230px); display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .9rem .8rem .8rem; border: 1.5px solid var(--border-strong); border-radius: 14px; background: var(--cell-bg); text-align: center; }
+  .skill9 b { font-size: 1.05rem; }
+  .skill9 span { font-size: .82rem; color: var(--text-muted); }
+  .skill9 button { margin-top: .3rem; min-width: 110px; min-height: 42px; border: 1.5px solid var(--text); border-radius: 9px; background: var(--text); color: var(--bg); font: inherit; font-weight: 650; cursor: pointer; }
+  .skill9 button:disabled { background: none; color: var(--text-muted); border-color: var(--border); cursor: default; }
+  .skill9.owned { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .skill9.owned span { color: var(--bg); opacity: .75; }
+  .skill9.owned button { color: var(--bg); border-color: var(--bg); opacity: .8; }
+  .skill9 + .skill9 { margin-top: 28px; }
+  .skill9 + .skill9::before { content: ''; position: absolute; top: -30px; left: 50%; width: 2px; height: 28px; background: var(--border-strong); }
+  .more9 { margin: 0; padding-top: 30px; position: relative; text-align: center; font-size: .82rem; color: var(--text-muted); }
+  .more9::before { content: ''; position: absolute; top: 2px; left: 50%; height: 24px; border-left: 2px dashed var(--border); }
+  #auto-list9 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; padding-bottom: 1rem; }
+  .auto9 { border: 1.5px solid var(--border); border-radius: 12px; background: var(--cell-bg); overflow: hidden; }
+  .auto9.owned { border-color: var(--border-strong); }
+  .auto9 header { display: flex; align-items: center; gap: .6rem; min-height: 50px; padding: .35rem .5rem .35rem .8rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .auto9 h3 { flex: 1; margin: 0; font-size: .98rem; font-weight: 650; }
+  .auto9 > div { padding: .6rem .8rem .8rem; }
+  .auto9 p { margin: 0 0 .55rem; font-size: .8rem; line-height: 1.35; color: var(--text-muted); }
+  .auto9:not(.owned) > div { opacity: .5; }
+  .switch9, .buy9 { min-width: 78px; min-height: 38px; padding: 0 .7rem; border: 1.5px solid var(--border-strong); border-radius: 9px; background: none; color: var(--text); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .switch9[aria-pressed="true"], .buy9:not(:disabled) { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .buy9:disabled { color: var(--text-muted); border-color: var(--border); cursor: default; }
+  .switch9[hidden], .buy9[hidden], .need9[hidden] { display: none; }
+  .need9 { font-size: .78rem; color: var(--text-muted); padding-right: .3rem; }
+  .chips9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .chip9 { position: relative; min-height: 40px; padding: 0 .2rem 0 1.5rem; border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--text-muted); font: inherit; font-size: .78rem; font-weight: 600; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .chip9::before { content: ''; position: absolute; left: .45rem; top: 50%; width: 12px; height: 12px; margin-top: -7px; border: 1.5px solid currentColor; border-radius: 3px; }
+  .chip9[aria-pressed="true"] { color: var(--text); border-color: var(--border-strong); }
+  .chip9[aria-pressed="true"]::before { background: var(--text); border-color: var(--text); box-shadow: inset 0 0 0 2px var(--cell-bg); }
+  .chip9:disabled { cursor: default; }
+  .auto9 .auto-at9 { display: flex; align-items: center; gap: .35rem; font-weight: 700; }
+  .auto9 .auto-at9 input { width: 6rem; height: 40px; padding: 0 .6rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
   #view-four9 { align-items: center; gap: .7rem; }
   #four-meter9 { width: min(100%, 340px); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem; font-size: .85rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   #four-meter9 b#four-streak9 { color: var(--text); font-size: 1rem; }
@@ -673,7 +753,6 @@
         <div class="info9" id="refactor-info9"></div>
         <div id="refactor-go9"></div>
         <div class="card-grid9" id="refactor-boosts9"></div>
-        <div id="autos9"></div>
       </div>
       <div class="view9" id="view-rewrite9" hidden>
         <h2 class="page-title9">Rewrite</h2>
@@ -685,6 +764,22 @@
         <div id="ach-tabs9"></div>
         <div id="ach-summary9"><div id="ach-progress9"></div><div id="ach-bonus9"></div></div>
         <ul id="ach-list9"></ul>
+      </div>
+      <div class="view9" id="view-help9" hidden>
+        <h2 id="help-title9">Help</h2>
+        <div id="help-tabs9"></div>
+        <div id="help-body9"></div>
+      </div>
+      <div class="view9" id="view-skills9" hidden>
+        <h2 class="page-title9">Skills</h2>
+        <div class="info9" id="skills-info9"></div>
+        <ul id="skill-tree9"></ul>
+        <p class="more9">More skills to come</p>
+      </div>
+      <div class="view9" id="view-auto9" hidden>
+        <h2 class="page-title9">Automation</h2>
+        <div class="info9" id="auto-info9"></div>
+        <div id="auto-list9"></div>
       </div>
       <div class="view9" id="view-four9" hidden>
         <h2 class="page-title9">4×4</h2>
@@ -710,12 +805,15 @@
         <button type="button" data-view="home" aria-label="Home" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
         <button type="button" data-view="four" id="nav-four9" aria-label="4 by 4" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 4v16M4 12h16"/></svg></button>
         <button type="button" data-view="refactor" id="nav-refactor9" aria-label="Refactor" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3.5 9.3M3.5 4.3v5h5M4 13a8 8 0 0 0 14.3 4l2.2-2.3M20.5 19.7v-5h-5"/></svg></button>
+        <button type="button" data-view="skills" id="nav-skills9" aria-label="Skills" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-5 5M12 11.5l5 5"/></svg></button>
+        <button type="button" data-view="auto" id="nav-auto9" aria-label="Automation" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11.5" rx="2.5"/><path d="M12 8V4M9 16h6M2.5 12v4M21.5 12v4"/><circle cx="9" cy="12.3" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12.3" r="1.2" fill="currentColor" stroke="none"/></svg></button>
         <button type="button" data-view="rewrite" id="nav-rewrite9" aria-label="Rewrite" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.2L16.2 4.6a2.1 2.1 0 0 1 3 0l.2.2a2.1 2.1 0 0 1 0 3L8.2 19zM14 7l3 3"/></svg></button>
         <button type="button" id="nav-menu9" aria-label="Menu" aria-pressed="false" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <div id="menu-back9" hidden></div>
         <div id="menu9" hidden>
           <button type="button" data-view="achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H3.500c0 3.500 1.500 5 4 5.300M17 5.500h3.500c0 3.500-1.500 5-4 5.300M12 14v3.500M8 20.500h8M9.500 17.500h5"/></svg>Achievements</button>
           <button type="button" data-view="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500h14l-1 12H6zM9 8.500V7a3 3 0 0 1 6 0v1.500"/></svg>Shop</button>
+          <button type="button" data-view="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.300 9.300a2.800 2.800 0 1 1 3.900 2.600c-.8.400-1.200 1-1.200 1.900v.4"/><circle cx="12" cy="17.300" r=".9" fill="currentColor" stroke="none"/></svg>Help</button>
           <button type="button" data-view="formula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7.5V4H6l7 8-7 8h12v-3.5"/></svg>Formula</button>
           <button type="button" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Settings</button>
         </div>
@@ -1893,8 +1991,8 @@
     },
     "autos": {
       "learn": 1,
-      "levels": 2,
-      "relearn": 3
+      "levels": 3,
+      "relearn": 8
     }
   };
   const BALANCE_KEY9 = 'sudokrimental_balance';
@@ -1936,16 +2034,23 @@
   };
   // Permanent: survive everything. One Rewrite Point per Rewrite for now.
   const REWRITE_BOOSTS9 = {
-    autorefactor: { name: 'Auto-Refactor',  max: 1,  cost: () => 1,      mods: () => [], text: (L) => (L ? 'owned: switch it on in Refactor' : 'Refactors on its own') },
+    autorefactor: { name: 'Auto-Refactor',  max: 1,  cost: () => 1,      mods: () => [], text: (L) => (L ? 'owned: switch it on in Automation' : 'Refactors on its own') },
     permspeed:    { name: 'Eternal Speed',  max: 10, cost: (L) => L + 1, mods: (L) => [{ stat: 'rate.*', op: 'mult', v: Math.pow(1.5, L) }], text: (L) => 'speed ×' + fmtMult9(Math.pow(1.5, L)) },
     permreward:   { name: 'Eternal Reward', max: 10, cost: (L) => L + 1, mods: (L) => [{ stat: 'gain.*', op: 'mult', v: Math.pow(1.5, L) }], text: (L) => 'gain per move ×' + fmtMult9(Math.pow(1.5, L)) }
   };
-  // Automation unlocked by the Refactor counter.
   const REFACTOR_SHOWN_AT9 = 20; // boards finished before the Refactor page appears (then it stays)
-  const AUTOS9 = [ // shown and unlocked in this order
-    { id: 'learn',   at: BALANCE9.autos.learn,   name: 'Auto Learn' },     // buys the next technique
-    { id: 'levels',  at: BALANCE9.autos.levels,  name: 'Auto Level' },     // buys technique levels, cheapest first
-    { id: 'relearn', at: BALANCE9.autos.relearn, name: 'Auto Relearn' }    // Relearns as soon as it is ready
+  // Skills: bought with Refactor Points on the Skills page, which appears after the first Refactor.
+  // Like the boosts, they are kept through Refactors and cleared by a Rewrite.
+  //   needs: skills that must be bought first (draws the tree's lines)
+  const SKILLS9 = [
+    { id: 'automation', name: 'Automation', cost: 1, needs: [], text: 'Opens the Automation tab' }
+  ];
+  // Automation: bought with Refactor Points on the Automation tab (costs in BALANCE9.autos, as sim9.js), shown in this order.
+  // perTech: can be turned on and off for each technique.
+  const AUTOS9 = [
+    { id: 'learn',   cost: BALANCE9.autos.learn,   name: 'Automate Learn',   perTech: false, text: 'Learns the next technique as soon as you can afford it.' },
+    { id: 'levels',  cost: BALANCE9.autos.levels,  name: 'Automate Levels',  perTech: true,  text: 'Buys levels, cheapest first, for the techniques that are on.' },
+    { id: 'relearn', cost: BALANCE9.autos.relearn, name: 'Automate Relearn', perTech: true,  text: 'Relearns each technique that is on as soon as it is ready.' }
   ];
   const OFFLINE_MAX9 = 24 * 3600;       // seconds of progress earned while closed
   const FAST_BPS9 = 10;                 // above this many on-screen boards/s, usage data replaces live solving
@@ -1978,7 +2083,7 @@
     days: () => (G9.counts.days || []).length
   };
   const count9 = (what) => (COUNTS9[what] ? COUNTS9[what]() : G9.counts[what] || 0);
-  const unlocks9 = (n, first) => { const all = (first || []).concat(AUTOS9.filter((a) => a.at === n).map((a) => a.name)); return all.length ? { unlock: all.join(', ') } : { ink: 100 }; };
+  const unlocks9 = (n, first) => (first ? { unlock: first.join(', ') } : { ink: 100 });
   const ACHIEVEMENT_TABS9 = [['sudoku', 'Sudoku', 'grid'], ['rewrite', 'Rewrite', 'pencil'], ['secret', 'Secrets', 'question']];
   const ACHIEVEMENTS9 = [
     // tab, id, name, what to do, when, icon, caption, reward
@@ -1989,7 +2094,7 @@
     ['sudoku', 'board20', 'A Fresh Start', 'Finish 20 boards', ['boards', REFACTOR_SHOWN_AT9], 'grid', '20', { unlock: 'Refactor' }],
     ['sudoku', 'triples', 'Three\u2019s Company', 'Learn Triples', ['techs', 4], 'three', '', { ink: 50 }],
     ['sudoku', 'quads', 'Four Square', 'Learn Quads', ['techs', 5], 'four', '', { bonus: ['gain.*', 1.05] }],
-    ['sudoku', 'refactor1', 'Clean Slate', 'Refactor for the first time', ['refactors', 1], 'refactor', '', unlocks9(1, ['Buy all', 'Relearn all'])],
+    ['sudoku', 'refactor1', 'Clean Slate', 'Refactor for the first time', ['refactors', 1], 'refactor', '', unlocks9(1, ['Buy all', 'Relearn all', 'Skills'])],
     ['sudoku', 'refactor2', 'Cleaner Slate', 'Refactor twice', ['refactors', 2], 'refactor', '2', unlocks9(2)],
     ['sudoku', 'refactor3', 'Hands Free', 'Refactor 3 times', ['refactors', 3], 'robot', '', unlocks9(3)],
     ['sudoku', 'fish', 'Gone Fishing', 'Learn Fish', ['techs', 6], 'fish', '', { ink: 100 }],
@@ -2078,9 +2183,10 @@
       mastery: {},                                          // per-run: what each technique's moves have added to its multiplier
       parallelProcessing: 1,                                // 1 = neutral
       parallelUnlocked: false,
-      refactor: { count: 0, points: 0, earned: 0, levels: {} }, // cleared by Rewrite
+      refactor: { count: 0, points: 0, earned: 0, levels: {}, skills: {}, autos: {} }, // cleared by Rewrite
       rewrite: { count: 0, points: 0, levels: {}, best: 0 },    // survives everything
-      autos: {}, autoRefactor: false, autoRefactorAt: 2, buyAmount: 1, // levels per purchase; 0 = MAX
+      autos: {}, autoTechs: { levels: {}, relearn: {} }, autoRefactor: false, // switches, kept forever
+      autoRefactorAt: 2, buyAmount: 1, // levels per purchase; 0 = MAX
      
       runTime: 0,                                           // seconds since last Refactor
       time: 0, rewriteTime: 0, allBoards: 0,                // seconds played / seconds since last Rewrite / lifetime boards
@@ -2272,7 +2378,7 @@
     const before = G9.allBoards;
     let left = Math.min(seconds, OFFLINE_MAX9), insight = 0, part = 0;
     while (left > 0 && !rewriteReady9()) {
-      const automated = G9.refactor.count >= Math.min(...AUTOS9.map((a) => a.at)) || (G9.autoRefactor && G9.rewrite.levels.autorefactor);
+      const automated = AUTOS9.some((a) => G9.refactor.autos[a.id]) || (G9.autoRefactor && G9.rewrite.levels.autorefactor);
       const dt = automated ? Math.min(left, Math.max(15, Math.min(600, G9.runTime / 40))) : left;
       if (automated) runAutos9();
       checkAchievements9();
@@ -2623,10 +2729,10 @@
   }
   function purchaseCost9(id) { return purchase9(id).cost; }
   // Levels up the cheapest technique. Levels that are pocket change (10% of the Insight) go together, up to the next Relearn.
-  function buyCheapest9() {
+  function buyCheapest9(allowed) {
     let id = null, cost = Infinity;
     for (const t of TECHS9) {
-      if (!owned9.has(t.id) || relearnPending9(t.id)) continue;
+      if (!owned9.has(t.id) || relearnPending9(t.id) || (allowed && !allowed(t.id))) continue;
       const c = upgradeCost9(t.id);
       if (c < cost) { cost = c; id = t.id; }
     }
@@ -2716,15 +2822,27 @@
     return true;
   }
 
-  function autoOn9(id) { const a = AUTOS9.find((x) => x.id === id); return G9.autos[id] !== false && G9.refactor.count >= a.at; }
+  function autoOn9(id) { return !!G9.refactor.autos[id] && G9.autos[id] !== false; }
+  const autoTechOn9 = (kind, id) => G9.autoTechs[kind][id] !== false; // each technique, on unless turned off
+  const skill9 = (id) => !!G9.refactor.skills[id];
+  function buySkill9(id) {
+    const s = SKILLS9.find((x) => x.id === id);
+    if (skill9(id) || !s.needs.every(skill9) || G9.refactor.points < s.cost) return false;
+    G9.refactor.points -= s.cost; G9.refactor.skills[id] = 1; touch9(); return true;
+  }
+  function buyAuto9(id) {
+    const a = AUTOS9.find((x) => x.id === id);
+    if (!skill9('automation') || G9.refactor.autos[id] || G9.refactor.points < a.cost) return false;
+    G9.refactor.points -= a.cost; G9.refactor.autos[id] = 1; touch9(); return true;
+  }
   // How many times the points earned so far a Refactor would leave you with (x2 = doubled).
   function refactorMult9() { const had = G9.refactor.earned; return had ? (had + refactorGain9()) / had : Infinity; }
   function runAutos9() {
     if (G9.autoRefactor && G9.rewrite.levels.autorefactor && refactorGain9() > 0 && refactorMult9() >= G9.autoRefactorAt && doRefactor9()) return;
     if (autoOn9('learn')) { const t = nextTech9(); if (t) buyTech9(t.id); }
     for (let i = 0; i < 500; i++) {
-      if (autoOn9('relearn')) TECHS9.forEach((t) => relearn9(t.id));
-      if (!autoOn9('levels') || !buyCheapest9()) break;
+      if (autoOn9('relearn')) TECHS9.forEach((t) => { if (autoTechOn9('relearn', t.id)) relearn9(t.id); });
+      if (!autoOn9('levels') || !buyCheapest9((id) => autoTechOn9('levels', id))) break;
     }
   }
 
@@ -2881,45 +2999,103 @@
   $('lesson-close9').addEventListener('click', closeLesson9);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLesson9(); });
 
-  const autoRows9 = [];
-  function makeAuto9(name, need, unlocked, get, set) {
-    const row = document.createElement('div'), b = document.createElement('button');
-    row.className = 'auto-line9';
-    b.type = 'button'; b.className = 'auto-row9';
-    b.innerHTML = '<b></b><span class="auto-state9"></span>';
-    b.querySelector('b').textContent = name;
-    b.addEventListener('click', () => { set(!get()); refreshUI9(); });
-    row.append(b);
-    $('autos9').appendChild(row);
-    autoRows9.push(() => {
-      const ok = unlocked();
-      b.disabled = !ok;
-      b.setAttribute('aria-pressed', String(ok && get()));
-      setText(b.querySelector('.auto-state9'), ok ? (get() ? 'ON' : 'OFF') : need);
-    });
-    return row;
+  // =====================================================================
+  //  SKILLS PAGE: a tree of skills bought with Refactor Points
+  // =====================================================================
+  const skillCards9 = SKILLS9.map((s) => {
+    const li = document.createElement('li');
+    li.className = 'skill9';
+    li.innerHTML = '<b></b><span></span><button type="button"></button>';
+    li.querySelector('b').textContent = s.name; li.querySelector('span').textContent = s.text;
+    li.querySelector('button').addEventListener('click', () => { if (buySkill9(s.id)) { refreshUI9(); saveGame(); } });
+    $('skill-tree9').append(li);
+    return { s, li, button: li.querySelector('button') };
+  });
+  function refreshSkills9() {
+    setText($('skills-info9'), plural9(G9.refactor.points, 'Refactor Point'));
+    for (const { s, li, button } of skillCards9) {
+      const owned = skill9(s.id), open = s.needs.every(skill9);
+      li.classList.toggle('owned', owned); li.classList.toggle('locked', !open);
+      button.disabled = owned || !open || G9.refactor.points < s.cost;
+      setText(button, owned ? 'Owned' : !open ? 'Locked' : s.cost + ' RP');
+    }
   }
-  AUTOS9.forEach((a) => makeAuto9(a.name, plural9(a.at, 'Refactor'), () => G9.refactor.count >= a.at, () => G9.autos[a.id] !== false, (v) => { G9.autos[a.id] = v; }));
-  // Auto Refactor: once bought, its price gives way to the multiplier to Refactor at.
-  const autoRefactorOwned9 = () => !!G9.rewrite.levels.autorefactor;
-  const atBox9 = document.createElement('label'), atInput9 = document.createElement('input');
-  atBox9.className = 'auto-at9';
-  atInput9.type = 'text'; atInput9.inputMode = 'decimal'; atInput9.setAttribute('aria-label', 'Refactor when points would multiply by');
-  atBox9.append('×', atInput9);
-  atInput9.addEventListener('change', () => {
-    const v = Number(atInput9.value.replace(',', '.'));
-    if (v > 1 && v < Infinity) G9.autoRefactorAt = v; // x1 would mean no gain, so it is refused
-    atInput9.value = G9.autoRefactorAt;
-    saveGame();
-  });
-  atInput9.addEventListener('keydown', (e) => { if (e.key === 'Enter') atInput9.blur(); });
-  makeAuto9('Auto Refactor', 'Rewrite boost', autoRefactorOwned9, () => G9.autoRefactor, (v) => { G9.autoRefactor = v; }).append(atBox9);
-  autoRows9.push(() => {
-    atBox9.hidden = !autoRefactorOwned9();
-    if (document.activeElement !== atInput9) atInput9.value = G9.autoRefactorAt;
-  });
 
-  // Pages: home (board + techniques), refactor, rewrite, formula, settings.
+  // =====================================================================
+  //  AUTOMATION PAGE: everything bought with Refactor Points, every switch kept forever
+  // =====================================================================
+  const autoPanels9 = [];
+  function autoPanel9(title, buy, body) {
+    const card = document.createElement('section'), head = document.createElement('header'), h = document.createElement('h3');
+    card.className = 'auto9'; h.textContent = title;
+    head.append(h); card.append(head);
+    if (body) card.append(body);
+    $('auto-list9').append(card);
+    return { card, head };
+  }
+  const techChips9 = (kind) => {
+    const box = document.createElement('div'), chips = TECHS9.map((t) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip9'; b.textContent = t.name;
+      b.addEventListener('click', () => { G9.autoTechs[kind][t.id] = !autoTechOn9(kind, t.id); refreshUI9(); saveGame(); });
+      box.append(b); return [t.id, b];
+    });
+    box.className = 'chips9';
+    return { box, chips };
+  };
+  AUTOS9.forEach((a) => {
+    const body = document.createElement('div'), p = document.createElement('p'), chips = a.perTech ? techChips9(a.id) : null;
+    p.textContent = a.text; body.append(p); if (chips) body.append(chips.box);
+    const { card, head } = autoPanel9(a.name, true, body), main = document.createElement('button'), buy = document.createElement('button');
+    main.type = 'button'; main.className = 'switch9';
+    buy.type = 'button'; buy.className = 'buy9'; buy.textContent = a.cost + ' RP';
+    head.append(main, buy);
+    main.addEventListener('click', () => {
+      if (a.perTech) { const on = !TECHS9.every((t) => autoTechOn9(a.id, t.id)); TECHS9.forEach((t) => { G9.autoTechs[a.id][t.id] = on; }); G9.autos[a.id] = true; }
+      else G9.autos[a.id] = G9.autos[a.id] === false;
+      refreshUI9(); saveGame();
+    });
+    buy.addEventListener('click', () => { if (buyAuto9(a.id)) { refreshUI9(); saveGame(); } });
+    autoPanels9.push(() => {
+      const owned = !!G9.refactor.autos[a.id];
+      card.classList.toggle('owned', owned);
+      buy.hidden = owned; main.hidden = !owned;
+      buy.disabled = G9.refactor.points < a.cost;
+      if (a.perTech) {
+        const n = TECHS9.filter((t) => autoTechOn9(a.id, t.id)).length, all = n === TECHS9.length;
+        setText(main, all ? 'All On' : n ? 'Some On' : 'All Off'); main.setAttribute('aria-pressed', String(all)); main.setAttribute('aria-label', a.name + ': turn all ' + (all ? 'off' : 'on'));
+        chips.chips.forEach(([id, b]) => { b.setAttribute('aria-pressed', String(autoTechOn9(a.id, id))); b.disabled = !owned; });
+      } else { const on = G9.autos[a.id] !== false; setText(main, on ? 'On' : 'Off'); main.setAttribute('aria-pressed', String(on)); main.setAttribute('aria-label', a.name + (on ? ' is on' : ' is off')); }
+    });
+  });
+  // Automate Refactor: still unlocked by its Rewrite boost; the multiplier to Refactor at is typed in here.
+  {
+    const body = document.createElement('div'), p = document.createElement('p'), label = document.createElement('label'), input = document.createElement('input');
+    p.textContent = 'Refactors when it would multiply the points earned so far by at least:';
+    input.type = 'text'; input.inputMode = 'decimal'; input.setAttribute('aria-label', 'Refactor when points would multiply by');
+    label.className = 'auto-at9'; label.append('×', input); body.append(p, label);
+    const { card, head } = autoPanel9('Automate Refactor', false, body), main = document.createElement('button'), need = document.createElement('span');
+    main.type = 'button'; main.className = 'switch9'; need.className = 'need9'; need.textContent = 'Rewrite boost';
+    head.append(main, need);
+    main.addEventListener('click', () => { G9.autoRefactor = !G9.autoRefactor; refreshUI9(); saveGame(); });
+    input.addEventListener('change', () => {
+      const v = Number(input.value.replace(',', '.'));
+      if (v > 1 && v < Infinity) G9.autoRefactorAt = v; // x1 would mean no gain, so it is refused
+      input.value = G9.autoRefactorAt; saveGame();
+    });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') input.blur(); });
+    autoPanels9.push(() => {
+      const owned = !!G9.rewrite.levels.autorefactor;
+      card.classList.toggle('owned', owned); main.hidden = !owned; need.hidden = owned; input.disabled = !owned;
+      setText(main, G9.autoRefactor ? 'On' : 'Off'); main.setAttribute('aria-pressed', String(!!G9.autoRefactor));
+      if (document.activeElement !== input) input.value = G9.autoRefactorAt;
+    });
+  }
+  function refreshAutos9() {
+    setText($('auto-info9'), plural9(G9.refactor.points, 'Refactor Point'));
+    autoPanels9.forEach((f) => f());
+  }
+
   // Home, Refactor and Rewrite have their own icon; the rest open from the three-line menu.
   let view9 = 'home';
   const menu9 = $('menu9'), menuButton9 = $('nav-menu9');
@@ -3100,6 +3276,88 @@
     });
   }
 
+  // =====================================================================
+  //  HELP PAGE: General, Achiev. and Rewrite. Numbers come from the game itself, so they stay right.
+  // =====================================================================
+  const HELP_TABS9 = [['general', 'General'], ['achiev', 'Achiev.'], ['rewrite', 'Rewrite']];
+  let helpTab9 = 'general', helpDrawn9 = '';
+  HELP_TABS9.forEach(([id, name]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.tab = id; b.textContent = name;
+    b.addEventListener('click', () => { helpTab9 = id; $('help-body9').scrollTop = 0; refreshHelp9(); });
+    $('help-tabs9').append(b);
+  });
+  const esc9 = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  // A few small drawings, in the board's own style.
+  const helpBoard9 = '<div class="hp-board9" aria-hidden="true">' + [5, 0, 3, 0, 0, 7, 0, 1, 9, 0, 0, 0, 0, 0, 2, 4].map((v) => '<i>' + (v || '') + '</i>').join('') + '</div>';
+  const helpCard9 = (name, mult, level, cost, extra) => '<div class="hp-card9' + (extra || '') + '" aria-hidden="true"><span><b>' + name + '</b><b>' + mult + '</b></span><span><small>' + level + '</small><small>' + cost + '</small></span></div>';
+  function helpGeneral9() {
+    const B = BALANCE9, every = B.relearn.every;
+    return [
+      ['h', 'Welcome to Sudokrimental!'],
+      ['pic', '<div class="hp-flow9" aria-hidden="true">' + helpBoard9 + '<span class="hp-arrow9">→</span><span class="hp-sum9"><em>31</em> × <em>1.08</em> × <em>1.26</em> × …<br>= <b>2,406 Insight</b></span></div>'],
+      ['p', 'Your techniques solve real Sudoku boards on their own, hardest technique first. Every move a technique makes raises its multiplier for the rest of the run.'],
+      ['p', 'A finished board pays <b>its difficulty × all nine multipliers</b> in Insight. The Formula page shows the whole calculation.'],
+      ['tip', 'Rare techniques gain more per move, so every technique matters about as much as the others.'],
+      ['line'],
+      ['side', helpCard9('Singles', '×1.08', '4/10', '1,026') + helpCard9('Locked', '×1.26', '9/10', '31.2K'), 'Tap a technique to spend Insight. The first tap learns it, and each tap after that buys a level, which makes it faster.'],
+      ['tip', 'Hold any technique for half a second to see it work on a board, with an explanation.'],
+      ['line'],
+      ['side', helpCard9('Pairs', '×3.10', '10/10', '', ' ready') , 'At level ' + every + ' a technique stops and offers to <b>Relearn</b>. Its level goes back to 1, but each Relearn multiplies what its moves gain by ×' + B.relearn.power.toFixed(2) + ', and raises its level limit by ' + every + '.'],
+      ['line'],
+      ['p', 'After ' + REFACTOR_SHOWN_AT9 + ' boards the <b>Refactor</b> page appears. Refactoring starts the run over (boards, techniques, levels and Insight) and pays Refactor Points for boosts.'],
+      ['tip', 'You need ' + formatInsight(PRESTIGE9.refactorMin) + ' boards to Refactor. More boards give more points, so a later Refactor is worth more.'],
+      ['p', 'Your first Refactor also unlocks <b>Buy all</b>, <b>Relearn all</b> and the <b>Skills</b> page. The first skill opens <b>Automation</b>, which keeps buying while the game is closed.'],
+      ['line'],
+      ['p', 'Need something to do? Solve 4×4 boards on the <b>4×4</b> page. Tap a cell to cycle 1 to 4. Each solve pays ' + FOUR9.seconds + ' seconds of Insight and builds a speed streak that fades if you stop.'],
+      ['line'],
+      ['abbr', [['RP', 'Refactor Point'], ['WP', 'Rewrite Point'], ['×', 'Multiplier'], ['Lv', 'Level'], ['/s', 'per second'], ['Ink', 'Shop currency']]]
+    ];
+  }
+  function helpAchiev9() {
+    const total = ACHIEVEMENTS9.length, ink = ACHIEVEMENTS9.reduce((n, a) => n + (a.ink || 0), 0);
+    return [
+      ['h', 'Achievements'],
+      ['pic', '<div class="hp-ach9" aria-hidden="true"><div><small>#001</small>' + icon9('grid') + '</div><span><b>First of Many</b><small>Finish a board</small><strong>+50 ' + icon9('ink') + '</strong></span></div>'],
+      ['p', 'There are ' + total + ' achievements, on the Sudoku, Rewrite and Secrets tabs. Once earned, they are yours for good, through every Refactor and Rewrite.'],
+      ['p', 'Each one gives one of three things:'],
+      ['list', ['<b>Ink</b> ' + icon9('ink') + ', to spend on board skins in the Shop', '<b>A small boost</b> to speed, gain per move or Refactor Points, which lasts forever', '<b>A new feature</b>, such as the Refactor page or Buy all']],
+      ['tip', 'All together they give ' + formatInsight(ink) + ' Ink.'],
+      ['line'],
+      ['p', 'Secrets show as <b>???</b> until you find them. Nobody will tell you how.'],
+      ['p', 'A dot on the menu button means you have earned something new. Tap the eye on the Achievements page to hide the ones you already have.']
+    ];
+  }
+  function helpRewrite9() {
+    return [
+      ['h', 'Rewrite'],
+      ['pic', '<div class="hp-goal9" aria-hidden="true">' + REWRITE_TEXT9 + '<small>boards in one run</small></div>'],
+      ['p', 'That is every possible 9×9 Sudoku board. Finish them all in one run, without Refactoring, and the board breaks apart: you can <b>Rewrite</b>.'],
+      ['tip', 'Boards climb slowly at first. Batch Size and Parallel Processing make each solve count as many boards.'],
+      ['line'],
+      ['p', 'A Rewrite also resets what a Refactor keeps: Refactor Points, boosts, skills and automation. In return you get ' + plural9(PRESTIGE9.rewritePoints, 'Rewrite Point') + ' for the Rewrite page, whose boosts are never reset:'],
+      ['list', Object.values(REWRITE_BOOSTS9).map((d) => '<b>' + esc9(d.name) + '</b>: ' + (d.max > 1 ? 'each level, ' + esc9(d.text(1)) : esc9(d.text(0))))],
+      ['tip', 'Achievements, Ink, skins and your automation switches are never reset.']
+    ];
+  }
+  function refreshHelp9() {
+    document.querySelectorAll('#help-tabs9 button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === helpTab9)));
+    if (helpDrawn9 === helpTab9) return;
+    helpDrawn9 = helpTab9;
+    const parts = { general: helpGeneral9, achiev: helpAchiev9, rewrite: helpRewrite9 }[helpTab9]();
+    $('help-body9').innerHTML = parts.map(([kind, a, b]) => {
+      if (kind === 'h') return '<h3>' + a + '</h3>';
+      if (kind === 'line') return '<hr>';
+      if (kind === 'pic') return '<div class="hp-pic9">' + a + '</div>';
+      if (kind === 'p') return '<p class="hp-box9">' + a + '</p>';
+      if (kind === 'tip') return '<p class="hp-tip9"><span aria-hidden="true">i</span>' + a + '</p>';
+      if (kind === 'side') return '<div class="hp-side9"><div>' + a + '</div><p class="hp-box9">' + b + '</p></div>';
+      if (kind === 'list') return '<ul class="hp-box9">' + a.map((x) => '<li>' + x + '</li>').join('') + '</ul>';
+      if (kind === 'abbr') return '<h4>Abbreviations</h4><dl class="hp-abbr9">' + a.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl>';
+      return '';
+    }).join('');
+  }
+
   function refreshUI9() {
     if (mode !== 'nine' && !stack9El.classList.contains('active')) return;
     const e = estimate9();
@@ -3110,6 +3368,8 @@
     progressFillEl.style.width = prog + '%';
     progressEl.setAttribute('aria-valuenow', Math.round(prog));
     $('nav-rewrite9').hidden = !G9.rewrite.count;
+    $('nav-skills9').hidden = !(G9.refactor.count || SKILLS9.some((x) => skill9(x.id)));
+    $('nav-auto9').hidden = !skill9('automation');
     $('nav-refactor9').hidden = !(G9.allBoards >= REFACTOR_SHOWN_AT9 || G9.boards >= REFACTOR_SHOWN_AT9 || G9.refactor.count || G9.rewrite.count);
     $('nav-refactor9').classList.toggle('ready', view9 !== 'refactor' && refactorGain9() > 0);
     if (view9 === 'home') refreshTechs9();
@@ -3117,6 +3377,9 @@
     else if (view9 === 'rewrite') refreshRewrite9();
     else if (view9 === 'formula') refreshFormula9(e);
     else if (view9 === 'four') refreshFour9(e);
+    else if (view9 === 'skills') refreshSkills9();
+    else if (view9 === 'help') refreshHelp9();
+    else if (view9 === 'auto') refreshAutos9();
     else if (view9 === 'achievements') refreshAchievements9();
     else if (view9 === 'shop') refreshShop9();
     menuButton9.classList.toggle('ready', G9.unseen > 0);
@@ -3155,7 +3418,6 @@
     refactorCard9({ name: 'Refactor', side: g ? '+' + formatInsight(g) + ' points' + (G9.rewrite.levels.autorefactor && G9.refactor.earned ? ' · ×' + fmtMult9(refactorMult9()) : '') : '', mid: '',
       left: formatInsight(G9.boards) + ' / ' + formatInsight(PRESTIGE9.refactorMin) + ' boards', right: g ? 'Ready' : '', on: g > 0 });
     refreshBoosts9('refactor', REFACTOR_BOOSTS9, 'RP');
-    autoRows9.forEach((f) => f());
   }
   function refreshRewrite9() {
     setText($('rewrite-info9'), plural9(G9.rewrite.points, 'Rewrite Point') + ' · ' + plural9(G9.rewrite.count, 'Rewrite'));
@@ -3269,6 +3531,9 @@
     setText($('four-pays9'), '+' + formatInsight(e.ips * FOUR9.seconds) + ' Insight a solve');
     setText($('four-count9'), plural9(G9.counts.fours || 0, 'solve'));
   }
+  // An animation left on would play again each time the page is shown.
+  $('four-gain9').addEventListener('animationend', (e) => e.target.classList.remove('go'));
+  $('four-board9').addEventListener('animationend', (e) => { if (e.target === e.currentTarget) e.target.classList.remove('won'); });
   newPuzzle4();
   setInterval(() => { if (view9 === 'four' && mode === 'nine') refreshFour9(estimate9()); }, 250);
 
@@ -3319,7 +3584,7 @@
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
   function saveData() {
-    return { version: 62, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
+    return { version: 65, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
       stage: mode === 'four' ? 'four' : 'nine', // quitting during the title card resumes in the 9x9
       four: { boardsSolved, insight, autoSolverOwned, singles4Level, singles4Relearns, autoBuy4Enabled, archive: solved4Archive },
       nine: { insight: insight9, owned: [...owned9], G: G9 } };
@@ -3336,6 +3601,10 @@
     const f = freshG9();
     for (const k in f) if (d.nine.G[k] !== undefined) f[k] = f[k] && typeof f[k] === 'object' ? Object.assign(f[k], d.nine.G[k]) : d.nine.G[k];
     delete f.levels.complexity; delete f.levels.overclock; // only in v42 saves
+    if (!(d.version >= 64) && f.refactor.count) { // automation used to come free with Refactors 1, 2 and 3
+      f.refactor.skills.automation = 1;
+      ['learn', 'levels', 'relearn'].forEach((id, i) => { if (f.refactor.count > i) f.refactor.autos[id] = 1; });
+    }
     if (d.nine.G.buyMax) f.buyAmount = 0; // saves before v51 only had 1 or Max
     if (typeof f.boards === 'object') f.boards = f.boards.run || 0; // saves before v44 kept two counts
     G9 = f;
