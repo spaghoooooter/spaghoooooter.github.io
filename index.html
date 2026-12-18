@@ -506,6 +506,27 @@
   .ach-text9 .icon9 { width: 12px; height: 12px; vertical-align: -1px; }
   .earned .ach-text9 span { color: var(--text); }
   .ach-none9 { grid-column: 1 / -1; padding: 2rem; text-align: center; color: var(--text-muted); }
+  #view-four9 { align-items: center; gap: .7rem; }
+  #four-meter9 { width: min(100%, 340px); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem; font-size: .85rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  #four-meter9 b#four-streak9 { color: var(--text); font-size: 1rem; }
+  #four-meter9 i { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+  #four-meter9 i b { display: block; height: 100%; width: 0; background: var(--text); transition: width .25s linear; }
+  #four-wrap9 { position: relative; width: min(100%, 360px, 100dvh - 21rem); }
+  #four-board9 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); aspect-ratio: 1; border: 2px solid var(--text); border-radius: 10px; overflow: hidden; background: var(--cell-bg); }
+  #four-board9 button { display: grid; place-items: center; padding: 0; border: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--cell-bg); color: var(--text); font: 600 clamp(1.4rem, 9vw, 2.6rem) system-ui, sans-serif; touch-action: manipulation; cursor: pointer; }
+  #four-board9 button:nth-child(4n) { border-right: 0; }
+  #four-board9 button:nth-child(n+13) { border-bottom: 0; }
+  #four-board9 button:nth-child(4n+2) { border-right: 2px solid var(--text); }
+  #four-board9 button:nth-child(n+5):nth-child(-n+8) { border-bottom: 2px solid var(--text); }
+  #four-board9 button.given { color: var(--text-muted); font-weight: 700; cursor: default; }
+  #four-board9 button.bad { color: #d9534f; }
+  #four-board9 .mark9 { width: 1.2em; height: 1.2em; }
+  #four-board9.won { animation: four-won9 .55s ease; }
+  @keyframes four-won9 { 40% { transform: scale(1.03); box-shadow: 0 0 0 6px var(--text); } }
+  #four-gain9 { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); pointer-events: none; font-size: 1.2rem; font-weight: 700; white-space: nowrap; text-shadow: 0 0 8px var(--bg), 0 0 3px var(--bg); opacity: 0; }
+  #four-gain9.go { animation: four-gain9 1.3s ease-out; }
+  @keyframes four-gain9 { 0% { opacity: 0; transform: translate(-50%, -20%); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -170%); } }
+  #four-help9 { width: min(100%, 340px); margin: 0; font-size: .8rem; line-height: 1.4; color: var(--text-muted); text-align: center; }
   .mark9 { display: block; width: 1.55em; height: 1.55em; overflow: visible; }
   #view-shop9 { gap: 0; overflow: hidden; }
   #shop-head9 { position: relative; display: flex; align-items: center; justify-content: center; min-height: 52px; }
@@ -665,6 +686,12 @@
         <div id="ach-summary9"><div id="ach-progress9"></div><div id="ach-bonus9"></div></div>
         <ul id="ach-list9"></ul>
       </div>
+      <div class="view9" id="view-four9" hidden>
+        <h2 class="page-title9">4×4</h2>
+        <div id="four-meter9"><span>Streak <b id="four-streak9">×1.00</b> speed</span><i><b id="four-bar9"></b></i><span id="four-count9"></span></div>
+        <div id="four-wrap9"><div id="four-board9" aria-label="4 by 4 puzzle"></div><div id="four-gain9" aria-live="polite"></div></div>
+        <p id="four-help9">Tap a cell to cycle 1 → 4. <span id="four-pays9"></span>. Each solve adds ×0.05 speed, up to ×1.5. It drops a step every 25 s you don't solve one.</p>
+      </div>
       <div class="view9" id="view-shop9" hidden>
         <header id="shop-head9"><h2>Shop</h2><span id="shop-purse9"><svg class="icon9" viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M12 2.500c4.200 5 6.700 8.300 6.700 11.800a6.700 6.700 0 0 1-13.400 0c0-3.500 2.500-6.800 6.700-11.800z"/></svg><span class="sr9">Ink</span><b id="shop-ink9"></b></span></header>
         <div id="shop-tab9">Skins</div>
@@ -681,6 +708,7 @@
       </div>
       <nav id="nav9" aria-label="Pages">
         <button type="button" data-view="home" aria-label="Home" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
+        <button type="button" data-view="four" id="nav-four9" aria-label="4 by 4" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 4v16M4 12h16"/></svg></button>
         <button type="button" data-view="refactor" id="nav-refactor9" aria-label="Refactor" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3.5 9.3M3.5 4.3v5h5M4 13a8 8 0 0 0 14.3 4l2.2-2.3M20.5 19.7v-5h-5"/></svg></button>
         <button type="button" data-view="rewrite" id="nav-rewrite9" aria-label="Rewrite" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.2L16.2 4.6a2.1 2.1 0 0 1 3 0l.2.2a2.1 2.1 0 0 1 0 3L8.2 19zM14 7l3 3"/></svg></button>
         <button type="button" id="nav-menu9" aria-label="Menu" aria-pressed="false" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -2103,6 +2131,7 @@
     TECHS9.forEach((t) => add('upgrade', t.name + ' modifiers', [
       { stat: 'rate.' + t.id, op: 'mult', v: t.speedModifier }, { stat: 'gain.' + t.id, op: 'mult', v: t.rewardModifier }]));
     TECHS9.forEach((t) => { const L = techLevel9(t.id); if (L > 1) add('upgrade', t.name + ' L' + L, [{ stat: 'rate.' + t.id, op: 'mult', v: 1 + BALANCE9.techs.levelSpeed * (L - 1) }]); });
+    if (streak4 > 1) add('upgrade', '4\u00d74 streak', [{ stat: 'rate.*', op: 'mult', v: streak4 }]);
     // Parallel: every board on screen stands for ten. Ten times slower, ten times the gain, boards and Insight.
     const P = G9.parallelProcessing - 1;
     if (P) add('upgrade', 'Parallel ' + G9.parallelProcessing, [
@@ -2709,6 +2738,7 @@
     lastTick9 = now;
     if (mode !== 'nine') return;
     if (rewriteReady9()) { if (view9 !== 'home') showView9('home'); refreshUI9(); if (goalHeld9()) showRewrite9(); return; }
+    drain4();
     touch9();
     G9.time += real; G9.rewriteTime += real;
     if (real <= 2) G9.runTime += real; // catchUp9 keeps its own count
@@ -3086,6 +3116,7 @@
     else if (view9 === 'refactor') refreshRefactor9();
     else if (view9 === 'rewrite') refreshRewrite9();
     else if (view9 === 'formula') refreshFormula9(e);
+    else if (view9 === 'four') refreshFour9(e);
     else if (view9 === 'achievements') refreshAchievements9();
     else if (view9 === 'shop') refreshShop9();
     menuButton9.classList.toggle('ready', G9.unseen > 0);
@@ -3130,18 +3161,116 @@
     setText($('rewrite-info9'), plural9(G9.rewrite.points, 'Rewrite Point') + ' · ' + plural9(G9.rewrite.count, 'Rewrite'));
     refreshBoosts9('rewrite', REWRITE_BOOSTS9, 'WP');
   }
+  // A stat written out as its base value and every boost that changes it, grouped by where the boost comes from.
+  function formulaGroup9(st) {
+    if (st.stage !== 'upgrade') return { refactor: 'Refactor', rewrite: 'Rewrite', achievement: 'Achievements', challenge: 'Challenge', dev: 'Dev' }[st.stage];
+    if (/Relearn/.test(st.source)) return 'Relearns';
+    if (/streak/.test(st.source)) return '4\u00d74 streak';
+    if (/^Parallel/.test(st.source)) return 'Parallel';
+    if (/ L\d+$/.test(st.source)) return 'Levels';
+    return 'Bonus';
+  }
+  function formulaOf9(id, fmt) {
+    const x = explain9(id), groups = [];
+    let set = null;
+    for (const st of x.steps) {
+      if (st.op === 'set') { set = st; continue; }
+      const name = formulaGroup9(st), g = groups.find((y) => y.name === name) || (groups.push({ name, mult: 1, add: 0 }), groups[groups.length - 1]);
+      if (st.op === 'mult') g.mult *= st.v; else g.add += st.v;
+    }
+    if (set) return fmt(x.value) + ' (set by ' + set.source + ')';
+    const parts = groups.filter((g) => Math.abs(g.mult - 1) > 1e-9 || g.add).map((g) => (g.add ? ' + ' + fmt(g.add) : '') + (Math.abs(g.mult - 1) > 1e-9 ? ' \u00d7 ' + fmtMult9(g.mult).replace(/^\u00d7/, '') : '') + ' ' + g.name);
+    return fmt(x.base) + parts.join('') + (parts.length ? ' = ' + fmt(x.value) : '');
+  }
   function refreshFormula9(e) {
-    const pad = (a, b) => a.padEnd(14) + b;
+    const pad = (a, b) => a.padEnd(14) + b, owned = TECHS9.filter((t) => owned9.has(t.id)), num = (v) => (v > 0 && v < 1e4 ? String(+v.toPrecision(3)) : fmtSmall9(v));
     const lines = ['INSIGHT PER BOARD',
       pad('Difficulty', fmtSmall9(difficulty9(81 - e.clues)) + '  (' + (81 - e.clues) + ' empty cells)')];
-    TECHS9.forEach((t) => lines.push(pad('× ' + t.name, fmtMult9(multiplier9(t.id)) + (owned9.has(t.id) ? '  (+' + fmtSmall9(stat9('gain.' + t.id)) + ' per move)' : ''))));
-    lines.push(pad('× Batch', formatInsight(stat9('batch'))), pad('= ', formatInsight(e.reward)), '',
-      'PER SECOND', pad('Board time', fmtSmall9(1 / e.bps) + ' s'), pad('Insight', fmtSmall9(e.ips)), pad('Boards', fmtSmall9(e.boardsPerSecond)), '',
+    TECHS9.forEach((t) => lines.push(pad('\u00d7 ' + t.name, fmtMult9(multiplier9(t.id)))));
+    lines.push(pad('\u00d7 Batch', formatInsight(stat9('batch'))), pad('= ', formatInsight(e.reward)), '');
+    if (owned.length) {
+      lines.push('MULTIPLIER GAIN PER MOVE');
+      owned.forEach((t) => lines.push(t.name, '  +' + formulaOf9('gain.' + t.id, num)));
+      lines.push('', 'SPEED (moves per second)');
+      owned.forEach((t) => lines.push(t.name, '  ' + formulaOf9('rate.' + t.id, num)));
+      lines.push('', 'BATCH', '  ' + formulaOf9('batch', formatInsight), '');
+    }
+    lines.push('PER SECOND', pad('Board time', fmtSmall9(1 / e.bps) + ' s'), pad('Insight', fmtSmall9(e.ips)), pad('Boards', fmtSmall9(e.boardsPerSecond)), '',
       'REWRITE', pad('Boards', formatInsight(G9.boards)), pad('Needed', REWRITE_TEXT9), '',
       'TOTALS', pad('Played', fmtTime9(G9.time)), pad('Refactors', G9.refactor.count), pad('Rewrites', G9.rewrite.count), pad('All boards', formatInsight(G9.allBoards)));
     if (G9.rewrite.best) lines.push(pad('Best Rewrite', fmtTime9(G9.rewrite.best)));
     setText($('formula9'), lines.join('\n'));
   }
+
+  // =====================================================================
+  //  4x4 PAGE: something to do while the 9x9 solves itself. Each solve pays some seconds of Insight
+  //  and adds to a speed streak that drains when you stop. Not part of the tuned week (sim9.js ignores it).
+  // =====================================================================
+  const FOUR9 = { seconds: 30, step: 0.05, max: 1.5, drain: 25 }; // Insight seconds a solve; streak per solve, cap, seconds per step lost
+  let streak4 = 1, streakAt4 = Date.now(), puzzle4 = null;
+  function drain4() {
+    if (streak4 <= 1) { streakAt4 = Date.now(); return; }
+    const lost = Math.floor((Date.now() - streakAt4) / (FOUR9.drain * 1000));
+    if (!lost) return;
+    streak4 = Math.max(1, +(streak4 - lost * FOUR9.step).toFixed(2)); streakAt4 += lost * FOUR9.drain * 1000;
+    touch9();
+  }
+  const box4 = (p) => (p >> 3) * 2 + ((p & 3) >> 1), sees4 = (a, b) => a !== b && ((a >> 2) === (b >> 2) || (a & 3) === (b & 3) || box4(a) === box4(b));
+  function count4(g, limit) {
+    const p = g.indexOf(0); if (p < 0) return 1;
+    let n = 0;
+    for (let d = 1; d <= 4 && n < limit; d++) if (!g.some((v, q) => v === d && sees4(p, q))) { g[p] = d; n += count4(g, limit - n); g[p] = 0; }
+    return n;
+  }
+  function newPuzzle4() {
+    const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }, sol = Array(16).fill(0);
+    (function fill(p) { if (p === 16) return true; for (const d of mix([1, 2, 3, 4])) if (!sol.some((v, q) => v === d && sees4(p, q))) { sol[p] = d; if (fill(p + 1)) return true; } sol[p] = 0; return false; })(0);
+    const g = sol.slice();
+    for (const p of mix([...Array(16).keys()])) { if (g.filter(Boolean).length <= 6) break; const v = g[p]; g[p] = 0; if (count4(g.slice(), 2) !== 1) g[p] = v; }
+    puzzle4 = { given: g, g: g.slice() };
+    paint4();
+  }
+  const cells4 = [];
+  for (let p = 0; p < 16; p++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.addEventListener('click', () => { if (puzzle4.given[p]) return; puzzle4.g[p] = (puzzle4.g[p] + 1) % 5; paint4(); check4(); }); // tap to cycle 1, 2, 3, 4, empty
+    $('four-board9').append(b); cells4.push(b);
+  }
+  function paint4() {
+    const g = puzzle4.g;
+    cells4.forEach((b, p) => {
+      setMark9(b, g[p]);
+      b.classList.toggle('given', !!puzzle4.given[p]);
+      b.classList.toggle('bad', !!g[p] && !puzzle4.given[p] && g.some((u, q) => u === g[p] && sees4(p, q)));
+    });
+  }
+  function check4() {
+    const g = puzzle4.g;
+    if (g.includes(0) || g.some((v, p) => g.some((u, q) => u === v && sees4(p, q)))) return;
+    drain4();
+    const got = estimate9().ips * FOUR9.seconds;
+    insight9 = Math.min(BIG9, insight9 + got);
+    streak4 = Math.min(FOUR9.max, +(streak4 + FOUR9.step).toFixed(2)); streakAt4 = Date.now();
+    G9.counts.fours = (G9.counts.fours || 0) + 1;
+    touch9();
+    const note = $('four-gain9');
+    note.textContent = '+' + formatInsight(got) + ' Insight';
+    note.classList.remove('go'); void note.offsetWidth; note.classList.add('go');
+    $('four-board9').classList.remove('won'); void $('four-board9').offsetWidth; $('four-board9').classList.add('won');
+    setTimeout(newPuzzle4, 450);
+    refreshUI9();
+  }
+  function refreshFour9(e) {
+    drain4();
+    setText($('four-streak9'), '\u00d7' + streak4.toFixed(2));
+    const left = streak4 > 1 ? 1 - (Date.now() - streakAt4) / (FOUR9.drain * 1000) : 0;
+    $('four-bar9').style.width = Math.max(0, left) * 100 + '%';
+    setText($('four-pays9'), '+' + formatInsight(e.ips * FOUR9.seconds) + ' Insight a solve');
+    setText($('four-count9'), plural9(G9.counts.fours || 0, 'solve'));
+  }
+  newPuzzle4();
+  setInterval(() => { if (view9 === 'four' && mode === 'nine') refreshFour9(estimate9()); }, 250);
 
   const parallelButton9 = $('parallel-button9'), parallelMenu9 = $('parallel-menu9');
   parallelButton9.addEventListener('click', () => parallelButton9.setAttribute('aria-expanded', String(parallelMenu9.classList.toggle('open'))));
@@ -3190,7 +3319,7 @@
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
   function saveData() {
-    return { version: 61, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
+    return { version: 62, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
       stage: mode === 'four' ? 'four' : 'nine', // quitting during the title card resumes in the 9x9
       four: { boardsSolved, insight, autoSolverOwned, singles4Level, singles4Relearns, autoBuy4Enabled, archive: solved4Archive },
       nine: { insight: insight9, owned: [...owned9], G: G9 } };
