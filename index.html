@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" style="color-scheme: dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -668,9 +668,10 @@
   #save-text { width: 100%; height: 5rem; font: .7rem ui-monospace, monospace; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
   #tech-bar9 #dev-button { order: 1; position: static; min-height: 32px; padding: .2rem .6rem; }
   /* ---------- Refactor button and window ---------- */
-  #tech-bar9 #refactor-btn9 { order: 2; margin-left: auto; min-width: 118px; min-height: 40px; padding: 0 1rem; font: inherit; font-size: .95rem; font-weight: 700; letter-spacing: .02em; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--cell-bg); color: var(--text-muted); cursor: pointer; touch-action: manipulation; }
+  /* right side, just under the numbers at the top: where Revolution Idle keeps Promote, about its size */
+  #tech-bar9 #refactor-btn9 { position: fixed; top: calc(96px + env(safe-area-inset-top, 0px)); right: calc(0.45rem + env(safe-area-inset-right, 0px)); z-index: 2900; width: 100px; height: 26px; padding: 0; font: inherit; font-size: .84rem; border-radius: 7px !important; font-weight: 700; letter-spacing: .03em; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--cell-bg); color: var(--text-muted); cursor: pointer; touch-action: manipulation; }
   #tech-bar9 #refactor-btn9.ready { background: var(--text); color: var(--bg); border-color: var(--text); }
-  #tech-bar9 #refactor-btn9[hidden] { display: none; }
+  #tech-bar9 #refactor-btn9[hidden], body:has(#curtain.active) #refactor-btn9 { display: none; }
   #refwin9 { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 1rem .6rem; background: rgba(0,0,0,.55); }
   #refwin9[hidden] { display: none; }
   #refwin-box9 { width: min(100%, 460px); border: 1.5px solid var(--border-strong); border-radius: 14px; background: var(--bg); overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
@@ -828,7 +829,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sudokrimental"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#121212" media="(prefers-color-scheme: light)">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});</script>
 </head>
 <body>
@@ -4002,7 +4003,7 @@
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
   function saveData() {
-    return { version: 70, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
+    return { version: 71, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
       stage: mode === 'four' ? 'four' : 'nine', // quitting during the title card resumes in the 9x9
       four: { boardsSolved, insight, autoSolverOwned, singles4Level, singles4Relearns, autoBuy4Enabled, archive: solved4Archive },
       nine: { insight: insight9, owned: [...owned9], G: G9 } };
@@ -4501,6 +4502,8 @@
 
   // ---- the real board, painted to match the normal one ----
   const DARK_QUERY9 = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+  const FORCE_DARK9 = true; // the light theme is kept in the stylesheet, but the game is always dark for now
+  if (FORCE_DARK9) { document.documentElement.dataset.theme = 'dark'; document.documentElement.style.colorScheme = 'dark'; }
   function isDark9() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : DARK_QUERY9.matches; }
   // Outline per technique in fast mode, as in the stylesheet: [width, dash length (0 = solid), double line]
   const TIER_LINES9 = [null, [3, 0], [3, 0, 1], [3, 6], [4, 0], [3, 3], [3, 6], [3, 0, 1], [4, 4], [4, 8]];
