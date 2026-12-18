@@ -506,6 +506,26 @@
   .ach-text9 .icon9 { width: 12px; height: 12px; vertical-align: -1px; }
   .earned .ach-text9 span { color: var(--text); }
   .ach-none9 { grid-column: 1 / -1; padding: 2rem; text-align: center; color: var(--text-muted); }
+  #points9 { display: none; font-size: .8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  #stack9[data-view="four"] #points9, #stack9[data-view="refactor"] #points9, #stack9[data-view="skills"] #points9, #stack9[data-view="auto"] #points9 { display: block; }
+  #stack9[data-view="refactor"] #refactor-info9, #stack9[data-view="skills"] #skills-info9, #stack9[data-view="auto"] #auto-info9 { display: none; }
+  #four-help9[hidden] { display: none; }
+  #insight9 { cursor: default; -webkit-tap-highlight-color: transparent; }
+  /* Gold Numbers: a shine that sweeps across the board */
+  .dg9 { display: inline-block; line-height: 1; }
+  body[data-skin="gold"] .dg9 { color: transparent; background: linear-gradient(115deg, #8a5f0e 0%, #c9962f 28%, #f6d77a 42%, #fffbe6 50%, #f6d77a 58%, #c9962f 72%, #8a5f0e 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 .5px #6b4708); animation: gold9 3.6s linear infinite; animation-delay: calc(var(--d, 0s) - 3.6s); }
+  body[data-skin="gold"] .given .dg9, body[data-skin="gold"] .auto-filled .dg9 { filter: drop-shadow(0 0 .5px #6b4708) brightness(.82); }
+  @keyframes gold9 { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+  /* Glitch: digits twitch, split into red and cyan, then settle */
+  body[data-skin="glitch"] .dg9 { animation: glitch9 calc(4s + var(--h, .5) * 7s) steps(1) infinite; animation-delay: calc(var(--g, .5) * -11s); } /* every cell on its own random clock */
+  @keyframes glitch9 {
+    0%, 83%, 97%, 100% { transform: none; text-shadow: none; opacity: 1; }
+    84% { transform: translate(1px, -1px); text-shadow: -2px 0 #ff2d55, 2px 0 #18e0ff; opacity: .7; }
+    87% { transform: translate(-2px, 1px) skewX(-14deg); text-shadow: -4px 0 #ff2d55, 3px 0 #18e0ff; opacity: 1; }
+    90% { transform: translate(3px, 0) scaleY(1.2); text-shadow: 3px 0 #ff2d55, -3px 0 #18e0ff; }
+    93% { transform: translate(-1px, 0); text-shadow: -1px 0 #ff2d55, 1px 0 #18e0ff; opacity: .5; }
+  }
+  @media (prefers-reduced-motion: reduce) { body[data-skin] .dg9 { animation: none !important; } }
   #view-help9 { gap: 0; overflow: hidden; }
   #help-title9 { margin: 0; min-height: 52px; display: grid; place-items: center; font-size: 1.25rem; font-weight: 650; }
   #help-tabs9 { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-width: 1px 0; }
@@ -600,7 +620,10 @@
   #four-board9 button:nth-child(n+5):nth-child(-n+8) { border-bottom: 2px solid var(--text); }
   #four-board9 button.given { color: var(--text-muted); font-weight: 700; cursor: default; }
   #four-board9 button.bad { color: #d9534f; }
-  #four-board9 .mark9 { width: 1.2em; height: 1.2em; }
+  #four-board9 .mark9 { width: 1.7em; height: 1.7em; }
+  #four-board9 button.bad .mark9 path, #board9 .bad .mark9 path { stroke: #d9534f; stroke-width: 1.8px; } /* wrong, whatever the skin */
+  body[data-skin="gold"] .bad .dg9 { background: none; color: #d9534f; -webkit-text-fill-color: #d9534f; filter: none; animation: none; }
+  body[data-skin="glitch"] #four-board9 .dg9 { animation-duration: calc(2.5s + var(--h, .5) * 3s); } /* only a few digits here, so they twitch more often */
   #four-board9.won { animation: four-won9 .55s ease; }
   @keyframes four-won9 { 40% { transform: scale(1.03); box-shadow: 0 0 0 6px var(--text); } }
   #four-gain9 { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); pointer-events: none; font-size: 1.2rem; font-weight: 700; white-space: nowrap; text-shadow: 0 0 8px var(--bg), 0 0 3px var(--bg); opacity: 0; }
@@ -738,6 +761,7 @@
         <div id="insight9">0</div>
         <div id="solved-count9">0 boards</div>
         <div id="rate9"></div>
+        <div id="points9"></div>
       </div>
       <div class="game-layout9">
         <div id="board-column9">
@@ -785,7 +809,7 @@
         <h2 class="page-title9">4×4</h2>
         <div id="four-meter9"><span>Streak <b id="four-streak9">×1.00</b> speed</span><i><b id="four-bar9"></b></i><span id="four-count9"></span></div>
         <div id="four-wrap9"><div id="four-board9" aria-label="4 by 4 puzzle"></div><div id="four-gain9" aria-live="polite"></div></div>
-        <p id="four-help9">Tap a cell to cycle 1 → 4. <span id="four-pays9"></span>. Each solve adds ×0.05 speed, up to ×1.5. It drops a step every 25 s you don't solve one.</p>
+        <p id="four-help9" hidden>Tap a cell to cycle 1 → 4. <span id="four-pays9"></span>. Each solve adds ×0.05 speed, up to ×1.5. It drops a step every 25 s you don't solve one.</p>
       </div>
       <div class="view9" id="view-shop9" hidden>
         <header id="shop-head9"><h2>Shop</h2><span id="shop-purse9"><svg class="icon9" viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M12 2.500c4.200 5 6.700 8.300 6.700 11.800a6.700 6.700 0 0 1-13.400 0c0-3.500 2.500-6.800 6.700-11.800z"/></svg><span class="sr9">Ink</span><b id="shop-ink9"></b></span></header>
@@ -2118,7 +2142,7 @@
     ['sudoku', 'insight100', 'Googol', 'Hold 1e100 Insight', ['insight', 1e100], 'bulb', '1e100', { ink: 400 }],
     ['sudoku', 'relearn50', 'Second Nature', 'Relearn one technique 50 times', ['relearns', 50], 'loop', '50', { ink: 400 }],
 
-    ['rewrite', 'rewrite1', 'Every Last One', 'Rewrite for the first time', ['rewrites', 1], 'pencil', '', { ink: 1000 }],
+    ['rewrite', 'rewrite1', 'Every Last One', 'Rewrite for the first time', ['rewrites', 1], 'pencil', '', { ink: 1000, unlock: 'Gold Numbers' }],
     ['rewrite', 'autorefactor', 'Look, No Hands', 'Buy Auto-Refactor', ['autorefactor', 1], 'robot', '', { ink: 200 }],
     ['rewrite', 'permspeed', 'Faster Forever', 'Buy Eternal Speed', ['permspeed', 1], 'bolt', '', { ink: 200 }],
     ['rewrite', 'permreward', 'Richer Forever', 'Buy Eternal Reward', ['permreward', 1], 'times', '', { ink: 200 }],
@@ -2137,6 +2161,7 @@
     ['secret', 'formula', 'Show Your Work', 'Study the Formula page for a minute', ['formula', 60], 'sigma', '', { ink: 100 }],
     ['secret', 'hasty', 'Was It Worth It?', 'Refactor for under 1% of the points you\u2019ve earned', ['hasty', 1], 'clock', '', { ink: 150 }],
     ['secret', 'days', 'Daily Puzzle', 'Play on 7 different days', ['days', 7], 'calendar', '7', { ink: 200 }],
+    ['secret', 'corrupt', 'Bad Sector', 'Tap your Insight 9 times in a row, quickly', ['corrupt', 9], 'bolt', '', { unlock: 'the Glitch skin' }],
     ['secret', 'skips', 'No Time to Lose', 'Skip the title 10 times', ['skips', 10], 'skip', '', { bonus: ['rate.*', 1.01] }]
   ].map(([tab, id, name, text, when, icon, caption, reward], i) => Object.assign({ tab, id, name, text, when, icon, caption, number: i + 1 }, reward));
   const achievementNews9 = []; // earned but not announced yet
@@ -2516,6 +2541,8 @@
       div.className = 'cell';
       div._key = '';
       board9El.appendChild(div);
+      div.style.setProperty('--d', ((pos % 9) + Math.floor(pos / 9)) * 0.07 + 's'); // the gold shine sweeps across the board
+      div.style.setProperty('--g', Math.random().toFixed(3)); div.style.setProperty('--h', Math.random().toFixed(3)); // Glitch: each cell on its own clock
       cells9.push(div);
     }
     [100 / 3, 200 / 3].forEach((f) => {
@@ -2550,9 +2577,13 @@
     { id: 'grayscale', name: 'Grayscale', cost: 500, edge: '#777777', // evenly spaced to the eye, white to black
       marks: ['#ffffff', '#dbdbdb', '#b9b9b9', '#979797', '#777777', '#585858', '#3b3b3b', '#202020', '#000000'].map((fill) => ({ d: SWATCH9, fill })) },
     { id: 'chess', name: 'Chess Set', cost: 1000,
-      marks: ['pawn', 'knight', 'knight', 'bishop', 'bishop', 'rook', 'rook', 'queen', 'king'].map((piece) => ({ d: PIECES9[piece] })) }
+      marks: ['pawn', 'knight', 'knight', 'bishop', 'bishop', 'rook', 'rook', 'queen', 'king'].map((piece) => ({ d: PIECES9[piece] })) },
+    // Earned, not sold: hidden in the Shop until unlocked. style: digits drawn with a special look (see the stylesheet, body[data-skin]).
+    { id: 'gold', name: 'Gold Numbers', cost: 0, style: 'gold', unlocked: () => G9.rewrite.count >= 1 },
+    { id: 'glitch', name: 'Glitch', cost: 0, style: 'glitch', unlocked: () => !!G9.achievements.corrupt }
   ];
-  const skin9 = () => SKINS9.find((x) => x.id === G9.skin) || SKINS9[0];
+  const skinOpen9 = (skin) => !skin.unlocked || skin.unlocked();
+  const skin9 = () => SKINS9.find((x) => x.id === G9.skin && skinOpen9(x)) || SKINS9[0];
   SKINS9.forEach((skin) => (skin.marks || []).forEach((m) => {
     m.path = new Path2D(m.d);
     m.svg = '<svg class="mark9" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="' + m.d + '" fill="' + (m.fill || 'currentColor') + '"' + (skin.edge ? ' stroke="' + skin.edge + '" stroke-width=".7"' : '') + '/></svg>';
@@ -2560,10 +2591,24 @@
   // On the page...
   function setMark9(el, v) {
     const m = v && skin9().marks;
-    if (m) el.innerHTML = m[v - 1].svg; else el.textContent = v || '';
+    if (m) el.innerHTML = m[v - 1].svg;
+    else if (v && skin9().style) el.innerHTML = '<span class="dg9" data-v="' + v + '">' + v + '</span>'; // the stylesheet adds the shine or the glitch
+    else el.textContent = v || '';
   }
   // ...and on a canvas, centred on x, y. em is the font size of a digit; colour and font are already set.
   function drawMark9(c, skin, v, x, y, em) {
+    if (skin.style === 'gold') {
+      const g = c.createLinearGradient(x - em * 0.4, y - em * 0.5, x + em * 0.4, y + em * 0.5);
+      g.addColorStop(0, '#9a6d12'); g.addColorStop(0.45, '#f6d77a'); g.addColorStop(0.55, '#fff4c4'); g.addColorStop(1, '#b8862a');
+      c.save(); c.fillStyle = g; c.fillText(v, x, y + em * 0.06); c.restore(); return;
+    }
+    if (skin.style === 'glitch') {
+      const a = c.globalAlpha, k = (v * 7 + Math.floor(Date.now() / 120)) % 23 === 0 ? 0.12 : 0.05; // now and then a bigger jolt
+      c.save(); c.globalAlpha = a * 0.7;
+      c.fillStyle = '#ff2d55'; c.fillText(v, x - em * k, y + em * 0.06);
+      c.fillStyle = '#18e0ff'; c.fillText(v, x + em * k, y + em * 0.06);
+      c.restore(); c.fillText(v, x, y + em * 0.06); return;
+    }
     if (!skin.marks) { c.fillText(v, x, y + em * 0.06); return; }
     const m = skin.marks[v - 1], k = em * 1.55 / 24;
     c.save();
@@ -3115,6 +3160,7 @@
     parallelMenu9.classList.remove('open');
     if (v === 'settings') openSettings();
     if (v === 'shop') playShop9();
+    if (v === 'four') paint4(); // a skin may have changed meanwhile
     if (v === 'achievements') { G9.counts.visits = (G9.counts.visits || 0) + 1; G9.unseen = 0; $('toast').classList.remove('open'); }
     openMenu9(false);
     refreshUI9();
@@ -3159,7 +3205,7 @@
   const icon9 = (name) => '<svg class="icon9" viewBox="0 0 24 24" aria-hidden="true">' + ICONS9[name] + '</svg>';
   const BONUS_NAMES9 = { 'rate.*': 'technique speed', 'gain.*': 'gain per move', points: 'Refactor points' };
   const times9 = (v) => '\u00d7' + +v.toFixed(3);
-  const rewardHTML9 = (a) => (a.ink ? '+' + a.ink + ' ' + icon9('ink') + '<span class="sr9">Ink</span>' : a.bonus ? times9(a.bonus[1]) + ' ' + BONUS_NAMES9[a.bonus[0]] : 'Unlocks ' + a.unlock);
+  const rewardHTML9 = (a) => [a.ink ? '+' + a.ink + ' ' + icon9('ink') + '<span class="sr9">Ink</span>' : '', a.bonus ? times9(a.bonus[1]) + ' ' + BONUS_NAMES9[a.bonus[0]] : '', a.unlock ? 'Unlocks ' + a.unlock : ''].filter(Boolean).join(' · ');
   let achievementTab9 = 'sudoku', hideEarned9 = false, achievementsDrawn9 = '';
   ACHIEVEMENT_TABS9.forEach(([id, name]) => {
     const b = document.createElement('button');
@@ -3194,9 +3240,16 @@
     const list = achievementNews9.splice(0);
     if (view9 === 'achievements') return; // already looking at them
     const a = list[0];
-    toast(list.length > 1 ? list.length + ' achievements earned' : 'Achievement: ' + a.name + ' (' + (a.ink ? '+' + a.ink + ' Ink' : a.bonus ? times9(a.bonus[1]) + ' ' + BONUS_NAMES9[a.bonus[0]] : 'unlocks ' + a.unlock) + ')', 3500, true);
+    toast(list.length > 1 ? list.length + ' achievements earned' : 'Achievement: ' + a.name + ' (' + [a.ink ? '+' + a.ink + ' Ink' : '', a.bonus ? times9(a.bonus[1]) + ' ' + BONUS_NAMES9[a.bonus[0]] : '', a.unlock ? 'unlocks ' + a.unlock : ''].filter(Boolean).join(', ') + ')', 3500, true);
   }
   $('board9').addEventListener('click', () => { G9.counts.poke = (G9.counts.poke || 0) + 1; });
+  let lastInsightTap9 = 0; // Bad Sector: nine quick taps on the Insight number
+  $('insight9').addEventListener('click', () => {
+    const now = Date.now();
+    if (now - lastInsightTap9 > 700) G9.counts.corrupt = 0;
+    lastInsightTap9 = now; G9.counts.corrupt = (G9.counts.corrupt || 0) + 1;
+    checkAchievements9();
+  });
 
   // =====================================================================
   //  SHOP: one section for now. Every skin shows the same board being solved, over and over.
@@ -3214,11 +3267,12 @@
       render9(); saveGame(); refreshShop9();
     });
     $('shop-list9').append(li);
-    return { skin, canvas: li.querySelector('canvas'), button: li.querySelector('button') };
+    return { skin, li, canvas: li.querySelector('canvas'), button: li.querySelector('button') };
   });
   function refreshShop9() {
     setText($('shop-ink9'), formatInsight(G9.ink));
-    for (const { skin, button } of shopCards9) {
+    for (const { skin, button, li } of shopCards9) {
+      li.hidden = !skinOpen9(skin);
       const owned = !skin.cost || !!G9.skins[skin.id], used = skin9() === skin, state = owned ? (used ? 'In use' : 'Use') : String(skin.cost);
       button.disabled = used || (!owned && G9.ink < skin.cost);
       button.classList.toggle('used', used);
@@ -3271,7 +3325,7 @@
       let t = (now - start) / 1000;
       if (t > demo.moves.length * DEMO_STEP9 + DEMO_HOLD9 + DEMO_FADE9) { demo = demoBoard9(); start = now; t = 0; }
       const dark = isDark9();
-      shopCards9.forEach(({ skin, canvas }) => paintDemo9(canvas, skin, demo, t, dark));
+      shopCards9.forEach(({ skin, canvas, li }) => { if (!li.hidden) paintDemo9(canvas, skin, demo, t, dark); });
       requestAnimationFrame(frame);
     });
   }
@@ -3363,6 +3417,8 @@
     const e = estimate9();
     setText(insight9El, formatInsight(insight9));
     setText(solved9El, plural9(G9.boards, 'board'));
+    setText($('points9'), plural9(G9.refactor.points, 'Refactor Point') + ' · ' + plural9(G9.refactor.count, 'Refactor'));
+    document.body.dataset.skin = skin9().style || '';
     setText(rate9El, fmtSmall9(e.ips) + ' Insight/s · ' + fmtSmall9(e.boardsPerSecond) + ' boards/s');
     const prog = Math.log10(1 + G9.boards) / Math.log10(1 + REWRITE_BOARDS9) * 100;
     progressFillEl.style.width = prog + '%';
@@ -3492,17 +3548,19 @@
     puzzle4 = { given: g, g: g.slice() };
     paint4();
   }
+  const FOUR_MARKS9 = [1, 3, 5, 9]; // with nine marks for nine digits, these four never look alike (no two knights)
   const cells4 = [];
   for (let p = 0; p < 16; p++) {
     const b = document.createElement('button');
     b.type = 'button';
     b.addEventListener('click', () => { if (puzzle4.given[p]) return; puzzle4.g[p] = (puzzle4.g[p] + 1) % 5; paint4(); check4(); }); // tap to cycle 1, 2, 3, 4, empty
+    b.style.setProperty('--g', Math.random().toFixed(3)); b.style.setProperty('--h', Math.random().toFixed(3));
     $('four-board9').append(b); cells4.push(b);
   }
   function paint4() {
     const g = puzzle4.g;
     cells4.forEach((b, p) => {
-      setMark9(b, g[p]);
+      setMark9(b, g[p] && skin9().marks ? FOUR_MARKS9[g[p] - 1] : g[p]); // picture skins: four marks that look different
       b.classList.toggle('given', !!puzzle4.given[p]);
       b.classList.toggle('bad', !!g[p] && !puzzle4.given[p] && g.some((u, q) => u === g[p] && sees4(p, q)));
     });
@@ -3584,7 +3642,7 @@
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
   function saveData() {
-    return { version: 65, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
+    return { version: 68, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
       stage: mode === 'four' ? 'four' : 'nine', // quitting during the title card resumes in the 9x9
       four: { boardsSolved, insight, autoSolverOwned, singles4Level, singles4Relearns, autoBuy4Enabled, archive: solved4Archive },
       nine: { insight: insight9, owned: [...owned9], G: G9 } };
