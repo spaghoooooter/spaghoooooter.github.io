@@ -454,7 +454,22 @@
   .auto-at9[hidden] { display: none; }
   .auto-at9 input { width: 4.6rem; height: 36px; padding: 0 .5rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; text-align: right; }
   .auto-state9 { font-weight: 700; font-size: .75rem; white-space: nowrap; }
-  #formula9 { margin: 0; padding: .4rem .2rem; font: 500 .78rem/1.55 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
+  #formula9 { margin: 0; padding: .2rem 0 1rem; font-size: .84rem; }
+  #formula9 .fr9 { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; padding: .42rem .2rem; border-bottom: 1px solid var(--border); list-style: none; }
+  #formula9 summary.fr9 { cursor: pointer; touch-action: manipulation; }
+  #formula9 summary::-webkit-details-marker { display: none; }
+  #formula9 summary .fl9::before { content: '▸'; display: inline-block; width: 1.1em; color: var(--text-muted); transition: transform .15s; }
+  #formula9 details[open] > summary .fl9::before { transform: rotate(90deg); }
+  #formula9 .fr9:not(summary) .fl9 { padding-left: 1.1em; }
+  #formula9 .fl9 { min-width: 0; }
+  #formula9 .fl9 small { display: block; padding-left: 1.3em; color: var(--text-muted); font-size: .72rem; font-weight: 400; }
+  #formula9 .fr9:not(summary) .fl9 small { padding-left: 0; }
+  #formula9 .fv9 { flex: none; max-width: 60%; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+  #formula9 .fs9 { font-weight: 500; font-size: .76rem; color: var(--text-muted); line-height: 1.45; }
+  #formula9 .base9 { color: var(--text-muted); }
+  #formula9 .fk9 { margin-left: .55rem; padding-left: .5rem; border-left: 1.5px solid var(--border-strong); }
+  #formula9 > details > summary { font-size: .95rem; padding: .6rem .2rem; }
+  #formula9 > details > summary .fv9 { font-size: 1rem; }
   /* Bottom bar: full width, icons only. */
   #nav9 { --edge: calc(-1 * clamp(.45rem, 1.5vw, 1.25rem)); position: relative; z-index: 5; flex: 0 0 auto; display: flex; margin: 0 var(--edge); background: var(--surface); border-top: 1px solid var(--border); }
   #nav9 > button { flex: 1; display: flex; align-items: center; justify-content: center; height: calc(62px + env(safe-area-inset-bottom, 0px)); padding: 0 0 env(safe-area-inset-bottom, 0px); border: 0; background: none; color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; position: relative; }
@@ -969,6 +984,14 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1055,7 +1078,7 @@
         <div id="shop-scroll9"><h3>Board Skins</h3><ul id="shop-list9"></ul></div>
       </div>
       <div class="view9" id="view-logs9" hidden><h2 class="page-title9">Logs</h2><ol id="logs9"></ol></div>
-      <div class="view9" id="view-formula9" hidden><h2 class="page-title9">Formula</h2><pre id="formula9"></pre></div>
+      <div class="view9" id="view-formula9" hidden><h2 class="page-title9">Formula</h2><div id="formula9"></div></div>
       <div class="view9" id="view-settings9" hidden>
         <h2 class="page-title9">Settings</h2>
         <button class="set-btn" id="set-music9" type="button"></button>
@@ -3158,6 +3181,7 @@
     if (v === 'leaderboard') openBoard9();
     if (v === 'logs') refreshLogs9();
     if (v !== 'home') closeRefactor9();
+    if (v !== 'four') ['four-find9', 'four-gain9'].forEach((id) => $(id).classList.remove('go')); // leaving mid pop-up: it is over
     if (v === 'achievements') { G9.counts.visits = (G9.counts.visits || 0) + 1; G9.unseen = 0; $('toast').classList.remove('open'); }
     openMenu9(false);
     refreshUI9();
@@ -3751,25 +3775,87 @@
     const parts = groups.filter((g) => Math.abs(g.mult - 1) > 1e-9 || g.add).map((g) => (g.add ? ' + ' + fmt(g.add) : '') + (Math.abs(g.mult - 1) > 1e-9 ? ' \u00d7 ' + fmtMult9(g.mult).replace(/^\u00d7/, '') : '') + ' ' + g.name);
     return fmt(x.base) + parts.join('') + (parts.length ? ' = ' + fmt(x.value) : '');
   }
-  function refreshFormula9(e) {
-    const pad = (a, b) => a.padEnd(14) + b, owned = TECHS9.filter((t) => owned9.has(t.id)), num = (v) => (v > 0 && v < 1e4 ? String(+v.toPrecision(3)) : fmtSmall9(v));
-    const lines = ['INSIGHT PER BOARD',
-      pad('Difficulty', fmtSmall9(difficulty9(81 - e.clues)) + '  (' + (81 - e.clues) + ' empty cells)')];
-    TECHS9.forEach((t) => lines.push(pad('\u00d7 ' + t.name, fmtMult9(multiplier9(t.id)))));
-    lines.push(pad('\u00d7 Batch', formatInsight(stat9('batch'))), pad('= ', formatInsight(e.reward)), '');
-    if (owned.length) {
-      lines.push('MULTIPLIER GAIN PER MOVE');
-      owned.forEach((t) => lines.push(t.name, '  +' + formulaOf9('gain.' + t.id, num)));
-      lines.push('', 'SPEED (moves per second)');
-      owned.forEach((t) => lines.push(t.name, '  ' + formulaOf9('rate.' + t.id, num)));
-      lines.push('', 'BATCH', '  ' + formulaOf9('batch', formatInsight), '');
-    }
-    lines.push('PER SECOND', pad('Board time', fmtSmall9(1 / e.bps) + ' s'), pad('Insight', fmtSmall9(e.ips)), pad('Boards', fmtSmall9(e.boardsPerSecond)), '',
-      'REWRITE', pad('Boards', formatInsight(G9.boards)), pad('Needed', REWRITE_TEXT9), '',
-      'TOTALS', pad('Played', fmtTime9(G9.time)), pad('Refactors', G9.refactor.count), pad('Rewrites', G9.rewrite.count), pad('All boards', formatInsight(G9.allBoards)));
-    if (G9.rewrite.best) lines.push(pad('Best Rewrite', fmtTime9(G9.rewrite.best)));
-    setText($('formula9'), lines.join('\n'));
+  // FORMULA PAGE: top down. The answer first (Insight per second), then what it is made of, one tap deeper each time,
+  // down to every single bonus. Below that, every source of every bonus, grouped. Open rows stay open between refreshes.
+  const STAT_NAMES9 = { rate: 'Speed', gain: 'Gain per move', batch: 'Batch', insight: 'Insight per board', points: 'Refactor points', rw: 'Rw per Rewrite', relearn: 'Relearn power', clues: 'Clues' };
+  function statName9(stat) {
+    const [k, t] = stat.split('.'), tech = t && t !== '*' ? TECHS9.find((x) => x.id === t) : null;
+    return (STAT_NAMES9[k] || stat) + (t === '*' ? ' (all)' : tech ? ' (' + tech.name + ')' : '');
   }
+  const fopen9 = new Set(['ips', 'ipb', 'bps']);
+  let formulaAt9 = 0;
+  const fx9 = (v) => (v > 0 && v < 1e4 ? String(+v.toPrecision(4)) : fmtSmall9(v));
+  const opText9 = (m) => (m.op === 'mult' ? '\u00d7' + fx9(m.v) : m.op === 'add' ? (m.v < 0 ? '\u2212' : '+') + fx9(Math.abs(m.v)) : '= ' + fx9(m.v));
+  function frow9(label, value, kids, key, note) { // one row; with kids it opens to show them
+    const head = '<span class="fl9">' + label + (note ? '<small>' + note + '</small>' : '') + '</span><b class="fv9">' + value + '</b>';
+    if (!kids || !kids.length) return '<div class="fr9">' + head + '</div>';
+    return '<details class="fd9" data-k="' + key + '"' + (fopen9.has(key) ? ' open' : '') + '><summary class="fr9">' + head + '</summary><div class="fk9">' + kids.join('') + '</div></details>';
+  }
+  function fstat9(id, key, label, fmt, note) { // a stat and every bonus that makes it
+    const x = explain9(id), f = fmt || fx9;
+    const kids = ['<div class="fr9 base9"><span class="fl9">Base</span><b class="fv9">' + f(x.base) + '</b></div>'].concat(
+      x.steps.filter((st) => !(st.op === 'mult' && st.v === 1) && !(st.op === 'add' && st.v === 0)).map((st) => '<div class="fr9"><span class="fl9">' + esc9(st.source) + '</span><b class="fv9">' + opText9(st) + '</b></div>'));
+    return frow9(label || statName9(id), f(x.value), kids, key, note);
+  }
+  const STAGE_NAMES9 = { upgrade: 'Techniques, levels, Relearns and Parallel', refactor: 'Refactor upgrades', rewrite: 'Rewrite tree, challenges done, Setters', achievement: 'Achievements and the Collection', challenge: 'The challenge you are in', dev: 'Dev' };
+  function refreshFormula9(e) {
+    if (Date.now() - formulaAt9 < 1000 && $('formula9').childElementCount) return; // once a second, so taps on rows land
+    formulaAt9 = Date.now();
+    const owned = TECHS9.filter((t) => owned9.has(t.id)), moves = usage9(e.stage, e.clues), E = 81 - e.clues;
+    // 1. Insight per board
+    const perBoard = [
+      frow9('Difficulty', fx9(difficulty9(E)), null, '', E + ' empty cells' + (challengeOn9('hard') ? ' \u00b7 Hard Mode: 22 clues' : '')),
+      ...owned.map((t) => frow9('\u00d7 ' + t.name, fmtMult9(multiplier9(t.id)), [
+        frow9('Grows by', '+' + fx9(e.gain[t.id]) + ' a board', null, '', fx9(moves[t.id]) + ' moves \u00d7 gain per move'),
+        fstat9('gain.' + t.id, 'g-' + t.id, 'Gain per move')
+      ], 'm-' + t.id, challengeOn9('single') && t.id !== 'singles' ? 'Single Digit: not counted' : '')),
+      fstat9('insight', 'insight', '\u00d7 Insight bonus', (v) => '\u00d7' + fx9(v)),
+      fstat9('batch', 'batch', '\u00d7 Batch', (v) => '\u00d7' + formatInsight(v), 'each board counts as this many')
+    ];
+    // 2. Boards per second
+    const perSecond = [
+      frow9('Board time', fx9(1 / e.bps) + ' s', owned.map((t) => {
+        const r = stat9('rate.' + t.id);
+        return fstat9('rate.' + t.id, 's-' + t.id, t.name, (v) => fx9(v) + '/s', fx9(moves[t.id]) + ' moves \u00b7 ' + fx9(moves[t.id] / r) + ' s');
+      }), 'time', 'every technique\u2019s moves at its speed'),
+      frow9('\u00d7 Batch', '\u00d7' + formatInsight(stat9('batch')), null, '')
+    ];
+    // 3. Resets
+    const resets = [fstat9('points', 'points', 'Refactor points', (v) => '\u00d7' + fx9(v), 'now worth ' + formatInsight(refactorGain9()) + ' RP'),
+      fstat9('relearn', 'relearn', 'Relearn power', (v) => '\u00d7' + fx9(v), 'each Relearn multiplies speed by this')];
+    if (G9.rewrite.count || rewriteReady9()) {
+      const rw = fstat9('rw', 'rw', 'Rw per Rewrite', fx9, gridBroken9() ? 'past the goal \u00d7' + fx9(Math.pow(BREAK9.perTenfold, pastGoal9())) + ' \u2192 ' + formatInsight(rewriteGain9()) : '');
+      resets.push(rw);
+    }
+    // 4. Every source of every bonus, grouped by where it comes from
+    const mods = collectMods9(), byStage = {};
+    mods.forEach((m) => (byStage[m.stage] = byStage[m.stage] || []).push(m));
+    const sources = STAGES9.filter((st) => byStage[st]).map((st) => {
+      const bySrc = new Map();
+      byStage[st].forEach((m) => { if (!bySrc.has(m.source)) bySrc.set(m.source, []); bySrc.get(m.source).push(m); });
+      const rows = [...bySrc].filter(([, ms]) => ms.some((m) => !(m.op === 'mult' && m.v === 1) && !(m.op === 'add' && m.v === 0)))
+        .map(([src, ms]) => '<div class="fr9"><span class="fl9">' + esc9(src) + '</span><b class="fv9 fs9">' + ms.map((m) => statName9(m.stat) + ' ' + opText9(m)).join('<br>') + '</b></div>');
+      return rows.length ? frow9(STAGE_NAMES9[st] || st, rows.length + (rows.length === 1 ? ' bonus' : ' bonuses'), rows, 'src-' + st) : '';
+    }).filter(Boolean);
+    const found = COLLECT9.filter((c) => collected9(c));
+    if (found.length) sources.push(frow9('Collection items', found.length + ' of ' + COLLECT9.length, found.map((c) =>
+      '<div class="fr9"><span class="fl9">' + c.glyph + ' ' + esc9(c.name) + ' <small>Lv ' + collected9(c) + '</small></span><b class="fv9">+' + collectPct9(c).toFixed(1).replace(/\.0$/, '') + '% ' + collectWhat9(c) + '</b></div>'), 'src-items'));
+    if (G9.setters && G9.setters.clues > 0) sources.push(frow9('Clues from Setters', formatInsight(Math.floor(G9.setters.clues)), [
+      '<div class="fr9"><span class="fl9">Every technique</span><b class="fv9">\u00d7' + fmtMult9(clueMult9()) + ' speed</b></div>'], 'src-clues'));
+    const html = [
+      frow9('Insight per second', formatInsight(e.ips), [
+        frow9('Insight per board', formatInsight(e.reward), perBoard, 'ipb', 'difficulty \u00d7 every multiplier \u00d7 bonus \u00d7 batch'),
+        frow9('\u00d7 Boards per second', fx9(e.bps), perSecond, 'bps', 'on screen; \u00d7 batch = ' + fx9(e.boardsPerSecond) + ' counted')
+      ], 'ips', 'Insight per board \u00d7 boards per second'),
+      frow9('Resets', '', resets, 'resets'),
+      frow9('Every bonus, by where it comes from', mods.length + '', sources, 'sources'),
+      frow9('Totals', '', [frow9('Played', fmtTime9(G9.time)), frow9('Boards this Rewrite', formatInsight(G9.boards), null, '', 'goal ' + REWRITE_TEXT9),
+        frow9('All boards ever', formatInsight(G9.allBoards)), frow9('Refactors', String(G9.refactor.count)), frow9('Rewrites', String(G9.rewrite.count)),
+        ...(G9.rewrite.best ? [frow9('Best Rewrite', fmtTime9(G9.rewrite.best))] : [])], 'totals')
+    ].join('');
+    $('formula9').innerHTML = html;
+  }
+  $('formula9').addEventListener('toggle', (ev) => { const d = ev.target; if (d.dataset && d.dataset.k) d.open ? fopen9.add(d.dataset.k) : fopen9.delete(d.dataset.k); }, true);
 
   // =====================================================================
   //  4x4 PAGE: something to do while the 9x9 solves itself. Each solve pays some seconds of Insight
@@ -3914,6 +4000,8 @@
   // An animation left on would play again each time the page is shown.
   $('four-gain9').addEventListener('animationend', (e) => e.target.classList.remove('go'));
   $('four-board9').addEventListener('animationend', (e) => { if (e.target === e.currentTarget) e.target.classList.remove('won'); });
+  // a finished pop-up must not replay when the 4x4 page is shown again (hidden pages restart their animations)
+  ['four-find9', 'four-gain9'].forEach((id) => ['animationend', 'animationcancel'].forEach((ev) => $(id).addEventListener(ev, (e) => { if (e.target === e.currentTarget) e.target.classList.remove('go'); })));
   newPuzzle4();
   setInterval(() => { if (view9 === 'four' && mode === 'nine') refreshFour9(estimate9()); }, 250);
 
@@ -4223,7 +4311,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 90; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 92; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
