@@ -884,6 +884,11 @@
   .st-tile9:disabled { opacity: .55; cursor: default; }
   #lb-ask9 { margin: 0 0 .4rem; font-size: .85rem; font-weight: 600; }
   #lb-ask9[hidden] { display: none; }
+  #problem9 { margin-top: 1rem; padding: .7rem; border: 1.5px solid var(--border-strong); border-radius: 10px; }
+  #problem9[hidden] { display: none; }
+  #problem9 pre { max-height: 9rem; overflow: auto; margin: .4rem 0; font-size: .68rem; white-space: pre-wrap; word-break: break-all; color: var(--text-muted); }
+  #problem9 div { display: flex; gap: .5rem; }
+  #problem9 button { min-height: 30px; padding: 0 .8rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: .8rem; }
   /* ---------- Leaderboard ---------- */
   #view-leaderboard9 { gap: .5rem; }
   #lb-status9 { margin: 0 .2rem; font-size: .82rem; color: var(--text-muted); }
@@ -955,6 +960,10 @@
   #board9[data-stat-tier="8"] .cell.hl::after { border: 4px dotted var(--border-strong); }
   #board9[data-stat-tier="9"] .cell.hl::after { border: 4px dashed var(--border-strong); }
   #board9[data-stat-tier] .cell.hl-aff:not(.hl)::after { border: 2px dashed var(--border-strong); }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
   /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -1136,6 +1145,7 @@
         <div id="save-box" hidden><textarea id="save-text" aria-label="Save code"></textarea><button class="set-btn" id="save-load" type="button">Load this save</button></div>
         <button class="set-btn" id="set-reset" type="button">Erase everything</button>
         <div id="credits9"></div>
+        <div id="problem9" hidden><b>Last problem</b><pre id="problem-text9"></pre><div><button type="button" id="problem-copy9">Copy</button><button type="button" id="problem-clear9">Clear</button></div></div>
       </div>
       <nav id="nav9" aria-label="Pages">
         <button type="button" data-view="home" aria-label="Home" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
@@ -2976,26 +2986,46 @@
   //  CLOCK
   // =====================================================================
   let lastTick9 = Date.now();
+  // A tick that throws would stop the whole game every 100 ms from then on. Instead the error is kept (Settings shows it)
+  // and the live board is replaced, which clears any bad board state; the next tick carries on.
+  let tickErrors9 = 0;
+  function noteError9(where, err) {
+    const msg = (err && (err.stack || err.message)) || String(err);
+    try { localStorage.setItem('sudokrimental_error', JSON.stringify({ where, msg: String(msg).slice(0, 1500), at: Date.now(), v: GAME_VERSION9 })); } catch (_) {}
+    console.error('Sudokrimental (' + where + '):', err);
+    try { refreshErrorNote9(); } catch (_) {} // the Settings page may not exist yet
+  }
+  window.addEventListener('error', (e) => noteError9('page', e.error || e.message));
+  window.addEventListener('unhandledrejection', (e) => { if (e.reason && /firebase|network|fetch|auth/i.test(String(e.reason))) return; noteError9('promise', e.reason); });
   function tick9() {
+    try { tickInner9(); tickErrors9 = 0; }
+    catch (err) {
+      noteError9('tick', err);
+      if (++tickErrors9 <= 3) { try { job9 = null; statisticalFraction9 = 0; if (!statisticalMode9) newBoard9(); } catch (_) {} }
+    }
+    try { refreshUI9(); } catch (err) { noteError9('screen', err); }
+  }
+  function safe9(where, fn) { try { fn(); } catch (err) { noteError9(where, err); } } // one failing side step never stops the boards
+  function tickInner9() {
     const now = Date.now();
     const real = Math.max(0, (now - lastTick9) / 1000);
     lastTick9 = now;
     if (mode !== 'nine') return;
-    if (autoRewriteReady9() && doRewrite9()) { saveGame(); refreshUI9(); return; }
-    if (rewriteReady9() && !gridBroken9()) { refreshUI9(); return; } // waits for the Rewrite button under the board
-    drain4();
+    if (autoRewriteReady9() && doRewrite9()) { saveGame(); return; }
+    if (rewriteReady9() && !gridBroken9()) return; // waits for the Rewrite button under the board
+    safe9('4x4 streak', drain4);
     touch9();
     G9.time += real; G9.rewriteTime += real;
     if (real <= 2) G9.runTime += real; // catchUp9 keeps its own count
-    noticeSecrets9(real);
-    runVariants9(real); runSetters9(real);
-    checkAchievements9();
+    safe9('secrets', () => noticeSecrets9(real));
+    safe9('variants', () => runVariants9(real)); safe9('setters', () => runSetters9(real));
+    safe9('achievements', checkAchievements9);
     if (real > 2) { // the page was asleep or in the background
       const got = catchUp9(real);
       if (real > 60) welcomeBack9(real, got);
       return;
     }
-    if (Date.now() - lastAuto9 >= autoInterval9() * 1000 / devSpeed9) { lastAuto9 = Date.now(); runAutos9(); }
+    if (Date.now() - lastAuto9 >= autoInterval9() * 1000 / devSpeed9) { lastAuto9 = Date.now(); safe9('automation', runAutos9); }
     const dt = real * devSpeed9, e = estimate9();
     if (e.bps > FAST_BPS9) G9.parallelUnlocked = true;
     document.body.classList.toggle('auto-no-number-animation', e.bps > 1);
@@ -3010,7 +3040,6 @@
         else { job9.left -= left; left = 0; }
       }
     }
-    refreshUI9();
   }
   setInterval(tick9, 100);
 
@@ -4402,6 +4431,7 @@
   function musicVolume9() { return settings.volume === undefined ? 0.5 : settings.volume; }
   // Called from a tap: makes the sound system and lets both players start later without one (iPhone needs this).
   function unlockMusic9() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {} // Safari: not muted by the ring/silent switch
     if (!music9) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -4466,12 +4496,29 @@
   $('set-music9').addEventListener('click', () => { settings.music = !musicOn9(); saveGame(); unlockMusic9(); if (musicOn9()) startMusic9(); applyMusic9(); refreshSettings(); });
   $('set-volume9').addEventListener('input', (e) => { settings.volume = +e.target.value / 100; applyMusic9(); refreshSettings(); });
   $('set-volume9').addEventListener('change', saveGame);
+  function refreshErrorNote9() {
+    let e = null; try { e = JSON.parse(localStorage.getItem('sudokrimental_error') || 'null'); } catch (_) {}
+    let st = null; try { st = JSON.parse(localStorage.getItem('sudokrimental_stuck') || 'null'); } catch (_) {}
+    const box = $('problem9'); if (!box) return;
+    box.hidden = !e && !st;
+    if (box.hidden) return;
+    const lines = [];
+    if (e) lines.push('v' + e.v + ' \u00b7 ' + new Date(e.at).toLocaleString() + ' \u00b7 ' + e.where + '\n' + e.msg);
+    if (st) lines.push('stuck board v' + st.v + ' \u00b7 ' + new Date(st.at).toLocaleString() + ' \u00b7 ' + st.why + '\n' + st.puzzle + '\n' + st.given + '\n' + st.owned.join(','));
+    $('problem-text9').textContent = lines.join('\n\n');
+  }
+  $('problem-copy9').addEventListener('click', () => {
+    const t = $('problem-text9').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied', 1200), () => { getSelection().selectAllChildren($('problem-text9')); toast('Selected: copy it from here', 1800); });
+  });
+  $('problem-clear9').addEventListener('click', () => { try { localStorage.removeItem('sudokrimental_error'); localStorage.removeItem('sudokrimental_stuck'); } catch (_) {} refreshErrorNote9(); });
+  refreshErrorNote9();
   $('credits9').innerHTML = '<b>Music</b>' + MUSIC9.map((t) => '<span>\u2018' + esc9(t.title) + '\u2019 by Scott Buckley \u2013 released under CC-BY 4.0. www.scottbuckley.com.au</span>').join('');
 
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 96; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 97; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
