@@ -706,7 +706,7 @@
   #refwin-box9 h2 { flex: 1; margin: 0; padding: .7rem 0 .7rem 56px; text-align: center; font-size: 1.25rem; font-weight: 650; letter-spacing: .02em; }
   #refwin-close9 { width: 56px; height: 52px; border: 0; border-left: 1.5px solid var(--border-strong); background: none; color: var(--text); cursor: pointer; }
   #refwin-close9 svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-  #refwin-grid9 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; }
+  #refwin-grid9 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 8px 10px; }
   .rt9 { display: flex; flex-direction: column; min-width: 0; padding: 0 0 6px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--cell-bg); color: var(--text); font: inherit; text-align: center; cursor: pointer; touch-action: manipulation; }
   .rt9:disabled { cursor: default; }
   .rt9:disabled .rt-now9, .rt9:disabled .rt-next9 { opacity: .75; }
@@ -1052,6 +1052,14 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1229,7 +1237,6 @@
     <div id="refwin-box9">
       <header><h2 id="refwin-title9">Refactor</h2><button type="button" id="refwin-close9" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
       <div id="refwin-grid9"></div>
-      <p id="refwin-hint9"></p>
     </div>
   </div>
   <div id="rewrite-overlay" role="dialog" aria-label="Rewrite">
@@ -2710,7 +2717,7 @@
     const f = findBestMove(puz9, computeCands(puz9, keep9), owned9);
     if (!f) return false;
     const secs = 1 / stat9('rate.' + f.tech.id);
-    job9 = { id: ++jobSeq9, tech: f.tech, move: f.move, left: secs, ms: secs * 1000 / devSpeed9, born: performance.now() };
+    job9 = { id: ++jobSeq9, tech: f.tech, move: f.move, left: secs, rate: 1 / secs, ms: secs * 1000 / devSpeed9, born: performance.now() };
     render9();
     return true;
   }
@@ -3041,6 +3048,10 @@
     if (statisticalMode9) tickStatistical9(e, dt);
     else {
       let left = dt;
+      if (job9 && job9.tech) { // the move's time follows its technique's speed now, not the speed when it began (a Relearn then Buy all left it hours long)
+        const r = stat9('rate.' + job9.tech.id);
+        if (r > 0 && r !== job9.rate) { job9.left *= job9.rate / r; job9.rate = r; }
+      }
       if (job9 && !(job9.left >= 0 && Number.isFinite(job9.left))) unstick9('bad move timer'); // a move that could never finish
       while (left > 0 && !atWall9()) {
         if (!job9 && !startJob9()) { unstick9('no move found'); if (!startJob9()) break; } // a board no technique can continue
@@ -3775,6 +3786,12 @@
   refactorWin9.addEventListener('click', (e) => { if (e.target === refactorWin9) closeRefactor9(); });
   // Refactor window: any number from a million up shows as 1.23e7, so the tiles never overflow
   const sci9 = (text) => String(text).replace(/\d[\d,]*(?:\.\d+)?(?:e\d+)?/g, (m) => { const n = Number(m.replace(/,/g, '')); return n >= 1e6 ? n.toExponential(2).replace('e+', 'e') : m; });
+  function fitBar9(span, text) { // the text shrinks to fit its bar instead of running out of it
+    span.textContent = text; span.style.fontSize = '';
+    const room = span.parentNode.clientWidth - 8; span.dataset.w = span.parentNode.clientWidth;
+    const rg = document.createRange(); rg.selectNodeContents(span); const w = rg.getBoundingClientRect().width;
+    if (room > 0 && w > room) span.style.fontSize = (0.64 * room / w).toFixed(3) + 'rem';
+  }
   function refreshRefactor9() {
     const g = refactorGain9();
     for (const id in refactorTiles9) {
@@ -3785,11 +3802,11 @@
       setText(t.next, max ? 'MAX' : '[Lv ' + (L + 1) + '] ' + sci9(def.text(powered(L + 1))));
       t.fill.style.width = (max ? 100 : Math.min(100, 100 * xp / cost)) + '%';
       t.fill.classList.toggle('gain', false);
-      setText(t.bar, max ? 'MAX' : sci9(formatInsight(Math.floor(xp)) + ' / ' + formatInsight(cost)));
+      const bar = max ? 'MAX' : sci9(formatInsight(Math.floor(xp)) + ' / ' + formatInsight(cost) + (g ? ' (+' + formatInsight(g) + ')' : ''));
+      if (t.bar.textContent !== bar || t.bar.dataset.w != t.bar.parentNode.clientWidth) fitBar9(t.bar, bar);
       t.b.disabled = !g || max;
       t.b.setAttribute('aria-label', def.name + ', level ' + L + (max ? ', max' : ', ' + Math.floor(xp) + ' of ' + cost + ' points') + (g && !max ? '. Double-tap to Refactor into it for ' + g + ' points' : ''));
     }
-    setText($('refwin-hint9'), g ? 'Double-tap an upgrade to Refactor into it: +' + sci9(formatInsight(g)) + ' points' : sci9(formatInsight(G9.boards) + ' / ' + formatInsight(PRESTIGE9.refactorMin)) + ' boards to Refactor');
   }
 
   // =====================================================================
@@ -4451,7 +4468,8 @@
       music9 = { ctx, master, players, side: 0, track: Math.floor(Math.random() * MUSIC9.length), urls: {}, now: null, started: false };
     }
     music9.ctx.resume();
-    music9.players.forEach((p) => { if (!p.unlocked) { p.unlocked = true; p.el.src = SILENT9; p.el.play().then(() => p.el.pause(), () => { p.unlocked = false; }); } });
+    // never touch a player that holds a song: only an idle one gets the silent unlock (and only once it works)
+    music9.players.forEach((p) => { if (!p.unlocked && !(p.el.src && p.el.src.startsWith('blob:'))) { p.unlocked = true; p.el.src = SILENT9; p.el.play().then(() => { if (p.el.src === SILENT9) p.el.pause(); }, () => { p.unlocked = false; }); } });
   }
   function startMusic9() {
     if (music9 && music9.ctx.state !== 'running' && musicOn9()) music9.ctx.resume();
@@ -4488,8 +4506,8 @@
     p.el.ontimeupdate = () => { if (p.el.duration && p.el.duration - p.el.currentTime < FADE9) next(); };
     p.el.onended = next;
     p.el.onplaying = () => { m.status = ''; if (view9 === 'settings') refreshSettings(); };
-    p.el.onerror = () => { m.status = 'This track would not load'; if (view9 === 'settings') refreshSettings(); };
-    try { await p.el.play(); m.status = ''; } catch (err) { m.status = err && err.name === 'NotAllowedError' ? 'Tap anywhere to start the music' : 'Music could not start (' + ((err && err.name) || 'error') + ')'; }
+    p.el.onerror = () => { if (!p.el.src.startsWith('blob:')) return; m.status = 'This track would not load'; if (view9 === 'settings') refreshSettings(); };
+    try { await p.el.play(); m.status = ''; p.unlocked = true; } catch (err) { m.status = err && err.name === 'NotAllowedError' ? 'Tap anywhere to start the music' : 'Music could not start (' + ((err && err.name) || 'error') + ')'; }
     trackUrl9((k + 1) % MUSIC9.length).catch(() => {}); // fetch the next one early
     if (view9 === 'settings') refreshSettings();
   }
@@ -4533,7 +4551,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 99; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 100; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
