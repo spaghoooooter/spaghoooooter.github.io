@@ -667,6 +667,7 @@
   #shop-list9 button .icon9 { width: 15px; height: 15px; vertical-align: -2px; }
   #shop-list9 button:disabled { background: none; color: var(--text-muted); border-color: var(--border); cursor: default; }
   #shop-list9 button.used { color: var(--text); border-color: var(--border-strong); }
+  #shop-list9 button.shade-btn9.used { background: none; color: var(--text); border-color: var(--text); } /* Shades in use: outlined like "In use", but still tappable */
   .page-title9 { margin: .2rem .2rem .1rem; font-size: 1.15rem; font-weight: 650; }
   /* Other pages: no board, smaller stats. */
   #stack9:not([data-view="home"]) .game-layout9, #stack9:not([data-view="home"]) #solved-count9 { display: none; }
@@ -865,6 +866,24 @@
   #coll-info9 small { color: var(--text-muted); font-size: .75rem; }
   #coll-info9 p { margin: .2rem 0; font-style: italic; color: var(--text-muted); font-size: .85rem; }
   #coll-info9 strong { font-size: .9rem; }
+  /* ---------- Shades picker ---------- */
+  .shade-btn9 { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; }
+  .shade-btn9 .dot9 { width: .8em; height: .8em; border-radius: 3px; border: 1px solid #777; flex: none; }
+  #shade-bg9 { position: fixed; inset: 0; z-index: 60; background: #000b; display: grid; place-items: center; }
+  #shade-bg9[hidden] { display: none; }
+  #shade-pop9 { width: min(360px, 92vw); padding: .7rem; border: 1.5px solid var(--text); border-radius: 14px; background: var(--bg); box-shadow: 0 12px 40px #000; }
+  #shade-grid9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }
+  .st-tile9 { display: grid; gap: .3rem; justify-items: center; padding: .4rem .35rem .45rem; border: 1.5px solid var(--border); border-radius: 10px; background: var(--cell-bg); color: var(--text); font: inherit; cursor: pointer; touch-action: manipulation; }
+  .st-tile9 canvas { width: 100%; aspect-ratio: 1; display: block; }
+  .st-tile9 b { font-size: .82rem; font-weight: 650; }
+  .st-tile9 em { display: inline-flex; align-items: center; gap: .2rem; min-height: 1.1em; font-style: normal; font-size: .72rem; color: var(--text-muted); white-space: nowrap; }
+  .st-tile9 em svg { width: .9em; height: .9em; flex: none; }
+  .st-tile9.on { border-color: var(--text); box-shadow: 0 0 0 1.5px var(--text); }
+  .st-tile9.on em, .st-tile9.armed em { color: var(--text); font-weight: 700; }
+  .st-tile9.armed { border-color: var(--text); border-style: dashed; }
+  .st-tile9:disabled { opacity: .55; cursor: default; }
+  #lb-ask9 { margin: 0 0 .4rem; font-size: .85rem; font-weight: 600; }
+  #lb-ask9[hidden] { display: none; }
   /* ---------- Leaderboard ---------- */
   #view-leaderboard9 { gap: .5rem; }
   #lb-status9 { margin: 0 .2rem; font-size: .82rem; color: var(--text-muted); }
@@ -992,6 +1011,14 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1039,6 +1066,7 @@
       <div class="view9" id="view-leaderboard9" hidden>
         <h2 class="page-title9">Leaderboard</h2>
         <p id="lb-status9">Total boards finished, by every player.</p>
+        <p id="lb-ask9" hidden></p>
         <div id="lb-me9"><span id="lb-name9"></span><button type="button" class="set-btn" id="lb-rename9">Set name</button></div>
         <div id="lb-edit9" hidden><input id="lb-input9" maxlength="16" autocomplete="off" aria-label="Your name on the leaderboard" placeholder="Your name"><button type="button" class="set-btn" id="lb-save9">Save</button></div>
         <ol id="lb-list9"></ol>
@@ -1066,6 +1094,7 @@
         <button type="button" id="four-coll-btn9">Collection 0/24</button>
         <p id="four-help9" hidden>Tap a cell to cycle 1 → 4. <span id="four-pays9"></span>. Each solve adds ×0.05 speed, up to ×1.5. It drops a step every 25 s you don't solve one.</p>
       </div>
+      <div id="shade-bg9" hidden><div id="shade-pop9" role="dialog" aria-label="Shades colours"><div id="shade-grid9"></div></div></div>
       <div class="view9" id="view-collection9" hidden>
         <header id="coll-head9"><button type="button" id="coll-back9" aria-label="Back to the 4×4">‹ 4×4</button><h2>Collection</h2><span id="coll-count9"></span></header>
         <p id="coll-total9"></p>
@@ -1955,10 +1984,19 @@
     sparing: () => (G9.counts.fewest ? 1000 - G9.counts.fewest : 0),
     most: () => G9.counts.most || 0,
     read: () => Object.keys(G9.counts.read || {}).length,
-    days: () => (G9.counts.days || []).length
+    days: () => (G9.counts.days || []).length,
+    fours: () => G9.counts.fours || 0,
+    streakTop: () => G9.counts.streakTop || 0,
+    found: () => COLLECT9.filter((c) => collected9(c)).length,
+    commons: () => COLLECT9.filter((c) => c.tier === 'common' && collected9(c)).length,
+    rareUp: () => COLLECT9.filter((c) => (c.tier === 'rare' || c.tier === 'epic' || c.tier === 'legendary') && collected9(c)).length,
+    epicUp: () => COLLECT9.filter((c) => (c.tier === 'epic' || c.tier === 'legendary') && collected9(c)).length,
+    topLevel: () => Math.max(0, ...COLLECT9.map((c) => collected9(c))),
+    legend: () => COLLECT9.filter((c) => c.tier === 'legendary' && collected9(c)).length
   };
   const count9 = (what) => (COUNTS9[what] ? COUNTS9[what]() : G9.counts[what] || 0);
   const unlocks9 = (n, first) => (first ? { unlock: first.join(', ') } : { ink: 100 });
+  const STREAK_TOP9 = 1.5; // the 4x4 streak's cap (FOUR9.max)
   const ACHIEVEMENT_TABS9 = [['sudoku', 'Sudoku', 'grid'], ['rewrite', 'Rewrite', 'pencil'], ['secret', 'Secrets', 'question']];
   const ACHIEVEMENTS9 = [
     // tab, id, name, what to do, when, icon, caption, reward
@@ -1992,6 +2030,20 @@
     ['sudoku', 'board1e12', 'A Trillion Grids', 'Finish a trillion boards in total', ['boards', 1e12], 'grid', '1T', { bonus: ['rate.*', 1.03] }],
     ['sudoku', 'insight100', 'Googol', 'Hold 1e100 Insight', ['insight', 1e100], 'bulb', '1e100', { ink: 400 }],
     ['sudoku', 'relearn50', 'Second Nature', 'Relearn one technique 40 times', ['relearns', 40], 'loop', '40', { ink: 400 }],
+    ['sudoku', 'four1', 'Small Wonder', 'Solve a 4\u00d74 by hand', ['fours', 1], 'four', '', { ink: 50 }],
+    ['sudoku', 'four25', 'Warming Up', 'Solve 25 4\u00d74s', ['fours', 25], 'four', '25', { ink: 75 }],
+    ['sudoku', 'streak', 'On a Roll', 'Push the 4\u00d74 streak to its top, \u00d7' + STREAK_TOP9, ['streakTop', STREAK_TOP9], 'bolt', '\u00d7' + STREAK_TOP9, { ink: 100 }],
+    ['sudoku', 'four100', 'Pocket Puzzler', 'Solve 100 4\u00d74s', ['fours', 100], 'four', '100', { ink: 150 }],
+    ['sudoku', 'four1000', 'Sixteen Squares', 'Solve 1,000 4\u00d74s', ['fours', 1000], 'four', '1K', { bonus: ['rate.*', 1.02] }],
+    ['sudoku', 'four10000', 'Tiny Obsession', 'Solve 10,000 4\u00d74s', ['fours', 10000], 'four', '10K', { ink: 500 }],
+    ['sudoku', 'find1', 'Finders Keepers', 'Find a collectible in a 4\u00d74', ['found', 1], 'star', '', { ink: 50 }],
+    ['sudoku', 'find8', 'Magpie', 'Find 8 different collectibles', ['found', 8], 'star', '8', { ink: 150 }],
+    ['sudoku', 'commons', 'Common Ground', 'Find all 8 Common collectibles', ['commons', 8], 'star', '8', { bonus: ['gain.*', 1.03] }],
+    ['sudoku', 'level5', 'Seeing Double', 'Level a collectible up to 5', ['topLevel', 5], 'bars', '5', { ink: 150 }],
+    ['sudoku', 'rare1', 'Rare Find', 'Find a Rare collectible', ['rareUp', 1], 'target', '', { ink: 250 }],
+    ['sudoku', 'epic1', 'Against the Odds', 'Find an Epic collectible', ['epicUp', 1], 'target', '', { ink: 400 }],
+    ['sudoku', 'find24', 'The Whole Collection', 'Find all ' + 24 + ' collectibles', ['found', 24], 'star', '24', { ink: 1000, bonus: ['rate.*', 1.05] }],
+    ['sudoku', 'legend', 'One in Ten Thousand', 'Find the Legendary collectible', ['legend', 1], 'star', '1/10K', { ink: 500 }],
 
     ['rewrite', 'rewrite1', 'Every Last One', 'Rewrite for the first time', ['rewrites', 1], 'pencil', '', { ink: 1000, unlock: 'Gold Numbers' }],
     ['rewrite', 'permspeed', 'Faster Forever', 'Buy Second Draft', ['draft', 1], 'bolt', '', { ink: 200 }],
@@ -2139,6 +2191,7 @@
       skins: {}, skin: 'numbers',                           // bought / in use
       crack: 0,                                             // seed of the current crack pattern
       challenge: '', challengesDone: {}, dev: {},            // the challenge being played; those completed
+      shade: 'gray', shades: {},                            // the Shades skin's colour, and the colours bought
       collection: {},                                       // 4x4 collectibles: id -> copies; never reset
       born: Date.now(),                                     // when this game started; an erase made later wipes it
       broken: false, autoRewriteAt: 1,                      // Break the Grid; Auto Rewrite's Rw target
@@ -2517,7 +2570,7 @@
   const SWATCH9 = 'M6 2.500h12A3.500 3.500 0 0 1 21.500 6v12a3.500 3.500 0 0 1-3.500 3.500H6A3.500 3.500 0 0 1 2.500 18V6A3.500 3.500 0 0 1 6 2.500z';
   const SKINS9 = [
     { id: 'numbers', name: 'Numbers', cost: 0 },
-    { id: 'grayscale', name: 'Grayscale', cost: 500, edge: '#777777', // evenly spaced to the eye, white to black
+    { id: 'grayscale', name: 'Shades', cost: 500, edge: '#777777', // nine swatches evenly spaced to the eye, white to black; colour picked in the Shop
       marks: ['#ffffff', '#dbdbdb', '#b9b9b9', '#979797', '#777777', '#585858', '#3b3b3b', '#202020', '#000000'].map((fill) => ({ d: SWATCH9, fill })) },
     { id: 'chess', name: 'Chess Set', cost: 1000,
       marks: ['pawn', 'knight', 'knight', 'bishop', 'bishop', 'rook', 'rook', 'queen', 'king'].map((piece) => ({ d: PIECES9[piece] })) },
@@ -2526,11 +2579,31 @@
     { id: 'glitch', name: 'Glitch', cost: 0, style: 'glitch', unlocked: () => !!G9.achievements.corrupt }
   ];
   const skinOpen9 = (skin) => !skin.unlocked || skin.unlocked();
-  const skin9 = () => SKINS9.find((x) => x.id === G9.skin && skinOpen9(x)) || SKINS9[0];
-  SKINS9.forEach((skin) => (skin.marks || []).forEach((m) => {
-    m.path = new Path2D(m.d);
-    m.svg = '<svg class="mark9" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="' + m.d + '" fill="' + (m.fill || 'currentColor') + '"' + (skin.edge ? ' stroke="' + skin.edge + '" stroke-width=".7"' : '') + '/></svg>';
-  }));
+  const skin9 = () => (applyShade9(), SKINS9.find((x) => x.id === G9.skin && skinOpen9(x)) || SKINS9[0]);
+  const markSvg9 = (skin, m) => '<svg class="mark9" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="' + m.d + '" fill="' + (m.fill || 'currentColor') + '"' + (skin.edge ? ' stroke="' + skin.edge + '" stroke-width=".7"' : '') + '/></svg>';
+  SKINS9.forEach((skin) => (skin.marks || []).forEach((m) => { m.path = new Path2D(m.d); m.svg = markSvg9(skin, m); }));
+  // SHADES: the Shades skin comes in gray plus five muted colours, each the same nine steps of lightness, so every board
+  // reads the same, only tinted. Gray comes with the skin; the others cost SHADE_COST9 Ink each.
+  const SHADES9 = {
+    gray: ['#ffffff',  '#dbdbdb',  '#b9b9b9',  '#979797',  '#777777',  '#585858',  '#3b3b3b',  '#202020',  '#000000'],
+    red: ['#fff2f0',  '#f6d1ce',  '#ddaba6',  '#bf8681',  '#9f6661',  '#7b4844',  '#562e2b',  '#311816',  '#0e0504'],
+    green: ['#edf9ef',  '#c9e3cd',  '#9fc4a5',  '#78a480',  '#568460',  '#396343',  '#22442a',  '#102615',  '#030904'],
+    purple: ['#f9f2ff',  '#e4d4f0',  '#c5afd6',  '#a58bb8',  '#856b98',  '#644d76',  '#453252',  '#261a2f',  '#09060d'],
+    blue: ['#eef6ff',  '#c7def6',  '#9dbdde',  '#769bc2',  '#547ba2',  '#385b7e',  '#223d59',  '#102133',  '#03080e'],
+    orange: ['#fff3e9',  '#f0d6c0',  '#d6b193',  '#b78e6a',  '#976d48',  '#754f2c',  '#513418',  '#2e1b0a',  '#0c0602']
+  };
+  const SHADE_NAMES9 = { gray: 'Gray', red: 'Red', green: 'Green', purple: 'Purple', blue: 'Blue', orange: 'Orange' };
+  const SHADE_COST9 = 200;
+  const shadeOwned9 = (k) => k === 'gray' || !!(G9.shades && G9.shades[k]);
+  const shadeNow9 = () => (SHADES9[G9.shade] && shadeOwned9(G9.shade) ? G9.shade : 'gray');
+  let shadeShown9 = 'gray';
+  function applyShade9() { // repaint the Shades skin's nine swatches when the colour changes
+    const k = shadeNow9();
+    if (k === shadeShown9) return;
+    shadeShown9 = k;
+    const skin = SKINS9.find((x) => x.id === 'grayscale');
+    skin.marks.forEach((m, i) => { m.fill = SHADES9[k][i]; m.svg = markSvg9(skin, m); });
+  }
   // On the page...
   function setMark9(el, v) {
     const m = v && skin9().marks;
@@ -3181,6 +3254,7 @@
     if (v === 'leaderboard') openBoard9();
     if (v === 'logs') refreshLogs9();
     if (v !== 'home') closeRefactor9();
+    if (v !== 'shop' && $('shade-bg9')) $('shade-bg9').hidden = true;
     if (v !== 'four') ['four-find9', 'four-gain9'].forEach((id) => $(id).classList.remove('go')); // leaving mid pop-up: it is over
     if (v === 'achievements') { G9.counts.visits = (G9.counts.visits || 0) + 1; G9.unseen = 0; $('toast').classList.remove('open'); }
     openMenu9(false);
@@ -3279,6 +3353,7 @@
     const li = document.createElement('li');
     li.innerHTML = '<canvas role="img" aria-label="' + skin.name + ' skin on a board"></canvas><b>' + skin.name + '</b><button type="button"></button>';
     li.querySelector('button').addEventListener('click', () => {
+      if (skin.id === 'grayscale' && G9.skins.grayscale) { openShades9(); return; } // owned: pick a colour
       if (skin.cost && !G9.skins[skin.id]) {
         if (G9.ink < skin.cost) return;
         G9.ink -= skin.cost;
@@ -3294,14 +3369,52 @@
     setText($('shop-ink9'), formatInsight(G9.ink));
     for (const { skin, button, li } of shopCards9) {
       li.hidden = !skinOpen9(skin);
-      const owned = !skin.cost || !!G9.skins[skin.id], used = skin9() === skin, state = owned ? (used ? 'In use' : 'Use') : String(skin.cost);
-      button.disabled = used || (!owned && G9.ink < skin.cost);
+      const owned = !skin.cost || !!G9.skins[skin.id], used = skin9() === skin, shades = skin.id === 'grayscale' && owned;
+      const state = shades ? 'shade:' + shadeNow9() + ':' + used : owned ? (used ? 'In use' : 'Use') : String(skin.cost);
+      button.disabled = shades ? false : used || (!owned && G9.ink < skin.cost);
       button.classList.toggle('used', used);
+      button.classList.toggle('shade-btn9', shades);
       if (button.dataset.state === state) continue;
       button.dataset.state = state;
-      button.innerHTML = owned ? state : formatInsight(skin.cost) + ' ' + icon9('ink') + '<span class="sr9">Ink</span>';
+      if (shades) { const c = SHADES9[shadeNow9()]; button.innerHTML = '<i class="dot9" style="background:linear-gradient(90deg,' + c[2] + ',' + c[5] + ')"></i>' + SHADE_NAMES9[shadeNow9()] + '<span class="sr9">' + (used ? ', in use' : '') + '. Choose a colour</span>'; }
+      else button.innerHTML = owned ? state : formatInsight(skin.cost) + ' ' + icon9('ink') + '<span class="sr9">Ink</span>';
     }
   }
+  const shadeSkins9 = Object.fromEntries(Object.keys(SHADES9).map((k) => [k, { edge: '#777777', marks: SHADES9[k].map((fill) => ({ fill, path: new Path2D(SWATCH9) })) }]));
+  let shadeArm9 = '', shadeArmT9 = 0, shadeDemo9 = null;
+  const shadeTiles9 = Object.keys(SHADES9).map((k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'st-tile9'; b.dataset.k = k;
+    b.innerHTML = '<canvas aria-hidden="true"></canvas><b>' + SHADE_NAMES9[k] + '</b><em></em>';
+    b.addEventListener('click', () => pickShade9(k));
+    $('shade-grid9').append(b); return b;
+  });
+  function openShades9() {
+    shadeArm9 = ''; $('shade-bg9').hidden = false; refreshShades9();
+    shadeDemo9 = shadeDemo9 || demoBoard9();
+    const done = shadeDemo9.moves.length * DEMO_STEP9 + 0.5, dark = document.documentElement.dataset.theme !== 'light';
+    requestAnimationFrame(() => shadeTiles9.forEach((b) => paintDemo9(b.querySelector('canvas'), shadeSkins9[b.dataset.k], shadeDemo9, done, dark)));
+  }
+  function closeShades9() { $('shade-bg9').hidden = true; shadeArm9 = ''; clearTimeout(shadeArmT9); }
+  function refreshShades9() {
+    const used = skin9().id === 'grayscale' ? shadeNow9() : '';
+    shadeTiles9.forEach((b) => {
+      const k = b.dataset.k, own = shadeOwned9(k), on = k === used, armed = k === shadeArm9;
+      b.classList.toggle('on', on); b.classList.toggle('armed', armed);
+      b.disabled = !own && G9.ink < SHADE_COST9;
+      b.querySelector('em').innerHTML = on ? 'In use' : own ? 'Use' : armed ? 'Tap to buy' : formatInsight(SHADE_COST9) + ' ' + icon9('ink') + '<span class="sr9">Ink</span>';
+    });
+  }
+  function pickShade9(k) {
+    if (!shadeOwned9(k)) {
+      if (G9.ink < SHADE_COST9) return;
+      if (shadeArm9 !== k) { shadeArm9 = k; clearTimeout(shadeArmT9); shadeArmT9 = setTimeout(() => { shadeArm9 = ''; refreshShades9(); }, 3000); refreshShades9(); return; }
+      G9.ink -= SHADE_COST9; G9.shades = G9.shades || {}; G9.shades[k] = 1;
+    }
+    G9.shade = k; G9.skin = 'grayscale'; // picking a colour also puts the skin on
+    closeShades9(); render9(); if (view9 === 'four') paint4(); saveGame(); refreshShop9();
+  }
+  $('shade-bg9').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeShades9(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('shade-bg9').hidden) closeShades9(); });
   // The demo puzzle: a real board that Singles can finish, in the order the solver finds the moves.
   function demoBoard9() {
     const only = new Set(['singles']), grid = Array.from(generateBoard9(42, only).puzzle), given = grid.slice(), keep = Array(81).fill(0x3FE), moves = [];
@@ -3848,7 +3961,7 @@
         frow9('\u00d7 Boards per second', fx9(e.bps), perSecond, 'bps', 'on screen; \u00d7 batch = ' + fx9(e.boardsPerSecond) + ' counted')
       ], 'ips', 'Insight per board \u00d7 boards per second'),
       frow9('Resets', '', resets, 'resets'),
-      frow9('Every bonus, by where it comes from', mods.length + '', sources, 'sources'),
+      frow9('Bonuses', mods.length + '', sources, 'sources'),
       frow9('Totals', '', [frow9('Played', fmtTime9(G9.time)), frow9('Boards this Rewrite', formatInsight(G9.boards), null, '', 'goal ' + REWRITE_TEXT9),
         frow9('All boards ever', formatInsight(G9.allBoards)), frow9('Refactors', String(G9.refactor.count)), frow9('Rewrites', String(G9.rewrite.count)),
         ...(G9.rewrite.best ? [frow9('Best Rewrite', fmtTime9(G9.rewrite.best))] : [])], 'totals')
@@ -3909,7 +4022,7 @@
     const found = COLLECT9.filter((c) => Math.random() < 1 / c.odds);
     if (!found.length) return;
     found.forEach((c) => { G9.collection[c.id] = collected9(c) + 1; });
-    touch9(); saveGame();
+    checkAchievements9(); touch9(); saveGame();
     const best = found.sort((a, b) => b.odds - a.odds)[0];
     showFind9(best, found.length - 1);
     refreshColl9();
@@ -3930,7 +4043,7 @@
   $('coll-back9').addEventListener('click', () => showView9('four'));
   collReady9 = true;
   refreshColl9();
-  const FOUR9 = { seconds: 30, step: 0.05, max: 1.5, drain: 25 }; // Insight seconds a solve; streak per solve, cap, seconds per step lost
+  const FOUR9 = { seconds: 30, step: 0.05, max: STREAK_TOP9, drain: 25 }; // Insight seconds a solve; streak per solve, cap, seconds per step lost
   let streak4 = 1, streakAt4 = Date.now(), puzzle4 = null;
   function drain4() {
     if (streak4 <= 1) { streakAt4 = Date.now(); return; }
@@ -3978,6 +4091,7 @@
     const got = estimate9().ips.mul(FOUR9.seconds);
     addInsight9(got);
     streak4 = Math.min(FOUR9.max, +(streak4 + FOUR9.step).toFixed(2)); streakAt4 = Date.now();
+    G9.counts.streakTop = Math.max(G9.counts.streakTop || 0, streak4);
     G9.counts.fours = (G9.counts.fours || 0) + 1;
     rollCollect9();
     touch9();
@@ -4093,15 +4207,31 @@
     const flat = name.toLowerCase().replace(/[^a-z]/g, '').replace(/0/g, 'o');
     return name && !LB_BLOCKED9.some((w) => flat.includes(w)) ? name : '';
   }
+  // New players are registered under a random name straight away; the first visit to the leaderboard asks for a real one.
+  const LB_WORDS9 = [['Quiet', 'Clever', 'Swift', 'Lucky', 'Calm', 'Bright', 'Sly', 'Brave', 'Keen', 'Tidy', 'Bold', 'Witty', 'Noble', 'Sharp', 'Steady', 'Gentle'],
+    ['Pencil', 'Grid', 'Cell', 'Solver', 'Digit', 'Box', 'Clue', 'Eraser', 'Square', 'Note', 'Margin', 'Column', 'Puzzle', 'Corner']];
+  function randomName9() {
+    for (let i = 0; i < 20; i++) {
+      const pick = (a) => a[Math.floor(Math.random() * a.length)], n = pick(LB_WORDS9[0]) + pick(LB_WORDS9[1]) + (10 + Math.floor(Math.random() * 90));
+      if (cleanName9(n) === n) return n;
+    }
+    return 'Solver' + (1000 + Math.floor(Math.random() * 9000));
+  }
+  function registerPlayer9() { // once, for a player with no name yet
+    if (settings.lbName || !LIVE9) return;
+    settings.lbName = randomName9(); settings.lbAuto = true; saveGame();
+    submitBoard9(true);
+  }
+  setTimeout(registerPlayer9, 4000);
   async function submitBoard9(force) {
     const name = settings.lbName, boards = Math.floor(G9.allBoards);
     if (!name || navigator.onLine === false || Date.now() - lbSent9.at < 61000) return false;
-    if (!force && (Date.now() - lbSent9.at < LB_EVERY9 || boards <= lbSent9.boards)) return false;
+    if (!force && (Date.now() - lbSent9.at < LB_EVERY9 || (boards <= lbSent9.boards && name === lbSent9.name))) return false;
     lbSent9.at = Date.now();
     try {
       const { fs, db } = await firebase9(), uid = fb9.uid;
       await fs.setDoc(fs.doc(db, 'scores', uid), { name, boards, updated: fs.serverTimestamp() });
-      lbSent9.boards = boards;
+      lbSent9.boards = boards; lbSent9.name = name;
       return true;
     } catch (_) { return false; } // offline, or refused: the next try may work
   }
@@ -4127,7 +4257,13 @@
     lb9.loading = false; lb9.drawn = ''; refreshBoard9();
   }
   async function openBoard9() {
-    $('lb-edit9').hidden = true; $('lb-me9').hidden = false;
+    $('lb-edit9').hidden = true; $('lb-me9').hidden = false; $('lb-ask9').hidden = true;
+    if (settings.lbAuto && !settings.lbAsked) { // first visit: choose a name (the random one stays if they don't)
+      settings.lbAsked = true; saveGame();
+      setText($('lb-ask9'), 'Pick a name for the leaderboard. Until you do, you\u2019re listed as ' + settings.lbName + '.');
+      $('lb-ask9').hidden = false; $('lb-me9').hidden = true; $('lb-edit9').hidden = false; $('lb-input9').value = ''; $('lb-input9').placeholder = settings.lbName;
+      setTimeout(() => $('lb-input9').focus(), 50);
+    }
     if (Date.now() - lb9.at > 30000) { await submitBoard9(true); loadBoard9(); }
   }
   function refreshBoard9() {
@@ -4144,8 +4280,8 @@
   const saveName9 = async () => {
     const name = cleanName9($('lb-input9').value);
     if (!name) { toast('Pick another name (1 to 16 characters)', 2500); return; }
-    settings.lbName = name; saveGame();
-    $('lb-edit9').hidden = true; $('lb-me9').hidden = false;
+    settings.lbName = name; settings.lbAuto = false; saveGame();
+    $('lb-edit9').hidden = true; $('lb-me9').hidden = false; $('lb-ask9').hidden = true;
     lbSent9.at = 0; // a new name goes up straight away
     refreshBoard9();
     await submitBoard9(true);
@@ -4311,7 +4447,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 92; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 94; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
