@@ -391,7 +391,7 @@
   /* Techniques: large board centred in the free space, compact cards directly above the tabs. */
   #stack9 { --side9: calc(100vw - 2 * clamp(.45rem, 1.5vw, 1.25rem)); }
   @media (max-width: 700px) { #stack9 { --side9: 86vw; } } /* phones: a little smaller than the screen */
-  #stack9 { --board9: min(var(--side9), 620px, calc(100dvh - 20rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); }
+  #stack9 { --board9: max(160px, min(var(--side9), 620px, calc(100dvh - 20rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - var(--fitcut9, 0px)))); } /* fitHome9 trims it so the home page never scrolls */
   #stack9[data-view="home"] .game-layout9 { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
   #stack9[data-view="home"] #board-column9 { flex: 0 0 auto; }
   #stack9 #view-home9 { flex: 0 0 auto; overflow: visible; }
@@ -678,7 +678,9 @@
   /* phones: the Insight number shrinks on narrow screens so 11 characters fit between Parallel and Refactor */
   @media (max-width: 700px) { #insight9 { font-size: min(32px, max(20px, calc((100vw - 172px) / 6.5))) !important; } }
   /* phones: a small Refactor button on the rate line, at the right edge (placed by placeRefactor9) */
-  @media (max-width: 700px) { #tech-bar9 #refactor-btn9 { right: calc(6px + env(safe-area-inset-right, 0px)); width: auto; height: 18px; padding: 0 .32rem; font-size: .6rem; letter-spacing: .01em; border-width: 1px; border-radius: 5px !important; } }
+  #tech-bar9 #refactor-btn9 { width: auto; height: 18px; padding: 0 .32rem; font-size: .6rem; letter-spacing: .01em; border-width: 1px; border-radius: 5px !important; }
+  @media (max-width: 700px) { #tech-bar9 #refactor-btn9 { right: calc(6px + env(safe-area-inset-right, 0px)); } }
+  @media (min-width: 701px) { #tech-bar9 #refactor-btn9 { height: 22px; padding: 0 .5rem; font-size: .72rem; } } /* a touch bigger on a computer */
   #tech-bar9 #refactor-btn9.ready { background: var(--text); color: var(--bg); border-color: var(--text); }
   #tech-bar9 #refactor-btn9[hidden], body:has(#curtain.active) #refactor-btn9 { display: none; }
   #refwin9 { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 1rem .6rem; background: rgba(0,0,0,.55); }
@@ -811,6 +813,43 @@
   #st-head9v { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: .4rem; border-bottom: 1px solid var(--border); }
   #st-head9v small { color: var(--text-muted); font-size: .78rem; }
   .var9 .st-buy9[hidden] { display: none; }
+  #gate9 { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); width: min(300px, 82vw); padding: 1rem 1.1rem; border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--bg); color: var(--text); text-align: center; z-index: 5; }
+  #gate9[hidden] { display: none; }
+  #gate9 b { display: block; font-size: 1rem; margin-bottom: .35rem; }
+  #gate9 p { margin: 0 0 .75rem; color: var(--text-muted); font-size: .82rem; line-height: 1.35; }
+  #gate9 p:empty { display: none; }
+  #gate-bar9 { position: relative; height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; }
+  #gate-bar9 i { position: absolute; top: 0; bottom: 0; left: -40%; width: 40%; border-radius: 2px; background: var(--text); animation: gate9 1.4s ease-in-out infinite; }
+  @keyframes gate9 { to { left: 100%; } }
+  /* ---------- 4x4 collectibles ---------- */
+  #four-coll-btn9 { margin-top: .6rem; min-height: 30px; padding: 0 .9rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--cell-bg); color: var(--text); font: inherit; font-size: .8rem; font-weight: 650; cursor: pointer; touch-action: manipulation; }
+  #four-find9 { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.9); opacity: 0; pointer-events: none; display: grid; justify-items: center; gap: .15rem; min-width: 70%; padding: .9rem 1rem; border: 1.5px solid var(--text); border-radius: 12px; background: var(--bg); color: var(--text); text-align: center; box-shadow: 0 6px 24px #000a; }
+  #four-find9.go { animation: four-find9 2.8s ease-out; }
+  @keyframes four-find9 { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.7); } 10% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } 16% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
+  #four-find9 i { font-style: normal; font-size: 2.2rem; line-height: 1.1; }
+  #four-find9 small { color: var(--text-muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+  #four-find9 b { font-size: 1rem; } #four-find9 span { font-size: .78rem; color: var(--text-muted); }
+  #four-find9[data-tier="rare"], .ct9.found[data-tier="rare"] { border-style: double; border-width: 3px; }
+  #four-find9[data-tier="epic"], .ct9.found[data-tier="epic"] { border-width: 2.5px; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--text); }
+  #four-find9[data-tier="legendary"], .ct9.found[data-tier="legendary"] { border-width: 2.5px; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--text), 0 0 16px var(--text); }
+  #view-collection9 { display: flex; flex-direction: column; gap: .6rem; }
+  #view-collection9[hidden] { display: none; }
+  #coll-head9 { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem; }
+  #coll-head9 h2 { margin: 0; text-align: center; font-size: 1.15rem; }
+  #coll-back9 { min-height: 30px; padding: 0 .6rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: .8rem; cursor: pointer; }
+  #coll-count9, #coll-total9 { color: var(--text-muted); font-size: .8rem; margin: 0; }
+  #coll-total9 { text-align: center; }
+  #coll-grid9 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .ct9 { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 0; border: 1.5px solid var(--border); border-radius: 9px; background: var(--cell-bg); color: var(--text-muted); font: inherit; cursor: pointer; touch-action: manipulation; }
+  .ct9 i { font-style: normal; font-size: 1.35rem; }
+  .ct9.found { border-color: var(--text); color: var(--text); }
+  .ct9[aria-pressed="true"] { outline: 2px solid var(--text); outline-offset: 2px; }
+  .ct9 em { position: absolute; right: 3px; bottom: 1px; font-style: normal; font-size: .62rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  #coll-info9 { display: grid; gap: .2rem; padding: .8rem; border: 1.5px solid var(--border-strong); border-radius: 10px; min-height: 7rem; }
+  #coll-info9 b { font-size: 1rem; } #coll-info9 b span { color: var(--text-muted); font-weight: 600; font-size: .85rem; }
+  #coll-info9 small { color: var(--text-muted); font-size: .75rem; }
+  #coll-info9 p { margin: .2rem 0; font-style: italic; color: var(--text-muted); font-size: .85rem; }
+  #coll-info9 strong { font-size: .9rem; }
   /* ---------- Leaderboard ---------- */
   #view-leaderboard9 { gap: .5rem; }
   #lb-status9 { margin: 0 .2rem; font-size: .82rem; color: var(--text-muted); }
@@ -918,6 +957,18 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -931,22 +982,6 @@
   <div id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="288" aria-valuenow="0"><div id="progress-fill"></div></div>
   <canvas id="fracture9" aria-hidden="true" hidden></canvas>
   <div id="app">
-    <div id="stack">
-      <div id="top-stats">
-        <div id="insight">0</div>
-        <div id="solved-count">0</div>
-      </div>
-      <div id="board-wrap">
-        <div id="board"></div>
-      </div>
-      <div id="numpad">
-        <button data-v="1">1</button>
-        <button data-v="2">2</button>
-        <button data-v="3">3</button>
-        <button data-v="4">4</button>
-        <button data-v="0" id="erase">⌫</button>
-      </div>
-    </div>
     <div id="stack9" data-view="home">
       <div id="top-stats9">
         <div id="insight9">0</div>
@@ -1004,8 +1039,15 @@
       <div class="view9" id="view-four9" hidden>
         <h2 class="page-title9">4×4</h2>
         <div id="four-meter9"><span>Streak <b id="four-streak9">×1.00</b> speed</span><i><b id="four-bar9"></b></i><span id="four-count9"></span></div>
-        <div id="four-wrap9"><div id="four-board9" aria-label="4 by 4 puzzle"></div><div id="four-gain9" aria-live="polite"></div></div>
+        <div id="four-wrap9"><div id="four-board9" aria-label="4 by 4 puzzle"></div><div id="four-gain9" aria-live="polite"></div><div id="four-find9" aria-live="polite"></div></div>
+        <button type="button" id="four-coll-btn9">Collection 0/24</button>
         <p id="four-help9" hidden>Tap a cell to cycle 1 → 4. <span id="four-pays9"></span>. Each solve adds ×0.05 speed, up to ×1.5. It drops a step every 25 s you don't solve one.</p>
+      </div>
+      <div class="view9" id="view-collection9" hidden>
+        <header id="coll-head9"><button type="button" id="coll-back9" aria-label="Back to the 4×4">‹ 4×4</button><h2>Collection</h2><span id="coll-count9"></span></header>
+        <p id="coll-total9"></p>
+        <div id="coll-grid9"></div>
+        <div id="coll-info9"></div>
       </div>
       <div class="view9" id="view-shop9" hidden>
         <header id="shop-head9"><h2>Shop</h2><span id="shop-purse9"><svg class="icon9" viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M12 2.500c4.200 5 6.700 8.300 6.700 11.800a6.700 6.700 0 0 1-13.400 0c0-3.500 2.500-6.800 6.700-11.800z"/></svg><span class="sr9">Ink</span><b id="shop-ink9"></b></span></header>
@@ -1045,10 +1087,6 @@
         </div>
       </nav>
     </div>
-    <div id="upgrades-btn-wrap">
-      <button id="auto-buy-4" type="button" aria-label="Automatically purchase 4 by 4 Singles upgrades and Relearns" aria-pressed="false">Auto Buy</button>
-      <button id="upgrades-btn" type="button" class="tech-card9" aria-label="Singles technique"></button>
-    </div>
   </div>
 
   <div id="lesson9" role="dialog" aria-modal="true" aria-labelledby="lesson-name9" hidden>
@@ -1069,17 +1107,10 @@
   </div>
   <button id="dev-button" aria-label="Open developer tools">DEV</button>
   <div id="dev-panel">
-    <div class="dp-row"><button id="dev-solve-one">Solve 1</button><button id="dev-solve">Solve milestone</button></div>
     <div class="dp-row" id="dp-visual-options">
       <label><input type="checkbox" id="dp-no-number-animation"> Disable number appearance animations</label>
       <label><input type="checkbox" id="dp-no-cell-borders"> Disable selected/active cell borders</label>
     </div>
-    <fieldset id="dp-four-settings" style="border:1px solid var(--border-strong);border-radius:7px;padding:.5rem;margin:.5rem 0;">
-      <legend>4×4 Singles</legend>
-      <label>Max Auto Buy / 0.1s <input id="dp-four-max-buy" type="number" min="1" max="1000" step="1" value="10" style="width:75px"></label>
-      <label>Starting upgrade cost <input id="dp-four-base-cost" type="number" min="1" step="1" value="48" style="width:90px"></label>
-      <label>Upgrade multiplier <input id="dp-four-growth" type="number" min="1.001" max="100" step="0.001" value="1.15" style="width:85px"></label>
-    </fieldset>
     <div id="dp-techs"></div>
     <div class="dp-row">
       Clues <button id="dp-clues-dn">−</button><span id="dp-clues">50</span><button id="dp-clues-up">+</button>
@@ -1126,342 +1157,10 @@
 
 <script>
 (function () {
-  const boardEl = document.getElementById('board');
-  const wrapEl = document.getElementById('board-wrap');
   function formatInsight(value) {
     if (value && value.m !== undefined) { if (value.e >= 300) return value.format(); value = value.toNumber(); } // Big9
     return Math.abs(value) >= 1e9 ? Number(value).toExponential(2).replace('+', '') : Number(value).toLocaleString("en-US", { maximumFractionDigits: 0 });
   }
-  const insightEl = document.getElementById('insight');
-  const solvedCountEl = document.getElementById('solved-count');
-  const upgradesBtnWrap = document.getElementById('upgrades-btn-wrap');
-  const upgradesBtn = document.getElementById('upgrades-btn');
-  const progressEl = document.getElementById('progress');
-  const progressFillEl = document.getElementById('progress-fill');
-  const cells = [];
-
-  function updateProgress() {
-    const v = Math.min(boardsSolved, PROGRESS_MAX);
-    progressFillEl.style.width = (v / PROGRESS_MAX * 100) + '%';
-    progressEl.setAttribute('aria-valuenow', v);
-  }
-
-  let solution = [];
-  let puzzle = [];
-  let givenMask = [];
-  let autoFilledMask = [];
-  let selected = -1;
-  let insight = 0;
-  let boardsSolved = 0;
-  let upgradesRevealed = false;
-  const PROGRESS_MAX = 288;
-  let autoSolverOwned = false;
-  // Four-by-four Singles uses the same level/relearn purchase structure as nine-by-nine.
-  const SINGLES4 = { unlockCost: 48, baseLevelCost: 48, growth: 1.15, baseSpeed: .60,
-    costModifier: 1, speedModifier: 1, rewardModifier: 1 };
-  let autoBuy4MaxPerTick = 10;
-  const GLOBAL4 = { costModifier: 1, speedModifier: 1, rewardModifier: 1 };
-  let singles4Level = 0;
-  let singles4Relearns = 0;
-  let autoBuy4Enabled = false;
-  function singles4Cap() { return 200; }
-  function singles4RelearnPending() { return autoSolverOwned && singles4Level < singles4Cap() && singles4Level >= 10 * (singles4Relearns + 1); }
-  function singles4UpgradeCost() { return Math.ceil(SINGLES4.baseLevelCost * Math.pow(SINGLES4.growth, singles4Level) * SINGLES4.costModifier * GLOBAL4.costModifier); }
-  function singles4Speed() { return SINGLES4.baseSpeed * singles4Level * SINGLES4.speedModifier * GLOBAL4.speedModifier; }
-  let autoFillInterval = 2000;
-  function updateSingles4Speed() { autoFillInterval = 1000 / Math.max(.001, singles4Speed()); }
-  function refreshSingles4Card() {
-    if (mode !== 'four') return;
-    const owned = autoSolverOwned;
-    const pending = singles4RelearnPending();
-    const level = singles4Level;
-    const cost = owned ? singles4UpgradeCost() : SINGLES4.unlockCost;
-    document.getElementById('auto-buy-4').hidden = singles4Relearns < 2;
-    upgradesBtn.classList.toggle('relearn-ready', pending);
-    upgradesBtn.disabled = !pending && (level >= singles4Cap() || insight < cost);
-
-    if (!owned) {
-      upgradesBtn.innerHTML = '<div class="tech-card-head9"><span class="tech-card-name9">Singles</span></div><div class="tech-card-foot9"><span class="tech-card-level9">Unlock</span><span class="tech-card-cost9">' + formatInsight(cost) + ' Insight</span></div>';
-    } else if (level >= singles4Cap()) {
-      upgradesBtn.innerHTML = '<div class="tech-card-head9"><span class="tech-card-name9">Singles</span></div><div class="tech-card-foot9"><span class="tech-card-level9">200</span><span class="tech-card-cost9">MAX</span></div>';
-    } else if (pending) {
-      upgradesBtn.innerHTML = '<div class="tech-card-head9"><span class="tech-card-name9">Singles</span></div><div class="tech-card-foot9"><span class="tech-card-level9">' + level + '</span></div><span class="relearn-cover9">Relearn</span>';
-    } else {
-      upgradesBtn.innerHTML = '<div class="tech-card-head9"><span class="tech-card-name9">Singles</span><span class="tech-card-speed9">' + singles4Speed().toFixed(2) + '/s</span></div><div class="tech-card-foot9"><span class="tech-card-level9">' + level + '</span><span class="tech-card-cost9">' + formatInsight(cost) + ' Insight</span></div>';
-    }
-  }
-  function clickSingles4() {
-    if (mode !== 'four' || singles4Level >= singles4Cap()) return;
-    if (singles4RelearnPending()) {
-      singles4Relearns++;
-      singles4Level = 1;
-    } else if (!autoSolverOwned) {
-      if (insight < SINGLES4.unlockCost) return;
-      insight -= SINGLES4.unlockCost;
-      autoSolverOwned = true;
-      singles4Level = 1;
-    } else {
-      const cost = singles4UpgradeCost();
-      if (insight < cost) return;
-      insight -= cost;
-      singles4Level++;
-    }
-    if (singles4Level >= 100) startCached4Mode();
-    insightEl.textContent = formatInsight(insight);
-    updateSingles4Speed();
-    const wasCached = cached4Timer !== null;
-    if (singles4Level < 100) stopCached4Mode();
-    clearAutoSlots();
-    refreshSingles4Card();
-    if (wasCached && singles4Level < 100) {
-      locked = false;
-      newPuzzle();
-    } else if (!locked) fillAutoSlots();
-  }
-  function autoPurchaseSingles4() {
-    if (!autoBuy4Enabled || mode !== 'four' || singles4Level >= singles4Cap()) return;
-    let changed = false;
-    // At most 10 paid level purchases per 100ms tick. Free Relearns
-    // activate immediately and never consume a purchase slot.
-    let levelsPurchased = 0;
-    for (let i = 0; i < 100 && levelsPurchased < autoBuy4MaxPerTick; i++) {
-      if (singles4Level >= singles4Cap()) break;
-      if (singles4RelearnPending()) {
-        singles4Relearns++;
-        singles4Level = 1;
-        changed = true;
-        continue;
-      }
-      const cost = autoSolverOwned ? singles4UpgradeCost() : SINGLES4.unlockCost;
-      if (!Number.isFinite(cost) || cost <= 0 || insight < cost) break;
-      insight -= cost;
-      if (!autoSolverOwned) { autoSolverOwned = true; singles4Level = 1; }
-      else singles4Level++;
-      levelsPurchased++;
-      changed = true;
-    }
-    // A Relearn reached on the tenth purchase activates immediately,
-    // without waiting for the next 100ms tick.
-    if (singles4RelearnPending()) {
-      singles4Relearns++;
-      singles4Level = 1;
-      changed = true;
-    }
-    if (!changed) return;
-    insightEl.textContent = formatInsight(insight);
-    updateSingles4Speed();
-    const wasCached = cached4Timer !== null;
-    if (singles4Level < 100) stopCached4Mode();
-    clearAutoSlots();
-    if (singles4Level >= 100) startCached4Mode();
-    else if (wasCached) {
-      locked = false;
-      newPuzzle();
-    } else if (!locked) fillAutoSlots();
-  }
-  function toggleAutoBuy4() {
-    autoBuy4Enabled = !autoBuy4Enabled;
-    const button = document.getElementById('auto-buy-4');
-    button.setAttribute('aria-pressed', String(autoBuy4Enabled));
-    if (autoBuy4Enabled) autoPurchaseSingles4();
-    refreshSingles4Card();
-  }
-  // 4x4-only board-completion sound. Synthesized locally: no external audio file.
-  // Browsers require a user gesture before Web Audio can play.
-  let boardClickAudio = null;
-  function unlockBoardClickAudio() {
-    if (mode !== 'four') return;
-    try {
-      if (!boardClickAudio) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        boardClickAudio = new AudioContextClass();
-      }
-      if (boardClickAudio.state === 'suspended') boardClickAudio.resume().catch(() => {});
-    } catch (_) { /* Audio is optional; never interrupt gameplay. */ }
-  }
-  document.addEventListener('pointerdown', unlockBoardClickAudio, { passive: true });
-  document.addEventListener('keydown', unlockBoardClickAudio);
-  function play4BoardClick() {
-    if (mode !== 'four' || !boardClickAudio || boardClickAudio.state !== 'running') return;
-    try {
-      const ctx = boardClickAudio;
-      const now = ctx.currentTime;
-      // A short, low-frequency wooden/mechanical thock with a subtle attack.
-      const gain = ctx.createGain();
-      const lowpass = ctx.createBiquadFilter();
-      lowpass.type = 'lowpass';
-      lowpass.frequency.value = 850;
-      lowpass.Q.value = 0.6;
-      lowpass.connect(gain);
-      gain.connect(ctx.destination);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.22, now + 0.003);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
-      const body = ctx.createOscillator();
-      body.type = 'sine';
-      body.frequency.setValueAtTime(175, now);
-      body.frequency.exponentialRampToValueAtTime(85, now + 0.07);
-      body.connect(lowpass);
-      body.start(now);
-      body.stop(now + 0.105);
-      // Crisp initial tap, damped quickly so 5 clicks/sec never overlap heavily.
-      const tapGain = ctx.createGain();
-      tapGain.gain.setValueAtTime(0.0001, now);
-      tapGain.gain.exponentialRampToValueAtTime(0.065, now + 0.002);
-      tapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
-      tapGain.connect(ctx.destination);
-      const tap = ctx.createOscillator();
-      tap.type = 'triangle';
-      tap.frequency.setValueAtTime(410, now);
-      tap.frequency.exponentialRampToValueAtTime(210, now + 0.022);
-      tap.connect(tapGain);
-      tap.start(now);
-      tap.stop(now + 0.03);
-      body.onended = () => { body.disconnect(); lowpass.disconnect(); gain.disconnect(); };
-      tap.onended = () => { tap.disconnect(); tapGain.disconnect(); };
-    } catch (_) { /* Sound failures must not affect board completion. */ }
-  }
-  // Keep the first 30 genuinely completed 4x4 grids for display-only replay.
-  // No new puzzles or cell-by-cell solving occurs once Singles reaches level 100.
-  const solved4Archive = [];
-  // Each 4x4 board starts with 4 givens, so Singles fills 12 cells.
-  // Replay speed, board count, and Insight scale with cells/s divided by 12.
-  const CACHED4_CELLS_PER_BOARD = 12;
-  let cached4Timer = null;
-  let cached4Index = 0;
-  let cached4HighlightTimer = null;
-  let cached4HighlightedCell = -1;
-  let cached4LastTime = 0;
-  let cached4BoardFraction = 0;
-  function startCached4Mode() {
-    if (mode !== 'four' || singles4Level < 100 || cached4Timer !== null || boardsSolved >= PROGRESS_MAX) return;
-    clearAutoSlots();
-    selected = -1;
-    locked = true;
-    boardEl.classList.add('cached4-active');
-    cached4LastTime = performance.now();
-    cached4BoardFraction = 0;
-    cached4HighlightTimer = setInterval(() => {
-      if (mode !== 'four' || singles4Level < 100) {
-        stopCached4Mode();
-        return;
-      }
-      const next = (cached4HighlightedCell + 1 + Math.floor(Math.random() * 15)) % 16;
-      if (cached4HighlightedCell >= 0) cells[cached4HighlightedCell].classList.remove('cached4-flash');
-      cached4HighlightedCell = next;
-      selected = next;
-      cells[next].classList.add('cached4-flash');
-    }, settings.calm ? 500 : 10);
-    cached4Timer = setInterval(() => {
-      if (mode !== 'four' || singles4Level < 100 || boardsSolved >= PROGRESS_MAX) {
-        stopCached4Mode();
-        return;
-      }
-      const now = performance.now();
-      const elapsedSeconds = Math.min((now - cached4LastTime) / 1000, 0.5);
-      cached4LastTime = now;
-      cached4BoardFraction += elapsedSeconds * singles4Speed() / CACHED4_CELLS_PER_BOARD;
-      const completed = Math.min(Math.floor(cached4BoardFraction), PROGRESS_MAX - boardsSolved);
-      if (!completed) return;
-      cached4BoardFraction -= completed;
-      for (let n = 0; n < completed; n++) {
-        if (solved4Archive.length) {
-          const saved = solved4Archive[cached4Index % solved4Archive.length];
-          cached4Index++;
-          solution = saved.slice();
-          puzzle = saved.slice();
-          givenMask = Array(16).fill(false);
-          autoFilledMask = Array(16).fill(true);
-          render();
-        }
-        play4BoardClick();
-      }
-      boardsSolved += completed;
-      insight += completed * 16 * Math.pow(10, singles4Relearns) * SINGLES4.rewardModifier * GLOBAL4.rewardModifier;
-      insightEl.textContent = formatInsight(insight);
-      solvedCountEl.textContent = boardsSolved;
-      updateProgress();
-      refreshSingles4Card();
-      if (boardsSolved >= PROGRESS_MAX) {
-        stopCached4Mode();
-        startTransition();
-      }
-    }, 20);
-  }
-  function stopCached4Mode() {
-    if (cached4Timer !== null) clearInterval(cached4Timer);
-    if (cached4HighlightTimer !== null) clearInterval(cached4HighlightTimer);
-    cached4Timer = null;
-    cached4HighlightTimer = null;
-    cached4BoardFraction = 0;
-    if (cached4HighlightedCell >= 0 && cells[cached4HighlightedCell]) {
-      cells[cached4HighlightedCell].classList.remove('selected');
-    }
-    cached4HighlightedCell = -1;
-    selected = -1;
-    boardEl.classList.remove('cached4-active');
-    for (const cell of cells) cell.classList.remove('cached4-flash');
-  }
-  let activeAuto = [];
-  let locked = false;
-  let mode = 'four'; // 'four' | 'transition' | 'nine'
-  const PROLOGUE4 = false; // true brings the 4x4 opening back
-
-  function idx(r, c) { return r * 4 + c; }
-
-  function valid(grid, r, c, v) {
-    for (let i = 0; i < 4; i++) {
-      if (grid[idx(r, i)] === v) return false;
-      if (grid[idx(i, c)] === v) return false;
-    }
-    const br = Math.floor(r / 2) * 2, bc = Math.floor(c / 2) * 2;
-    for (let i = 0; i < 2; i++)
-      for (let j = 0; j < 2; j++)
-        if (grid[idx(br + i, bc + j)] === v) return false;
-    return true;
-  }
-
-  function generateSolution() {
-    const grid = Array(16).fill(0);
-    function fill(pos) {
-      if (pos === 16) return true;
-      const r = Math.floor(pos / 4), c = pos % 4;
-      const nums = [1, 2, 3, 4].sort(() => Math.random() - 0.5);
-      for (const v of nums) {
-        if (valid(grid, r, c, v)) {
-          grid[pos] = v;
-          if (fill(pos + 1)) return true;
-          grid[pos] = 0;
-        }
-      }
-      return false;
-    }
-    fill(0);
-    return grid;
-  }
-
-  function countSolutions(grid, limit) {
-    let count = 0;
-    const g = grid.slice();
-    function solve(pos) {
-      if (count >= limit) return;
-      if (pos === 16) { count++; return; }
-      if (g[pos] !== 0) { solve(pos + 1); return; }
-      const r = Math.floor(pos / 4), c = pos % 4;
-      for (let v = 1; v <= 4; v++) {
-        if (valid(g, r, c, v)) {
-          g[pos] = v;
-          solve(pos + 1);
-          g[pos] = 0;
-          if (count >= limit) return;
-        }
-      }
-    }
-    solve(0);
-    return count;
-  }
-
   function shuffled(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -1470,267 +1169,17 @@
     }
     return a;
   }
-
-  function makePuzzle() {
-    for (let attempt = 0; attempt < 25; attempt++) {
-      const sol = generateSolution();
-      const all = [...Array(16).keys()];
-      for (let tries = 0; tries < 400; tries++) {
-        const chosen = shuffled(all).slice(0, 4);
-        const g = Array(16).fill(0);
-        chosen.forEach(i => { g[i] = sol[i]; });
-        if (countSolutions(g, 2) === 1) {
-          return { solution: sol, puzzle: g, givens: chosen };
-        }
-      }
-    }
-    // Fallback (should not realistically trigger)
-    const sol = generateSolution();
-    const g = Array(16).fill(0);
-    for (let i = 0; i < 4; i++) g[i] = sol[i];
-    return { solution: sol, puzzle: g, givens: [0, 1, 2, 3] };
-  }
-
-  function hasConflict(pos) {
-    const v = puzzle[pos];
-    if (!v) return false;
-    const r = Math.floor(pos / 4), c = pos % 4;
-    for (let i = 0; i < 4; i++) {
-      if (i !== c && puzzle[idx(r, i)] === v) return true;
-      if (i !== r && puzzle[idx(i, c)] === v) return true;
-    }
-    const br = Math.floor(r / 2) * 2, bc = Math.floor(c / 2) * 2;
-    for (let i = 0; i < 2; i++)
-      for (let j = 0; j < 2; j++) {
-        const p = idx(br + i, bc + j);
-        if (p !== pos && puzzle[p] === v) return true;
-      }
-    return false;
-  }
-
-  function buildBoard() {
-    for (let pos = 0; pos < 16; pos++) {
-      const div = document.createElement('div');
-      div.className = 'cell';
-      div._slot = null;
-      div.addEventListener('click', (e) => {
-        e.stopPropagation();
-        onCellClick(pos);
-      });
-      boardEl.appendChild(div);
-      cells.push(div);
-    }
-  }
-
-  // Updates the existing cells in place (no DOM rebuild), so an in-progress
-  // autofill fade is never restarted by unrelated actions like tapping.
-  function render() {
-    for (let pos = 0; pos < 16; pos++) {
-      const div = cells[pos];
-      div.classList.toggle('given', !!givenMask[pos]);
-      div.classList.toggle('auto-filled', !!autoFilledMask[pos]);
-      div.classList.toggle('selected', pos === selected);
-      div.classList.toggle('conflict', hasConflict(pos));
-      const slot = activeAuto.find(s => s.pos === pos) || null;
-      div.classList.toggle('autofill-active', !!slot);
-      if (slot) {
-        if (div._slot !== slot) {
-          div._slot = slot;
-          div.textContent = '';
-          const span = document.createElement('span');
-          span.className = 'autofill-pending';
-          span.textContent = solution[pos];
-          span.style.transitionDuration = autoFillInterval + 'ms';
-          div.appendChild(span);
-          void span.offsetWidth; // commit opacity:0 so the fade starts immediately
-          span.style.opacity = '1';
-        }
-      } else {
-        const t = puzzle[pos] ? String(puzzle[pos]) : '';
-        if (div._slot || div.textContent !== t) div.textContent = t;
-        div._slot = null;
-      }
-    }
-  }
-
-  function onCellClick(pos) {
-    if (locked || givenMask[pos] || autoFilledMask[pos]) return;
-    if (activeAuto.some(s => s.pos === pos)) return; // tapping an autofilling cell does nothing
-    selected = pos;
-    render();
-    fillAutoSlots(); // the previously selected cell is free for the auto-solver again
-  }
-
-  function devSolveOne() {
-    if (locked) return;
-    clearAutoSlots();
-    puzzle = solution.slice();
-    render();
-    processSolve();
-  }
-
-  function devSolve() {
-    if (mode !== 'four' || locked) return;
-    const next = [0.1, 0.25, 0.5, 1]
-      .map(f => Math.ceil(PROGRESS_MAX * f))
-      .find(t => t > boardsSolved);
-    if (next === undefined) return;
-    clearAutoSlots();
-    puzzle = solution.slice();
-    render();
-    processSolve(next - boardsSolved);
-  }
-
-  function clearAutoSlots() {
-    activeAuto.forEach(s => clearTimeout(s.timer));
-    activeAuto = [];
-  }
-
-  function pickAutoCell() {
-    const taken = activeAuto.map(s => s.pos);
-    const cells = [];
-    for (let i = 0; i < 16; i++) {
-      if (puzzle[i] === 0 && !givenMask[i] && !taken.includes(i) && i !== selected) cells.push(i);
-    }
-    if (cells.length === 0) return -1;
-    return cells[Math.floor(Math.random() * cells.length)];
-  }
-
-  function fillAutoSlots() {
-    if (!autoSolverOwned || locked) return;
-    let added = false;
-    while (activeAuto.length < 1) {
-      const pos = pickAutoCell();
-      if (pos === -1) break;
-      const slot = { pos, timer: null };
-      slot.timer = setTimeout(() => completeAutoSlot(slot), autoFillInterval);
-      activeAuto.push(slot);
-      added = true;
-    }
-    if (added) render();
-  }
-
-  function completeAutoSlot(slot) {
-    activeAuto = activeAuto.filter(s => s !== slot);
-    if (puzzle[slot.pos] === 0) {
-      puzzle[slot.pos] = solution[slot.pos];
-      autoFilledMask[slot.pos] = true;
-    }
-    render();
-    if (!processSolve()) {
-      fillAutoSlots();
-    }
-  }
-
-  function onNumpad(v) {
-    if (locked || selected === -1 || givenMask[selected] || autoFilledMask[selected]) return;
-    puzzle[selected] = v;
-    render();
-    if (!processSolve()) {
-      fillAutoSlots();
-    }
-  }
-
-  function processSolve(mult) {
-    mult = mult || 1;
-    for (let i = 0; i < 16; i++) {
-      if (puzzle[i] !== solution[i]) return false;
-    }
-    clearAutoSlots();
-    locked = true;
-    play4BoardClick();
-    if (mult === 1 && solved4Archive.length < 30) solved4Archive.push(solution.slice());
-    insight += 16 * mult * Math.pow(10, singles4Relearns) * SINGLES4.rewardModifier * GLOBAL4.rewardModifier;
-    insightEl.textContent = formatInsight(insight);
-    refreshSingles4Card();
-    boardsSolved += 1 * mult;
-    solvedCountEl.textContent = boardsSolved;
-    updateProgress();
-    if (!upgradesRevealed && boardsSolved >= 3) {
-      upgradesRevealed = true;
-      upgradesBtnWrap.classList.add('revealed');
-      refreshSingles4Card();
-    }
-    // Instantly replace the completed puzzle; cell-solving animations are unchanged.
-    selected = -1;
-    if (boardsSolved >= PROGRESS_MAX) {
-      startTransition();
-      return true;
-    }
-    locked = false;
-    if (singles4Level >= 100) startCached4Mode();
-    else newPuzzle();
-    return true;
-  }
-
-  function newPuzzle() {
-    const p = makePuzzle();
-    solution = p.solution;
-    puzzle = p.puzzle.slice();
-    givenMask = Array(16).fill(false);
-    p.givens.forEach(i => { givenMask[i] = true; });
-    autoFilledMask = Array(16).fill(false);
-    selected = -1;
-    clearAutoSlots();
-    render();
-    fillAutoSlots();
-  }
-
-  document.getElementById('numpad').addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
-    if (!btn) return;
-    onNumpad(parseInt(btn.dataset.v, 10));
-  });
-
-  upgradesBtn.addEventListener('click', clickSingles4);
-  document.getElementById('auto-buy-4').addEventListener('click', toggleAutoBuy4);
-  refreshSingles4Card();
-  setInterval(() => {
-    if (autoBuy4Enabled && mode === 'four') {
-      autoPurchaseSingles4();
-      refreshSingles4Card();
-    }
-  }, 100);
-  document.addEventListener('click', (e) => {
-    if (selected === -1) return;
-    if (e.target.closest('#board') || e.target.closest('#numpad')) return;
-    selected = -1;
-    render();
-    fillAutoSlots(); // resume auto-solver on a cell that was held by the selection
-  });
-
+  const progressEl = document.getElementById('progress');
+  const progressFillEl = document.getElementById('progress-fill');
+  let mode = 'start'; // 'start' | 'transition' | 'nine'
 
   // =====================================================================
-  //  TRANSITION: 4x4 prologue -> title card -> 9x9
+  //  TITLE CARD
   // =====================================================================
   const curtainEl = document.getElementById('curtain');
   const titleEl = document.getElementById('title');
 
-  function startTransition() {
-    stopCached4Mode();
-    mode = 'transition';
-    curtainEl.classList.add('active'); // swallow all input from here on
-    const gone = (el) => el.classList.add('gone');
-    const steps = [
-      [1000,  () => gone(document.getElementById('numpad'))],
-      [1400,  () => gone(upgradesBtnWrap)],
-      [1800,  () => gone(solvedCountEl)],
-      [2200,  () => gone(insightEl)],
-      [2600,  () => gone(progressEl)],
-      [3600,  () => gone(wrapEl)],                 // the empty 4x4 frame goes last
-      [5000,  () => curtainEl.classList.add('black')],
-      [7000,  () => titleEl.classList.add('show')],
-      [8000,  switchTo9],                          // swapped while fully black
-      [10500, () => titleEl.classList.remove('show')],
-      [12000, () => curtainEl.classList.remove('black')],
-      [14000, () => { curtainEl.classList.remove('active'); mode = 'nine'; saveGame(); }]
-    ];
-    steps.forEach(([t, fn]) => setTimeout(fn, t));
-  }
-
   function switchTo9() {
-    document.getElementById('stack').style.display = 'none';
-    upgradesBtnWrap.style.display = 'none';
     progressEl.classList.remove('gone'); // from here on: progress to the first Rewrite (log scale)
     progressEl.setAttribute('aria-valuemax', '100');
     stack9El.classList.add('active');
@@ -2596,6 +2045,7 @@
     { id: 'log-v7', when: () => variantOwned9(6), from: CO9, text: 'Jigsaw regions issued. A boundary is wherever the Office says it is.' },
     { id: 'log-v8', when: () => variantOwned9(7), from: CO9, text: 'Windoku: four extra rooms inside the grid. Occupancy: unknown. Do not open them.' },
     { id: 'log-v9', when: () => variantOwned9(8), from: EIGHT9, text: 'a knight cannot land on the same number . i could not reach you either' },
+    { id: 'log-eight', when: () => !!(G9.collection && G9.collection.eight), from: EIGHT9, text: 'you found it . i drew that on every grid they gave me . so someone would' },
     { id: 'log-past',    when: () => G9.broken && G9.boards >= REWRITE_BOARDS9 * 1e3, from: EIGHT9, text: 'the margin . you are in it now' },
     { id: 'log-rw10',    when: () => G9.rewrite.count >= 10, from: CO9, text: 'Grid 4,118,702 corrected for the 11th time. Subject: LINDQVIST, I. Subject remembers. Subject should not remember.' }
   ];
@@ -2666,6 +2116,8 @@
       skins: {}, skin: 'numbers',                           // bought / in use
       crack: 0,                                             // seed of the current crack pattern
       challenge: '', challengesDone: {}, dev: {},            // the challenge being played; those completed
+      collection: {},                                       // 4x4 collectibles: id -> copies; never reset
+      born: Date.now(),                                     // when this game started; an erase made later wipes it
       broken: false, autoRewriteAt: 1,                      // Break the Grid; Auto Rewrite's Rw target
       setters: { bought: Array(9).fill(0), amount: Array(9).fill(0), clues: 0 }, // survive Rewrites
       variants: { owned: Array(9).fill(false), twists: Array(9).fill(0) },         // owned survive; Twists reset on Rewrite
@@ -2731,6 +2183,7 @@
       if (challengeOn9(c.id) && c.mods) add('challenge', c.name, c.mods);
     });
     if (G9.setters.clues > 0) add('rewrite', 'Clues', [{ stat: 'rate.*', op: 'mult', v: clueMult9() }]);
+    { const t = collectTotals9(); for (const k in t) if (t[k]) add('achievement', 'Collection (' + STATS9[k][1] + ')', [{ stat: STATS9[k][0], op: 'mult', v: 1 + t[k] / 100 }]); }
     if (G9.dev.clues !== undefined) add('dev', 'dev clues', [{ stat: 'clues', op: 'set', v: G9.dev.clues }]);
     modCache9 = out;
     // Relearns use the 'relearn' stat, so they are added once everything it depends on is in place.
@@ -3667,8 +3120,31 @@
     markNav9();
   }
   function markNav9() {
-    document.querySelectorAll('#nav9 > button[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view9)));
+    document.querySelectorAll('#nav9 > button[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === (view9 === 'collection' ? 'four' : view9))));
+    refreshColl9();
     menuButton9.setAttribute('aria-pressed', String(!menu9.hidden || !!menu9.querySelector('[data-view="' + view9 + '"]')));
+  }
+  var collReady9 = false; // the list below is built after this point in the file
+  function refreshColl9() {
+    if (!collReady9) return;
+    const got = COLLECT9.filter((c) => collected9(c)).length;
+    setText($('four-coll-btn9'), 'Collection ' + got + '/' + COLLECT9.length);
+    if (view9 !== 'collection') return;
+    setText($('coll-count9'), got + ' of ' + COLLECT9.length + ' found');
+    const t = collectTotals9();
+    setText($('coll-total9'), Object.keys(t).filter((k) => t[k]).map((k) => '+' + t[k].toFixed(1).replace(/\.0$/, '') + '% ' + STATS9[k][1]).join(' \u00b7 ') || 'Solve 4\u00d74 boards by hand to find things.');
+    collTiles9.forEach((el, i) => {
+      const c = COLLECT9[i], n = collected9(c);
+      el.classList.toggle('found', !!n); el.dataset.tier = c.tier;
+      el.innerHTML = '<i>' + (n ? c.glyph : '?') + '</i>' + (n > 1 ? '<em>' + n + '</em>' : '');
+      el.setAttribute('aria-label', n ? c.name + ', level ' + n : 'Not found yet, ' + TIERS9[c.tier].name);
+      el.setAttribute('aria-pressed', String(i === collPick9));
+    });
+    const c = COLLECT9[collPick9], n = collected9(c);
+    $('coll-info9').dataset.tier = c.tier;
+    $('coll-info9').innerHTML = n
+      ? '<b>' + esc9(c.name) + ' <span>Lv ' + n + '</span></b><small>' + TIERS9[c.tier].name + ' \u00b7 1 in ' + formatInsight(c.odds) + '</small><p>\u201c' + esc9(c.line) + '\u201d</p><strong>+' + collectPct9(c).toFixed(1).replace(/\.0$/, '') + '% ' + collectWhat9(c) + '</strong><small>Next copy: +' + (TIERS9[c.tier].pct * (1 + Math.log2(n + 1))).toFixed(1).replace(/\.0$/, '') + '%</small>'
+      : '<b>???</b><small>' + TIERS9[c.tier].name + ' \u00b7 1 in ' + formatInsight(c.odds) + ' a solve</small><p>Not found yet.</p>';
   }
   function showView9(v) {
     view9 = v;
@@ -3678,6 +3154,7 @@
     if (v === 'settings') openSettings();
     if (v === 'shop') playShop9();
     if (v === 'four') paint4(); // a skin may have changed meanwhile
+    if (v === 'collection' && collReady9) { const first = COLLECT9.findIndex((c) => collected9(c)); collPick9 = Math.max(0, first); }
     if (v === 'leaderboard') openBoard9();
     if (v === 'logs') refreshLogs9();
     if (v !== 'home') closeRefactor9();
@@ -3884,6 +3361,8 @@
       ['tip', 'You need ' + formatInsight(PRESTIGE9.refactorMin) + ' boards to Refactor. More boards give more points, so a later Refactor is worth more. All four upgrades cost the same at the same level.'],
       ['p', 'Your first Refactor also unlocks <b>Buy all</b> and <b>Relearn all</b>. Automation comes later, from the Rewrite.'],
       ['line'],
+      ['p', 'Every 4×4 you solve can turn up a <b>collectible</b>, from 1 in 50 to 1 in 10,000. Each gives a small lasting boost, and finding one again levels it up. See them all on the 4×4 page under Collection.'],
+      ['line'],
       ['h', 'Parallel Processing'],
       ['p', 'Once boards come fast enough, the <b>Parallel</b> button appears at the top left. Each level makes every board on screen count as 10 more, but solve 10\u00d7 slower, so boards and Insight per second stay the same. What you gain is <b>one extra Relearn for every technique</b> per level.'],
       ['tip', 'You can go up while more than 1 board a second is on screen: the menu shows that as boards/s out of 1. It goes back to 1 when you Refactor.'],
@@ -3961,7 +3440,7 @@
     $('nav-rewrite9').classList.toggle('ready', view9 !== 'rewrite' && (TREE9.some((n) => !treeOwned9(n.id) && treeOpen9(n) && G9.rewrite.points >= n.cost) || (gridBroken9() && rewriteReady9())));
     refactorButton9.hidden = !(G9.allBoards >= REFACTOR_SHOWN_AT9 || G9.boards >= REFACTOR_SHOWN_AT9 || G9.refactor.count || G9.rewrite.count);
     refactorButton9.classList.toggle('ready', refactorGain9() > 0);
-    placeRefactor9(); refreshRwHome9();
+    placeRefactor9(); refreshRwHome9(); fitHome9();
     if (!refactorWin9.hidden) refreshRefactor9();
     if (view9 === 'home') refreshTechs9();
     else if (view9 === 'rewrite') refreshRewrite9();
@@ -4051,16 +3530,40 @@
     if (gridBroken9()) { if (doRewrite9()) { saveGame(); toast('Rewritten: +' + formatInsight(G9.rewrite.lastGain || 0) + ' Rw', 1800); refreshUI9(); } return; }
     showRewrite9(); // the Rewrite screen and its line, then the Rewrite
   });
+  let fitCut9 = 0, fitAt9 = 0;
+  function fitHome9(force) {
+    if (view9 !== 'home' || mode !== 'nine') return;
+    if (!force && Date.now() - fitAt9 < 400) return;
+    fitAt9 = Date.now();
+    const over = document.scrollingElement.scrollHeight - window.innerHeight;
+    const lay = document.querySelector('#stack9 .game-layout9'), col = $('board-column9');
+    const slack = lay && col ? lay.getBoundingClientRect().height - col.getBoundingClientRect().height : 0;
+    let cut = fitCut9;
+    if (over > 1) cut += over + 2;
+    else if (cut > 0 && slack > 4) cut = Math.max(0, cut - (slack - 2));
+    if (Math.abs(cut - fitCut9) < 1) return;
+    fitCut9 = Math.round(cut);
+    stack9El.style.setProperty('--fitcut9', fitCut9 + 'px');
+    requestAnimationFrame(() => fitHome9(true)); // settle in a frame or two
+  }
+  window.addEventListener('resize', () => { fitAt9 = 0; requestAnimationFrame(() => fitHome9(true)); });
   function placeRefactor9() {
     if (refactorButton9.hidden || view9 !== 'home') { if (rate9El.style.fontSize) { rate9El.style.fontSize = ''; fitKey9 = ''; } return; }
     const board = $('board9').getBoundingClientRect(), safe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-top9')) || 0;
     if (!board.width) return;
     const h = refactorButton9.offsetHeight || 26;
+    const t = textBox9(rate9El);
     if (PHONE9.matches) { // phones: a small button on the rate line, at the right edge
       fitRate9();
-      const t = textBox9(rate9El);
-      if (t.height) refactorButton9.style.top = Math.round(t.top + t.height / 2 - h / 2) + 'px';
+      const t2 = textBox9(rate9El);
+      if (t2.height) refactorButton9.style.top = Math.round(t2.top + t2.height / 2 - h / 2) + 'px';
       refactorButton9.style.right = '';
+      return;
+    }
+    if (t.height) { // wider screens: same row, lined up with the board's right edge, never over the text
+      const w = refactorButton9.offsetWidth || 60, left = Math.max(t.right + 8, board.right - w);
+      refactorButton9.style.top = Math.round(t.top + t.height / 2 - h / 2) + 'px';
+      refactorButton9.style.right = Math.max(6, Math.round(window.innerWidth - left - w)) + 'px';
       return;
     }
     refactorButton9.style.top = Math.max(6 + safe, Math.min(96 + safe, board.top - h - 6)) + 'px';
@@ -4272,6 +3775,75 @@
   //  4x4 PAGE: something to do while the 9x9 solves itself. Each solve pays some seconds of Insight
   //  and adds to a speed streak that drains when you stop. Not part of the tuned week (sim9.js ignores it).
   // =====================================================================
+  // COLLECTIBLES: every 4x4 solved by hand rolls for each of 24 small things EIGHT left behind. A duplicate levels the item up.
+  // Each one adds a little to one stat: tier % x (1 + log2(level)), so level 2 gives double, level 4 triple, and so on.
+  const TIERS9 = {
+    common:    { name: 'Common',    pct: 2 },
+    uncommon:  { name: 'Uncommon',  pct: 3 },
+    rare:      { name: 'Rare',      pct: 5 },
+    epic:      { name: 'Epic',      pct: 8 },
+    legendary: { name: 'Legendary', pct: 10 }
+  };
+  const STATS9 = { speed: ['rate.*', 'speed'], gain: ['gain.*', 'gain per move'], points: ['points', 'Refactor points'], insight: ['insight', 'Insight per board'] };
+  const COLLECT9 = [
+    ['pencil',   '\u270e', 'Pencil Stub',     'common',     50, 'speed',   'worn down to the ferrule . someone wrote a lot'],
+    ['note',     '\u2709', 'Folded Note',     'common',     60, 'gain',    'it only says : not again'],
+    ['scissors', '\u2702', 'Scissors',        'common',     70, 'points',  'for cutting things out of the record'],
+    ['umbrella', '\u2602', 'Umbrella',        'common',     75, 'insight', 'it never rains in here . i kept it anyway'],
+    ['ring',     '\u25c9', 'Coffee Ring',     'common',     80, 'speed',   'a mug sat here for a long time'],
+    ['sticker',  '\u2605', 'Star Sticker',    'common',     90, 'gain',    'good work . the only one i ever got'],
+    ['tune',     '\u266a', 'Half a Tune',     'common',     95, 'points',  'i hummed it between grids . i forget the rest'],
+    ['flower',   '\u273f', 'Pressed Flower',  'common',    100, 'insight', 'from outside . there was an outside'],
+    ['hourglass','\u231b', 'Hourglass',       'uncommon',  250, 'speed',   'the sand only runs while you watch'],
+    ['moon',     '\u263e', 'Crescent Moon',   'uncommon',  300, 'gain',    'drawn on the back of grid 4,118,702'],
+    ['snow',     '\u2744', 'Snowflake',       'uncommon',  320, 'points',  'no two alike . they corrected that'],
+    ['flag',     '\u2691', 'Little Flag',     'uncommon',  350, 'insight', 'i planted it on the last cell . nobody saw'],
+    ['gear',     '\u2699', 'Loose Gear',      'uncommon',  400, 'speed',   'it fell out of something that still runs'],
+    ['clover',   '\u2618', 'Four-Leaf Clover','uncommon',  450, 'gain',    'four leaves . four cells . four by four'],
+    ['anchor',   '\u2693', 'Anchor',          'uncommon',  500, 'points',  'something to hold on to between wipes'],
+    ['spade',    '\u2660', 'Spade',           'rare',     1000, 'speed',   'i tried to dig out'],
+    ['club',     '\u2663', 'Club',            'rare',     1200, 'gain',    'from a deck the office never dealt'],
+    ['diamond',  '\u2666', 'Diamond',         'rare',     1500, 'points',  'pressure makes it . they had plenty'],
+    ['heart',    '\u2665', 'Heart',           'rare',     1800, 'insight', 'whose was this'],
+    ['sun',      '\u2600', 'Sun',             'rare',     2000, 'speed',   'i remember warm'],
+    ['key',      '\u2318', 'Command Key',     'epic',     4000, 'gain',    'it opens the office . or it used to'],
+    ['star',     '\u2726', 'North Star',      'epic',     5000, 'points',  'follow it out of the grid'],
+    ['photo',    '\u25a3', 'Photograph',      'epic',     6000, 'insight', 'the face is scratched out . it is mine'],
+    ['eight',    '\u221e', 'The Figure Eight','legendary',10000, 'all',    'turn me on my side . i never ended']
+  ].map(([id, glyph, name, tier, odds, stat, line]) => ({ id, glyph: glyph + '\ufe0e', name, tier, odds, stat, line }));
+  const collected9 = (c) => (G9.collection && G9.collection[c.id]) || 0;
+  const collectPct9 = (c) => { const n = collected9(c); return n ? TIERS9[c.tier].pct * (1 + Math.log2(n)) : 0; };
+  const collectWhat9 = (c) => (c.stat === 'all' ? 'everything' : STATS9[c.stat][1]);
+  function collectTotals9() { // % per stat from everything found
+    const t = { speed: 0, gain: 0, points: 0, insight: 0 };
+    COLLECT9.forEach((c) => { const p = collectPct9(c); if (!p) return; if (c.stat === 'all') for (const k in t) t[k] += p; else t[c.stat] += p; });
+    return t;
+  }
+  function rollCollect9() { // one hand-solved 4x4
+    const found = COLLECT9.filter((c) => Math.random() < 1 / c.odds);
+    if (!found.length) return;
+    found.forEach((c) => { G9.collection[c.id] = collected9(c) + 1; });
+    touch9(); saveGame();
+    const best = found.sort((a, b) => b.odds - a.odds)[0];
+    showFind9(best, found.length - 1);
+    refreshColl9();
+  }
+  function showFind9(c, more) {
+    const box = $('four-find9'), n = collected9(c);
+    box.dataset.tier = c.tier;
+    box.innerHTML = '<i>' + c.glyph + '</i><small>' + (n === 1 ? 'New \u00b7 ' : '') + TIERS9[c.tier].name + '</small><b>' + esc9(c.name) + (n > 1 ? ' \u00b7 Lv ' + n : '') + '</b><span>+' + collectPct9(c).toFixed(1).replace(/\.0$/, '') + '% ' + collectWhat9(c) + (more ? ' \u00b7 and ' + more + ' more' : '') + '</span>';
+    box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
+  }
+  let collPick9 = 0;
+  const collTiles9 = COLLECT9.map((c, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ct9';
+    b.addEventListener('click', () => { collPick9 = i; refreshColl9(); });
+    $('coll-grid9').append(b); return b;
+  });
+  $('four-coll-btn9').addEventListener('click', () => showView9('collection'));
+  $('coll-back9').addEventListener('click', () => showView9('four'));
+  collReady9 = true;
+  refreshColl9();
   const FOUR9 = { seconds: 30, step: 0.05, max: 1.5, drain: 25 }; // Insight seconds a solve; streak per solve, cap, seconds per step lost
   let streak4 = 1, streakAt4 = Date.now(), puzzle4 = null;
   function drain4() {
@@ -4321,6 +3893,7 @@
     addInsight9(got);
     streak4 = Math.min(FOUR9.max, +(streak4 + FOUR9.step).toFixed(2)); streakAt4 = Date.now();
     G9.counts.fours = (G9.counts.fours || 0) + 1;
+    rollCollect9();
     touch9();
     const note = $('four-gain9');
     note.textContent = '+' + formatInsight(got) + ' Insight';
@@ -4530,8 +4103,17 @@
     if (cloud9.busy || !googleUser9() || navigator.onLine === false) return;
     cloud9.busy = true; refreshCloud9();
     try {
-      const { fs, db } = fb9, ref = fs.doc(db, 'saves', fb9.uid), snap = await fs.getDoc(ref);
-      const theirs = snap.exists() ? JSON.parse(snap.data().save) : null, mine = saveData();
+      const { fs, db } = fb9, ref = fs.doc(db, 'saves', fb9.uid), snap = await fs.getDoc(ref), data = snap.exists() ? snap.data() : null;
+      const erased = data && data.erasedAt && data.erasedAt.toMillis ? data.erasedAt.toMillis() : 0;
+      if (erased > (G9.born || 0)) { // Erase everything was used on another device after this game began
+        cloud9.busy = false; savingOff = true;
+        const keep = Object.assign({}, settings, { introSeen: true });
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify({ version: GAME_VERSION9, epoch: SAVE_EPOCH9, at: Date.now(), settings: keep, nine: null })); } catch (_) {}
+        toast('Your progress was erased on another device.', 3000);
+        setTimeout(() => location.reload(), 1200);
+        return;
+      }
+      const theirs = data && data.save ? JSON.parse(data.save) : null, mine = saveData();
       if (theirs && theirs.epoch >= SAVE_EPOCH9 && progress9(theirs) > progress9(mine)) { // a save from before the last reset never wins
         cloud9.busy = false;
         savingOff = true;
@@ -4641,13 +4223,12 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
+  const GAME_VERSION9 = 90; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
   function saveData() {
-    return { version: 88, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
-      stage: mode === 'four' ? 'four' : 'nine', // quitting during the title card resumes in the 9x9
-      four: { boardsSolved, insight, autoSolverOwned, singles4Level, singles4Relearns, autoBuy4Enabled, archive: solved4Archive },
+    return { version: GAME_VERSION9, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
       nine: { insight: big9(insight9).save(), owned: [...owned9], G: G9 } };
   }
   function saveGame() {
@@ -4667,12 +4248,13 @@
     }
     if (!(d.version >= 53)) settings.introSeen = true; // already playing before the intro existed
     if (d.dev) $('dev-button').classList.add('unlocked');
-    if (d.stage === 'four' && PROLOGUE4) { restoreFour(d.four); return; }
+    if (!d.nine) return; // settings only (erased on another device): a fresh game
     const f = freshG9();
     for (const k in f) if (d.nine.G[k] !== undefined) f[k] = f[k] && typeof f[k] === 'object' ? Object.assign(f[k], d.nine.G[k]) : d.nine.G[k];
     delete f.levels.complexity; delete f.levels.overclock; // only in v42 saves
     if (d.nine.G.buyMax) f.buyAmount = 0; // saves before v51 only had 1 or Max
     if (typeof f.boards === 'object') f.boards = f.boards.run || 0; // saves before v44 kept two counts
+    if (d.nine.G.born === undefined) f.born = 0; // older than this field: any erase wipes it
     if (f.rewrite.earned === undefined || (!f.rewrite.earned && f.rewrite.count)) f.rewrite.earned = f.rewrite.count; // before v83
     if (d.nine.G.pastBoards === undefined) { f.pastBoards = f.allBoards; f.rewriteBoards = 0; } // saves before v77: one running total
     G9 = f;
@@ -4688,18 +4270,6 @@
     checkAchievements9();
     if (away > 2 && !atWall9()) { const got = catchUp9(away); if (away > 60) welcomeBack9(away, got); } // shown once the title card has lifted
     refreshUI9();
-  }
-  function restoreFour(d) {
-    boardsSolved = d.boardsSolved; insight = d.insight; autoSolverOwned = d.autoSolverOwned;
-    singles4Level = d.singles4Level; singles4Relearns = d.singles4Relearns; autoBuy4Enabled = d.autoBuy4Enabled;
-    solved4Archive.push(...d.archive);
-    $('auto-buy-4').setAttribute('aria-pressed', String(autoBuy4Enabled));
-    insightEl.textContent = formatInsight(insight);
-    solvedCountEl.textContent = boardsSolved;
-    if (boardsSolved >= 3) { upgradesRevealed = true; upgradesBtnWrap.classList.add('revealed'); }
-    updateSingles4Speed();
-    refreshSingles4Card();
-    updateProgress();
   }
   setInterval(saveGame, 10000);
   // An app, not a page: no pinch zoom, double-tap zoom, text selection or dragging (see also the stylesheet).
@@ -4736,7 +4306,7 @@
   $('save-load').addEventListener('click', () => {
     try {
       const text = atob($('save-text').value.trim()), d = JSON.parse(text);
-      if (!d.nine || !d.four) throw new Error();
+      if (!d.nine) throw new Error();
       localStorage.setItem(SAVE_KEY, text);
     } catch (_) { toast('That save code did not work'); return; }
     savingOff = true;
@@ -4747,7 +4317,9 @@
   const ERASE_KEY9 = 'sudokrimental_erase_cloud';
   async function eraseCloud9() {
     const { fs, db, auth, au } = await firebase9(), uid = fb9.uid;
-    await Promise.all(['scores', 'saves'].map((c) => fs.deleteDoc(fs.doc(db, c, uid))));
+    await Promise.all([fs.deleteDoc(fs.doc(db, 'scores', uid)), // off the leaderboard
+      // the cloud save becomes an erase mark: every other device signed in to this account wipes itself when it next syncs
+      fs.setDoc(fs.doc(db, 'saves', uid), { save: '', boards: 0, erasedAt: fs.serverTimestamp(), updated: fs.serverTimestamp() })]);
     try { localStorage.removeItem(ERASE_KEY9); } catch (_) {}
     await auth.signOut(au).catch(() => {});
   }
@@ -4776,29 +4348,12 @@
     if (e.ctrlKey || e.altKey || e.metaKey || e.repeat || !/^[0-9]$/.test(e.key) || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
     recordDevDigit(e.key);
   }, true);
-  $('numpad').addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-v]');
-    if (btn && e.detail !== 0) recordDevDigit(btn.dataset.v);
-  }, true);
 
   // Without the 4x4 number pad a phone has no digits to press: tap the Settings title five times.
   let devTaps = 0;
   document.querySelector('#view-settings9 h2').addEventListener('click', () => { if (++devTaps >= 5) { $('dev-button').classList.add('unlocked'); devTaps = 0; saveGame(); toast('DEV button on'); } });
-  if (!PROLOGUE4) ['dev-solve-one', 'dev-solve', 'dp-four-settings'].forEach((id) => { $(id).hidden = true; $(id).style.display = 'none'; });
 
   const devPanel = $('dev-panel'), dpTechs = $('dp-techs'), dpOut = $('dp-out');
-  for (const [id, apply] of [
-    ['dp-four-max-buy', (v) => { autoBuy4MaxPerTick = Math.max(1, Math.min(1000, Math.floor(v))); }],
-    ['dp-four-base-cost', (v) => { SINGLES4.baseLevelCost = Math.max(1, v); SINGLES4.unlockCost = Math.max(1, v); }],
-    ['dp-four-growth', (v) => { SINGLES4.growth = Math.max(1.001, Math.min(100, v)); }]
-  ]) {
-    $(id).addEventListener('change', (e) => {
-      const v = Number(e.target.value);
-      if (!Number.isFinite(v)) return;
-      apply(v);
-      if (mode === 'four') refreshSingles4Card();
-    });
-  }
   // Own techniques up to a point, for testing.
   const techCbs9 = TECHS9.map((t, i) => {
     const lb = document.createElement('label'), cb = document.createElement('input');
@@ -4894,11 +4449,6 @@
   $('dp-fracture').addEventListener('input', (e) => { fxPreview9 = Number(e.target.value) / 100; });
   $('dp-fracture-off').addEventListener('click', () => { fxPreview9 = -1; });
   $('dev-button').addEventListener('click', () => { devPanel.classList.toggle('open'); refreshUI9(); });
-  $('dev-solve').addEventListener('click', devSolve);
-  $('dev-solve-one').addEventListener('click', () => {
-    if (mode === 'four') devSolveOne();
-    else if (mode === 'nine' && !statisticalMode9) completeBoard9();
-  });
   const DEV_ACTIONS9 = {
     'dp-clues-dn': () => setClues9(clues9() - 2),
     'dp-clues-up': () => setClues9(clues9() + 2),
@@ -5485,6 +5035,59 @@
 
   // Every visit opens on the title card (the page starts black), then fades into the 9x9.
   // The first visit plays the whole intro instead. A tap skips either one.
+  // LAUNCH CHECK. During the title card the game asks the site for version.json (never cached). A newer version updates and
+  // reloads before play. With no connection the title waits behind a small offline box that retries every few seconds.
+  // Copies opened from a file (tests) skip it.
+  const LIVE9 = location.protocol === 'https:' || location.protocol === 'http:';
+  const launch9 = { ok: !LIVE9, checking: false, waiting: false };
+  async function checkLaunch9() {
+    if (launch9.ok || launch9.checking) return launch9.ok;
+    launch9.checking = true;
+    try {
+      const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('no version');
+      const latest = +(await res.json()).version || 0;
+      if (latest > GAME_VERSION9 && updateNow9(latest)) return false;
+      launch9.ok = true;
+    } catch (_) {}
+    launch9.checking = false;
+    return launch9.ok;
+  }
+  function updateNow9(latest) {
+    const key = 'sudokrimental_updating', tries = +(sessionStorage.getItem(key + latest) || 0);
+    if (tries >= 2) return false; // the site is still serving the old page: play this one rather than reload forever
+    sessionStorage.setItem(key + latest, String(tries + 1));
+    showGate9('Updating to version ' + latest + '\u2026', true);
+    saveGame();
+    (async () => {
+      try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch (_) {}
+      try { const keys = await caches.keys(); await Promise.all(keys.map((k) => caches.delete(k))); } catch (_) {}
+      location.replace(location.pathname + '?v=' + latest); // a new address, so no cache in between serves the old page
+    })();
+    return true;
+  }
+  function showGate9(text, busy) {
+    let box = $('gate9');
+    if (!box) {
+      box = document.createElement('div'); box.id = 'gate9'; box.setAttribute('role', 'alertdialog');
+      box.innerHTML = '<b id="gate-title9"></b><p id="gate-text9"></p><div id="gate-bar9"><i></i></div>';
+      curtainEl.append(box);
+    }
+    setText($('gate-title9'), busy ? text : 'You\u2019re offline');
+    setText($('gate-text9'), busy ? '' : text);
+    box.hidden = false;
+  }
+  function waitForLaunch9(go) {
+    if (launch9.waiting) return;
+    launch9.waiting = true;
+    showGate9('Sudokrimental needs a connection to play. Checking again every few seconds\u2026');
+    const again = async () => {
+      if (await checkLaunch9()) { $('gate9').hidden = true; launch9.waiting = false; go(); return; }
+      if (!$('gate9') || $('gate-title9').textContent.indexOf('Updating') < 0) setTimeout(again, 3000);
+    };
+    setTimeout(again, 3000);
+  }
+  checkLaunch9(); // starts at once, so it is usually done long before the title card ends
   function playTitle9(replayIntro) {
     const fresh = mode !== 'nine';
     if (!stack9El.classList.contains('active')) switchTo9();
@@ -5519,6 +5122,10 @@
     function lift(e) {
       const skipped = !!(e && e.type === 'click');
       if (lifted) return;
+      if (!launch9.ok) { // offline, or still checking: hold the title card
+        if (launch9.checking) { setTimeout(() => lift(e), 400); return; }
+        waitForLaunch9(() => lift(e)); return;
+      }
       lifted = true;
       steps.forEach(clearTimeout);
       curtainEl.removeEventListener('click', lift);
@@ -5540,7 +5147,6 @@
     if (!withIntro || replayIntro) curtainEl.addEventListener('click', lift); // the very first intro plays through
   }
   buildBoard9();
-  buildBoard();
   let loaded = null;
   try { loaded = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (_) {}
   if (loaded) {
@@ -5552,14 +5158,7 @@
   }
   if (settings.cloud) setTimeout(() => firebase9().then(() => syncCloud9(false), () => {}), 1500); // signed in before: check the cloud on launch
   if (wiped9) { saveGame(); toast('Sudokrimental has been rebalanced. Your progress was reset.', 9000); }
-  if (!PROLOGUE4) playTitle9();
-  else {
-    curtainEl.classList.remove('active', 'black');
-    if (mode === 'four') {
-      updateProgress();
-      if (singles4Level >= 100) startCached4Mode(); else newPuzzle();
-    }
-  }
+  playTitle9();
 })();
 </script>
 </body>
