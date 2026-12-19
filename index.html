@@ -421,10 +421,10 @@
   #refactor-go9 .tech-card9 { width: 100%; padding: .5rem .7rem; }
   .card-grid9 .tech-card9 { min-height: 58px; padding: .3rem .5rem; }
   .info9 { text-align: center; font-size: .82rem; color: var(--text-muted); padding: .2rem 0; }
-  #buy9 { display: grid; grid-template-columns: 92px 44px; gap: 4px; }
-  #buy9 button { touch-action: manipulation; min-height: 29px; padding: 0; font: inherit; font-size: .78rem; font-weight: 600; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--cell-bg); color: var(--text); cursor: pointer; }
+  #buy9 { display: grid; grid-template-columns: 64px 34px; gap: 3px; }
+  #buy9 button { touch-action: manipulation; min-height: 22px; padding: 0; font: inherit; font-size: .66rem; font-weight: 600; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--cell-bg); color: var(--text); cursor: pointer; }
   #buy9 button:disabled { opacity: .48; cursor: default; }
-  #buy9 #buy-amount9 { position: relative; font-size: .75rem; font-variant-numeric: tabular-nums; }
+  #buy9 #buy-amount9 { position: relative; font-size: .64rem; font-variant-numeric: tabular-nums; }
   #buy-amount9::after { content: ''; position: absolute; inset: -8px -10px -14px -2px; } /* easier to hit than it looks */
   #buy9 #relearn-all9:not(:disabled) { background: var(--text); color: var(--bg); } /* stands out like the techniques that are ready */
   #buy9 button:active:not(:disabled):not(#relearn-all9) { background: var(--cell-selected); }
@@ -460,7 +460,11 @@
   #nav9 > button { flex: 1; display: flex; align-items: center; justify-content: center; height: calc(62px + env(safe-area-inset-bottom, 0px)); padding: 0 0 env(safe-area-inset-bottom, 0px); border: 0; background: none; color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; position: relative; }
   #nav9 > button[aria-pressed="true"] { background: var(--border); color: var(--text); }
   #nav9 svg { width: 31px; height: 31px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; flex: none; }
-  #nav-rewrite9.ready::after, #nav-menu9.ready::after { content: ''; position: absolute; left: calc(50% + 14px); top: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--text); }
+  #tech-bar9 { position: relative; }
+  #rw-home9 { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 5; height: 28px; padding: 0 1rem; border: 1.5px solid var(--text); border-radius: 8px; background: var(--text); color: var(--bg); font: inherit; font-size: .82rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+  #rw-home9[hidden] { display: none; }
+  #nav9 [data-view="home"] { position: relative; }
+  #nav9 [data-view="home"].ready::after, #nav-rewrite9.ready::after, #nav-menu9.ready::after { content: ''; position: absolute; left: calc(50% + 14px); top: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--text); }
   #menu-back9 { position: fixed; inset: 0 0 calc(62px + env(safe-area-inset-bottom, 0px)); }
   #menu9 { position: absolute; right: 0; bottom: 100%; width: min(62%, 260px); background: var(--surface); border: 1px solid var(--border); border-right: 0; border-radius: 12px 0 0 0; overflow: hidden; box-shadow: 0 -6px 24px #0006; }
   #menu9 button { display: flex; align-items: center; gap: .9rem; width: 100%; min-height: 60px; padding: 0 1.1rem; border: 0; background: none; color: var(--text); font: inherit; font-size: 1.1rem; font-weight: 600; text-align: left; cursor: pointer; }
@@ -673,8 +677,8 @@
   #tech-bar9 #refactor-btn9 { position: fixed; top: calc(96px + env(safe-area-inset-top, 0px)); /* moved to just above the board by placeRefactor9 */ right: calc(0.45rem + env(safe-area-inset-right, 0px)); z-index: 2900; width: 100px; height: 26px; padding: 0; font: inherit; font-size: .84rem; border-radius: 7px !important; font-weight: 700; letter-spacing: .03em; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--cell-bg); color: var(--text-muted); cursor: pointer; touch-action: manipulation; }
   /* phones: the Insight number shrinks on narrow screens so 11 characters fit between Parallel and Refactor */
   @media (max-width: 700px) { #insight9 { font-size: min(32px, max(20px, calc((100vw - 172px) / 6.5))) !important; } }
-  /* phones: top-right corner, level with the Parallel button (like Promote in Revolution Idle), clear of the numbers and the board */
-  @media (max-width: 700px) { #tech-bar9 #refactor-btn9 { top: calc(0.35rem + env(safe-area-inset-top, 0px)) !important; right: calc(0.35rem + env(safe-area-inset-right, 0px)) !important; width: auto; height: 28px; padding: 0 .65rem; font-size: .8rem; letter-spacing: .02em; border-radius: 8px !important; } }
+  /* phones: a small Refactor button on the rate line, at the right edge (placed by placeRefactor9) */
+  @media (max-width: 700px) { #tech-bar9 #refactor-btn9 { right: calc(6px + env(safe-area-inset-right, 0px)); width: auto; height: 18px; padding: 0 .32rem; font-size: .6rem; letter-spacing: .01em; border-width: 1px; border-radius: 5px !important; } }
   #tech-bar9 #refactor-btn9.ready { background: var(--text); color: var(--bg); border-color: var(--text); }
   #tech-bar9 #refactor-btn9[hidden], body:has(#curtain.active) #refactor-btn9 { display: none; }
   #refwin9 { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 1rem .6rem; background: rgba(0,0,0,.55); }
@@ -906,6 +910,14 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -948,7 +960,7 @@
         </div>
       </div>
       <div class="view9" id="view-home9">
-        <div id="tech-bar9"><div id="buy9"><button id="buy-all9" type="button">Buy all</button><button id="buy-amount9" type="button">1</button><button id="relearn-all9" type="button">Relearn all</button></div><button id="refactor-btn9" type="button" hidden>Refactor</button></div>
+        <div id="tech-bar9"><div id="buy9"><button id="buy-all9" type="button">Buy all</button><button id="buy-amount9" type="button">1</button><button id="relearn-all9" type="button">Relearn all</button></div><button id="refactor-btn9" type="button" hidden>Refactor</button><button id="rw-home9" type="button" hidden>Rewrite</button></div>
         <div id="technique-grid9" aria-label="Techniques"></div>
       </div>
       <div class="view9" id="view-rewrite9" hidden>
@@ -961,7 +973,7 @@
         <div id="rw-var-page9" class="st-page9" hidden><div id="st-head9v"><b>Variants</b><small id="var-past9"></small></div><div id="var-list9"></div></div>
         <div id="rw-set-page9" hidden><div id="st-head9"><div><b id="st-clues9"></b><small id="st-effect9"></small></div><button type="button" id="st-max9">Max all</button></div><div id="st-list9"></div></div>
         <div id="rw-ch-page9" hidden>
-          <div id="ch-head9"><div><i><b id="ch-progress9"></b></i><span id="ch-count9"></span></div><p>Complete a challenge by reaching the Rewrite under its rule.</p><button type="button" id="ch-break9" hidden>Break the Grid</button></div>
+          <div id="ch-head9"><div><i><b id="ch-progress9"></b></i><span id="ch-count9"></span></div><button type="button" id="ch-break9" hidden>Break the Grid</button></div>
           <div id="ch-grid9"></div>
           <div id="ch-info9"><p id="ch-none9">Select a challenge</p><div id="ch-detail9" hidden><b id="ch-name9"></b><p id="ch-text9"></p><p id="ch-reward9"></p><button type="button" id="ch-go9"></button></div></div>
         </div>
@@ -3331,7 +3343,7 @@
     R.count++;
     G9.counts.fewest = Math.min(G9.counts.fewest || Infinity, G9.refactor.count); G9.counts.most = Math.max(G9.counts.most || 0, G9.refactor.count);
     if (G9.challenge) { G9.challengesDone[G9.challenge] = 1; G9.challenge = ''; }
-    R.points += rewriteGain9(); R.earned = (R.earned || 0) + rewriteGain9();
+    R.lastGain = rewriteGain9(); R.points += R.lastGain; R.earned = (R.earned || 0) + R.lastGain;
     freshRewriteRun9();
     return true;
   }
@@ -3398,7 +3410,7 @@
     lastTick9 = now;
     if (mode !== 'nine') return;
     if (autoRewriteReady9() && doRewrite9()) { saveGame(); refreshUI9(); return; }
-    if (rewriteReady9() && !gridBroken9()) { closeRefactor9(); if (view9 !== 'home') showView9('home'); refreshUI9(); if (goalHeld9()) showRewrite9(); return; }
+    if (rewriteReady9() && !gridBroken9()) { refreshUI9(); return; } // waits for the Rewrite button under the board
     drain4();
     touch9();
     G9.time += real; G9.rewriteTime += real;
@@ -3872,6 +3884,10 @@
       ['tip', 'You need ' + formatInsight(PRESTIGE9.refactorMin) + ' boards to Refactor. More boards give more points, so a later Refactor is worth more. All four upgrades cost the same at the same level.'],
       ['p', 'Your first Refactor also unlocks <b>Buy all</b> and <b>Relearn all</b>. Automation comes later, from the Rewrite.'],
       ['line'],
+      ['h', 'Parallel Processing'],
+      ['p', 'Once boards come fast enough, the <b>Parallel</b> button appears at the top left. Each level makes every board on screen count as 10 more, but solve 10\u00d7 slower, so boards and Insight per second stay the same. What you gain is <b>one extra Relearn for every technique</b> per level.'],
+      ['tip', 'You can go up while more than 1 board a second is on screen: the menu shows that as boards/s out of 1. It goes back to 1 when you Refactor.'],
+      ['line'],
       ['p', 'Need something to do? Solve 4×4 boards on the <b>4×4</b> page. Tap a cell to cycle 1 to 4. Each solve pays ' + FOUR9.seconds + ' seconds of Insight and builds a speed streak that fades if you stop.'],
       ['line'],
       ['abbr', [['RP', 'Refactor Point'], ['Rw', 'Rewrite currency'], ['×', 'Multiplier'], ['Lv', 'Level'], ['/s', 'per second'], ['Ink', 'Shop currency']]]
@@ -3895,7 +3911,7 @@
     return [
       ['h', 'Rewrite'],
       ['pic', '<div class="hp-goal9" aria-hidden="true">' + REWRITE_TEXT9 + '<small>boards in one run</small></div>'],
-      ['p', 'That is every possible 9×9 Sudoku board. Finish them all in one run, without Refactoring, and the board breaks apart: the game <b>Rewrites</b> by itself.'],
+      ['p', 'That is every possible 9×9 Sudoku board. Finish them all in one run, without Refactoring, and the board breaks apart. A <b>Rewrite</b> button appears under the board: tap it when you are ready.'],
       ['tip', 'Boards climb slowly at first. Parallel Processing makes each solve count as many boards, and every level past 1 counts as one more Relearn for every technique. It goes back to 1 when you Refactor.'],
       ['line'],
       ['p', 'A Rewrite also resets what a Refactor keeps: the four Refactor upgrades. In return you get <b>Rw</b>, and the <b>Rewrite</b> page appears. Its upgrade tree is never reset:'],
@@ -3945,7 +3961,7 @@
     $('nav-rewrite9').classList.toggle('ready', view9 !== 'rewrite' && (TREE9.some((n) => !treeOwned9(n.id) && treeOpen9(n) && G9.rewrite.points >= n.cost) || (gridBroken9() && rewriteReady9())));
     refactorButton9.hidden = !(G9.allBoards >= REFACTOR_SHOWN_AT9 || G9.boards >= REFACTOR_SHOWN_AT9 || G9.refactor.count || G9.rewrite.count);
     refactorButton9.classList.toggle('ready', refactorGain9() > 0);
-    placeRefactor9();
+    placeRefactor9(); refreshRwHome9();
     if (!refactorWin9.hidden) refreshRefactor9();
     if (view9 === 'home') refreshTechs9();
     else if (view9 === 'rewrite') refreshRewrite9();
@@ -4008,14 +4024,46 @@
     refactorTiles9[id] = { b, h: q('h3'), now: q('.rt-now9'), next: q('.rt-next9'), fill: q('.rt-bar9 i'), bar: q('.rt-bar9 span'), k };
   });
   // The button sits just above the board's right corner, so it never covers the board (on any phone).
+  const PHONE9 = window.matchMedia('(max-width: 700px)');
+  function textBox9(el) { const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect(); }
+  let fitKey9 = '';
+  function fitRate9() { // on narrow phones, shrink the rate line until it clears the button; only when its length changes
+    const key = rate9El.textContent.length + '|' + window.innerWidth + '|' + refactorButton9.hidden;
+    if (key === fitKey9) return;
+    fitKey9 = key; rate9El.style.fontSize = '';
+    if (refactorButton9.hidden) return;
+    const left = refactorButton9.getBoundingClientRect().left;
+    let f = parseFloat(getComputedStyle(rate9El).fontSize);
+    for (let i = 0; i < 12 && textBox9(rate9El).right + 6 > left; i++) { f -= 0.5; rate9El.style.fontSize = f + 'px'; }
+  }
+  // The Rewrite button under the board: at the goal (and, once the Grid is broken, whenever past it).
+  const rwHome9 = $('rw-home9');
+  function refreshRwHome9() {
+    const show = rewriteReady9() && mode === 'nine' && !$('rewrite-overlay').classList.contains('open');
+    rwHome9.hidden = !show;
+    if (show) setText(rwHome9, gridBroken9() ? 'Rewrite +' + formatInsight(rewriteGain9()) + ' Rw' : 'Rewrite');
+    const nav = document.querySelector('#nav9 [data-view="home"]');
+    if (nav) nav.classList.toggle('ready', show && view9 !== 'home');
+  }
+  rwHome9.addEventListener('click', () => {
+    if (!rewriteReady9()) return;
+    closeRefactor9();
+    if (gridBroken9()) { if (doRewrite9()) { saveGame(); toast('Rewritten: +' + formatInsight(G9.rewrite.lastGain || 0) + ' Rw', 1800); refreshUI9(); } return; }
+    showRewrite9(); // the Rewrite screen and its line, then the Rewrite
+  });
   function placeRefactor9() {
-    if (refactorButton9.hidden || view9 !== 'home') return;
+    if (refactorButton9.hidden || view9 !== 'home') { if (rate9El.style.fontSize) { rate9El.style.fontSize = ''; fitKey9 = ''; } return; }
     const board = $('board9').getBoundingClientRect(), safe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-top9')) || 0;
     if (!board.width) return;
     const h = refactorButton9.offsetHeight || 26;
-    // sit between the rate line and the board; never over the numbers (on phones the gap can be tight)
-    const rate = rate9El.getBoundingClientRect(), below = rate.height ? rate.bottom + 3 : 6 + safe;
-    refactorButton9.style.top = Math.max(below, Math.min(Math.max(96 + safe, below), board.top - h - 3)) + 'px';
+    if (PHONE9.matches) { // phones: a small button on the rate line, at the right edge
+      fitRate9();
+      const t = textBox9(rate9El);
+      if (t.height) refactorButton9.style.top = Math.round(t.top + t.height / 2 - h / 2) + 'px';
+      refactorButton9.style.right = '';
+      return;
+    }
+    refactorButton9.style.top = Math.max(6 + safe, Math.min(96 + safe, board.top - h - 6)) + 'px';
     refactorButton9.style.right = Math.max(6, window.innerWidth - board.right) + 'px';
   }
   window.addEventListener('resize', () => requestAnimationFrame(placeRefactor9));
@@ -4173,7 +4221,7 @@
       $('ch-none9').hidden = !!c; $('ch-detail9').hidden = !c;
       if (c) {
         setText($('ch-name9'), c.name);
-        setText($('ch-text9'), c.text + ' Reach the Rewrite to complete it.');
+        setText($('ch-text9'), c.text);
         setText($('ch-reward9'), 'Reward: ' + c.reward + (challengeDone9(c.id) ? ' (earned)' : ''));
         if (Date.now() - challengeArmed9 > DOUBLE_TAP_MS9 * 2) setText($('ch-go9'), challengeOn9(c.id) ? 'Leave challenge' : G9.challenge ? 'Switch to this challenge' : 'Start challenge');
       }
@@ -4303,8 +4351,7 @@
   function refreshParallel9(e) {
     parallelButton9.classList.toggle('permanently-unlocked', G9.parallelUnlocked);
     setText($('parallel-title9'), 'Parallel Processing ' + G9.parallelProcessing);
-    const extraRelearns = G9.parallelProcessing - 1;
-    setText($('parallel-rate9'), 'Each board counts as ' + formatInsight(stat9('batch')) + ' · +' + plural9(extraRelearns, 'Relearn') + ' for every technique · ' + fmtSmall9(e.bps) + ' on screen/s · going up needs more than 1');
+    setText($('parallel-rate9'), fmtSmall9(e.bps) + ' / 1 boards/s'); // going up needs more than 1 board a second on screen; the rest is in Help
     $('parallel-up9').disabled = !(e.bps > 1);
     $('parallel-down9').disabled = G9.parallelProcessing <= 1;
   }
@@ -4598,7 +4645,7 @@
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
   function saveData() {
-    return { version: 85, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
+    return { version: 88, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
       stage: mode === 'four' ? 'four' : 'nine', // quitting during the title card resumes in the 9x9
       four: { boardsSolved, insight, autoSolverOwned, singles4Level, singles4Relearns, autoBuy4Enabled, archive: solved4Archive },
       nine: { insight: big9(insight9).save(), owned: [...owned9], G: G9 } };
@@ -4695,12 +4742,26 @@
     savingOff = true;
     location.reload();
   });
-  $('set-reset').addEventListener('click', (e) => {
-    if (e.target.textContent !== 'Tap again to erase') { e.target.textContent = 'Tap again to erase'; return; }
-    savingOff = true;
-    try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+  // Erase everything also removes this player from the leaderboard and deletes the cloud save, then signs out, so nothing
+  // can bring the old progress back. Offline, it is remembered and done on the next launch that reaches Firebase.
+  const ERASE_KEY9 = 'sudokrimental_erase_cloud';
+  async function eraseCloud9() {
+    const { fs, db, auth, au } = await firebase9(), uid = fb9.uid;
+    await Promise.all(['scores', 'saves'].map((c) => fs.deleteDoc(fs.doc(db, c, uid))));
+    try { localStorage.removeItem(ERASE_KEY9); } catch (_) {}
+    await auth.signOut(au).catch(() => {});
+  }
+  function eraseCloudLater9() { try { if (localStorage.getItem(ERASE_KEY9)) eraseCloud9().catch(() => {}); } catch (_) {} }
+  $('set-reset').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    if (btn.textContent !== 'Tap again to erase') { btn.textContent = 'Tap again to erase'; toast('This erases your progress, your cloud save and your leaderboard entry.', 4000); return; }
+    savingOff = true; btn.disabled = true; btn.textContent = 'Erasing\u2026';
+    const online9 = !!(settings.lbName || settings.cloud); // only players who used the leaderboard or cloud have anything there
+    try { localStorage.removeItem(SAVE_KEY); if (online9) localStorage.setItem(ERASE_KEY9, '1'); } catch (_) {}
+    if (online9) await Promise.race([eraseCloud9().catch(() => {}), new Promise((ok) => setTimeout(ok, 6000))]); // never hang on a bad connection
     location.reload();
   });
+  setTimeout(eraseCloudLater9, 2000);
 
   // =====================================================================
   //  DEV PANEL
