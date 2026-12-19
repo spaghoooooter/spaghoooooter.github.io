@@ -1031,6 +1031,10 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -2677,6 +2681,13 @@
   }
 
   // ---------------- live solver (timed) ----------------
+  // Safety net: a live board that can't go on (no technique finds a move, or a move's timer is broken) is swapped for a new
+  // one at once instead of sitting there until Parallel changes. The last one is kept for debugging.
+  function unstick9(why) {
+    try { localStorage.setItem('sudokrimental_stuck', JSON.stringify({ why, at: Date.now(), v: GAME_VERSION9, puzzle: puz9.join(''), given: given9.map((g) => (g ? 1 : 0)).join(''), owned: [...owned9], job: job9 && job9.tech ? job9.tech.id : null })); } catch (_) {}
+    console.warn('Sudokrimental: board replaced (' + why + ')');
+    job9 = null; newBoard9();
+  }
   function startJob9() {
     const f = findBestMove(puz9, computeCands(puz9, keep9), owned9);
     if (!f) return false;
@@ -2992,8 +3003,9 @@
     if (statisticalMode9) tickStatistical9(e, dt);
     else {
       let left = dt;
+      if (job9 && !(job9.left >= 0 && Number.isFinite(job9.left))) unstick9('bad move timer'); // a move that could never finish
       while (left > 0 && !atWall9()) {
-        if (!job9 && !startJob9()) break;
+        if (!job9 && !startJob9()) { unstick9('no move found'); if (!startJob9()) break; } // a board no technique can continue
         if (job9.left <= left) { left -= job9.left; finishJob9(); }
         else { job9.left -= left; left = 0; }
       }
@@ -4459,7 +4471,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 95; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 96; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
