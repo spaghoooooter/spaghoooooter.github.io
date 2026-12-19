@@ -1044,6 +1044,14 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -3765,21 +3773,23 @@
   refactorButton9.addEventListener('click', openRefactor9);
   $('refwin-close9').addEventListener('click', closeRefactor9);
   refactorWin9.addEventListener('click', (e) => { if (e.target === refactorWin9) closeRefactor9(); });
+  // Refactor window: any number from a million up shows as 1.23e7, so the tiles never overflow
+  const sci9 = (text) => String(text).replace(/\d[\d,]*(?:\.\d+)?(?:e\d+)?/g, (m) => { const n = Number(m.replace(/,/g, '')); return n >= 1e6 ? n.toExponential(2).replace('e+', 'e') : m; });
   function refreshRefactor9() {
     const g = refactorGain9();
     for (const id in refactorTiles9) {
       const t = refactorTiles9[id], def = REFACTOR_BOOSTS9[id], L = G9.refactor.levels[id] || 0, max = L >= def.max, xp = G9.refactor.xp[id] || 0, cost = def.cost(L);
       const powered = (n) => (def.powered ? n * (1 + BALANCE9.boosts.power.effect * (G9.refactor.levels.power || 0)) : n);
       setText(t.h, '#' + (t.k + 1) + ' ' + def.name);
-      setText(t.now, '[Lv ' + L + '] ' + def.text(powered(L)));
-      setText(t.next, max ? 'MAX' : '[Lv ' + (L + 1) + '] ' + def.text(powered(L + 1)));
+      setText(t.now, '[Lv ' + L + '] ' + sci9(def.text(powered(L))));
+      setText(t.next, max ? 'MAX' : '[Lv ' + (L + 1) + '] ' + sci9(def.text(powered(L + 1))));
       t.fill.style.width = (max ? 100 : Math.min(100, 100 * xp / cost)) + '%';
       t.fill.classList.toggle('gain', false);
-      setText(t.bar, max ? 'MAX' : formatInsight(Math.floor(xp)) + ' / ' + formatInsight(cost) + (g ? ' (+' + formatInsight(g) + ')' : ''));
+      setText(t.bar, max ? 'MAX' : sci9(formatInsight(Math.floor(xp)) + ' / ' + formatInsight(cost)));
       t.b.disabled = !g || max;
       t.b.setAttribute('aria-label', def.name + ', level ' + L + (max ? ', max' : ', ' + Math.floor(xp) + ' of ' + cost + ' points') + (g && !max ? '. Double-tap to Refactor into it for ' + g + ' points' : ''));
     }
-    setText($('refwin-hint9'), g ? 'Double-tap an upgrade to Refactor into it' : formatInsight(G9.boards) + ' / ' + formatInsight(PRESTIGE9.refactorMin) + ' boards to Refactor');
+    setText($('refwin-hint9'), g ? 'Double-tap an upgrade to Refactor into it: +' + sci9(formatInsight(g)) + ' points' : sci9(formatInsight(G9.boards) + ' / ' + formatInsight(PRESTIGE9.refactorMin)) + ' boards to Refactor');
   }
 
   // =====================================================================
@@ -4444,6 +4454,7 @@
     music9.players.forEach((p) => { if (!p.unlocked) { p.unlocked = true; p.el.src = SILENT9; p.el.play().then(() => p.el.pause(), () => { p.unlocked = false; }); } });
   }
   function startMusic9() {
+    if (music9 && music9.ctx.state !== 'running' && musicOn9()) music9.ctx.resume();
     if (!music9 || !titleDone9 || !musicOn9()) return; // waits for a tap and for the title to finish
     if (!music9.started) {
       music9.started = true;
@@ -4462,6 +4473,7 @@
     const m = music9;
     let url;
     try { url = await trackUrl9(k); } catch (_) { // offline and not kept yet: try the next one, then give up for a minute
+      m.status = 'Could not download the music';
       if ((tries || 0) < MUSIC9.length) return playTrack9((k + 1) % MUSIC9.length, (tries || 0) + 1);
       return setTimeout(() => playTrack9(k), 60000);
     }
@@ -4475,7 +4487,9 @@
     const next = () => { if (!moved && m.now.el === p.el && m.now.k === k) { moved = true; playTrack9((k + 1) % MUSIC9.length); } };
     p.el.ontimeupdate = () => { if (p.el.duration && p.el.duration - p.el.currentTime < FADE9) next(); };
     p.el.onended = next;
-    try { await p.el.play(); } catch (_) {}
+    p.el.onplaying = () => { m.status = ''; if (view9 === 'settings') refreshSettings(); };
+    p.el.onerror = () => { m.status = 'This track would not load'; if (view9 === 'settings') refreshSettings(); };
+    try { await p.el.play(); m.status = ''; } catch (err) { m.status = err && err.name === 'NotAllowedError' ? 'Tap anywhere to start the music' : 'Music could not start (' + ((err && err.name) || 'error') + ')'; }
     trackUrl9((k + 1) % MUSIC9.length).catch(() => {}); // fetch the next one early
     if (view9 === 'settings') refreshSettings();
   }
@@ -4488,7 +4502,8 @@
     else if (!musicOn9()) setTimeout(() => { if (!musicOn9() && music9) { music9.ctx.suspend(); if (music9.now) music9.now.el.pause(); } }, 300);
   }
   // Phones only allow sound after a tap, so the music starts with the first one.
-  ['pointerdown', 'keydown'].forEach((type) => document.addEventListener(type, () => { unlockMusic9(); startMusic9(); }, { passive: true }));
+  // iPhone Safari only allows sound from a finished tap (touchend / click), not from pointerdown, so listen to those too.
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach((type) => document.addEventListener(type, () => { unlockMusic9(); startMusic9(); }, { passive: true }));
   document.addEventListener('visibilitychange', () => {
     if (!music9) return;
     if (document.hidden) { music9.ctx.suspend(); if (music9.now) music9.now.el.pause(); } else if (music9.started) applyMusic9();
@@ -4518,7 +4533,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 97; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 99; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -4587,7 +4602,9 @@
     $('set-music9').setAttribute('aria-pressed', String(musicOn9())); setText($('set-music9'), 'Music: ' + (musicOn9() ? 'on' : 'off'));
     const v = Math.round(musicVolume9() * 100); if (+$('set-volume9').value !== v) $('set-volume9').value = v; setText($('set-volume-out9'), v + '%');
     $('set-volume9').disabled = !musicOn9();
-    setText($('now-playing9'), music9 && music9.now && musicOn9() ? 'Now playing: ' + MUSIC9[music9.now.k].title : '');
+    const ms = !musicOn9() ? '' : !music9 ? 'Tap anywhere to start the music' : music9.status ? music9.status
+      : !music9.started ? 'Music starts after the title' : music9.ctx.state !== 'running' ? 'Sound is paused: tap anywhere' : music9.now ? 'Now playing: ' + MUSIC9[music9.now.k].title : 'Loading music\u2026';
+    setText($('now-playing9'), ms);
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenu9(false); });
   $('set-calm').addEventListener('click', () => { settings.calm = !settings.calm; refreshSettings(); saveGame(); });
@@ -4910,7 +4927,7 @@
     const mid = (h) => h * api.centreY / H; // height of the board's centre in a layer h tall
     function resize() {
       Q = api.quality; key = '';
-      dpr = Math.min(2, window.devicePixelRatio || 1) * Q;
+      dpr = Math.min(3, window.devicePixelRatio || 1); // the board itself stays at full sharpness; a slow phone only softens the glow layers below
       W = canvas.clientWidth; H = canvas.clientHeight;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       B = api.size;
