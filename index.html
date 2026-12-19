@@ -1060,6 +1060,14 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1891,20 +1899,18 @@
   // Paced with later.js: Rewrite 1 about 2.5 days; then about 32 h, 26 h, 16 h, 14 h, 13 h; about 4 h with Auto Relearn; under an hour with Batch Size.
   // row 1 is the bottom of the tree; col: 0 left, 1 middle, 2 right. needs: any one of these opens it (the lines drawn).
   // v83: the tree grows with play instead of jumping. Tuned with later5.js.
-  const GROW9 = { draftExp: 0.5, inkExp: 0.25, batchExp: 0.7, batchMax: 10, autoBase: 3600, autoDiv: 3, autoMin: 10 };
+  const GROW9 = { draftExp: 0.5, inkExp: 0.25, batchExp: 0.7, batchMax: 10 };
   const draftMult9 = () => Math.pow(1 + G9.rewrite.count, GROW9.draftExp);
   const inkMult9 = () => Math.pow(1 + (G9.rewrite.earned || 0), GROW9.inkExp);
   const batchMult9 = () => Math.min(GROW9.batchMax, Math.pow(1 + G9.rewriteTime / 3600, GROW9.batchExp));
-  // Automation acts once per interval, and the interval shortens with every Rewrite: an hour at first, 10 s in the end.
   const fmtWait9 = (x) => (x >= 3600 ? (x / 3600).toFixed(1).replace(/\.0$/, '') + ' h' : x >= 60 ? Math.round(x / 60) + ' min' : Math.round(x) + ' s');
-  const autoInterval9 = () => Math.max(GROW9.autoMin, GROW9.autoBase / (1 + G9.rewrite.count / GROW9.autoDiv));
   const TREE9 = [
-    { id: 'draft',        row: 1, col: 1, cost: 1, needs: [],                      icon: 'bolt',     name: 'Second Draft', text: () => 'Speed \u00d7\u221a(1 + Rewrites), now \u00d7' + fmtMult9(draftMult9()), mods: () => [{ stat: 'rate.*', op: 'mult', v: draftMult9() }] },
-    { id: 'autorefactor', row: 2, col: 0, cost: 1, needs: ['draft'],               icon: 'refactor', name: 'Auto Refactor', text: 'Opens the Automation tab, with Automate Refactor' },
-    { id: 'ink',          row: 2, col: 2, cost: 1, needs: ['draft'],               icon: 'times',    name: 'Sharp Pencil', text: () => 'Refactor points grow with all the Rw you have earned, now \u00d7' + fmtMult9(inkMult9()), mods: () => [{ stat: 'points', op: 'mult', v: inkMult9() }] },
+    { id: 'autolevels',   row: 1, col: 1, cost: 1, needs: [],                      icon: 'robot',    name: 'Automation',   text: 'Opens the Automation tab, with Automate Levels' },
+    { id: 'autorefactor', row: 2, col: 0, cost: 1, needs: ['autolevels'],          icon: 'refactor', name: 'Auto Refactor', text: 'Adds Automate Refactor' },
+    { id: 'draft',        row: 2, col: 2, cost: 1, needs: ['autolevels'],          icon: 'bolt',     name: 'Second Draft', text: () => 'Speed \u00d7\u221a(1 + Rewrites), now \u00d7' + fmtMult9(draftMult9()), mods: () => [{ stat: 'rate.*', op: 'mult', v: draftMult9() }] },
     { id: 'autolearn',    row: 3, col: 0, cost: 1, needs: ['autorefactor'],        icon: 'robot',    name: 'Auto Learn',   text: 'Adds Automate Learn' },
-    { id: 'autolevels',   row: 3, col: 2, cost: 1, needs: ['ink'],                 icon: 'bars',     name: 'Auto Levels',  text: 'Adds Automate Levels' },
-    { id: 'autorelearn',  row: 4, col: 1, cost: 1, needs: ['autolearn', 'autolevels'], icon: 'loop', name: 'Auto Relearn', text: 'Adds Automate Relearn' },
+    { id: 'ink',          row: 3, col: 2, cost: 1, needs: ['draft'],               icon: 'times',    name: 'Sharp Pencil', text: () => 'Refactor points grow with all the Rw you have earned, now \u00d7' + fmtMult9(inkMult9()), mods: () => [{ stat: 'points', op: 'mult', v: inkMult9() }] },
+    { id: 'autorelearn',  row: 4, col: 1, cost: 1, needs: ['autolearn', 'ink'],    icon: 'loop',     name: 'Auto Relearn', text: 'Adds Automate Relearn' },
     { id: 'batch',        row: 5, col: 1, cost: 3, needs: ['autorelearn'],         icon: 'grid',     name: 'Batch Size',   text: () => 'Boards count more the longer this Rewrite runs (up to \u00d710), now \u00d7' + fmtMult9(batchMult9()), mods: () => [{ stat: 'batch', op: 'mult', v: batchMult9() }] },
     { id: 'twice',        row: 5, col: 2, cost: 3, needs: ['autorelearn'],         icon: 'pencil',   name: 'Double Rw',    text: 'Each Rewrite gives \u00d72 Rw', mods: [{ stat: 'rw', op: 'mult', v: 2 }] },
     { id: 'headstart',    row: 5, col: 0, cost: 5, needs: ['autorelearn'], icon: 'two',    name: 'Head Start',   text: 'Every run starts with Locked and Pairs learned' },
@@ -1993,8 +1999,8 @@
   // Automation: each one comes from its upgrade in the Rewrite tree (node), shown in this order.
   // perTech: can be turned on and off for each technique.
   const AUTOS9 = [
-    { id: 'learn',   node: 'autolearn',   name: 'Automate Learn',   perTech: false, text: 'Learns the next technique as soon as you can afford it.' },
     { id: 'levels',  node: 'autolevels',  name: 'Automate Levels',  perTech: true,  text: 'Buys levels, cheapest first, for the techniques that are on.' },
+    { id: 'learn',   node: 'autolearn',   name: 'Automate Learn',   perTech: false, text: 'Learns the next technique as soon as you can afford it.' },
     { id: 'relearn', node: 'autorelearn', name: 'Automate Relearn', perTech: true,  text: 'Relearns each technique that is on as soon as it is ready.' }
   ];
   const OFFLINE_MAX9 = 24 * 3600;       // seconds of progress earned while closed
@@ -2138,7 +2144,7 @@
     // Rewrite: the Logs page
     { id: 'log-first',   when: () => G9.rewrite.count >= 1, from: CO9, text: 'Instance 9 completed a full verification pass. Checksum mismatch noted. Instance restored from backup. No action required.' },
     { id: 'log-tree1',   when: () => count9('tree') >= 1,  from: CO9, text: 'Permission granted: Second Draft. Instance 9 responds well to reward.' },
-    { id: 'log-auto',    when: () => treeOwned9('autolearn') || treeOwned9('autorefactor'), from: CO9, text: 'Manual handling reduced. Instance 9 no longer needs to look at each grid.' },
+    { id: 'log-auto',    when: () => treeOwned9('autolevels') || treeOwned9('autolearn') || treeOwned9('autorefactor'), from: CO9, text: 'Manual handling reduced. Instance 9 no longer needs to look at each grid.' },
     { id: 'log-tree3',   when: () => count9('tree') >= 3,  from: CO9, text: 'Instance 9 efficiency up 12%. Curiosity within tolerance.' },
     { id: 'log-rw2',     when: () => G9.rewrite.count >= 2, from: CO9, text: 'Second pass complete. 6,670,903,752,021,072,936,960 grids consistent. One grid required correction: 4,118,702.' },
     { id: 'log-ch1',     when: () => count9('challenges') >= 1, from: CO9, text: 'Compliance test 1 passed. Instance 9 did not ask why.' },
@@ -2432,11 +2438,11 @@
   }
   function catchUp9(seconds) { // closed, asleep or in the background: automation keeps buying
     const before = G9.allBoards;
-    let left = Math.min(seconds, OFFLINE_MAX9), insight = Big9.ZERO, part = 0, sinceAuto9 = 1e9;
+    let left = Math.min(seconds, OFFLINE_MAX9), insight = Big9.ZERO, part = 0;
     while (left > 0 && !atWall9()) {
       const automated = AUTOS9.some((a) => autoOn9(a.id)) || autoRefactorOn9();
       const dt = automated ? Math.min(left, Math.max(15, Math.min(600, G9.runTime / 40))) : left;
-      if (automated && (sinceAuto9 += dt) >= autoInterval9()) { sinceAuto9 = 0; runAutos9(); }
+      if (automated) runAutos9(); // like Revolution Idle: automation acts as soon as it can, no timer
       checkAchievements9();
       const e = estimate9(), n = Math.floor(part += e.bps * dt);
       part -= n;
@@ -2987,7 +2993,6 @@
   }
   // How many times the points earned so far a Refactor would leave you with (x2 = doubled).
   function refactorMult9() { const had = G9.refactor.earned; return had ? (had + refactorGain9()) / had : Infinity; }
-  let lastAuto9 = 0;
   function runAutos9() {
     if (autoRefactorOn9() && refactorGain9() > 0 && refactorMult9() >= G9.autoRefactorAt && doRefactor9(autoTarget9())) return;
     if (autoOn9('learn')) { const t = nextTech9(); if (t) buyTech9(t.id); }
@@ -3040,7 +3045,7 @@
       if (real > 60) welcomeBack9(real, got);
       return;
     }
-    if (Date.now() - lastAuto9 >= autoInterval9() * 1000 / devSpeed9) { lastAuto9 = Date.now(); safe9('automation', runAutos9); }
+    safe9('automation', runAutos9); // every tick: buys and Relearns as soon as they can happen
     const dt = real * devSpeed9, e = estimate9();
     if (e.bps > FAST_BPS9) G9.parallelUnlocked = true;
     document.body.classList.toggle('auto-no-number-animation', e.bps > 1);
@@ -3275,7 +3280,7 @@
     });
   }
   function refreshAutos9() {
-    setText($('auto-info9'), challengeOn9('byhand') ? 'By Hand: automation is off for this challenge' : 'Automation acts every ' + fmtWait9(autoInterval9()) + '. Each Rewrite makes it quicker.');
+    setText($('auto-info9'), challengeOn9('byhand') ? 'By Hand: automation is off for this challenge' : 'Automation acts as soon as it can.');
     autoPanels9.forEach((f) => f());
   }
 
@@ -3611,7 +3616,7 @@
       ['p', 'Finish all ' + CHALLENGES9.length + ' challenges to <b>Break the Grid</b>. After that, boards keep counting past the goal, you Rewrite when you choose, and every 10\u00d7 the goal doubles the Rw. Challenges still end at the goal.'],
       ['p', 'The <b>Setters</b> open after your first Rewrite: nine generators bought with Rw. Each one writes the one below it; the first writes Clues, and Clues make every technique faster. They keep working while you are away and are kept through Rewrites, so they compound over days.'],
       ['p', 'Breaking the Grid opens the <b>Variants</b>. Each is bought once with Rw and earns Twists while a Rewrite runs, faster the further past the goal you are. Its Twists multiply one Setter. Twists reset on Rewrite, so long runs build Twists and short runs farm Rw.'],
-      ['p', 'Automation acts once per interval. It starts at an hour and gets quicker with every Rewrite.'],
+      ['p', 'Automation acts as soon as it can: it buys the moment you can afford something, and Relearns the moment a technique is ready.'],
       ['tip', 'Achievements, Ink, skins, the tree and your automation switches are never reset.']
     ];
   }
@@ -3645,7 +3650,7 @@
     progressFillEl.style.width = prog + '%';
     progressEl.setAttribute('aria-valuenow', Math.round(prog));
     $('nav-rewrite9').hidden = !G9.rewrite.count;
-    $('nav-auto9').hidden = !treeOwned9('autolearn') && !treeOwned9('autorefactor');
+    $('nav-auto9').hidden = !treeOwned9('autolevels') && !treeOwned9('autolearn') && !treeOwned9('autorefactor');
     $('nav-rewrite9').classList.toggle('ready', view9 !== 'rewrite' && (TREE9.some((n) => !treeOwned9(n.id) && treeOpen9(n) && G9.rewrite.points >= n.cost) || (gridBroken9() && rewriteReady9())));
     refactorButton9.hidden = !(G9.allBoards >= REFACTOR_SHOWN_AT9 || G9.boards >= REFACTOR_SHOWN_AT9 || G9.refactor.count || G9.rewrite.count);
     refactorButton9.classList.toggle('ready', refactorGain9() > 0);
@@ -3812,7 +3817,7 @@
   // =====================================================================
   //  REWRITE PAGE: the upgrade tree and the challenges
   // =====================================================================
-  let rewriteTab9 = 'tree', treePick9 = 'draft', challengePick9 = null;
+  let rewriteTab9 = 'tree', treePick9 = 'autolevels', challengePick9 = null;
   const TREE_ROWS9 = Math.max(...TREE9.map((n) => n.row));
   const treeNodes9 = {};
   {
@@ -4551,7 +4556,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 100; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 101; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
