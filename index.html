@@ -671,6 +671,10 @@
   /* ---------- Refactor button and window ---------- */
   /* right side, just under the numbers at the top: where Revolution Idle keeps Promote, about its size */
   #tech-bar9 #refactor-btn9 { position: fixed; top: calc(96px + env(safe-area-inset-top, 0px)); /* moved to just above the board by placeRefactor9 */ right: calc(0.45rem + env(safe-area-inset-right, 0px)); z-index: 2900; width: 100px; height: 26px; padding: 0; font: inherit; font-size: .84rem; border-radius: 7px !important; font-weight: 700; letter-spacing: .03em; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--cell-bg); color: var(--text-muted); cursor: pointer; touch-action: manipulation; }
+  /* phones: the Insight number shrinks on narrow screens so 11 characters fit between Parallel and Refactor */
+  @media (max-width: 700px) { #insight9 { font-size: min(32px, max(20px, calc((100vw - 172px) / 6.5))) !important; } }
+  /* phones: top-right corner, level with the Parallel button (like Promote in Revolution Idle), clear of the numbers and the board */
+  @media (max-width: 700px) { #tech-bar9 #refactor-btn9 { top: calc(0.35rem + env(safe-area-inset-top, 0px)) !important; right: calc(0.35rem + env(safe-area-inset-right, 0px)) !important; width: auto; height: 28px; padding: 0 .65rem; font-size: .8rem; letter-spacing: .02em; border-radius: 8px !important; } }
   #tech-bar9 #refactor-btn9.ready { background: var(--text); color: var(--bg); border-color: var(--text); }
   #tech-bar9 #refactor-btn9[hidden], body:has(#curtain.active) #refactor-btn9 { display: none; }
   #refwin9 { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 1rem .6rem; background: rgba(0,0,0,.55); }
@@ -874,6 +878,10 @@
   #board9[data-stat-tier="8"] .cell.hl::after { border: 4px dotted var(--border-strong); }
   #board9[data-stat-tier="9"] .cell.hl::after { border: 4px dashed var(--border-strong); }
   #board9[data-stat-tier] .cell.hl-aff:not(.hl)::after { border: 2px dashed var(--border-strong); }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
   /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -4005,7 +4013,9 @@
     const board = $('board9').getBoundingClientRect(), safe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-top9')) || 0;
     if (!board.width) return;
     const h = refactorButton9.offsetHeight || 26;
-    refactorButton9.style.top = Math.max(6 + safe, Math.min(96 + safe, board.top - h - 6)) + 'px';
+    // sit between the rate line and the board; never over the numbers (on phones the gap can be tight)
+    const rate = rate9El.getBoundingClientRect(), below = rate.height ? rate.bottom + 3 : 6 + safe;
+    refactorButton9.style.top = Math.max(below, Math.min(Math.max(96 + safe, below), board.top - h - 3)) + 'px';
     refactorButton9.style.right = Math.max(6, window.innerWidth - board.right) + 'px';
   }
   window.addEventListener('resize', () => requestAnimationFrame(placeRefactor9));
@@ -4588,7 +4598,7 @@
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
   function saveData() {
-    return { version: 84, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
+    return { version: 85, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
       stage: mode === 'four' ? 'four' : 'nine', // quitting during the title card resumes in the 9x9
       four: { boardsSolved, insight, autoSolverOwned, singles4Level, singles4Relearns, autoBuy4Enabled, archive: solved4Archive },
       nine: { insight: big9(insight9).save(), owned: [...owned9], G: G9 } };
