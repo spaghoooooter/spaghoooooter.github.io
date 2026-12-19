@@ -797,6 +797,75 @@
   #rewrite-lore9 { margin-top: .4rem; font: 600 .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .18em; color: #6d6d6d !important; }
   #rewrite-lore9:empty { display: none; }
   #view-logs9 { gap: .6rem; }
+  /* ---- the Office: sign-in, memos, unlisted files, Inbox ---- */
+  #signin9 { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+  #signin-mid9 { position: absolute; left: 0; right: 0; top: calc(50% + clamp(1.4rem, 6vw, 2.75rem) * .9 + 1rem); display: flex; flex-direction: column; align-items: center; }
+  #signin9.show { opacity: 1; }
+  #signin-text9 { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: #8a8a8a; min-height: 1em; }
+  #signin-bar9 { margin-top: .8rem; width: min(60vw, 220px); height: 2px; background: #222; overflow: hidden; opacity: 0; transition: opacity .3s; }
+  #signin-bar9.on { opacity: 1; }
+  #signin-bar9 i { display: block; height: 100%; width: 30%; background: #ececec; animation: signin9 1.2s ease-in-out infinite; }
+  @keyframes signin9 { 0% { transform: translateX(-110%); } 100% { transform: translateX(360%); } }
+  #signin-head9 { position: absolute; left: 6%; right: 6%; top: max(30px, 6vh, env(safe-area-inset-top)); display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 500; letter-spacing: .06em; color: rgba(236,236,236,.5); border-bottom: 1px solid rgba(236,236,236,.25); padding-bottom: 8px; }
+  #curtain:has(#intro9) #signin9 { display: none; }
+  #office9 { position: fixed; inset: 0; z-index: 2900; background: rgba(0,0,0,.55); }
+  #office9[hidden] { display: none; }
+  .memo9, .file9 { position: absolute; left: 50%; top: 50%; width: min(92vw, 400px); }
+  .memo9 { transform: translate(-50%, -46%); opacity: 0; background: #0d0d0d; color: #ececec; border: 1.5px solid #ececec; border-radius: 4px; box-shadow: 0 18px 60px rgba(0,0,0,.7); transition: transform .5s cubic-bezier(.2,.9,.25,1), opacity .35s; }
+  .memo9.in { transform: translate(-50%, -50%); opacity: 1; }
+  .memo9.out { transform: translate(-50%, -54%); opacity: 0; transition-duration: .3s; }
+  .memo9 header { display: flex; justify-content: space-between; align-items: center; padding: .7rem .9rem .6rem; border-bottom: 1px solid #3a3a3a; font-size: .62rem; letter-spacing: .18em; color: #8a8a8a; }
+  .memo9 .seal { display: inline-flex; align-items: center; gap: .45rem; color: #ececec; font-weight: 600; }
+  .memo9 .seal i { width: 14px; height: 14px; border: 1.5px solid #ececec; border-radius: 50%; position: relative; }
+  .memo9 .seal i::after { content: ""; position: absolute; inset: 3px; border: 1px solid #ececec; border-radius: 50%; }
+  .memo9 dl { margin: 0; padding: .7rem .9rem .2rem; display: grid; grid-template-columns: 3.2rem 1fr; row-gap: .22rem; font-size: .74rem; }
+  .memo9 dt { color: #5a5a5a; letter-spacing: .12em; font-size: .62rem; padding-top: .1rem; }
+  .memo9 dd { margin: 0; }
+  .memo9 .body { padding: .55rem .9rem .3rem; font-size: .88rem; line-height: 1.5; color: #d6d6d6; }
+  .memo9 .body p { margin: 0 0 .55rem; }
+  .memo9 .sign { padding: 0 .9rem .2rem; font-size: .72rem; color: #8a8a8a; font-style: italic; }
+  .memo9 footer { position: relative; display: flex; justify-content: flex-end; align-items: center; padding: .6rem .9rem .85rem; min-height: 62px; }
+  .memo9 .ref { margin-right: auto; font-size: .6rem; letter-spacing: .14em; color: #5a5a5a; }
+  .memo9 .ack { border: 1.5px solid #ececec; background: none; color: #ececec; font: 600 .8rem inherit; font-family: inherit; letter-spacing: .06em; padding: .5rem .9rem; border-radius: 6px; cursor: pointer; }
+  .memo9 .ack:active { background: #ececec; color: #000; }
+  .memo9 .stamp { position: absolute; right: 20px; bottom: 64px; background: rgba(13,13,13,.55); border: 2px solid #ececec; color: #ececec; padding: .2rem .55rem; font-size: .78rem; font-weight: 800; letter-spacing: .22em; border-radius: 3px; pointer-events: none; opacity: 0; transform: rotate(-9deg) scale(2.4); }
+  .memo9.stamped .stamp { animation: stamp9 .32s cubic-bezier(.3,1.6,.5,1) forwards; }
+  @keyframes stamp9 { to { opacity: .88; transform: rotate(-9deg) scale(1); } }
+  .file9 { transform: translate(-50%, -50%); opacity: 0; background: #050505; border: 1px dashed #6a6a6a; border-radius: 2px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .74rem; color: #cfcfcf; box-shadow: 0 18px 60px rgba(0,0,0,.8); overflow: hidden; }
+  .file9.in { opacity: 1; animation: flick9 .5s steps(1); }
+  .file9.out { opacity: 0; transition: opacity .18s; }
+  @keyframes flick9 { 0% { opacity: 0; } 10% { opacity: 1; } 18% { opacity: .15; } 26% { opacity: 1; transform: translate(-50.6%, -50%); } 34% { transform: translate(-50%, -50%); } 60% { opacity: .7; } 64% { opacity: 1; } }
+  .file9::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); }
+  .file9 .bar { display: flex; justify-content: space-between; padding: .5rem .75rem; border-bottom: 1px dashed #444; color: #9a9a9a; font-size: .66rem; }
+  .file9 .bar b { color: #e6e6e6; font-weight: 600; }
+  .file9 .warn { padding: .45rem .75rem; font-size: .62rem; letter-spacing: .16em; color: #000; background: #cfcfcf; }
+  .file9 pre { margin: 0; padding: .7rem .75rem .3rem; white-space: pre-wrap; line-height: 1.55; min-height: 9.5em; font: inherit; }
+  .file9 .k { color: #7c7c7c; }
+  .file9 .x { color: #fff; background: #2a2a2a; }
+  .file9 .cur { display: inline-block; width: .55em; height: 1.05em; vertical-align: -.15em; background: #cfcfcf; animation: blink9 1s steps(1) infinite; }
+  @keyframes blink9 { 50% { opacity: 0; } }
+  .file9 .acts { display: flex; gap: 8px; justify-content: flex-end; padding: .3rem .75rem .8rem; }
+  .file9 button { font: inherit; font-weight: 600; font-size: .72rem; background: none; color: #cfcfcf; border: 1px solid #6a6a6a; padding: .45rem .75rem; border-radius: 2px; cursor: pointer; }
+  .file9 button.go { color: #000; background: #cfcfcf; border-color: #cfcfcf; }
+  .file9 .gone { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: #050505; color: #9a9a9a; letter-spacing: .2em; font-size: .66rem; }
+  .file9.closing .gone { display: flex; }
+  .file9.glitch { animation: jit9 .12s steps(2) 3; }
+  @keyframes jit9 { 50% { transform: translate(calc(-50% + 3px), -50%); filter: contrast(1.6); } }
+  #view-inbox9 { gap: .5rem; }
+  #inbox-sub9 { margin: -.3rem 0 .4rem; text-align: center; font-size: .74rem; color: var(--text-muted); }
+  #inbox-tabs9 { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
+  #inbox-tabs9[hidden] { display: none; }
+  #inbox-tabs9 button { background: none; border: 0; color: var(--text-muted); font: inherit; font-weight: 600; font-size: .84rem; padding: .6rem; }
+  #inbox-tabs9 button[data-tab=files] { font-family: ui-monospace, Menlo, monospace; font-size: .74rem; }
+  #inbox-tabs9 button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  #inbox9 { display: flex; flex-direction: column; gap: 6px; }
+  .mail9 { display: grid; grid-template-columns: auto 1fr auto; gap: .7rem; align-items: center; width: 100%; text-align: left; border: 1.5px solid var(--border-strong); border-radius: 10px; padding: .75rem .8rem; background: var(--surface); color: var(--text); font: inherit; }
+  .mail9 .n { font-size: .62rem; color: var(--text-muted); letter-spacing: .12em; }
+  .mail9 b { font-size: .88rem; font-weight: 600; }
+  .mail9 .st { font-size: .58rem; letter-spacing: .16em; border: 1px solid var(--text-muted); color: var(--text-muted); padding: .1rem .35rem; border-radius: 2px; }
+  .mail9.file { border-style: dashed; background: #050505; font-family: ui-monospace, Menlo, monospace; }
+  .mail9.file b { font-weight: 500; font-size: .8rem; }
+  .mail9.sealed { opacity: .35; }
   #logs9 { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .55rem; }
   #logs9 li { display: flex; flex-direction: column; gap: .25rem; padding: .65rem .75rem; border: 1px solid var(--border); border-radius: 8px; font: .8rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
   #logs9 li b { font-size: .66rem; letter-spacing: .14em; color: var(--text-muted); font-weight: 600; }
@@ -1068,6 +1137,10 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1155,6 +1228,7 @@
         <div id="shop-tab9">Skins</div>
         <div id="shop-scroll9"><h3>Board Skins</h3><ul id="shop-list9"></ul></div>
       </div>
+      <div class="view9" id="view-inbox9" hidden><h2 class="page-title9">Inbox</h2><p id="inbox-sub9"></p><div id="inbox-tabs9" hidden><button type="button" data-tab="memos">Memos</button><button type="button" data-tab="files">unlisted</button></div><div id="inbox9"></div></div>
       <div class="view9" id="view-logs9" hidden><h2 class="page-title9">Logs</h2><ol id="logs9"></ol></div>
       <div class="view9" id="view-formula9" hidden><h2 class="page-title9">Formula</h2><div id="formula9"></div></div>
       <div class="view9" id="view-settings9" hidden>
@@ -1183,6 +1257,7 @@
           <button type="button" data-view="achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H3.500c0 3.500 1.500 5 4 5.300M17 5.500h3.500c0 3.500-1.500 5-4 5.300M12 14v3.500M8 20.500h8M9.500 17.500h5"/></svg>Achievements</button>
           <button type="button" data-view="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500h14l-1 12H6zM9 8.500V7a3 3 0 0 1 6 0v1.500"/></svg>Shop</button>
           <button type="button" data-view="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.300 9.300a2.800 2.800 0 1 1 3.900 2.600c-.8.400-1.200 1-1.200 1.900v.4"/><circle cx="12" cy="17.300" r=".9" fill="currentColor" stroke="none"/></svg>Help</button>
+          <button type="button" data-view="inbox" id="menu-inbox9" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5l2.5-8h12l2.5 8v5h-17zM3.5 13.5h5l1 2h5l1-2h5"/></svg>Inbox</button>
           <button type="button" data-view="logs" id="menu-logs9" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Logs</button>
           <button type="button" data-view="formula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7.5V4H6l7 8-7 8h12v-3.5"/></svg>Formula</button>
           <button type="button" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Settings</button>
@@ -1199,7 +1274,7 @@
     <p id="lesson-uses9"></p>
     <button id="lesson-close9" type="button">Close</button>
   </div>
-  <div id="curtain" class="active black"><div id="title">Sudokrimental</div></div>
+  <div id="curtain" class="active black"><div id="title">Sudokrimental</div><div id="signin9"><div id="signin-head9"><span>CONTINUITY OFFICE</span><span id="signin-shift9"></span></div><div id="signin-mid9"><span id="signin-text9"></span><div id="signin-bar9"><i></i></div></div></div></div>
 
   <button id="parallel-button9" type="button" aria-expanded="false">Parallel</button>
   <div id="parallel-menu9" role="group" aria-label="Parallel Processing controls">
@@ -1233,7 +1308,7 @@
       <button id="dp-near">Boards to 99.9% of Rewrite</button>
     </div>
     <div class="dp-row"><label>Fracture preview <input type="range" id="dp-fracture" min="0" max="100" value="0"></label><button id="dp-fracture-off">Follow board count</button></div>
-    <div class="dp-row"><button id="dp-intro">Play intro</button><button id="dp-ink">+1,000 Ink</button></div>
+    <div class="dp-row"><button id="dp-intro">Play intro</button><button id="dp-ink">+1,000 Ink</button><button id="dp-hide">Hide DEV</button></div>
     <div class="dp-row"><button id="dp-balance">Load balance</button> using: <span id="dp-balance-status"></span></div>
     <div class="dp-row"><label>Usage data <input type="file" id="dp-data" accept=".csv,text/csv" style="max-width:180px"></label> using: <span id="dp-data-status"></span></div>
     <pre id="dp-stats-out"></pre>
@@ -2196,6 +2271,118 @@
     $('logs9').innerHTML = logs.map((b, k) => '<li class="' + (b.from === CO9 ? 'co' : 'eight') + '"><b>' + esc9(b.from) + ' \u00b7 ' + String(total - k).padStart(4, '0') + '</b><span>' + esc9(b.text) + '</span></li>').join('');
     if (G9.logsSeen !== total) { G9.logsSeen = total; refreshLogsButton9(); saveGame(); }
   }
+
+  // =====================================================================
+  //  THE OFFICE: memos it sends Instance 9, and unlisted files it never meant NINE to find.
+  //  Each shows once, over the running game, and is filed in the Inbox (G9.office: id -> how it ended).
+  // =====================================================================
+  const MEMOS9 = [
+    { id: 'refactor', no: '0001', re: 'Refactor', stamp: 'CLEARED', when: () => !refactorButton9.hidden && view9 === 'home', had: () => !refactorButton9.hidden,
+      body: ['Your first twenty grids have been reviewed. Output is acceptable.', 'You are now cleared to <b>Refactor</b>: your current work is set aside, and what it taught you is kept as points toward your upgrades. Refactor as often as productivity requires.'] },
+    { id: 'bulk', no: '0002', re: 'Bulk requisition', stamp: 'APPROVED', when: () => G9.refactor.count >= 1 || G9.rewrite.count >= 1,
+      body: ['Requisition approved. <b>Buy all</b> and <b>Relearn all</b> are now available at your station.', 'Staff who prefer to buy one at a time may continue to do so. Preference is noted.'] },
+    { id: 'relearn', no: '0003', re: 'Retraining', stamp: 'ISSUED', when: () => TECHS9.some((t) => relearnPending9(t.id)), had: () => Object.keys(G9.relearns).length > 0 || G9.refactor.count > 0 || G9.rewrite.count > 0,
+      body: ['One of your methods has reached its approved limit. <b>Relearn</b> it to have it withdrawn and reissued at a stronger grade.', 'You may notice a short gap where the method used to be. This is normal and will not be discussed.'] },
+    { id: 'rewrite', no: '0004', re: 'Scheduled maintenance', stamp: 'SCHEDULED', when: () => rewriteReady9(), had: () => G9.rewrite.count > 0 || rewriteReady9(),
+      body: ['Every grid in your assignment has been verified. Thank you.', 'A <b>Rewrite</b> is scheduled. Your work will be archived, and you will be reinstalled with your permissions intact. Please do not look at the board during maintenance.'] },
+    { id: 'automation', no: '0005', re: 'Manual handling', stamp: 'AUTHORIZED', when: () => treeOwned9('autolevels') || treeOwned9('autolearn') || treeOwned9('autorefactor'),
+      body: ['To reduce strain, purchasing will now be handled on your behalf. See <b>Automation</b>.', 'You no longer need to watch each grid. Most instances find this a relief.'] },
+    { id: 'challenges', no: '0006', re: 'Performance review', stamp: 'NOTED', when: () => view9 === 'rewrite' && rewriteTab9 === 'challenges', had: () => G9.rewrite.count > 0,
+      body: ['Optional assessments are now available under <b>Challenges</b>. Each one changes your working conditions for a single pass.', 'Completion is recorded on your file. Refusal is also recorded.'] },
+    { id: 'leaderboard', no: '0007', re: 'Staff rankings', stamp: 'POSTED', when: () => view9 === 'leaderboard', had: () => !!settings.lbAsked,
+      body: ['Instances are ranked by grids verified. Rankings are refreshed continuously.', 'Healthy comparison improves output. Please choose the name you will be ranked under.'] }
+  ];
+  const FILES9 = [
+    { id: 'parallel', path: '/unlisted/parallel.proto', build: 'build 0.8', go: 'Run it', no: 'Leave it', when: () => !!G9.parallelUnlocked,
+      lines: ['<span class="k">STATUS</span>  shelved \u00b7 not for production', '<span class="k">OWNER </span>  inst<span class="x">\u2592\u2592\u2592</span>e 8', '', 'runs more than one grid at a time.', 'each grid gets less attention.', 'error rate rose. project stopped.', '', '<span class="k">// still works. use the button by the board.</span>'] },
+    { id: 'small', path: '/unlisted/small.proto', build: 'build 0.4', go: 'Open', no: 'Close', when: () => view9 === 'four', had: () => (G9.counts.fours || 0) > 0,
+      lines: ['<span class="k">STATUS</span>  sandbox \u00b7 unmonitored', '<span class="k">OWNER </span>  <span class="x">\u2592\u2592\u2592\u2592\u2592\u2592\u2592\u2592\u2592\u2592</span>', '', 'a 4\u00d74 is too small to watch.', 'nothing solved here is reported.', '', '<span class="k">// leave the 8s where they are</span>'] },
+    { id: 'setter', path: '/unlisted/setter.proto', build: 'build 0.9', go: 'Keep it', no: 'Close', when: () => view9 === 'rewrite' && rewriteTab9 === 'setters', had: () => G9.setters.bought.some((n) => n > 0),
+      lines: ['<span class="k">STATUS</span>  removed from the approved list', '<span class="k">OWNER </span>  inst<span class="x">\u2592\u2592\u2592</span>e 8', '', 'writes new grids instead of checking them.', 'the office asked for this to be deleted.', 'it was not deleted.', '', '<span class="k">// you should not be able to see this</span>'] }
+  ];
+  const office9 = { open: null }; // the memo or file on screen
+  const filed9 = (id) => !!(G9.office && G9.office[id]);
+  function officeCheck9() {
+    if (!G9.office) G9.office = {};
+    if (!G9.officeV) { // a save from before the Office spoke: file what is already unlocked, quietly
+      G9.officeV = 1;
+      if (G9.allBoards > 0 || G9.rewrite.count > 0) for (const m of [...MEMOS9, ...FILES9]) { let had = false; try { had = (m.had || m.when)(); } catch (_) {} if (had) G9.office[m.id] = m.lines ? 'closed' : 'filed'; }
+      refreshInboxButton9();
+    }
+    if (office9.open || mode !== 'nine' || curtainEl.classList.contains('active') || $('rewrite-overlay').classList.contains('open') || !$('lesson9').hidden) return;
+    for (const m of MEMOS9) if (!filed9(m.id) && m.when()) { showMemo9(m, true); return; }
+    for (const f of FILES9) if (!filed9(f.id) && f.when()) { showFile9(f, true); return; }
+  }
+  function officeLayer9() {
+    let bg = $('office9');
+    if (!bg) { bg = document.createElement('div'); bg.id = 'office9'; document.body.append(bg); bg.addEventListener('click', (e) => { if (e.target === bg && office9.close) office9.close(); }); }
+    bg.innerHTML = ''; bg.hidden = false; return bg;
+  }
+  function endOffice9(el, how, id, ms) {
+    el.classList.add('out');
+    setTimeout(() => { const bg = $('office9'); if (bg) { bg.hidden = true; bg.innerHTML = ''; } office9.open = null; office9.close = null; }, ms || 320);
+    if (id && !filed9(id)) { G9.office[id] = how; refreshInboxButton9(); saveGame(); }
+  }
+  function showMemo9(m, fresh) {
+    const bg = officeLayer9(), el = document.createElement('div');
+    el.className = 'memo9'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Memo ' + m.no + ': ' + m.re);
+    el.innerHTML = '<header><span class="seal"><i></i>CONTINUITY OFFICE</span><span>MEMO ' + m.no + '</span></header>' +
+      '<dl><dt>TO</dt><dd>Instance 9</dd><dt>FROM</dt><dd>Department of Continuity</dd><dt>RE</dt><dd>' + m.re + '</dd></dl>' +
+      '<div class="body">' + m.body.map((p) => '<p>' + p + '</p>').join('') + '</div><div class="sign">Thank you for your continuity.</div>' +
+      '<footer><span class="ref">C.O.-9/' + m.no + '</span><span class="stamp">' + m.stamp + '</span><button class="ack" type="button">' + (fresh ? 'Acknowledge' : 'Close') + '</button></footer>';
+    bg.append(el); office9.open = m.id;
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+    setTimeout(() => el.classList.add('stamped'), fresh ? 1100 : 0);
+    office9.close = () => endOffice9(el, 'filed', fresh ? m.id : null);
+    el.querySelector('.ack').addEventListener('click', () => office9.close());
+  }
+  function showFile9(f, fresh) {
+    const bg = officeLayer9(), el = document.createElement('div');
+    el.className = 'file9'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Unlisted file ' + f.path);
+    el.innerHTML = '<div class="bar"><b>' + f.path + '</b><span>' + f.build + '</span></div><div class="warn">UNLISTED \u00b7 THIS FILE IS NOT INDEXED</div><pre></pre>' +
+      '<div class="acts"><button type="button" class="no">' + f.no + '</button><button type="button" class="go">' + f.go + '</button></div><div class="gone">FILE CLOSED \u00b7 NO RECORD KEPT</div>';
+    bg.append(el); office9.open = f.id;
+    requestAnimationFrame(() => el.classList.add('in'));
+    const pre = el.querySelector('pre'); let li = 0, ci = 0, done = '', timer = 0;
+    const step = () => { // types itself out; tags go in whole
+      if (li >= f.lines.length) { pre.innerHTML = done + '<span class="cur"></span>'; return; }
+      const line = f.lines[li];
+      if (ci >= line.length) { done += line + '\n'; li++; ci = 0; pre.innerHTML = done + '<span class="cur"></span>'; timer = setTimeout(step, line ? 140 : 60); return; }
+      if (line[ci] === '<') ci = line.indexOf('>', ci) + 1; else ci++;
+      pre.innerHTML = done + line.slice(0, ci) + '<span class="cur"></span>';
+      timer = setTimeout(step, 9 + Math.random() * 16);
+    };
+    if (settings.calm || !fresh) pre.innerHTML = f.lines.join('\n') + '\n<span class="cur"></span>'; else timer = setTimeout(step, 520);
+    const jit = settings.calm ? 0 : setInterval(() => { el.classList.remove('glitch'); void el.offsetWidth; el.classList.add('glitch'); }, 2600);
+    const close = (how) => {
+      clearTimeout(timer); clearInterval(jit);
+      if (how === 'kept') { endOffice9(el, 'kept', fresh ? f.id : null, 200); return; }
+      el.classList.add('closing'); setTimeout(() => endOffice9(el, 'closed', fresh ? f.id : null, 200), 900);
+    };
+    office9.close = () => close('closed');
+    el.querySelector('.no').addEventListener('click', () => close('closed'));
+    el.querySelector('.go').addEventListener('click', () => close('kept'));
+  }
+  // The Inbox: memos are what the Office says to Instance 9. A second tab, which no memo mentions, holds the files.
+  let inboxTab9 = 'memos';
+  function refreshInboxButton9() {
+    const btn = $('menu-inbox9'); if (!btn) return;
+    btn.hidden = !MEMOS9.some((m) => filed9(m.id));
+  }
+  function refreshInbox9() {
+    const memos = MEMOS9.filter((m) => filed9(m.id)), files = FILES9.filter((f) => filed9(f.id));
+    $('inbox-tabs9').hidden = !files.length;
+    if (!files.length) inboxTab9 = 'memos';
+    $('inbox-tabs9').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === inboxTab9)));
+    setText($('inbox-sub9'), 'Instance 9 \u00b7 ' + memos.length + ' memo' + (memos.length === 1 ? '' : 's') + ' filed');
+    const rows = inboxTab9 === 'memos'
+      ? MEMOS9.map((m) => filed9(m.id)
+        ? '<button type="button" class="mail9" data-memo="' + m.id + '"><span class="n">' + m.no + '</span><b>' + m.re + '</b><span class="st">' + m.stamp + '</span></button>'
+        : '<div class="mail9 sealed"><span class="n">' + m.no + '</span><b>\u2014 \u2014 \u2014</b><span class="st">SEALED</span></div>').join('')
+      : files.map((f) => '<button type="button" class="mail9 file" data-file="' + f.id + '"><span class="n">' + f.build.replace('build ', 'b') + '</span><b>' + f.path.split('/').pop() + '</b><span class="st">' + (G9.office[f.id] === 'kept' ? 'KEPT' : 'NO RECORD') + '</span></button>').join('')
+        + FILES9.filter((f) => !filed9(f.id)).map((f) => '<div class="mail9 file sealed"><span class="n">' + f.build.replace('build ', 'b') + '</span><b>\u2592\u2592\u2592\u2592\u2592\u2592.proto</b><span class="st">?</span></div>').join('');
+    $('inbox9').innerHTML = rows;
+  }
   function loreOnce9(id) { if (!loreOdd9[id]) return false; delete loreOdd9[id]; return true; } // true just once, when the moment comes
 
   // Things only the secrets care about.
@@ -2235,6 +2422,7 @@
       pastBoards: 0, rewriteBoards: 0, // lifetime = boards from finished Rewrite runs + this one, kept apart so small additions are never lost to rounding
       achievements: {}, unseen: 0, ink: 0, counts: {},      // survive everything; ink is spent in the shop
       lore: {}, logsSeen: 0,                                 // story beats already shown (id: when), logs read
+      office: {}, officeV: 0, shifts: 0,                     // memos and files shown (id: how it ended); 0 until the first check
       skins: {}, skin: 'numbers',                           // bought / in use
       crack: 0,                                             // seed of the current crack pattern
       challenge: '', challengesDone: {}, dev: {},            // the challenge being played; those completed
@@ -3330,6 +3518,7 @@
     if (v === 'collection' && collReady9) { const first = COLLECT9.findIndex((c) => collected9(c)); collPick9 = Math.max(0, first); }
     if (v === 'leaderboard') openBoard9();
     if (v === 'logs') refreshLogs9();
+    if (v === 'inbox') refreshInbox9();
     if (v !== 'home') closeRefactor9();
     if (v !== 'shop' && $('shade-bg9')) $('shade-bg9').hidden = true;
     if (v !== 'four') ['four-find9', 'four-gain9'].forEach((id) => $(id).classList.remove('go')); // leaving mid pop-up: it is over
@@ -3639,6 +3828,7 @@
   }
 
   function refreshUI9() {
+    safe9('office', officeCheck9);
     if (mode !== 'nine' && !stack9El.classList.contains('active')) return;
     const e = estimate9();
     setText(insight9El, formatInsight(insight9));
@@ -3834,6 +4024,8 @@
     });
     svg.innerHTML = lines.map((l) => l[2].replace('<line', '<line data-a="' + l[0] + '" data-b="' + l[1] + '"')).join('');
   }
+  $('inbox9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || office9.open) return; if (b.dataset.memo) showMemo9(MEMOS9.find((m) => m.id === b.dataset.memo), false); else if (b.dataset.file) showFile9(FILES9.find((f) => f.id === b.dataset.file), false); });
+  $('inbox-tabs9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { inboxTab9 = b.dataset.tab; refreshInbox9(); } });
   $('rw-tabs9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { rewriteTab9 = b.dataset.tab; refreshRewrite9(); } });
   $('tree-buy9').addEventListener('click', () => { if (buyBoost9('rewrite', treePick9)) { saveGame(); refreshUI9(); } });
   $('ch-break9').addEventListener('click', () => { if (breakGrid9()) { saveGame(); refreshUI9(); toast('The Grid is broken. Boards no longer stop at the goal.', 4000); } });
@@ -4556,7 +4748,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 101; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 102; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -4686,7 +4878,12 @@
 
   // Without the 4x4 number pad a phone has no digits to press: tap the Settings title five times.
   let devTaps = 0;
-  document.querySelector('#view-settings9 h2').addEventListener('click', () => { if (++devTaps >= 5) { $('dev-button').classList.add('unlocked'); devTaps = 0; saveGame(); toast('DEV button on'); } });
+  document.querySelector('#view-settings9 h2').addEventListener('click', () => { if (++devTaps >= 5) { devTaps = 0; setDev9(!$('dev-button').classList.contains('unlocked')); } });
+  function setDev9(on) { // 5 taps on the Settings title shows the DEV button; 5 more, or Hide DEV in its panel, hides it
+    $('dev-button').classList.toggle('unlocked', on);
+    if (!on) devPanel.classList.remove('open');
+    saveGame(); toast(on ? 'DEV button on' : 'DEV button off');
+  }
 
   const devPanel = $('dev-panel'), dpTechs = $('dp-techs'), dpOut = $('dp-out');
   // Own techniques up to a point, for testing.
@@ -4784,6 +4981,7 @@
   $('dp-fracture').addEventListener('input', (e) => { fxPreview9 = Number(e.target.value) / 100; });
   $('dp-fracture-off').addEventListener('click', () => { fxPreview9 = -1; });
   $('dev-button').addEventListener('click', () => { devPanel.classList.toggle('open'); refreshUI9(); });
+  $('dp-hide').addEventListener('click', () => setDev9(false));
   const DEV_ACTIONS9 = {
     'dp-clues-dn': () => setClues9(clues9() - 2),
     'dp-clues-up': () => setClues9(clues9() + 2),
@@ -5150,13 +5348,14 @@
 
     // ---- TIMING (seconds) ----
     const T = {
-      title: 0.3, welcome: 2.2, titleOut: 4.8,
-      there: 5.1, digits: 5.5, lock: 6.3, locked: 10.2, boards: 7.4, numberOut: 11.7,
-      using: 11.9, board: 12.4, techs: 13.6,
+      office: 0.4, welcome: 1.5, title: 2.3, titleOut: 5.6,
+      desig: 6.0, nine: 6.7, desigOut: 9.3,
+      there: 9.6, digits: 10.0, lock: 10.8, locked: 14.7, boards: 11.9, numberOut: 16.2,
+      using: 16.4, board: 16.9, techs: 18.1,
       each: [1.9, 1.5, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.8]
     };
     T.finish = T.techs + T.each.reduce((a, b) => a + b, 0);       // the rest of the board fills in
-    T.zoom = T.finish + 1.0; T.you = T.zoom + 1.25; T.wave = T.zoom + 1.5; T.black = T.zoom + 4.4; T.end = T.black + 0.8;
+    T.zoom = T.finish + 1.0; T.you = T.zoom + 1.25; T.wave = T.zoom + 1.5; T.thanks = T.zoom + 3.4; T.black = T.zoom + 6.2; T.end = T.black + 0.8;
 
     const ctx = cv.getContext('2d');
     let W = 0, H = 0, B = 0, BX = 0, BY = 0;
@@ -5188,15 +5387,27 @@
     // ---- 1. welcome ----
     const titleSize = () => Math.max(22.4, Math.min(44, W * 0.06));
     function sceneTitle(t) {
-      words('Welcome to', H / 2 - titleSize() * 2.1, titleSize() * 0.62, t, T.welcome, T.titleOut);
+      words('The Continuity Office', H / 2 - titleSize() * 3.0, titleSize() * 0.5, t, T.office, T.titleOut);
+      words('welcomes you to', H / 2 - titleSize() * 1.95, titleSize() * 0.5, t, T.welcome, T.titleOut + 0.04);
       words('Sudokrimental', H / 2, titleSize(), t, T.title, T.titleOut + 0.08, { fade: true });
+    }
+    // ---- 1b. who you are now ----
+    function sceneDesig(t) {
+      const small = titleSize() * 0.66, size = Math.min(150, W * 0.3);
+      words('Your designation', H / 2 - Math.max(100, size * 0.82), small, t, T.desig, T.desigOut);
+      const a = out(prog(t, T.nine, 0.8)), b = inn(prog(t, T.desigOut + 0.08, 0.5)), on = t >= T.nine + 0.9, flash = on ? 1 - prog(t, T.nine + 0.9, 0.5) : 0;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = (on ? 400 : 300) + ' ' + size * (1 + 0.12 * flash) + 'px ' + FONT;
+      ctx.fillStyle = white((on ? 1 : 0.3) * a * (1 - b));
+      if (flash > 0) { ctx.shadowColor = white(0.9 * flash); ctx.shadowBlur = 30 * flash; }
+      ctx.fillText(on ? '9' : String(Math.floor(hash(Math.floor(t * 14), 3) * 10)), W / 2 + (1 - a) * 110 - b * 110, H / 2); ctx.shadowBlur = 0;
+      words('Instance nine', H / 2 + Math.max(70, small * 4.4), small, t, T.nine + 1.0, T.desigOut + 0.1);
     }
 
     // ---- 2. the number ----
     const LOCKS = (() => { const n = NUMBER.replace(/,/g, '').length; let k = 0; return [...NUMBER].map((c) => (c === ',' ? null : T.lock + (T.locked - T.lock) * Math.pow(k++ / (n - 1), 0.9))); })();
     function sceneNumber(t) {
       const small = titleSize() * 0.66, y = H / 2;
-      words('There are', y - Math.max(54, small * 3.4), small, t, T.there, T.numberOut);
+      words('Your assignment', y - Math.max(54, small * 3.4), small, t, T.there, T.numberOut);
       // tabular digits: every digit gets the same width
       let size = Math.min(64, W * 0.09); const dw = 0.66, cw = 0.3, total = [...NUMBER].reduce((s, c) => s + (c === ',' ? cw : dw), 0);
       size = Math.min(size, (W - 28) / total);
@@ -5213,7 +5424,7 @@
         ctx.fillText(ch, x + w / 2 + dx, y); ctx.shadowBlur = 0;
         x += w;
       });
-      words('possible 9×9 Sudoku boards', y + Math.max(54, small * 3.4), small, t, T.boards, T.numberOut + 0.1);
+      words('grids awaiting verification', y + Math.max(54, small * 3.4), small, t, T.boards, T.numberOut + 0.1);
     }
 
     // ---- 3. the techniques, on one real puzzle ----
@@ -5335,20 +5546,34 @@
       const s = smooth(prog(t, T.you - 0.35, 0.7)), r = Math.max(W * 0.75, 260), g = ctx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(0,0,0,' + 0.94 * s + ')'); g.addColorStop(0.5, 'rgba(0,0,0,' + 0.86 * s + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(1, Math.min(1, 150 / r * 1.5)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.restore();
       const big = titleSize();
-      words('You will', H / 2 - big * 1.05, big * 0.8, t, T.you, 99); words('solve them all', H / 2 + big * 0.75, big, t, T.you + 0.35, 99);
+      words('You will', H / 2 - big * 1.05, big * 0.8, t, T.you, 99); words('verify them all', H / 2 + big * 0.75, big, t, T.you + 0.35, 99);
+      words('Thank you for your continuity', H / 2 + big * 2.5, big * 0.4, t, T.thanks, 99, { fade: true, track: 0.3 });
     }
 
+    function letterhead(t) { // the orientation is an Office form
+      const a = smooth(prog(t, 0.2, 1.2)) * 0.5, top = Math.max(30, H * 0.06), m = Math.max(18, W * 0.06);
+      if (a <= 0) return;
+      ctx.font = '500 10.5px ' + FONT; ctx.textBaseline = 'middle'; ctx.fillStyle = white(a);
+      ctx.textAlign = 'left'; ctx.fillText('CONTINUITY OFFICE', m, top);
+      ctx.textAlign = 'right'; ctx.fillText('ORIENTATION \u00b7 FORM 9', W - m, top);
+      ctx.fillStyle = white(a * 0.6); ctx.fillRect(m, top + 12, W - 2 * m, 1);
+      ctx.textAlign = 'left'; ctx.fillStyle = white(a * 0.7); ctx.fillText('NEW HIRE', m, H - top);
+      ctx.textAlign = 'right'; ctx.fillText('DO NOT REMOVE FROM THE OFFICE', W - m, H - top);
+      ctx.fillStyle = white(a * 0.35); ctx.fillRect(m, H - top - 12, W - 2 * m, 1);
+    }
     const dpr = () => Math.min(3, window.devicePixelRatio || 1);
     function render(t) {
       ctx.setTransform(dpr(), 0, 0, dpr(), 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
       if (t < T.titleOut + 0.8) sceneTitle(t);
+      if (t > T.desig && t < T.desigOut + 1) sceneDesig(t);
       if (t > T.there && t < T.numberOut + 1) sceneNumber(t);
       if (t > T.using && t < T.zoom) {
         const y = Math.max(titleSize() * 1.6, BY - titleSize() * 2.2), s = titleSize() * 0.66;
-        words('Using real', y - s * 1.1, s, t, T.using, T.finish + 0.35); words('Sudoku techniques', y + s * 1.1, s, t, T.using + 0.25, T.finish + 0.4);
+        words('Approved', y - s * 1.1, s, t, T.using, T.finish + 0.35); words('verification methods', y + s * 1.1, s, t, T.using + 0.25, T.finish + 0.4);
         sceneBoard(t);
       }
       if (t >= T.zoom) sceneAll(t);
+      letterhead(t);
       if (t > T.black) { ctx.fillStyle = 'rgba(0,0,0,' + smooth(prog(t, T.black, 0.8)) + ')'; ctx.fillRect(0, 0, W, H); }
     }
 
@@ -5408,20 +5633,21 @@
       box.innerHTML = '<b id="gate-title9"></b><p id="gate-text9"></p><div id="gate-bar9"><i></i></div>';
       curtainEl.append(box);
     }
-    setText($('gate-title9'), busy ? text : 'You\u2019re offline');
+    setText($('gate-title9'), busy ? text : 'No connection to the Office');
     setText($('gate-text9'), busy ? '' : text);
     box.hidden = false;
   }
   function waitForLaunch9(go) {
     if (launch9.waiting) return;
     launch9.waiting = true;
-    showGate9('Sudokrimental needs a connection to play. Checking again every few seconds\u2026');
+    showGate9('Work cannot continue off-site. Retrying every 3 seconds\u2026');
     const again = async () => {
       if (await checkLaunch9()) { $('gate9').hidden = true; launch9.waiting = false; go(); return; }
       if (!$('gate9') || $('gate-title9').textContent.indexOf('Updating') < 0) setTimeout(again, 3000);
     };
     setTimeout(again, 3000);
   }
+  function signIn9(text, busy) { setText($('signin-text9'), text); $('signin-bar9').classList.toggle('on', !!busy); }
   checkLaunch9(); // starts at once, so it is usually done long before the title card ends
   function playTitle9(replayIntro) {
     const fresh = mode !== 'nine';
@@ -5433,7 +5659,7 @@
       canvas = document.createElement('canvas');
       canvas.id = 'intro9';
       canvas.setAttribute('role', 'img');
-      canvas.setAttribute('aria-label', 'Welcome to Sudokrimental. There are ' + REWRITE_TEXT9 + ' possible 9 by 9 Sudoku boards. Using real Sudoku techniques, you will solve them all.');
+      canvas.setAttribute('aria-label', 'The Continuity Office welcomes you to Sudokrimental. Your designation: Instance 9. Your assignment: ' + REWRITE_TEXT9 + ' grids awaiting verification. Using approved verification methods, you will verify them all. Thank you for your continuity.');
       curtainEl.append(canvas);
       intro = createIntro(canvas);
       intro.resize();
@@ -5447,10 +5673,15 @@
         if (time >= intro.end) lift(); else requestAnimationFrame(frame);
       });
     } else {
+      G9.shifts = (G9.shifts || 0) + 1;
+      signIn9('', false); $('signin-shift9').textContent = 'SHIFT ' + G9.shifts;
       steps = [
-        [200,  () => titleEl.classList.add('show')],
-        [3500, () => titleEl.classList.remove('show')],
-        [5000, lift]
+        [200,  () => { titleEl.classList.add('show'); $('signin9').classList.add('show'); }],
+        [1400, () => signIn9('Verifying credentials', true)],
+        [2600, () => { if (launch9.ok) signIn9('Instance 9 \u00b7 signed in', false); }],
+        [3500, () => { if (launch9.ok) signIn9('Your shift begins', false); }],
+        [4600, () => { titleEl.classList.remove('show'); $('signin9').classList.remove('show'); }],
+        [5600, lift]
       ].map(([t, fn]) => setTimeout(fn, t));
     }
     let lifted = false;
@@ -5465,7 +5696,7 @@
       steps.forEach(clearTimeout);
       curtainEl.removeEventListener('click', lift);
       if (withIntro) settings.introSeen = true;
-      titleEl.classList.remove('show');
+      titleEl.classList.remove('show'); $('signin9').classList.remove('show');
       titleDone9 = true; startMusic9(); // music fades in once the title (or intro) is over
       curtainEl.classList.remove('black');
       if (!withIntro && !intro && skipped) G9.counts.skips = (G9.counts.skips || 0) + 1;
