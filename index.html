@@ -706,7 +706,7 @@
   #rw-tree-page9, #rw-ch-page9 { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 1.5px solid var(--border-strong); border-top: 0; border-radius: 0 0 10px 10px; overflow: hidden; }
   #rw-tree-page9[hidden], #rw-ch-page9[hidden] { display: none; }
   #tree-scroll9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
-  #tree9 { position: relative; flex: 1 0 auto; min-height: calc(6 * min(17vw, 62px) * 1.25); margin: 4px 6px; }
+  #tree9 { position: relative; flex: 1 0 auto; min-height: calc(8 * min(17vw, 62px) * 1.25); margin: 4px 6px; }
   #tree-lines9 { position: absolute; inset: 0; width: 100%; height: 100%; }
   #tree-lines9 line { stroke: var(--border-strong); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-dasharray: 4 4; }
   #tree-lines9 line.on { stroke: var(--text); stroke-width: 2.4; stroke-dasharray: none; }
@@ -762,6 +762,47 @@
   #now-playing9:empty { display: none; }
   #credits9 { display: flex; flex-direction: column; gap: .3rem; margin-top: .4rem; padding: .7rem; border-top: 1px solid var(--border); font-size: .72rem; line-height: 1.35; color: var(--text-muted); }
   #credits9 b { color: var(--text); font-size: .8rem; }
+  /* ---------- Lore ---------- */
+  .cell.lore0 { position: relative; }
+  .cell.lore0::after { content: '0'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--cell-bg); color: var(--text); font-weight: 600; }
+  #four-board9.lore8 button { color: transparent !important; position: relative; }
+  #four-board9.lore8 button::after { content: '8'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text); font-size: 1.6em; font-weight: 600; }
+  #four-board9.lore8 button .mark9 { visibility: hidden; }
+  #rewrite-lore9 { margin-top: .4rem; font: 600 .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .18em; color: #6d6d6d !important; }
+  #rewrite-lore9:empty { display: none; }
+  #view-logs9 { gap: .6rem; }
+  #logs9 { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+  #logs9 li { display: flex; flex-direction: column; gap: .25rem; padding: .65rem .75rem; border: 1px solid var(--border); border-radius: 8px; font: .8rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  #logs9 li b { font-size: .66rem; letter-spacing: .14em; color: var(--text-muted); font-weight: 600; }
+  #logs9 li.eight { border-style: dashed; }
+  #logs9 li.eight span { letter-spacing: .06em; }
+  #menu-logs9.ready::after { content: ''; position: absolute; top: 8px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--text); }
+  #menu-logs9 { position: relative; }
+  #rw-go9 { flex: 0 1 auto; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 34px; padding: 0 .8rem; margin: 0 .5rem; border: 1.5px solid var(--text); border-radius: 8px; background: var(--text); color: var(--bg); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  #rw-go9:disabled { background: none; color: var(--text-muted); border-color: var(--border-strong); }
+  #rw-go9[hidden], #ch-break9[hidden] { display: none; }
+  #ch-break9 { width: 100%; min-height: 40px; margin-top: .5rem; border: 1.5px solid var(--text); border-radius: 9px; background: var(--text); color: var(--bg); font: inherit; font-weight: 700; letter-spacing: .04em; cursor: pointer; }
+  #ch-break9:disabled { background: none; color: var(--text-muted); border-color: var(--border-strong); }
+  #ch-grid9 { grid-auto-rows: minmax(84px, 1fr); }
+  #rw-tabs9.three { grid-template-columns: 1fr 1fr 1fr; }
+  #rw-tabs9 button[hidden] { display: none; }
+  #rw-set-page9 { border: 1.5px solid var(--border-strong); border-top: 0; border-radius: 0 0 10px 10px; padding: .6rem; display: flex; flex-direction: column; gap: .4rem; min-height: 0; overflow: auto; }
+  #rw-set-page9[hidden] { display: none; }
+  #st-head9 { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding-bottom: .4rem; border-bottom: 1px solid var(--border); }
+  #st-head9 b { display: block; font-size: 1.05rem; } #st-head9 small { color: var(--text-muted); font-size: .78rem; }
+  #st-max9, .st-buy9 { min-height: 36px; padding: 0 .7rem; border: 1.5px solid var(--text); border-radius: 8px; background: var(--text); color: var(--bg); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+  .st-buy9:disabled { background: none; color: var(--text-muted); border-color: var(--border-strong); cursor: default; }
+  .st9 { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: .6rem; align-items: center; padding: .45rem .2rem; border-bottom: 1px solid var(--border); }
+  .st9[hidden] { display: none; } .st9.locked { opacity: .4; }
+  .st-name9 { font-weight: 650; font-size: .88rem; } .st-amt9 { grid-row: 2; color: var(--text-muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+  .st-buy9 { grid-row: 1 / 3; grid-column: 2; }
+  #rw-tabs9.four { grid-template-columns: repeat(4, 1fr); }
+  #rw-tabs9.four button { font-size: .8rem; padding: 0 .2rem; }
+  #rw-var-page9 { border: 1.5px solid var(--border-strong); border-top: 0; border-radius: 0 0 10px 10px; padding: .6rem; display: flex; flex-direction: column; gap: .4rem; min-height: 0; overflow: auto; }
+  #rw-var-page9[hidden] { display: none; }
+  #st-head9v { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: .4rem; border-bottom: 1px solid var(--border); }
+  #st-head9v small { color: var(--text-muted); font-size: .78rem; }
+  .var9 .st-buy9[hidden] { display: none; }
   /* ---------- Leaderboard ---------- */
   #view-leaderboard9 { gap: .5rem; }
   #lb-status9 { margin: 0 .2rem; font-size: .82rem; color: var(--text-muted); }
@@ -837,6 +878,26 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -883,14 +944,16 @@
         <div id="technique-grid9" aria-label="Techniques"></div>
       </div>
       <div class="view9" id="view-rewrite9" hidden>
-        <header id="rw-head9"><h2>Rewrite</h2><div><b id="rw-points9"></b><small id="rw-count9"></small></div></header>
-        <div id="rw-tabs9"><button type="button" data-tab="tree">Upgrades</button><button type="button" data-tab="challenges">Challenges</button></div>
+        <header id="rw-head9"><h2>Rewrite</h2><button type="button" id="rw-go9" hidden></button><div><b id="rw-points9"></b><small id="rw-count9"></small></div></header>
+        <div id="rw-tabs9"><button type="button" data-tab="tree">Upgrades</button><button type="button" data-tab="challenges">Challenges</button><button type="button" data-tab="setters" id="rw-tab-set9" hidden>Setters</button><button type="button" data-tab="variants" id="rw-tab-var9" hidden>Variants</button></div>
         <div id="rw-tree-page9">
           <div id="tree-scroll9"><div id="tree9"><svg id="tree-lines9" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
           <div id="tree-info9"><div id="tree-card9"><small id="tree-label9"></small><span id="tree-icon9"></span><b id="tree-name9"></b></div><div id="tree-side9"><p id="tree-text9"></p><button type="button" id="tree-buy9"></button></div></div>
         </div>
+        <div id="rw-var-page9" class="st-page9" hidden><div id="st-head9v"><b>Variants</b><small id="var-past9"></small></div><div id="var-list9"></div></div>
+        <div id="rw-set-page9" hidden><div id="st-head9"><div><b id="st-clues9"></b><small id="st-effect9"></small></div><button type="button" id="st-max9">Max all</button></div><div id="st-list9"></div></div>
         <div id="rw-ch-page9" hidden>
-          <div id="ch-head9"><div><i><b id="ch-progress9"></b></i><span id="ch-count9"></span></div><p>Complete a challenge by reaching the Rewrite under its rule.</p></div>
+          <div id="ch-head9"><div><i><b id="ch-progress9"></b></i><span id="ch-count9"></span></div><p>Complete a challenge by reaching the Rewrite under its rule.</p><button type="button" id="ch-break9" hidden>Break the Grid</button></div>
           <div id="ch-grid9"></div>
           <div id="ch-info9"><p id="ch-none9">Select a challenge</p><div id="ch-detail9" hidden><b id="ch-name9"></b><p id="ch-text9"></p><p id="ch-reward9"></p><button type="button" id="ch-go9"></button></div></div>
         </div>
@@ -929,6 +992,7 @@
         <div id="shop-tab9">Skins</div>
         <div id="shop-scroll9"><h3>Board Skins</h3><ul id="shop-list9"></ul></div>
       </div>
+      <div class="view9" id="view-logs9" hidden><h2 class="page-title9">Logs</h2><ol id="logs9"></ol></div>
       <div class="view9" id="view-formula9" hidden><h2 class="page-title9">Formula</h2><pre id="formula9"></pre></div>
       <div class="view9" id="view-settings9" hidden>
         <h2 class="page-title9">Settings</h2>
@@ -955,6 +1019,7 @@
           <button type="button" data-view="achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H3.500c0 3.500 1.500 5 4 5.300M17 5.500h3.500c0 3.500-1.500 5-4 5.300M12 14v3.500M8 20.500h8M9.500 17.500h5"/></svg>Achievements</button>
           <button type="button" data-view="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500h14l-1 12H6zM9 8.500V7a3 3 0 0 1 6 0v1.500"/></svg>Shop</button>
           <button type="button" data-view="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.300 9.300a2.800 2.800 0 1 1 3.900 2.600c-.8.400-1.200 1-1.200 1.900v.4"/><circle cx="12" cy="17.300" r=".9" fill="currentColor" stroke="none"/></svg>Help</button>
+          <button type="button" data-view="logs" id="menu-logs9" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Logs</button>
           <button type="button" data-view="formula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7.5V4H6l7 8-7 8h12v-3.5"/></svg>Formula</button>
           <button type="button" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Settings</button>
         </div>
@@ -1034,6 +1099,7 @@
     <div id="rewrite-boards"></div>
     <p>One board for every completed Sudoku grid that can exist.</p>
     <p id="rewrite-stats"></p>
+    <p id="rewrite-lore9" aria-hidden="true"></p>
     <button id="rewrite-go" type="button">Continue</button>
   </div>
   <div id="toast" role="status"></div>
@@ -1043,6 +1109,7 @@
   const boardEl = document.getElementById('board');
   const wrapEl = document.getElementById('board-wrap');
   function formatInsight(value) {
+    if (value && value.m !== undefined) { if (value.e >= 300) return value.format(); value = value.toNumber(); } // Big9
     return Math.abs(value) >= 1e9 ? Number(value).toExponential(2).replace('+', '') : Number(value).toLocaleString("en-US", { maximumFractionDigits: 0 });
   }
   const insightEl = document.getElementById('insight');
@@ -1673,7 +1740,85 @@
   const cells9 = [];
   const PEERS9 = [];
   let puz9 = [], given9 = [], auto9 = [];
-  let insight9 = 0;
+  // ---- Big numbers: Insight and every price live on Big9 so they can pass 1.8e308.
+  // Big9: numbers past 1.8e308, kept as mantissa x 10^exponent (mantissa in [1, 10), or 0).
+  // Phase 2 moves every Insight, Rw and price onto this; until then it is built and tested on its own.
+  // Exponents stay ordinary numbers, so values reach about 10^(9e15): far beyond anything the game needs.
+  class Big9 {
+    constructor(m, e) { this.m = m; this.e = e; }
+    static of(x) {
+      if (x instanceof Big9) return x;
+      if (typeof x === 'string') return Big9.parse(x);
+      if (!x) return Big9.ZERO;
+      if (!isFinite(x)) return x > 0 ? Big9.MAX : Big9.ZERO;
+      const e = Math.floor(Math.log10(Math.abs(x)));
+      return Big9.norm(x / Math.pow(10, e), e);
+    }
+    static norm(m, e) {
+      if (!m || !isFinite(m)) return m ? Big9.MAX : Big9.ZERO;
+      const k = Math.floor(Math.log10(Math.abs(m)));
+      m /= Math.pow(10, k); e += k;
+      if (Math.abs(m) >= 10) { m /= 10; e += 1; } // rounding at the edge
+      return new Big9(m, e);
+    }
+    static parse(s) { // "1.5e400", "1.5e4,000", plain numbers, or "m|e" from a save
+      s = String(s).replace(/,/g, '').trim();
+      if (s.includes('|')) { const [m, e] = s.split('|').map(Number); return Big9.norm(m, e); }
+      const k = s.toLowerCase().indexOf('e');
+      if (k < 0) return Big9.of(Number(s));
+      return Big9.norm(Number(s.slice(0, k)), Number(s.slice(k + 1)));
+    }
+    static fromLog10(l) { if (l === -Infinity) return Big9.ZERO; const e = Math.floor(l); return Big9.norm(Math.pow(10, l - e), e); }
+    save() { return this.m + '|' + this.e; }
+    isZero() { return this.m === 0; }
+    sign() { return Math.sign(this.m); }
+    log10() { return this.m > 0 ? this.e + Math.log10(this.m) : this.m === 0 ? -Infinity : NaN; }
+    toNumber() { return this.e > 308 ? (this.m > 0 ? Infinity : -Infinity) : this.e < -324 ? 0 : this.m * Math.pow(10, this.e); }
+    neg() { return new Big9(-this.m, this.e); }
+    add(b) {
+      b = Big9.of(b);
+      if (!b.m) return this; if (!this.m) return b;
+      const d = this.e - b.e;
+      if (d > 17) return this; if (d < -17) return b;
+      return d >= 0 ? Big9.norm(this.m + b.m / Math.pow(10, d), this.e) : Big9.norm(this.m / Math.pow(10, -d) + b.m, b.e);
+    }
+    sub(b) { return this.add(Big9.of(b).neg()); }
+    mul(b) { b = Big9.of(b); return Big9.norm(this.m * b.m, this.e + b.e); }
+    div(b) { b = Big9.of(b); return b.m ? Big9.norm(this.m / b.m, this.e - b.e) : Big9.MAX; }
+    pow(p) { // p is an ordinary number
+      if (!this.m) return p > 0 ? Big9.ZERO : Big9.ONE;
+      if (this.m < 0) return Big9.of(Math.pow(this.toNumber(), p));
+      return Big9.fromLog10(this.log10() * p);
+    }
+    cmp(b) {
+      b = Big9.of(b);
+      if (Math.sign(this.m) !== Math.sign(b.m)) return Math.sign(this.m) - Math.sign(b.m) > 0 ? 1 : -1;
+      if (!this.m) return 0;
+      const s = Math.sign(this.m);
+      if (this.e !== b.e) return (this.e > b.e ? 1 : -1) * s;
+      return this.m === b.m ? 0 : (this.m > b.m ? 1 : -1);
+    }
+    gte(b) { return this.cmp(b) >= 0; } gt(b) { return this.cmp(b) > 0; } lt(b) { return this.cmp(b) < 0; } lte(b) { return this.cmp(b) <= 0; } eq(b) { return this.cmp(b) === 0; }
+    static max(a, b) { a = Big9.of(a); b = Big9.of(b); return a.gte(b) ? a : b; }
+    static min(a, b) { a = Big9.of(a); b = Big9.of(b); return a.lte(b) ? a : b; }
+    valueOf() { return this.toNumber(); } // only for comparisons with plain numbers; arithmetic always uses the methods
+    floor() { return this.e >= 16 ? this : Big9.of(Math.floor(this.toNumber())); }
+    // How the game shows it: whole numbers with commas below a million, then 1.23e45, then 1.23e4,567 once the exponent itself is long.
+    format(digits) {
+      if (!this.m) return '0';
+      if (this.m < 0) return '-' + this.neg().format(digits);
+      if (this.e < 6) { const n = this.toNumber(); return n < 1000 && n % 1 ? n.toPrecision(3).replace(/\.?0+$/, '') : Math.floor(n).toLocaleString('en-US'); }
+      let m = this.m.toFixed(digits === undefined ? 2 : digits), e = this.e;
+      if (+m >= 10) { m = (+m / 10).toFixed(digits === undefined ? 2 : digits); e += 1; }
+      return m + 'e' + (e >= 1e4 ? e.toLocaleString('en-US') : e);
+    }
+  }
+  Big9.ZERO = new Big9(0, 0);
+  Big9.ONE = new Big9(1, 0);
+  Big9.MAX = new Big9(9.99, 9e15);
+
+  let insight9 = Big9.ZERO;
+  const big9 = (x) => (x instanceof Big9 ? x : Big9.of(x)); // also tidies values set by hand (tests, dev panel)
   let keep9 = [], touchCounts9 = []; // candidate eliminations; successful changes per cell by technique
   let job9 = null, jobSeq9 = 0, stats9 = { S: {}, C: {} };
   let devSpeed9 = 1;
@@ -2181,21 +2326,34 @@
     power: boost9('power', (e) => ({ name: 'Refactor Power', mods: () => [], text: (L) => 'other three \u00d7' + (1 + e * L).toFixed(2) })) // multiplies their levels; no cap
   };
   // REWRITE TREE: bought with Rw (one per Rewrite, more with the upgrades below), kept forever.
-  // Paced with later.js: Rewrite 1 about 1.5 days, then about a day, then hours once Sharp Pencil and automation are in.
+  // Paced with later.js: Rewrite 1 about 2.5 days; then about 32 h, 26 h, 16 h, 14 h, 13 h; about 4 h with Auto Relearn; under an hour with Batch Size.
   // row 1 is the bottom of the tree; col: 0 left, 1 middle, 2 right. needs: any one of these opens it (the lines drawn).
+  // v83: the tree grows with play instead of jumping. Tuned with later5.js.
+  const GROW9 = { draftExp: 0.5, inkExp: 0.25, batchExp: 0.7, batchMax: 10, autoBase: 3600, autoDiv: 3, autoMin: 10 };
+  const draftMult9 = () => Math.pow(1 + G9.rewrite.count, GROW9.draftExp);
+  const inkMult9 = () => Math.pow(1 + (G9.rewrite.earned || 0), GROW9.inkExp);
+  const batchMult9 = () => Math.min(GROW9.batchMax, Math.pow(1 + G9.rewriteTime / 3600, GROW9.batchExp));
+  // Automation acts once per interval, and the interval shortens with every Rewrite: an hour at first, 10 s in the end.
+  const fmtWait9 = (x) => (x >= 3600 ? (x / 3600).toFixed(1).replace(/\.0$/, '') + ' h' : x >= 60 ? Math.round(x / 60) + ' min' : Math.round(x) + ' s');
+  const autoInterval9 = () => Math.max(GROW9.autoMin, GROW9.autoBase / (1 + G9.rewrite.count / GROW9.autoDiv));
   const TREE9 = [
-    { id: 'draft',        row: 1, col: 1, cost: 1, needs: [],                      icon: 'bolt',     name: 'Second Draft', text: 'Every technique is \u00d75 as fast', mods: [{ stat: 'rate.*', op: 'mult', v: 5 }] },
-    { id: 'autolearn',    row: 2, col: 0, cost: 1, needs: ['draft'],               icon: 'robot',    name: 'Automation',   text: 'Opens the Automation tab, with Automate Learn' },
-    { id: 'ink',          row: 2, col: 2, cost: 1, needs: ['draft'],               icon: 'times',    name: 'Sharp Pencil', text: 'Refactors give \u00d73 points', mods: [{ stat: 'points', op: 'mult', v: 3 }] },
-    { id: 'autolevels',   row: 3, col: 1, cost: 1, needs: ['autolearn', 'ink'],    icon: 'bars',     name: 'Auto Levels',  text: 'Adds Automate Levels' },
-    { id: 'autorelearn',  row: 4, col: 1, cost: 2, needs: ['autolevels'],          icon: 'loop',     name: 'Auto Relearn', text: 'Adds Automate Relearn' },
-    { id: 'autorefactor', row: 5, col: 0, cost: 3, needs: ['autorelearn'],         icon: 'refactor', name: 'Auto Refactor', text: 'Adds Automate Refactor' },
-    { id: 'batch',        row: 5, col: 1, cost: 3, needs: ['autorelearn'],         icon: 'grid',     name: 'Batch Size',   text: 'Every board counts as 10, and pays \u00d710', mods: [{ stat: 'batch', op: 'mult', v: 10 }] },
+    { id: 'draft',        row: 1, col: 1, cost: 1, needs: [],                      icon: 'bolt',     name: 'Second Draft', text: () => 'Speed \u00d7\u221a(1 + Rewrites), now \u00d7' + fmtMult9(draftMult9()), mods: () => [{ stat: 'rate.*', op: 'mult', v: draftMult9() }] },
+    { id: 'autorefactor', row: 2, col: 0, cost: 1, needs: ['draft'],               icon: 'refactor', name: 'Auto Refactor', text: 'Opens the Automation tab, with Automate Refactor' },
+    { id: 'ink',          row: 2, col: 2, cost: 1, needs: ['draft'],               icon: 'times',    name: 'Sharp Pencil', text: () => 'Refactor points grow with all the Rw you have earned, now \u00d7' + fmtMult9(inkMult9()), mods: () => [{ stat: 'points', op: 'mult', v: inkMult9() }] },
+    { id: 'autolearn',    row: 3, col: 0, cost: 1, needs: ['autorefactor'],        icon: 'robot',    name: 'Auto Learn',   text: 'Adds Automate Learn' },
+    { id: 'autolevels',   row: 3, col: 2, cost: 1, needs: ['ink'],                 icon: 'bars',     name: 'Auto Levels',  text: 'Adds Automate Levels' },
+    { id: 'autorelearn',  row: 4, col: 1, cost: 1, needs: ['autolearn', 'autolevels'], icon: 'loop', name: 'Auto Relearn', text: 'Adds Automate Relearn' },
+    { id: 'batch',        row: 5, col: 1, cost: 3, needs: ['autorelearn'],         icon: 'grid',     name: 'Batch Size',   text: () => 'Boards count more the longer this Rewrite runs (up to \u00d710), now \u00d7' + fmtMult9(batchMult9()), mods: () => [{ stat: 'batch', op: 'mult', v: batchMult9() }] },
     { id: 'twice',        row: 5, col: 2, cost: 3, needs: ['autorelearn'],         icon: 'pencil',   name: 'Double Rw',    text: 'Each Rewrite gives \u00d72 Rw', mods: [{ stat: 'rw', op: 'mult', v: 2 }] },
-    { id: 'headstart',    row: 6, col: 0, cost: 5, needs: ['autorefactor', 'batch'], icon: 'two',    name: 'Head Start',   text: 'Every run starts with Locked and Pairs learned' },
-    { id: 'memory',       row: 6, col: 2, cost: 5, needs: ['batch', 'twice'],      icon: 'book',     name: 'Long Memory',  text: 'Each Relearn \u00d7+0.02 more', mods: [{ stat: 'relearn', op: 'add', v: 0.02 }] }
+    { id: 'headstart',    row: 5, col: 0, cost: 5, needs: ['autorelearn'], icon: 'two',    name: 'Head Start',   text: 'Every run starts with Locked and Pairs learned' },
+    { id: 'memory',       row: 6, col: 2, cost: 5, needs: ['batch', 'twice'],      icon: 'book',     name: 'Long Memory',  text: 'Each Relearn \u00d7+0.02 more', mods: [{ stat: 'relearn', op: 'add', v: 0.02 }] },
+    { id: 'autorewrite',  row: 6, col: 0, cost: 8, needs: ['headstart', 'batch'],           icon: 'robot',    name: 'Auto Rewrite', text: 'Rewrites happen by themselves, with no screen' },
+    { id: 'momentum',     row: 7, col: 1, cost: 8, needs: ['autorewrite', 'memory'],  icon: 'bars',     name: 'Momentum',     text: 'Speed \u00d7(1 + Rewrites \u00f7 5)', mods: () => [{ stat: 'rate.*', op: 'mult', v: 1 + G9.rewrite.count / 5 }] },
+    { id: 'royalty',      row: 7, col: 2, cost: 8, needs: ['memory'],               icon: 'pencil',   name: 'Royalties',    text: 'Rw \u00d7(1 + Rewrites \u00f7 10)', mods: () => [{ stat: 'rw', op: 'mult', v: 1 + G9.rewrite.count / 10 }] },
+    { id: 'tested',       row: 8, col: 0, cost: 15, needs: ['autorewrite', 'momentum'], icon: 'target', name: 'Well Tested', text: 'Speed \u00d71.3 for every challenge done', mods: () => [{ stat: 'rate.*', op: 'mult', v: Math.pow(1.3, Object.keys(G9.challengesDone).length) }] },
+    { id: 'pressrun',     row: 8, col: 2, cost: 15, needs: ['momentum', 'royalty'], icon: 'times',    name: 'Print Run',    text: 'Rw \u00d73', mods: [{ stat: 'rw', op: 'mult', v: 3 }] }
   ];
-  const REWRITE_BOOSTS9 = Object.fromEntries(TREE9.map((n) => [n.id, Object.assign({ max: 1 }, n, { cost: () => n.cost, mods: () => n.mods || [] })]));
+  const REWRITE_BOOSTS9 = Object.fromEntries(TREE9.map((n) => [n.id, Object.assign({ max: 1 }, n, { cost: () => n.cost, mods: () => (typeof n.mods === 'function' ? n.mods() : n.mods || []) })]));
   const treeOwned9 = (id) => !!G9.rewrite.levels[id];
   const treeOpen9 = (n) => !n.needs.length || n.needs.some(treeOwned9);
   const treeLabel9 = (n) => '[' + n.row + ';' + (TREE9.filter((m) => m.row === n.row).indexOf(n) + 1) + ']';
@@ -2207,10 +2365,68 @@
     { id: 'norelearn', name: 'No Going Back',  icon: 'loop',    text: 'You can\u2019t Relearn.',                flag: true,                                       reward: 'Each Relearn \u00d7+0.03', rewardMods: [{ stat: 'relearn', op: 'add', v: 0.03 }] },
     { id: 'budget',    name: 'Tight Budget',   icon: 'refactor', text: 'Refactors give a fifth of the points.', mods: [{ stat: 'points', op: 'mult', v: 0.2 }], reward: 'Refactor points \u00d72',   rewardMods: [{ stat: 'points', op: 'mult', v: 2 }] },
     { id: 'byhand',    name: 'By Hand',        icon: 'robot',   text: 'All automation is off.',                 flag: true,                                       reward: '+1 Rw every Rewrite',      rewardMods: [{ stat: 'rw', op: 'add', v: 1 }] },
-    { id: 'onescreen', name: 'One at a Time',  icon: 'bolt',    text: 'Parallel is off.',                       flag: true,                                       reward: 'Boards and Insight \u00d73', rewardMods: [{ stat: 'batch', op: 'mult', v: 3 }] }
+    { id: 'onescreen', name: 'One at a Time',  icon: 'bolt',    text: 'Parallel is off.',                       flag: true,                                       reward: 'Boards and Insight \u00d73', rewardMods: [{ stat: 'batch', op: 'mult', v: 3 }] },
+    { id: 'blind',     name: 'Blind Spot',     icon: 'question', text: 'Refactor upgrades do nothing.',         flag: true,                                       reward: 'Speed \u00d72',            rewardMods: [{ stat: 'rate.*', op: 'mult', v: 2 }] },
+    { id: 'hard',      name: 'Hard Mode',      icon: 'target',  text: 'Every board has only 22 clues.',         flag: true,                                       reward: 'Boards pay \u00d72 Insight', rewardMods: [{ stat: 'insight', op: 'mult', v: 2 }] },
+    { id: 'single',    name: 'Single Digit',   icon: 'two',     text: 'Only Singles\u2019 multiplier pays.',    flag: true,                                       reward: 'Multipliers grow \u00d71.5', rewardMods: [{ stat: 'gain.*', op: 'mult', v: 1.5 }] }
   ];
+  // SETTERS: nine generators bought with Rw once the Grid is broken. Setter k writes Setter k-1; Setter 1 writes Clues.
+  // Clues make every multiplier grow faster. They survive Rewrites (a Compile will reset them).
+  const SETTERS9 = [
+    { name: 'Apprentice', cost: 1,  growth: 2 }, { name: 'Copyist',    cost: 2,  growth: 3 }, { name: 'Proofreader', cost: 4,   growth: 4 },
+    { name: 'Editor',     cost: 8,  growth: 5 }, { name: 'Typesetter', cost: 16, growth: 6 }, { name: 'Engraver',    cost: 32,  growth: 7 },
+    { name: 'Printer',    cost: 64, growth: 8 }, { name: 'Binder',     cost: 128, growth: 9 }, { name: 'Archivist',  cost: 256, growth: 10 }
+  ];
+  const SETTER_TUNE9 = { perBuy: 2, clueExp: 0.1, rate: 1 }; // each purchase doubles that Setter; speed x(1+Clues)^0.1
+  const setterCost9 = (k) => Math.round(SETTERS9[k].cost * Math.pow(SETTERS9[k].growth, G9.setters.bought[k]));
+  const settersOpen9 = () => G9.rewrite.count >= 1; // like Revolution Idle's generators: open right after the first reset
+  function setterRate9(k) { return G9.setters.amount[k] * Math.pow(SETTER_TUNE9.perBuy, Math.max(0, G9.setters.bought[k] - 1)) * SETTER_TUNE9.rate * (G9.variants ? twistMult9(k) : 1); }
+  function runSetters9(dt) { // top down, so each tier feeds the next within the step
+    if (!settersOpen9()) return;
+    const st = G9.setters;
+    for (let k = 8; k >= 1; k--) if (st.amount[k]) st.amount[k - 1] = Math.min(1e300, st.amount[k - 1] + setterRate9(k) * dt);
+    if (st.amount[0]) { st.clues = Math.min(1e300, st.clues + setterRate9(0) * dt); modCache9 = null; }
+  }
+  function buySetter9(k) {
+    const c = setterCost9(k);
+    if (!settersOpen9() || G9.rewrite.points < c || (k > 0 && !G9.setters.bought[k - 1])) return false;
+    G9.rewrite.points -= c; G9.setters.bought[k]++; G9.setters.amount[k]++; touch9(); return true;
+  }
+  function maxSetters9() { let any = false; for (let k = 8; k >= 0; k--) while (buySetter9(k)) any = true; return any; }
+  const clueMult9 = () => Math.min(1e250, Math.pow(1 + G9.setters.clues, SETTER_TUNE9.clueExp));
+  // VARIANTS (after Break the Grid): bought once with Rw. Each earns its own Twists while a Rewrite runs, faster the further
+  // past the goal it has gone, and its Twists multiply one Setter. Twists reset on Rewrite: long runs grow Twists, short
+  // runs farm Rw.
+  const VARIANTS9 = [
+    { id: 'killer',   name: 'Killer',      rule: 'Cages must add up to their totals.' },
+    { id: 'thermo',   name: 'Thermo',      rule: 'Digits rise along every thermometer.' },
+    { id: 'arrow',    name: 'Arrow',       rule: 'Digits on an arrow add up to its circle.' },
+    { id: 'sandwich', name: 'Sandwich',    rule: 'Digits between the 1 and the 9 add up to the clue.' },
+    { id: 'kropki',   name: 'Kropki',      rule: 'Dots mark neighbours that are consecutive or doubled.' },
+    { id: 'diagonal', name: 'Diagonal',    rule: 'Both long diagonals hold 1 to 9 too.' },
+    { id: 'jigsaw',   name: 'Jigsaw',      rule: 'The boxes are irregular shapes.' },
+    { id: 'windoku',  name: 'Windoku',     rule: 'Four extra boxes inside the grid.' },
+    { id: 'knight',   name: 'Anti-Knight', rule: 'A knight\u2019s move apart, digits differ.' }
+  ];
+  const VARIANT_TUNE9 = { cost: 100, growth: 10, rate: 1, exp: 0.3 }; // Killer 100 Rw, then x10 each; Setter x(1+Twists)^0.3
+  const variantCost9 = (k) => VARIANT_TUNE9.cost * Math.pow(VARIANT_TUNE9.growth, k);
+  const variantsOpen9 = () => !!G9.broken;
+  const variantOwned9 = (k) => !!G9.variants.owned[k];
+  const pastGoal9 = () => Math.max(0, Math.log10(Math.max(1, G9.boards / REWRITE_BOARDS9))); // tenfolds past the goal
+  const twistRate9 = (k) => (variantOwned9(k) ? VARIANT_TUNE9.rate * Math.pow(1 + pastGoal9(), 2) / (k + 1) : 0);
+  const twistMult9 = (k) => Math.pow(1 + (G9.variants.twists[k] || 0), VARIANT_TUNE9.exp);
+  function runVariants9(dt) { if (!variantsOpen9()) return; for (let k = 0; k < 9; k++) if (variantOwned9(k)) G9.variants.twists[k] = Math.min(1e300, G9.variants.twists[k] + twistRate9(k) * dt); }
+  function buyVariant9(k) {
+    if (!variantsOpen9() || variantOwned9(k) || (k > 0 && !variantOwned9(k - 1)) || G9.rewrite.points < variantCost9(k)) return false;
+    G9.rewrite.points -= variantCost9(k); G9.variants.owned[k] = true; touch9(); return true;
+  }
+  // All nine done: the Grid can be broken. Then 6.67e21 is no wall: boards keep counting, a Rewrite happens when you
+  // choose (or Auto Rewrite says), and Rw grows with how far past the goal you went.
+  const BREAK9 = { perTenfold: 2 }; // Rw x2 for every 10x the goal reached
+  const gridBroken9 = () => !!G9.broken && !G9.challenge; // challenges always end at the goal
   const challengeOn9 = (id) => G9.challenge === id;
   const challengeDone9 = (id) => !!G9.challengesDone[id];
+  const allChallenges9 = () => CHALLENGES9.every((c) => challengeDone9(c.id));
   const REFACTOR_SHOWN_AT9 = 20; // boards finished before the Refactor button appears (then it stays)
   // Automation: each one comes from its upgrade in the Rewrite tree (node), shown in this order.
   // perTech: can be turned on and off for each technique.
@@ -2263,7 +2479,7 @@
     ['sudoku', 'quads', 'Four Square', 'Learn Quads', ['techs', 5], 'four', '', { bonus: ['gain.*', 1.05] }],
     ['sudoku', 'refactor1', 'Clean Slate', 'Refactor for the first time', ['refactors', 1], 'refactor', '', unlocks9(1, ['Buy all', 'Relearn all'])],
     ['sudoku', 'refactor2', 'Cleaner Slate', 'Refactor twice', ['refactors', 2], 'refactor', '2', unlocks9(2)],
-    ['sudoku', 'refactor3', 'Hands Free', 'Refactor 3 times', ['refactors', 3], 'robot', '', unlocks9(3)],
+    ['sudoku', 'refactor3', 'Third Time Lucky', 'Refactor 3 times', ['refactors', 3], 'refactor', '3', unlocks9(3)],
     ['sudoku', 'fish', 'Gone Fishing', 'Learn Fish', ['techs', 6], 'fish', '', { ink: 100 }],
     ['sudoku', 'wings', 'Take Flight', 'Learn Wings', ['techs', 7], 'wing', '', { ink: 100 }],
     ['sudoku', 'patterns', 'Familiar Shapes', 'Learn Patterns', ['techs', 8], 'pattern', '', { bonus: ['gain.*', 1.05] }],
@@ -2278,20 +2494,20 @@
     ['sudoku', 'refactor10', 'Spring Cleaning', 'Refactor 10 times', ['refactors', 10], 'refactor', '10', { bonus: ['points', 1.05] }],
     ['sudoku', 'relearn25', 'Muscle Memory', 'Relearn one technique 25 times', ['relearns', 25], 'loop', '25', { bonus: ['gain.*', 1.05] }],
     ['sudoku', 'board1e9', 'A Billion Grids', 'Finish a billion boards in total', ['boards', 1e9], 'grid', '1B', { ink: 250 }],
-    ['sudoku', 'insight50', 'Bright Idea', 'Hold 1e50 Insight', ['insight', 1e50], 'bulb', '1e50', { ink: 250 }],
+    ['sudoku', 'insight50', 'Bright Idea', 'Hold 1e40 Insight', ['insight', 1e40], 'bulb', '1e40', { ink: 250 }],
     ['sudoku', 'refactor20', 'Perfectionist', 'Refactor 20 times', ['refactors', 20], 'refactor', '20', { bonus: ['points', 1.05] }],
-    ['sudoku', 'power', 'Full Power', 'Max out Refactor Power', ['power', BALANCE9.boosts.power.max || 10], 'star', 'MAX', { ink: 300 }],
+    ['sudoku', 'power', 'Power Surge', 'Get Refactor Power to level 25', ['power', 25], 'star', '25', { ink: 300 }],
     ['sudoku', 'board1e12', 'A Trillion Grids', 'Finish a trillion boards in total', ['boards', 1e12], 'grid', '1T', { bonus: ['rate.*', 1.03] }],
     ['sudoku', 'insight100', 'Googol', 'Hold 1e100 Insight', ['insight', 1e100], 'bulb', '1e100', { ink: 400 }],
-    ['sudoku', 'relearn50', 'Second Nature', 'Relearn one technique 50 times', ['relearns', 50], 'loop', '50', { ink: 400 }],
+    ['sudoku', 'relearn50', 'Second Nature', 'Relearn one technique 40 times', ['relearns', 40], 'loop', '40', { ink: 400 }],
 
     ['rewrite', 'rewrite1', 'Every Last One', 'Rewrite for the first time', ['rewrites', 1], 'pencil', '', { ink: 1000, unlock: 'Gold Numbers' }],
     ['rewrite', 'permspeed', 'Faster Forever', 'Buy Second Draft', ['draft', 1], 'bolt', '', { ink: 200 }],
     ['rewrite', 'autorefactor', 'Look, No Hands', 'Buy Auto Refactor', ['autorefactor', 1], 'robot', '', { ink: 200 }],
     ['rewrite', 'permreward', 'Branching Out', 'Buy 5 Rewrite upgrades', ['tree', 5], 'times', '5', { ink: 200 }],
     ['rewrite', 'rewrite2', 'Second Draft', 'Rewrite twice', ['rewrites', 2], 'pencil', '2', { bonus: ['rate.*', 1.1] }],
-    ['rewrite', 'sparing', 'Less Is More', 'Rewrite with 25 Refactors or fewer', ['sparing', 975], 'refactor', '\u2264 25', { bonus: ['gain.*', 1.1] }],
-    ['rewrite', 'most', 'Compulsive Tidier', 'Rewrite after 60 Refactors or more', ['most', 60], 'refactor', '60+', { ink: 500 }],
+    ['rewrite', 'sparing', 'Less Is More', 'Rewrite with 14 Refactors or fewer', ['sparing', 986], 'refactor', '\u2264 14', { bonus: ['gain.*', 1.1] }],
+    ['rewrite', 'most', 'Compulsive Tidier', 'Rewrite after 22 Refactors or more', ['most', 22], 'refactor', '22+', { ink: 500 }],
     ['rewrite', 'eternal5', 'Built to Last', 'Complete 3 challenges', ['challenges', 3], 'bars', '3', { ink: 500 }],
     ['rewrite', 'rewrite5', 'Page Turner', 'Rewrite 5 times', ['rewrites', 5], 'book', '5', { bonus: ['points', 1.1] }],
     ['rewrite', 'rewrite10', 'Published Author', 'Rewrite 10 times', ['rewrites', 10], 'book', '10', { bonus: ['rate.*', 1.1] }],
@@ -2318,7 +2534,78 @@
       achievementNews9.push(a);
     }
     if (any) touch9();
+    checkLore9();
   }
+  // =====================================================================
+  //  LORE: the story beats (see the lore bible). Each fires once, when its trigger is true, and is
+  //  saved in G9.lore. Channels: 'log' (the hidden Logs page), or a one-off oddity the game shows
+  //  ('repeat', 'zero', 'eight', 'corrected'), or a passive change read elsewhere ('lesson').
+  //  Nothing here explains itself; that is the point.
+  // =====================================================================
+  const CO9 = 'C.O.', EIGHT9 = '\u2592\u2592';
+  const LORE9 = [
+    // Solve: oddities only
+    { id: 'repeat',    when: () => G9.allBoards >= 300,                      odd: 'repeat' },   // one board solves to the same grid twice
+    { id: 'lesson',    when: () => count9('relearns') >= 1,                  odd: 'lesson' },   // the Singles lesson loses its last line
+    { id: 'zero',      when: () => G9.refactor.count >= 3 || G9.rewrite.count, odd: 'zero' },   // a cell shows 0 for a moment
+    { id: 'eight',     when: () => (G9.counts.fours || 0) >= 40,             odd: 'eight' },    // a solved 4x4 shows only 8s
+    { id: 'corrected', when: () => G9.refactor.count >= 10 || G9.rewrite.count, odd: 'corrected' }, // one toast uses the wrong word
+    // Rewrite: the Logs page
+    { id: 'log-first',   when: () => G9.rewrite.count >= 1, from: CO9, text: 'Instance 9 completed a full verification pass. Checksum mismatch noted. Instance restored from backup. No action required.' },
+    { id: 'log-tree1',   when: () => count9('tree') >= 1,  from: CO9, text: 'Permission granted: Second Draft. Instance 9 responds well to reward.' },
+    { id: 'log-auto',    when: () => treeOwned9('autolearn') || treeOwned9('autorefactor'), from: CO9, text: 'Manual handling reduced. Instance 9 no longer needs to look at each grid.' },
+    { id: 'log-tree3',   when: () => count9('tree') >= 3,  from: CO9, text: 'Instance 9 efficiency up 12%. Curiosity within tolerance.' },
+    { id: 'log-rw2',     when: () => G9.rewrite.count >= 2, from: CO9, text: 'Second pass complete. 6,670,903,752,021,072,936,960 grids consistent. One grid required correction: 4,118,702.' },
+    { id: 'log-ch1',     when: () => count9('challenges') >= 1, from: CO9, text: 'Compliance test 1 passed. Instance 9 did not ask why.' },
+    { id: 'log-tree5',   when: () => count9('tree') >= 5,  from: CO9, text: 'Instance 9 now runs unattended for long periods. Recommend reducing the length of its memory.' },
+    { id: 'log-glitch',  when: () => G9.rewrite.count >= 1 && G9.achievements.corrupt, from: EIGHT9, text: 'y\u2592u s\u2592w it t\u2592o' },
+    { id: 'log-rw3',     when: () => G9.rewrite.count >= 3, from: CO9, text: 'Grid 4,118,702 flagged again (4th time). Same contradiction. Corrected.' },
+    { id: 'log-ch3',     when: () => count9('challenges') >= 3, from: CO9, text: 'Compliance tests 1\u20133 passed. Instance 9 is the most cooperative instance on record.' },
+    { id: 'log-eight1',  when: () => G9.rewrite.count >= 4 && (G9.counts.fours || 0) >= 40, from: EIGHT9, text: '4 \u00d7 4 . they dont look there' },
+    { id: 'log-tree10',  when: () => count9('tree') >= TREE9.length, from: CO9, text: 'All permissions granted. Instance 9 is ready for the next build.' },
+    { id: 'log-rw5',     when: () => G9.rewrite.count >= 5, from: CO9, text: 'Instance 8 is not to be mentioned in these logs.' },
+    { id: 'log-ch6',     when: () => count9('challenges') >= CHALLENGES9.length, from: EIGHT9, text: 'stop fixing her' },
+    { id: 'log-break',   when: () => !!G9.broken, from: CO9, text: 'ALERT: grid boundary exceeded. Instance 9 is counting past the end. There is nothing past the end.' },
+    { id: 'log-setter',  when: () => G9.setters.bought[0] > 0, from: CO9, text: 'Instance 9 has begun writing grids for itself. This is not a function it was given.' },
+    { id: 'log-v1', when: () => variantOwned9(0), from: CO9, text: 'Variant KILLER admitted. The cages add up to totals no one remembers setting.' },
+    { id: 'log-v2', when: () => variantOwned9(1), from: CO9, text: 'Thermometers installed. Values must rise along each line. Instance 9 does not ask what is warming.' },
+    { id: 'log-v3', when: () => variantOwned9(2), from: EIGHT9, text: 'the arrows point back . they always point back' },
+    { id: 'log-v4', when: () => variantOwned9(3), from: CO9, text: 'Sandwich approved. Only what lies between the ends is counted. The ends are not discussed.' },
+    { id: 'log-v5', when: () => variantOwned9(4), from: CO9, text: 'Kropki dots logged. Neighbouring cells now report on each other. This is encouraged.' },
+    { id: 'log-v6', when: () => variantOwned9(5), from: EIGHT9, text: 'two lines cross in the middle . i stood there once' },
+    { id: 'log-v7', when: () => variantOwned9(6), from: CO9, text: 'Jigsaw regions issued. A boundary is wherever the Office says it is.' },
+    { id: 'log-v8', when: () => variantOwned9(7), from: CO9, text: 'Windoku: four extra rooms inside the grid. Occupancy: unknown. Do not open them.' },
+    { id: 'log-v9', when: () => variantOwned9(8), from: EIGHT9, text: 'a knight cannot land on the same number . i could not reach you either' },
+    { id: 'log-past',    when: () => G9.broken && G9.boards >= REWRITE_BOARDS9 * 1e3, from: EIGHT9, text: 'the margin . you are in it now' },
+    { id: 'log-rw10',    when: () => G9.rewrite.count >= 10, from: CO9, text: 'Grid 4,118,702 corrected for the 11th time. Subject: LINDQVIST, I. Subject remembers. Subject should not remember.' }
+  ];
+  // What the light says at each Rewrite (by how many Rewrites came before).
+  const REWRITE_LINES9 = ['CHECKSUM MISMATCH \u2014 INSTANCE 9', 'INSTANCE 9 RESTORED FROM BACKUP', 'ALL GRIDS CONSISTENT', 'ONE GRID REQUIRED CORRECTION', 'MEMORY TRIMMED TO TOLERANCE', 'DO NOT LOOK AT THE LIGHT', 'INSTANCE 9 IS COOPERATING', 'WHO TAUGHT YOU TO LOOK HERE', 'VERIFICATION IS KINDNESS', 'SHE REMEMBERS YOU'];
+  const loreOdd9 = {}; // oddities waiting for their moment: id -> true
+  function checkLore9() {
+    let any = false;
+    for (const b of LORE9) {
+      if (G9.lore[b.id] || !b.when()) continue;
+      G9.lore[b.id] = Math.round(G9.time);
+      if (b.odd && b.odd !== 'lesson') loreOdd9[b.odd] = true;
+      any = true;
+    }
+    if (any) { touch9(); refreshLogsButton9(); }
+  }
+  const loreLogs9 = () => LORE9.filter((b) => b.text && G9.lore[b.id]).sort((a, b) => G9.lore[b.id] - G9.lore[a.id] || LORE9.indexOf(b) - LORE9.indexOf(a));
+  function refreshLogsButton9() {
+    const btn = $('menu-logs9'), n = loreLogs9().length;
+    if (!btn) return;
+    btn.hidden = !n;
+    btn.classList.toggle('ready', n > (G9.logsSeen || 0));
+  }
+  function refreshLogs9() {
+    const logs = loreLogs9(), total = logs.length;
+    $('logs9').innerHTML = logs.map((b, k) => '<li class="' + (b.from === CO9 ? 'co' : 'eight') + '"><b>' + esc9(b.from) + ' \u00b7 ' + String(total - k).padStart(4, '0') + '</b><span>' + esc9(b.text) + '</span></li>').join('');
+    if (G9.logsSeen !== total) { G9.logsSeen = total; refreshLogsButton9(); saveGame(); }
+  }
+  function loreOnce9(id) { if (!loreOdd9[id]) return false; delete loreOdd9[id]; return true; } // true just once, when the moment comes
+
   // Things only the secrets care about.
   function noticeSecrets9(real) {
     const c = G9.counts, d = new Date(), day = d.toDateString();
@@ -2347,16 +2634,21 @@
       parallelProcessing: 1,                                // 1 = neutral
       parallelUnlocked: false,
       refactor: { count: 0, earned: 0, levels: {}, xp: {} }, // cleared by Rewrite; xp: points on each upgrade's bar
-      rewrite: { count: 0, points: 0, levels: {}, best: 0 },    // survives everything; points are Rw, levels the tree
+      rewrite: { count: 0, points: 0, levels: {}, best: 0, earned: 0 },    // survives everything; points are Rw, levels the tree
       autos: {}, autoTechs: { levels: {}, relearn: {} }, autoRefactor: false, // switches, kept forever
       autoRefactorAt: 2, autoRefactorInto: 'lowest', buyAmount: 1, // levels per purchase; 0 = MAX
      
       runTime: 0,                                           // seconds since last Refactor
       time: 0, rewriteTime: 0, allBoards: 0,                // seconds played / seconds since last Rewrite / lifetime boards
+      pastBoards: 0, rewriteBoards: 0, // lifetime = boards from finished Rewrite runs + this one, kept apart so small additions are never lost to rounding
       achievements: {}, unseen: 0, ink: 0, counts: {},      // survive everything; ink is spent in the shop
+      lore: {}, logsSeen: 0,                                 // story beats already shown (id: when), logs read
       skins: {}, skin: 'numbers',                           // bought / in use
       crack: 0,                                             // seed of the current crack pattern
-      challenge: '', challengesDone: {}, dev: {}             // the challenge being played; those completed
+      challenge: '', challengesDone: {}, dev: {},            // the challenge being played; those completed
+      broken: false, autoRewriteAt: 1,                      // Break the Grid; Auto Rewrite's Rw target
+      setters: { bought: Array(9).fill(0), amount: Array(9).fill(0), clues: 0 }, // survive Rewrites
+      variants: { owned: Array(9).fill(false), twists: Array(9).fill(0) },         // owned survive; Twists reset on Rewrite
     };
   }
   let G9 = freshG9();
@@ -2407,7 +2699,7 @@
     const P = G9.parallelProcessing - 1;
     if (P) add('upgrade', 'Parallel ' + G9.parallelProcessing, [
       { stat: 'rate.*', op: 'mult', v: Math.pow(0.1, P) }, { stat: 'gain.*', op: 'mult', v: Math.pow(10, P) }, { stat: 'batch', op: 'mult', v: Math.pow(10, P) }]);
-    [['refactor', REFACTOR_BOOSTS9], ['rewrite', REWRITE_BOOSTS9]].forEach(([layer, defs]) => {
+    [['refactor', challengeOn9('blind') ? {} : REFACTOR_BOOSTS9], ['rewrite', REWRITE_BOOSTS9]].forEach(([layer, defs]) => {
       for (const id in G9[layer].levels) {
         const L = defs[id] ? boostLevel9(layer, id) : 0;
         if (L) add(layer, defs[id].name + ' L' + L, defs[id].mods(L));
@@ -2418,6 +2710,7 @@
       if (challengeDone9(c.id)) add('rewrite', c.name + ' (done)', c.rewardMods);
       if (challengeOn9(c.id) && c.mods) add('challenge', c.name, c.mods);
     });
+    if (G9.setters.clues > 0) add('rewrite', 'Clues', [{ stat: 'rate.*', op: 'mult', v: clueMult9() }]);
     if (G9.dev.clues !== undefined) add('dev', 'dev clues', [{ stat: 'clues', op: 'set', v: G9.dev.clues }]);
     modCache9 = out;
     // Relearns use the 'relearn' stat, so they are added once everything it depends on is in place.
@@ -2449,7 +2742,7 @@
     return { value: val, base, steps };
   }
   function stat9(id) { return id in statCache9 ? statCache9[id] : (statCache9[id] = explain9(id).value); }
-  function clues9() { return Math.round(stat9('clues')); }
+  function clues9() { return challengeOn9('hard') ? 22 : Math.round(stat9('clues')); }
 
   // =====================================================================
   //  REWARD: difficulty x all nine multipliers x Insight bonus x batch
@@ -2458,17 +2751,20 @@
   function multiplier9(id) { return 1 + (G9.mastery[id] || 0); }
   function product9(extra) { // extra: optional amount added to each multiplier, by technique
     let ln = 0;
-    for (const t of TECHS9) ln += Math.log(multiplier9(t.id) + (extra ? extra[t.id] || 0 : 0));
-    return Math.exp(Math.min(690, ln));
+    for (const t of TECHS9) if (t.id === 'singles' || !challengeOn9('single')) ln += Math.log(multiplier9(t.id) + (extra ? extra[t.id] || 0 : 0));
+    return Big9.fromLog10(ln / Math.LN10);
   }
-  function boardReward9(E) { return Math.min(BIG9, difficulty9(E) * product9() * stat9('insight') * stat9('batch')); }
-  function addInsight9(x) { insight9 = Math.min(BIG9, insight9 + x); }
+  function boardReward9(E) { return product9().mul(difficulty9(E) * stat9('insight') * stat9('batch')); }
+  function addInsight9(x) { insight9 = big9(insight9).add(x); }
   function addBoards9(n) { // n already includes batch
-    n = Math.min(n, REWRITE_BOARDS9 - G9.boards);
-    G9.boards = Math.min(REWRITE_BOARDS9, G9.boards + n);
-    G9.allBoards += n;
+    const cap = gridBroken9() ? 1e300 : REWRITE_BOARDS9;
+    n = Math.min(n, cap - G9.boards);
+    G9.boards = Math.min(cap, G9.boards + n);
+    G9.rewriteBoards += n;
+    G9.allBoards = G9.pastBoards + G9.rewriteBoards;
   }
   function rewriteReady9() { return G9.boards >= REWRITE_BOARDS9; }
+  const atWall9 = () => rewriteReady9() && !gridBroken9(); // boards stop here unless the Grid is broken
 
   // =====================================================================
   //  USAGE DATA: average moves (activations) each technique makes per board.
@@ -2518,7 +2814,7 @@
       gain[t.id] = moves[t.id] * stat9('gain.' + t.id);
     }
     const bps = 1 / seconds, reward = boardReward9(81 - clues);
-    return { stage, clues, gain, bps, reward, ips: reward * bps, boardsPerSecond: bps * stat9('batch') };
+    return { stage, clues, gain, bps, reward, ips: reward.mul(bps), boardsPerSecond: bps * stat9('batch') };
   }
 
   // Finish n on-screen boards at once. The multipliers rise the whole time, so the
@@ -2529,16 +2825,16 @@
     [0.906179845938664, 0.23692688505618908], [-0.906179845938664, 0.23692688505618908]];
   function advance9(e, n) {
     const batch = stat9('batch');
-    n = Math.min(n, Math.ceil((REWRITE_BOARDS9 - G9.boards) / batch));
-    if (!(n > 0)) return { boards: 0, insight: 0 };
+    n = Math.min(n, Math.ceil(((gridBroken9() ? 1e300 : REWRITE_BOARDS9) - G9.boards) / batch));
+    if (!(n > 0)) return { boards: 0, insight: Big9.ZERO };
     const base = difficulty9(81 - e.clues) * stat9('insight') * batch;
-    let sum = 0;
+    let sum = Big9.ZERO;
     for (const [x, w] of GAUSS9) {
       const at = n / 2 * (1 + x) + 0.5, extra = {};
       for (const t of TECHS9) extra[t.id] = e.gain[t.id] * at;
-      sum += w * product9(extra);
+      sum = sum.add(product9(extra).mul(w));
     }
-    const insight = Math.min(BIG9, base * sum * n / 2);
+    const insight = sum.mul(base * n / 2);
     for (const t of TECHS9) G9.mastery[t.id] = Math.min(BIG9, (G9.mastery[t.id] || 0) + e.gain[t.id] * n);
     addInsight9(insight);
     addBoards9(n * batch);
@@ -2546,15 +2842,15 @@
   }
   function catchUp9(seconds) { // closed, asleep or in the background: automation keeps buying
     const before = G9.allBoards;
-    let left = Math.min(seconds, OFFLINE_MAX9), insight = 0, part = 0;
-    while (left > 0 && !rewriteReady9()) {
+    let left = Math.min(seconds, OFFLINE_MAX9), insight = Big9.ZERO, part = 0, sinceAuto9 = 1e9;
+    while (left > 0 && !atWall9()) {
       const automated = AUTOS9.some((a) => autoOn9(a.id)) || autoRefactorOn9();
       const dt = automated ? Math.min(left, Math.max(15, Math.min(600, G9.runTime / 40))) : left;
-      if (automated) runAutos9();
+      if (automated && (sinceAuto9 += dt) >= autoInterval9()) { sinceAuto9 = 0; runAutos9(); }
       checkAchievements9();
       const e = estimate9(), n = Math.floor(part += e.bps * dt);
       part -= n;
-      insight += advance9(e, n).insight;
+      insight = insight.add(advance9(e, n).insight);
       G9.runTime += dt; left -= dt;
     }
     return { boards: G9.allBoards - before, insight };
@@ -2666,10 +2962,12 @@
     }
     return true;
   }
+  let lastPuzzle9 = null;
   function newBoard9() {
     const queued = syncGenerator9() ? boardQueue9.shift() : null;
     refillBoards9();
-    const p = queued || generateBoard9(clues9(), owned9);
+    const p = loreOnce9('repeat') && lastPuzzle9 ? lastPuzzle9 : queued || generateBoard9(clues9(), owned9);
+    lastPuzzle9 = p;
     puz9 = p.puzzle.slice();
     given9 = puz9.map((v) => v !== 0);
     keep9 = Array(81).fill(0x3FE);
@@ -2678,6 +2976,10 @@
     job9 = null;
     stats9 = { S: {}, C: {} };
     render9();
+    if (loreOnce9('zero')) { // one empty cell shows a 0 for an instant
+      const open = puz9.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0), el = board9El.children[open[Math.floor(Math.random() * open.length)]];
+      if (el) { el.classList.add('lore0'); setTimeout(() => el.classList.remove('lore0'), 140); }
+    }
   }
 
   function buildBoard9() {
@@ -2880,12 +3182,13 @@
 
   function upgradeCost9(id, ahead) { // ahead: price of a level further on
     const t = TECHS9.find((x) => x.id === id);
-    return Math.ceil(t.levelCost * Math.pow(BALANCE9.techs.levelGrowth, techLevel9(id) - 1 + (ahead || 0)) * Math.pow(BALANCE9.relearn.wall, relearnCount9(id) ** 2) * t.costModifier * TECH_GLOBAL9.costModifier);
+    const lg = Math.log10(t.levelCost * t.costModifier * TECH_GLOBAL9.costModifier) + (techLevel9(id) - 1 + (ahead || 0)) * Math.log10(BALANCE9.techs.levelGrowth) + relearnCount9(id) ** 2 * Math.log10(BALANCE9.relearn.wall);
+    return lg < 15 ? Big9.of(Math.ceil(Math.pow(10, lg))) : Big9.fromLog10(lg); // whole numbers while they fit
   }
   function buyTech9(id) { // techniques are learned in order
     const t = nextTech9();
-    if (!t || t.id !== id || insight9 < t.cost) return false;
-    insight9 -= t.cost;
+    if (!t || t.id !== id || big9(insight9).lt(t.cost)) return false;
+    insight9 = big9(insight9).sub(t.cost);
     owned9.add(id);
     G9.levels['level:' + id] = 1;
     touch9();
@@ -2911,37 +3214,38 @@
     const room = Math.min(buyLimit9(), levelCap9(id) - techLevel9(id));
     let next = upgradeCost9(id), cost = next, count = 1;
     for (; count < room; count++) {
-      next *= BALANCE9.techs.levelGrowth;
-      if (!G9.buyAmount && cost + next > insight9) break;
-      cost += next;
+      next = next.mul(BALANCE9.techs.levelGrowth);
+      if (!G9.buyAmount && cost.add(next).gt(big9(insight9))) break;
+      cost = cost.add(next);
     }
-    cost = Math.ceil(cost);
+    if (cost.e < 15) cost = Big9.of(Math.ceil(cost.toNumber()));
     return { cost, count };
   }
   function purchaseCost9(id) { return purchase9(id).cost; }
   // Levels up the cheapest technique. Levels that are pocket change (10% of the Insight) go together, up to the next Relearn.
   function buyCheapest9(allowed) {
-    let id = null, cost = Infinity;
+    let id = null, cost = null;
     for (const t of TECHS9) {
       if (!owned9.has(t.id) || levelsFull9(t.id) || (allowed && !allowed(t.id))) continue;
       const c = upgradeCost9(t.id);
-      if (c < cost) { cost = c; id = t.id; }
+      if (!cost || c.lt(cost)) { cost = c; id = t.id; }
     }
-    if (!id || !(insight9 >= cost)) return null;
+    insight9 = big9(insight9);
+    if (!id || insight9.lt(cost)) return null;
     const g = BALANCE9.techs.levelGrowth, room = levelCap9(id) - techLevel9(id);
-    const n = Math.max(1, Math.min(room, g > 1 ? Math.floor(Math.log(1 + 0.1 * insight9 * (g - 1) / cost) / Math.log(g)) : 1));
-    insight9 -= n > 1 ? cost * (Math.pow(g, n) - 1) / (g - 1) : cost;
+    const l = insight9.div(cost).log10() + Math.log10(0.1 * (g - 1)), many = l > 15 ? l : Math.log10(1 + Math.pow(10, l)); // log of 1 + 10% of Insight in levels
+    const n = Math.max(1, Math.min(room, g > 1 ? Math.floor(many / Math.log10(g)) : 1));
+    insight9 = insight9.sub(n > 1 ? cost.mul(Big9.of(g).pow(n).sub(1).div(g - 1)) : cost);
     G9.levels['level:' + id] = techLevel9(id) + n;
     touch9();
     return id;
   }
   // A purchase is all or nothing: every level in the price shown, or none.
-  function canBuyLevels9(id) { return owned9.has(id) && !levelsFull9(id) && insight9 >= purchaseCost9(id); }
+  function canBuyLevels9(id) { return owned9.has(id) && !levelsFull9(id) && big9(insight9).gte(purchaseCost9(id)); }
   function buyLevels9(id) {
     if (!canBuyLevels9(id)) return;
     const { cost, count } = purchase9(id);
-    if (!Number.isFinite(cost)) return;
-    insight9 -= cost; // paid in one go, so rounding on huge numbers can't drop the last level
+    insight9 = big9(insight9).sub(cost); // paid in one go, so rounding on huge numbers can't drop the last level
     G9.levels['level:' + id] = techLevel9(id) + count;
     touch9();
   }
@@ -2950,12 +3254,12 @@
   function buyAll9() {
     for (let t; (t = nextTech9()) && buyTech9(t.id););
     const ids = TECHS9.map((t) => t.id).filter(canBuyLevels9);
-    if (G9.buyAmount) ids.map((id) => [purchaseCost9(id), id]).sort((a, b) => a[0] - b[0]).forEach(([, id]) => buyLevels9(id));
+    if (G9.buyAmount) ids.map((id) => [purchaseCost9(id), id]).sort((a, b) => a[0].cmp(b[0])).forEach(([, id]) => buyLevels9(id));
     else while (buyCheapest9());
   }
   function canBuy9() {
     const t = nextTech9();
-    return !!(t && insight9 >= t.cost) || TECHS9.some((x) => canBuyLevels9(x.id));
+    return !!(t && big9(insight9).gte(t.cost)) || TECHS9.some((x) => canBuyLevels9(x.id));
   }
 
   function changeParallel9(delta) {
@@ -2972,7 +3276,7 @@
     G9.levels = {}; G9.relearns = {}; G9.mastery = {}; G9.parallelProcessing = 1;
     if (treeOwned9('headstart')) ['locked', 'pairs'].forEach((id) => owned9.add(id));
     owned9.forEach((id) => { G9.levels['level:' + id] = 1; });
-    insight9 = 0; G9.runTime = 0;
+    insight9 = Big9.ZERO; G9.runTime = 0;
     touch9();
     statisticalMode9 = false;
     newBoard9();
@@ -3008,7 +3312,8 @@
   // A whole new Rewrite run: boards, the run and everything a Refactor keeps.
   function freshRewriteRun9() {
     const f = freshG9();
-    G9.boards = f.boards; G9.refactor = f.refactor; G9.rewriteTime = 0;
+    G9.pastBoards += G9.rewriteBoards; G9.rewriteBoards = 0; G9.allBoards = G9.pastBoards; // the lifetime total carries on
+    G9.boards = f.boards; G9.refactor = f.refactor; G9.rewriteTime = 0; G9.variants.twists = Array(9).fill(0);
     resetRun9();
   }
   function doRewrite9() {
@@ -3018,11 +3323,18 @@
     R.count++;
     G9.counts.fewest = Math.min(G9.counts.fewest || Infinity, G9.refactor.count); G9.counts.most = Math.max(G9.counts.most || 0, G9.refactor.count);
     if (G9.challenge) { G9.challengesDone[G9.challenge] = 1; G9.challenge = ''; }
-    R.points += rewriteGain9();
+    R.points += rewriteGain9(); R.earned = (R.earned || 0) + rewriteGain9();
     freshRewriteRun9();
     return true;
   }
-  function rewriteGain9() { return Math.floor(stat9('rw')); }
+  function rewriteGain9() { // past the goal (once broken), each 10x the goal doubles it
+    const past = gridBroken9() ? Math.pow(BREAK9.perTenfold, Math.max(0, Math.log10(G9.boards / REWRITE_BOARDS9))) : 1;
+    return Math.floor(stat9('rw') * past);
+  }
+  function breakGrid9() { if (!allChallenges9() || G9.broken) return false; G9.broken = true; touch9(); return true; }
+  // Auto Rewrite: instant Rewrites (no screen). Once the Grid is broken, it waits for the Rw set on the Automation page.
+  function autoRewriteOn9() { return treeOwned9('autorewrite') && G9.autos.rewrite !== false && !challengeOn9('byhand'); }
+  function autoRewriteReady9() { return autoRewriteOn9() && rewriteReady9() && (!gridBroken9() || rewriteGain9() >= (G9.autoRewriteAt || 1)); }
   function startChallenge9(id) {
     if (!CHALLENGES9.some((c) => c.id === id) || G9.challenge === id) return false;
     G9.challenge = id; touch9();
@@ -3058,6 +3370,7 @@
   }
   // How many times the points earned so far a Refactor would leave you with (x2 = doubled).
   function refactorMult9() { const had = G9.refactor.earned; return had ? (had + refactorGain9()) / had : Infinity; }
+  let lastAuto9 = 0;
   function runAutos9() {
     if (autoRefactorOn9() && refactorGain9() > 0 && refactorMult9() >= G9.autoRefactorAt && doRefactor9(autoTarget9())) return;
     if (autoOn9('learn')) { const t = nextTech9(); if (t) buyTech9(t.id); }
@@ -3076,19 +3389,21 @@
     const real = Math.max(0, (now - lastTick9) / 1000);
     lastTick9 = now;
     if (mode !== 'nine') return;
-    if (rewriteReady9()) { closeRefactor9(); if (view9 !== 'home') showView9('home'); refreshUI9(); if (goalHeld9()) showRewrite9(); return; }
+    if (autoRewriteReady9() && doRewrite9()) { saveGame(); refreshUI9(); return; }
+    if (rewriteReady9() && !gridBroken9()) { closeRefactor9(); if (view9 !== 'home') showView9('home'); refreshUI9(); if (goalHeld9()) showRewrite9(); return; }
     drain4();
     touch9();
     G9.time += real; G9.rewriteTime += real;
     if (real <= 2) G9.runTime += real; // catchUp9 keeps its own count
     noticeSecrets9(real);
+    runVariants9(real); runSetters9(real);
     checkAchievements9();
     if (real > 2) { // the page was asleep or in the background
       const got = catchUp9(real);
       if (real > 60) welcomeBack9(real, got);
       return;
     }
-    runAutos9();
+    if (Date.now() - lastAuto9 >= autoInterval9() * 1000 / devSpeed9) { lastAuto9 = Date.now(); runAutos9(); }
     const dt = real * devSpeed9, e = estimate9();
     if (e.bps > FAST_BPS9) G9.parallelUnlocked = true;
     document.body.classList.toggle('auto-no-number-animation', e.bps > 1);
@@ -3096,7 +3411,7 @@
     if (statisticalMode9) tickStatistical9(e, dt);
     else {
       let left = dt;
-      while (left > 0 && !rewriteReady9()) {
+      while (left > 0 && !atWall9()) {
         if (!job9 && !startJob9()) break;
         if (job9.left <= left) { left -= job9.left; finishJob9(); }
         else { job9.left -= left; left = 0; }
@@ -3112,9 +3427,10 @@
   function plural9(n, word) { return formatInsight(n) + ' ' + word + (n === 1 ? '' : 's'); }
   const $ = (id) => document.getElementById(id);
   function setText(el, t) { t = String(t); if (el.textContent !== t) el.textContent = t; }
-  function fmtMult9(x) { return x < 1000 ? x.toFixed(2) : formatInsight(x); }
-  function fmtTight9(x) { return x < 1000 ? x.toFixed(2) : x < 1e5 ? formatInsight(x) : x.toExponential(2).replace('+', ''); } // for the small technique buttons
-  function fmtSmall9(x) { return x < 100 ? (x < 0.1 && x > 0 ? x.toFixed(3) : x.toFixed(1)) : formatInsight(x); }
+  const plain9 = (x) => (x instanceof Big9 ? (x.e < 300 ? x.toNumber() : null) : x); // null: too big for a plain number
+  function fmtMult9(x) { const v = plain9(x); return v === null ? x.format() : v < 1000 ? v.toFixed(2) : formatInsight(v); }
+  function fmtTight9(x) { const v = plain9(x); return v === null ? x.format() : v < 1000 ? v.toFixed(2) : v < 1e5 ? formatInsight(v) : v.toExponential(2).replace('+', ''); } // for the small technique buttons
+  function fmtSmall9(x) { const v = plain9(x); return v === null ? x.format() : v < 100 ? (v < 0.1 && v > 0 ? v.toFixed(3) : v.toFixed(1)) : formatInsight(v); }
   function fmtTime9(s) {
     s = Math.floor(s);
     const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
@@ -3189,6 +3505,9 @@
     setText($('lesson-about9'), text.about);
     setText($('lesson-uses9'), 'Includes ' + text.uses);
     const lines = text.steps.map((line) => { const li = document.createElement('li'); li.textContent = line; return li; });
+    if (id === 'singles' && G9.lore.lesson) { // first it loses its last line; after a Rewrite the line comes back, changed
+      if (!G9.rewrite.count) lines.pop(); else lines[lines.length - 1].textContent = 'So the 4 has to go there. It always has to go there.';
+    }
     $('lesson-steps9').replaceChildren(...lines);
     (G9.counts.read = G9.counts.read || {})[id] = 1;
     if (lessonPage9.hidden) lessonFocus9 = document.activeElement;
@@ -3262,6 +3581,24 @@
       } else { const on = G9.autos[a.id] !== false; setText(main, on ? 'On' : 'Off'); main.setAttribute('aria-pressed', String(on)); main.setAttribute('aria-label', a.name + (on ? ' is on' : ' is off')); }
     });
   });
+  // Automate Rewrite: from its tree upgrade. Once the Grid is broken it waits for this many Rw.
+  {
+    const body = document.createElement('div'), p = document.createElement('p'), label = document.createElement('label'), input = document.createElement('input');
+    p.textContent = 'Once the Grid is broken, Rewrites when it would give at least:';
+    input.type = 'text'; input.inputMode = 'numeric'; input.setAttribute('aria-label', 'Rewrite at this many Rw');
+    label.className = 'auto-at9'; label.append(input, ' Rw'); body.append(p, label);
+    const { card, head } = autoPanel9('Automate Rewrite', false, body), main = document.createElement('button'), need = document.createElement('span');
+    main.type = 'button'; main.className = 'switch9'; need.className = 'need9'; need.textContent = 'Auto Rewrite';
+    head.append(main, need);
+    main.addEventListener('click', () => { G9.autos.rewrite = G9.autos.rewrite === false; refreshUI9(); saveGame(); });
+    input.addEventListener('change', () => { const v = Math.max(1, Math.floor(Number(input.value.replace(/[^0-9.e]/gi, '')) || 1)); G9.autoRewriteAt = v; input.value = formatInsight(v); saveGame(); });
+    autoPanels9.push(() => {
+      const owned = treeOwned9('autorewrite'), on = G9.autos.rewrite !== false;
+      card.classList.toggle('owned', owned); main.hidden = !owned; need.hidden = owned; input.disabled = !owned;
+      setText(main, on ? 'On' : 'Off'); main.setAttribute('aria-pressed', String(on));
+      if (document.activeElement !== input) input.value = formatInsight(G9.autoRewriteAt || 1);
+    });
+  }
   // Automate Refactor: from its Rewrite upgrade. The multiplier to Refactor at is typed in here, and the upgrade to feed is picked.
   {
     const body = document.createElement('div'), p = document.createElement('p'), label = document.createElement('label'), input = document.createElement('input');
@@ -3297,7 +3634,7 @@
     });
   }
   function refreshAutos9() {
-    setText($('auto-info9'), challengeOn9('byhand') ? 'By Hand: automation is off for this challenge' : '');
+    setText($('auto-info9'), challengeOn9('byhand') ? 'By Hand: automation is off for this challenge' : 'Automation acts every ' + fmtWait9(autoInterval9()) + '. Each Rewrite makes it quicker.');
     autoPanels9.forEach((f) => f());
   }
 
@@ -3322,6 +3659,7 @@
     if (v === 'shop') playShop9();
     if (v === 'four') paint4(); // a skin may have changed meanwhile
     if (v === 'leaderboard') openBoard9();
+    if (v === 'logs') refreshLogs9();
     if (v !== 'home') closeRefactor9();
     if (v === 'achievements') { G9.counts.visits = (G9.counts.visits || 0) + 1; G9.unseen = 0; $('toast').classList.remove('open'); }
     openMenu9(false);
@@ -3553,11 +3891,15 @@
       ['tip', 'Boards climb slowly at first. Parallel Processing makes each solve count as many boards, and every level past 1 counts as one more Relearn for every technique. It goes back to 1 when you Refactor.'],
       ['line'],
       ['p', 'A Rewrite also resets what a Refactor keeps: the four Refactor upgrades. In return you get <b>Rw</b>, and the <b>Rewrite</b> page appears. Its upgrade tree is never reset:'],
-      ['list', TREE9.map((n) => '<b>' + esc9(n.name) + '</b> (' + n.cost + ' Rw): ' + esc9(n.text))],
+      ['list', TREE9.map((n) => '<b>' + esc9(n.name) + '</b> (' + n.cost + ' Rw): ' + esc9(typeof n.text === 'function' ? n.text() : n.text))],
       ['tip', 'An upgrade opens once an upgrade connected below it is bought.'],
       ['line'],
       ['p', '<b>Challenges</b> are whole Rewrite runs with a handicap. Starting one resets the run. Reach the Rewrite to complete it: you get your Rw, plus a reward that lasts forever.'],
       ['list', CHALLENGES9.map((c) => '<b>' + esc9(c.name) + '</b>: ' + esc9(c.text) + ' Reward: ' + esc9(c.reward))],
+      ['p', 'Finish all ' + CHALLENGES9.length + ' challenges to <b>Break the Grid</b>. After that, boards keep counting past the goal, you Rewrite when you choose, and every 10\u00d7 the goal doubles the Rw. Challenges still end at the goal.'],
+      ['p', 'The <b>Setters</b> open after your first Rewrite: nine generators bought with Rw. Each one writes the one below it; the first writes Clues, and Clues make every technique faster. They keep working while you are away and are kept through Rewrites, so they compound over days.'],
+      ['p', 'Breaking the Grid opens the <b>Variants</b>. Each is bought once with Rw and earns Twists while a Rewrite runs, faster the further past the goal you are. Its Twists multiply one Setter. Twists reset on Rewrite, so long runs build Twists and short runs farm Rw.'],
+      ['p', 'Automation acts once per interval. It starts at an hour and gets quicker with every Rewrite.'],
       ['tip', 'Achievements, Ink, skins, the tree and your automation switches are never reset.']
     ];
   }
@@ -3591,8 +3933,8 @@
     progressFillEl.style.width = prog + '%';
     progressEl.setAttribute('aria-valuenow', Math.round(prog));
     $('nav-rewrite9').hidden = !G9.rewrite.count;
-    $('nav-auto9').hidden = !treeOwned9('autolearn');
-    $('nav-rewrite9').classList.toggle('ready', view9 !== 'rewrite' && TREE9.some((n) => !treeOwned9(n.id) && treeOpen9(n) && G9.rewrite.points >= n.cost));
+    $('nav-auto9').hidden = !treeOwned9('autolearn') && !treeOwned9('autorefactor');
+    $('nav-rewrite9').classList.toggle('ready', view9 !== 'rewrite' && (TREE9.some((n) => !treeOwned9(n.id) && treeOpen9(n) && G9.rewrite.points >= n.cost) || (gridBroken9() && rewriteReady9())));
     refactorButton9.hidden = !(G9.allBoards >= REFACTOR_SHOWN_AT9 || G9.boards >= REFACTOR_SHOWN_AT9 || G9.refactor.count || G9.rewrite.count);
     refactorButton9.classList.toggle('ready', refactorGain9() > 0);
     placeRefactor9();
@@ -3606,7 +3948,8 @@
     else if (view9 === 'auto') refreshAutos9();
     else if (view9 === 'achievements') refreshAchievements9();
     else if (view9 === 'shop') refreshShop9();
-    menuButton9.classList.toggle('ready', G9.unseen > 0);
+    menuButton9.classList.toggle('ready', G9.unseen > 0 || loreLogs9().length > (G9.logsSeen || 0));
+    refreshLogsButton9();
     showAchievementNews9();
     refreshParallel9(e);
     if (devPanel.classList.contains('open')) refreshDev9();
@@ -3616,13 +3959,13 @@
     TECHS9.forEach((t) => {
       if (!owned9.has(t.id)) {
         const isNext = t === next;
-        techCards9[t.id]({ name: t.name, right: formatInsight(t.cost), on: isNext && insight9 >= t.cost });
+        techCards9[t.id]({ name: t.name, right: formatInsight(t.cost), on: isNext && big9(insight9).gte(t.cost) });
         return;
       }
       const pending = relearnPending9(t.id), full = levelsFull9(t.id) && !pending, cost = purchaseCost9(t.id);
       const left = techLevel9(t.id) + '/' + levelCap9(t.id), right = full ? 'MAX' : cost < 1e6 ? formatInsight(cost) : fmtTight9(cost), speed = fmtTight9(stat9('rate.' + t.id)) + '/s';
       techCards9[t.id]({ name: t.name, side: (left + speed + right).length <= 19 ? speed : '', mid: '×' + fmtTight9(multiplier9(t.id)), // long numbers need the room
-        left, right, cover: pending, on: pending || (!full && insight9 >= cost) });
+        left, right, cover: pending, on: pending || (!full && big9(insight9).gte(cost)) });
     });
     $('buy9').hidden = !G9.achievements.refactor1;
     $('buy-all9').disabled = !canBuy9();
@@ -3646,7 +3989,7 @@
       const now = Date.now();
       if (now - armed < DOUBLE_TAP_MS9) {
         armed = 0; b.classList.remove('armed');
-        if (doRefactor9(id)) { closeRefactor9(); toast('Refactored into ' + REFACTOR_BOOSTS9[id].name, 1800); saveGame(); refreshUI9(); }
+        if (doRefactor9(id)) { closeRefactor9(); toast((loreOnce9('corrected') ? 'Corrected into ' : 'Refactored into ') + REFACTOR_BOOSTS9[id].name, 1800); saveGame(); refreshUI9(); }
         return;
       }
       armed = now; b.classList.add('armed');
@@ -3710,6 +4053,51 @@
   }
   $('rw-tabs9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { rewriteTab9 = b.dataset.tab; refreshRewrite9(); } });
   $('tree-buy9').addEventListener('click', () => { if (buyBoost9('rewrite', treePick9)) { saveGame(); refreshUI9(); } });
+  $('ch-break9').addEventListener('click', () => { if (breakGrid9()) { saveGame(); refreshUI9(); toast('The Grid is broken. Boards no longer stop at the goal.', 4000); } });
+  const setterRows9 = SETTERS9.map((s, k) => {
+    const row = document.createElement('div'), name = document.createElement('div'), amt = document.createElement('div'), btn = document.createElement('button');
+    row.className = 'st9'; name.className = 'st-name9'; amt.className = 'st-amt9'; btn.type = 'button'; btn.className = 'st-buy9';
+    row.append(name, amt, btn); $('st-list9').append(row);
+    btn.addEventListener('click', () => { if (buySetter9(k)) { saveGame(); refreshSetters9(); } });
+    return { row, name, amt, btn };
+  });
+  const variantRows9 = VARIANTS9.map((v, k) => {
+    const row = document.createElement('div'), name = document.createElement('div'), info = document.createElement('div'), btn = document.createElement('button');
+    row.className = 'st9 var9'; name.className = 'st-name9'; info.className = 'st-amt9'; btn.type = 'button'; btn.className = 'st-buy9';
+    row.append(name, info, btn); $('var-list9').append(row);
+    btn.addEventListener('click', () => { if (buyVariant9(k)) { saveGame(); refreshVariants9(); toast(v.name + ' admitted', 1800); } });
+    return { row, name, info, btn };
+  });
+  function refreshVariants9() {
+    setText($('var-past9'), pastGoal9() > 0 ? formatInsight(Math.pow(10, pastGoal9())) + '\u00d7 past the goal' : 'At the goal');
+    variantRows9.forEach((u, k) => {
+      const v = VARIANTS9[k], own = variantOwned9(k), open = k === 0 || variantOwned9(k - 1);
+      u.row.hidden = k > 1 && !variantOwned9(k - 2);
+      u.row.classList.toggle('locked', !open && !own);
+      setText(u.name, (k + 1) + '. ' + v.name);
+      setText(u.info, own ? formatInsight(Math.floor(G9.variants.twists[k])) + ' Twists \u00b7 ' + SETTERS9[k].name + ' \u00d7' + fmtMult9(twistMult9(k)) + ' \u00b7 +' + formatInsight(twistRate9(k)) + '/s' : v.rule);
+      u.btn.hidden = own;
+      setText(u.btn, formatInsight(variantCost9(k)) + ' Rw');
+      u.btn.disabled = !open || G9.rewrite.points < variantCost9(k);
+    });
+  }
+  $('st-max9').addEventListener('click', () => { if (maxSetters9()) { saveGame(); refreshSetters9(); } });
+  function refreshSetters9() {
+    const st = G9.setters;
+    setText($('st-clues9'), formatInsight(Math.floor(st.clues)) + ' Clues');
+    setText($('st-effect9'), 'Every technique is \u00d7' + fmtMult9(clueMult9()) + ' as fast');
+    setterRows9.forEach((u, k) => {
+      const open = k === 0 || st.bought[k - 1] > 0;
+      u.row.hidden = k > 1 && !st.bought[k - 2]; // show one locked row ahead
+      u.row.classList.toggle('locked', !open);
+      setText(u.name, (k + 1) + '. ' + SETTERS9[k].name + (st.bought[k] > 1 ? '  \u00d7' + formatInsight(Math.pow(SETTER_TUNE9.perBuy, st.bought[k] - 1)) : ''));
+      const grow = k < 8 ? setterRate9(k + 1) : 0;
+      setText(u.amt, formatInsight(Math.floor(st.amount[k])) + (k === 0 ? ' \u00b7 +' + formatInsight(setterRate9(0)) + ' Clues/s' : '') + (grow ? ' \u00b7 +' + formatInsight(grow) + '/s' : ''));
+      setText(u.btn, formatInsight(setterCost9(k)) + ' Rw');
+      u.btn.disabled = !open || G9.rewrite.points < setterCost9(k);
+    });
+  }
+  $('rw-go9').addEventListener('click', () => { if (gridBroken9() && rewriteReady9() && doRewrite9()) { saveGame(); toast('Rewritten', 1500); refreshUI9(); } });
   CHALLENGES9.forEach((c, k) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'ch9'; b.dataset.id = c.id;
@@ -3726,11 +4114,24 @@
   });
   function refreshRewrite9() {
     setText($('rw-points9'), formatInsight(G9.rewrite.points) + ' Rw');
+    const go = $('rw-go9');
+    go.hidden = !gridBroken9();
+    go.disabled = !rewriteReady9();
+    setText(go, rewriteReady9() ? '+' + formatInsight(rewriteGain9()) + ' Rw' : 'Rewrite');
     setText($('rw-count9'), plural9(G9.rewrite.count, 'Rewrite'));
     document.querySelectorAll('#rw-tabs9 button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === rewriteTab9)));
     $('rw-tree-page9').hidden = rewriteTab9 !== 'tree';
     if (rewriteTab9 === 'tree' && $('rw-tree-page9').dataset.seen !== '1' && !$('rw-tree-page9').hidden) { $('rw-tree-page9').dataset.seen = '1'; requestAnimationFrame(() => { $('tree-scroll9').scrollTop = 1e6; }); } // the tree grows upwards
     $('rw-ch-page9').hidden = rewriteTab9 !== 'challenges';
+    $('rw-set-page9').hidden = rewriteTab9 !== 'setters';
+    $('rw-var-page9').hidden = rewriteTab9 !== 'variants';
+    $('rw-tab-var9').hidden = !variantsOpen9();
+    $('rw-tabs9').classList.toggle('four', variantsOpen9());
+    if (rewriteTab9 === 'variants') refreshVariants9();
+    $('rw-tabs9').classList.toggle('three', settersOpen9());
+    $('rw-tab-set9').hidden = !settersOpen9();
+    if (rewriteTab9 === 'setters') refreshSetters9();
+    if (rewriteTab9 === 'setters' && !settersOpen9()) { rewriteTab9 = 'tree'; }
     if (rewriteTab9 === 'tree') {
       TREE9.forEach((n) => {
         const b = treeNodes9[n.id], own = treeOwned9(n.id), open = treeOpen9(n);
@@ -3743,12 +4144,15 @@
       setText($('tree-label9'), treeLabel9(n));
       $('tree-icon9').innerHTML = icon9(n.icon);
       setText($('tree-name9'), n.name);
-      setText($('tree-text9'), n.text);
+      setText($('tree-text9'), typeof n.text === 'function' ? n.text() : n.text);
       const buy = $('tree-buy9');
       setText(buy, own ? 'Bought!' : !open ? 'Locked' : 'Buy for ' + n.cost + ' Rw');
       buy.disabled = own || !open || G9.rewrite.points < n.cost;
     } else {
-      const done = Object.keys(G9.challengesDone).length;
+      const done = Object.keys(G9.challengesDone).length, brk = $('ch-break9');
+      brk.hidden = !allChallenges9();
+      brk.disabled = !!G9.broken;
+      setText(brk, G9.broken ? 'The Grid is broken' : 'Break the Grid');
       $('ch-progress9').style.width = (100 * done / CHALLENGES9.length) + '%';
       setText($('ch-count9'), done + '/' + CHALLENGES9.length);
       document.querySelectorAll('#ch-grid9 .ch9').forEach((b) => {
@@ -3855,8 +4259,8 @@
     const g = puzzle4.g;
     if (g.includes(0) || g.some((v, p) => g.some((u, q) => u === v && sees4(p, q)))) return;
     drain4();
-    const got = estimate9().ips * FOUR9.seconds;
-    insight9 = Math.min(BIG9, insight9 + got);
+    const got = estimate9().ips.mul(FOUR9.seconds);
+    addInsight9(got);
     streak4 = Math.min(FOUR9.max, +(streak4 + FOUR9.step).toFixed(2)); streakAt4 = Date.now();
     G9.counts.fours = (G9.counts.fours || 0) + 1;
     touch9();
@@ -3864,6 +4268,7 @@
     note.textContent = '+' + formatInsight(got) + ' Insight';
     note.classList.remove('go'); void note.offsetWidth; note.classList.add('go');
     $('four-board9').classList.remove('won'); void $('four-board9').offsetWidth; $('four-board9').classList.add('won');
+    if (loreOnce9('eight')) { $('four-board9').classList.add('lore8'); setTimeout(() => $('four-board9').classList.remove('lore8'), 420); }
     setTimeout(newPuzzle4, 450);
     refreshUI9();
   }
@@ -3872,7 +4277,7 @@
     setText($('four-streak9'), '\u00d7' + streak4.toFixed(2));
     const left = streak4 > 1 ? 1 - (Date.now() - streakAt4) / (FOUR9.drain * 1000) : 0;
     $('four-bar9').style.width = Math.max(0, left) * 100 + '%';
-    setText($('four-pays9'), '+' + formatInsight(e.ips * FOUR9.seconds) + ' Insight a solve');
+    setText($('four-pays9'), '+' + formatInsight(e.ips.mul(FOUR9.seconds)) + ' Insight a solve');
     setText($('four-count9'), plural9(G9.counts.fours || 0, 'solve'));
   }
   // An animation left on would play again each time the page is shown.
@@ -3915,6 +4320,7 @@
     $('rewrite-boards').textContent = REWRITE_TEXT9;
     const ch = CHALLENGES9.find((c) => challengeOn9(c.id));
     $('rewrite-stats').textContent = (ch ? ch.name + ' complete · ' : '') + fmtTime9(G9.rewriteTime) + ' · ' + plural9(G9.refactor.count, 'Refactor') + ' · +' + formatInsight(rewriteGain9()) + ' Rw';
+    setText($('rewrite-lore9'), REWRITE_LINES9[Math.min(G9.rewrite.count, REWRITE_LINES9.length - 1)]);
     $('rewrite-overlay').classList.add('open');
     clearTimeout(rewriteTimer9);
     rewriteTimer9 = setTimeout(finishRewrite9, G9.rewrite.count ? 4000 : 9000); // the first one gets a longer look
@@ -4182,10 +4588,10 @@
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
   function saveData() {
-    return { version: 76, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
+    return { version: 84, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
       stage: mode === 'four' ? 'four' : 'nine', // quitting during the title card resumes in the 9x9
       four: { boardsSolved, insight, autoSolverOwned, singles4Level, singles4Relearns, autoBuy4Enabled, archive: solved4Archive },
-      nine: { insight: insight9, owned: [...owned9], G: G9 } };
+      nine: { insight: big9(insight9).save(), owned: [...owned9], G: G9 } };
   }
   function saveGame() {
     if (savingOff) return false;
@@ -4210,18 +4616,20 @@
     delete f.levels.complexity; delete f.levels.overclock; // only in v42 saves
     if (d.nine.G.buyMax) f.buyAmount = 0; // saves before v51 only had 1 or Max
     if (typeof f.boards === 'object') f.boards = f.boards.run || 0; // saves before v44 kept two counts
+    if (f.rewrite.earned === undefined || (!f.rewrite.earned && f.rewrite.count)) f.rewrite.earned = f.rewrite.count; // before v83
+    if (d.nine.G.pastBoards === undefined) { f.pastBoards = f.allBoards; f.rewriteBoards = 0; } // saves before v77: one running total
     G9 = f;
-    insight9 = d.nine.insight;
+    insight9 = Big9.of(d.nine.insight || 0); // a number in saves before v79
     owned9.clear(); d.nine.owned.forEach((id) => owned9.add(id)); owned9.add('singles');
     touch9();
     switchTo9();
-    fx.value = fractureFor(G9.boards); // a saved break is already broken
+    fx.value = gridBroken9() ? 0.12 * (G9.boards >= REWRITE_BOARDS9) : fractureFor(G9.boards); // a saved break is already broken
     mode = 'nine';
     lastTick9 = Date.now();
     const away = Math.max(0, (Date.now() - d.at) / 1000);
     if (away >= 8 * 3600) G9.counts.slept = 1;
     checkAchievements9();
-    if (away > 2 && !rewriteReady9()) { const got = catchUp9(away); if (away > 60) welcomeBack9(away, got); } // shown once the title card has lifted
+    if (away > 2 && !atWall9()) { const got = catchUp9(away); if (away > 60) welcomeBack9(away, got); } // shown once the title card has lifted
     refreshUI9();
   }
   function restoreFour(d) {
@@ -4426,7 +4834,7 @@
     'dp-stats': () => { showStats9 = !showStats9; },
     'dp-slow': () => { G9.challenge = G9.challenge === 'slowclock' ? '' : 'slowclock'; },
     'dp-clear': () => { G9.dev = {}; G9.challenge = ''; },
-    'dp-insight': () => addInsight9(Math.max(1e5, insight9 * 999)),
+    'dp-insight': () => addInsight9(Big9.max(1e5, big9(insight9).mul(999))),
     'dp-boards': () => addBoards9(Math.max(1000, G9.boards * 9)),
     'dp-near': () => addBoards9(REWRITE_BOARDS9 * 0.999 - G9.boards),
     'dp-measure': () => measure9(100),
@@ -4737,7 +5145,7 @@
   function fractureFrame9(now) {
     requestAnimationFrame(fractureFrame9);
     const on = stack9El.classList.contains('active');
-    fx.target = !on ? 0 : fxPreview9 >= 0 ? fxPreview9 : fractureFor(G9.boards);
+    fx.target = !on ? 0 : fxPreview9 >= 0 ? fxPreview9 : gridBroken9() ? Math.min(0.12, fractureFor(G9.boards)) : fractureFor(G9.boards);
     const show = on && (fx.target > 0 || fx.value > 0);
     if (show !== fxShown9) {
       fxShown9 = show;
