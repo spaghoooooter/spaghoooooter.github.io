@@ -534,9 +534,8 @@
   #insight9 { cursor: default; -webkit-tap-highlight-color: transparent; }
   /* Gold Numbers: a shine that sweeps across the board */
   .dg9 { display: inline-block; line-height: 1; }
-  body[data-skin="gold"] .dg9 { color: transparent; background: linear-gradient(115deg, #8a5f0e 0%, #c9962f 28%, #f6d77a 42%, #fffbe6 50%, #f6d77a 58%, #c9962f 72%, #8a5f0e 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 .5px #6b4708); animation: gold9 3.6s linear infinite; animation-delay: calc(var(--d, 0s) - 3.6s); }
+  body[data-skin="gold"] .dg9 { color: #f4c542; -webkit-text-fill-color: #f4c542; filter: drop-shadow(0 0 .5px #6b4708); }
   body[data-skin="gold"] .given .dg9, body[data-skin="gold"] .auto-filled .dg9 { filter: drop-shadow(0 0 .5px #6b4708) brightness(.82); }
-  @keyframes gold9 { from { background-position: 100% 0; } to { background-position: -50% 0; } }
   /* Glitch: digits twitch, split into red and cyan, then settle */
   body[data-skin="glitch"] .dg9 { animation: glitch9 calc(4s + var(--h, .5) * 7s) steps(1) infinite; animation-delay: calc(var(--g, .5) * -11s); } /* every cell on its own random clock */
   @keyframes glitch9 {
@@ -704,7 +703,13 @@
   #four-board9 button.bad { color: #d9534f; }
   #four-board9 .mark9 { width: 1.7em; height: 1.7em; }
   #four-board9 button.bad .mark9 path, #board9 .bad .mark9 path { stroke: #d9534f; stroke-width: 1.8px; } /* wrong, whatever the skin */
-  body[data-skin="gold"] .bad .dg9 { background: none; color: #d9534f; -webkit-text-fill-color: #d9534f; filter: none; animation: none; }
+  body[data-skin="gold"] .bad .dg9 { color: #d9534f; -webkit-text-fill-color: #d9534f; filter: none; }
+  .rn9 { font-family: Georgia, "Times New Roman", serif; font-size: .74em; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+  .rn9[data-l="3"] { font-size: .62em; } .rn9[data-l="4"] { font-size: .52em; letter-spacing: -.05em; }
+  body[data-skin="redacted"] .dg9 { position: relative; display: inline-block; width: .66em; text-align: center; }
+  body[data-skin="redacted"] .dg9::after { content: ""; position: absolute; inset: 6% -12% 2%; border-radius: 2px; background: currentColor; transform-origin: left center; animation: redact9 .3s ease-out 1.2s both; }
+  @keyframes redact9 { from { transform: scaleX(0); } to { transform: scaleX(1); } } /* a digit shows for a moment, then the bar goes over it */
+  body[data-skin="redacted"] #four-board9 .dg9::after, body[data-skin="redacted"] .bad .dg9::after { display: none; } /* the 4×4 is solved by hand: it stays readable */
   body[data-skin="glitch"] #four-board9 .dg9 { animation-duration: calc(2.5s + var(--h, .5) * 3s); } /* only a few digits here, so they twitch more often */
   #four-board9.won { animation: four-won9 .55s ease; }
   @keyframes four-won9 { 40% { transform: scale(1.03); box-shadow: 0 0 0 6px var(--text); } }
@@ -718,7 +723,32 @@
   #shop-head9 h2 { margin: 0; font-size: 1.25rem; font-weight: 650; }
   #shop-purse9 { position: absolute; right: 0; display: flex; align-items: center; gap: .3rem; padding: .3rem .6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
   #shop-purse9 .icon9 { width: 17px; height: 17px; }
-  #shop-tab9 { display: grid; place-items: center; min-height: 44px; border: 1px solid var(--border); border-width: 1px 0; background: var(--border); font-weight: 600; }
+  #shop-tabs9 { display: grid; grid-template-columns: 1fr 1fr; min-height: 44px; border: 1px solid var(--border); border-width: 1px 0; }
+  #shop-tabs9 button { min-height: 44px; border: 0; background: none; color: var(--text-muted); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  #shop-tabs9 button.on { background: var(--border); color: var(--text); }
+  .boost-why9 { margin: .9rem auto 0; max-width: 520px; padding: 0 12px; font-size: .82rem; line-height: 1.4; color: var(--text-muted); text-align: center; }
+  .boost-list9 { list-style: none; margin: 0 auto; padding: 0 6px; max-width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .boost9 { display: flex; flex-direction: column; min-width: 0; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--surface); overflow: hidden; }
+  .boost9 header { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  .boost9 .lv { font-size: .72rem; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .boost9 header b { flex: 1; min-width: 0; font-size: .84rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .boost9 header .icon9 { flex: none; width: 16px; height: 16px; }
+  .boost9 .fx { padding: 9px 6px 3px; text-align: center; font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .boost9 .fx span { padding: 0 .35em; color: var(--text-muted); font-weight: 500; }
+  .boost9 p { flex: 1; margin: 0; padding: 2px 8px 8px; text-align: center; font-size: .75rem; line-height: 1.3; color: var(--text-muted); }
+  .boost9 button { margin: 0 8px 8px; min-height: 38px; border: 1.5px solid var(--text); border-radius: 8px; background: var(--text); color: var(--bg); font: inherit; font-weight: 650; cursor: pointer; touch-action: manipulation; }
+  .boost9 button .icon9 { width: 14px; height: 14px; vertical-align: -2px; }
+  .boost9 button:disabled { background: none; color: var(--text-muted); border-color: var(--border); cursor: default; }
+  .boost9.max { border-color: var(--text); } .boost9.max button { color: var(--text); border-color: var(--border-strong); }
+  .boost-locked9 { margin: 0 0 .4rem; text-align: center; font-size: .82rem; color: var(--text-muted); }
+  #perk-card9 .days9 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: .2rem 0 .8rem; }
+  #perk-card9 .day9 { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 2px; border: 1.5px solid var(--border); border-radius: 9px; font-size: .7rem; color: var(--text-muted); }
+  #perk-card9 .day9:last-child { grid-column: span 2; }
+  #perk-card9 .day9 b { font-size: 1rem; color: var(--text); font-variant-numeric: tabular-nums; }
+  #perk-card9 .day9 .icon9 { width: 14px; height: 14px; } #perk-card9 .day9 i { font-style: normal; font-weight: 700; font-size: .8rem; }
+  #perk-card9 .day9.today { border-color: var(--text); color: var(--text); }
+  #perk-card9 .day9.got { opacity: .5; }
+  #perk-card9 .big.go { background: var(--text); color: var(--bg); border-color: var(--text); cursor: pointer; }
   #shop-scroll9 { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 1rem; }
   #shop-scroll9 h3 { margin: 1.1rem 0 .9rem; font-size: 1.1rem; font-weight: 650; text-align: center; }
   #shop-list9 { list-style: none; margin: 0 auto; padding: 0 4px; max-width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 1.7rem 18px; }
@@ -1244,6 +1274,10 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1329,8 +1363,8 @@
       </div>
       <div class="view9" id="view-shop9" hidden>
         <header id="shop-head9"><h2>Shop</h2><span id="shop-purse9"><svg class="icon9" viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M12 1.800a6.600 6.600 0 1 1 0 13.200 6.600 6.600 0 0 1 0-13.200zM8.300 14.300 7 22.200l5-2.700 5 2.700-1.300-7.900a8.100 8.100 0 0 1-7.400 0z"/></svg><span class="sr9">Merits</span><b id="shop-ink9"></b></span></header>
-        <div id="shop-tab9">Skins</div>
-        <div id="shop-scroll9"><h3>Board Skins</h3><ul id="shop-list9"></ul></div>
+        <div id="shop-tabs9"><button type="button" data-tab="boosts" class="on">Boosts</button><button type="button" data-tab="skins">Skins</button></div>
+        <div id="shop-scroll9"><div id="shop-boosts9"></div><div id="shop-skins9" hidden><h3>Board Skins</h3><ul id="shop-list9"></ul></div></div>
       </div>
       <div class="view9" id="view-inbox9" hidden><h2 class="page-title9">Inbox</h2><p id="inbox-sub9"></p><div id="inbox-tabs9" hidden><button type="button" data-tab="memos">Memos</button><button type="button" data-tab="files">unlisted</button></div><div id="inbox9"></div></div>
       <div class="view9" id="view-logs9" hidden><h2 class="page-title9">Logs</h2><ol id="logs9"></ol></div>
@@ -2550,6 +2584,7 @@
       time: 0, rewriteTime: 0, allBoards: 0,                // seconds played / seconds since last Rewrite / lifetime boards
       pastBoards: 0, rewriteBoards: 0, // lifetime = boards from finished Rewrite runs + this one, kept apart so small additions are never lost to rounding
       achievements: {}, unseen: 0, ink: 0, counts: {},      // survive everything; ink is spent in the shop
+      boosts: {}, daily: { day: 0, last: '' },              // Shop boosts bought (id: level) and the attendance bonus; survive everything
       lore: {}, logsSeen: 0,                                 // story beats already shown (id: when), logs read
       office: {}, officeV: 0, shifts: 0,                     // memos and files shown (id: how it ended); 0 until the first check
       skins: {}, skin: 'numbers',                           // bought / in use
@@ -2590,11 +2625,27 @@
   });
 
   let modCache9 = null, statCache9 = {};
+  // Shop boosts: permanent, bought with Merits, modelled on Revolution Idle's. per = % added per level; costs stay flat per level.
+  const BOOSTS9 = [
+    { sec: 'solve',   id: 'speed',     name: 'Speed',          icon: 'bolt',     per: 10, max: 15, cost: 2000, stat: 'rate.*',  text: 'Every technique works faster' },
+    { sec: 'solve',   id: 'gain',      name: 'Move Gain',      icon: 'times',    per: 10, max: 15, cost: 2000, stat: 'gain.*',  text: 'Every move earns more' },
+    { sec: 'solve',   id: 'insight',   name: 'Insight',        icon: 'star',     per: 20, max: 15, cost: 2500, stat: 'insight', text: 'More Insight from every board' },
+    { sec: 'solve',   id: 'relearn',   name: 'Relearn Power',  icon: 'loop',     per: 1,  max: 7,  cost: 3000, stat: 'relearn', text: 'Each Relearn multiplies speed by more' },
+    { sec: 'four',    id: 'pay',       name: 'Break Pay',      icon: 'grid',     per: 20, max: 15, cost: 1500,                  text: 'Each 4\u00d74 solve pays more Insight' },
+    { sec: 'four',    id: 'luck',      name: 'Keepsake Luck',  icon: 'target',   per: 10, max: 15, cost: 1500,                  text: 'Keepsakes turn up more often, never better than 1 in 10' },
+    { sec: 'retune',  id: 'points',    name: 'Retune Points',  icon: 'refactor', per: 10, max: 15, cost: 2000, stat: 'points',  text: 'More points from every Retune' },
+    { sec: 'retune',  id: 'power',     name: 'Retune Power',   icon: 'moon',     per: 3,  max: 7,  cost: 3000,                  text: 'Retune upgrades are stronger' },
+    { sec: 'rewrite', id: 'rw',        name: 'Rw Gain',        icon: 'book',     per: 10, max: 15, cost: 3000, stat: 'rw',      text: 'More Rw from every Rewrite' },
+    { sec: 'rewrite', id: 'challenge', name: 'Test Conditions', icon: 'lock',    per: 20, max: 15, cost: 2500, stat: 'rate.*', during: true, text: 'Techniques are faster during a challenge' }
+  ];
+  const BOOST_SECS9 = [['solve', 'Solving', () => true], ['four', 'Break room', () => (G9.counts.fours || 0) > 0],
+    ['retune', 'Retune', () => G9.refactor.count > 0 || G9.rewrite.count > 0], ['rewrite', 'Rewrite', () => G9.rewrite.count > 0]];
+  function boostMult9(id) { const b = BOOSTS9.find((x) => x.id === id); return 1 + b.per / 100 * Math.min(b.max, G9.boosts[id] || 0); }
   function touch9() { modCache9 = null; statCache9 = {}; } // call after changing anything in G9, owned9 or a modifier
 
   function boostLevel9(layer, id) {
     const L = G9[layer].levels[id] || 0;
-    const eff = layer === 'refactor' && REFACTOR_BOOSTS9[id].powered ? L * (1 + BALANCE9.boosts.power.effect * (G9.refactor.levels.power || 0)) : L;
+    const eff = layer === 'refactor' && REFACTOR_BOOSTS9[id].powered ? L * (1 + BALANCE9.boosts.power.effect * (G9.refactor.levels.power || 0)) * boostMult9('power') : L; // the Shop's Retune Power boost too
     return layer === 'refactor' && REFACTOR_BOOSTS9[id].powered && challengeOn9('blind') ? eff * CHALLENGE_TUNE9.blind : eff; // Blind Spot
   }
   function collectMods9() {
@@ -2626,6 +2677,7 @@
     if (G9.setters.clues > 0 && !G9.challenge) add('rewrite', 'Clues', [{ stat: 'rate.*', op: 'mult', v: clueMult9() }]); // challenges don't count Clues
     if (G9.rewrite.count > 0) add('rewrite', 'Rewrites after the first', [{ stat: 'rw', op: 'add', v: 2 }]);
     { const t = collectTotals9(); for (const k in t) if (t[k]) add('achievement', 'Collection (' + STATS9[k][1] + ')', [{ stat: STATS9[k][0], op: 'mult', v: 1 + t[k] / 100 }]); }
+    BOOSTS9.forEach((b) => { const L = G9.boosts[b.id] || 0; if (L && b.stat && (!b.during || G9.challenge)) add('achievement', 'Boost: ' + b.name, [{ stat: b.stat, op: 'mult', v: boostMult9(b.id) }]); });
     if (G9.dev.clues !== undefined) add('dev', 'dev clues', [{ stat: 'clues', op: 'set', v: G9.dev.clues }]);
     modCache9 = out;
     // Relearns use the 'relearn' stat, so they are added once everything it depends on is in place.
@@ -2934,15 +2986,20 @@
     king: 'M11 1.500h2v1.700h1.700v1.900H13V7h-2V5.100H9.300V3.200H11zM12 9.300c1.200-1.500 2.900-2.100 4.600-1.700 2.700.6 4 3 3 5.400-.7 1.700-1.700 3-2.200 4.800H6.600c-.5-1.800-1.500-3.100-2.200-4.800-1-2.400.3-4.800 3-5.400 1.700-.4 3.400.2 4.600 1.700z' + BASE9
   };
   const SWATCH9 = 'M6 2.500h12A3.500 3.500 0 0 1 21.500 6v12a3.500 3.500 0 0 1-3.500 3.500H6A3.500 3.500 0 0 1 2.500 18V6A3.500 3.500 0 0 1 6 2.500z';
+  const GOLD9 = '#f4c542'; // Gold Numbers: one bright, still gold
   const SKINS9 = [
     { id: 'numbers', name: 'Numbers', cost: 0 },
-    { id: 'grayscale', name: 'Shades', cost: 500, edge: '#777777', // nine swatches evenly spaced to the eye, white to black; colour picked in the Shop
+    { id: 'grayscale', name: 'Shades', cost: 1000, edge: '#777777', // nine swatches evenly spaced to the eye, white to black; colour picked in the Shop
       marks: ['#ffffff', '#dbdbdb', '#b9b9b9', '#979797', '#777777', '#585858', '#3b3b3b', '#202020', '#000000'].map((fill) => ({ d: SWATCH9, fill })) },
-    { id: 'chess', name: 'Chess Set', cost: 1000,
+    { id: 'chess', name: 'Chess Set', cost: 4000,
       marks: ['pawn', 'knight', 'knight', 'bishop', 'bishop', 'rook', 'rook', 'queen', 'king'].map((piece) => ({ d: PIECES9[piece] })) },
+    { id: 'roman', name: 'Roman Numerals', cost: 1000, glyphs: ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'] },
+    { id: 'moon', name: 'Moon Phases', cost: 4000, // new moon to full, waxing
+      marks: ["M12 2.000a10 10 0 1 1 0 20.000a10 10 0 1 1 0-20.000zM12 3.200a8.8 8.8 0 1 0 0 17.600a8.8 8.8 0 1 0 0-17.600z", "M12 2.000a10 10 0 1 1 0 20.000a10 10 0 1 1 0-20.000zM12 3.200a8.8 8.8 0 1 0 0 17.600a8.8 8.8 0 1 0 0-17.600zM12 4.800A7.2 7.2 0 0 1 12 19.200A5.400 7.2 0 0 0 12 4.800z", "M12 2.000a10 10 0 1 1 0 20.000a10 10 0 1 1 0-20.000zM12 3.200a8.8 8.8 0 1 0 0 17.600a8.8 8.8 0 1 0 0-17.600zM12 4.800A7.2 7.2 0 0 1 12 19.200A3.600 7.2 0 0 0 12 4.800z", "M12 2.000a10 10 0 1 1 0 20.000a10 10 0 1 1 0-20.000zM12 3.200a8.8 8.8 0 1 0 0 17.600a8.8 8.8 0 1 0 0-17.600zM12 4.800A7.2 7.2 0 0 1 12 19.200A1.800 7.2 0 0 0 12 4.800z", "M12 2.000a10 10 0 1 1 0 20.000a10 10 0 1 1 0-20.000zM12 3.200a8.8 8.8 0 1 0 0 17.600a8.8 8.8 0 1 0 0-17.600zM12 4.800A7.2 7.2 0 0 1 12 19.200z", "M12 2.000a10 10 0 1 1 0 20.000a10 10 0 1 1 0-20.000zM12 3.200a8.8 8.8 0 1 0 0 17.600a8.8 8.8 0 1 0 0-17.600zM12 4.800A7.2 7.2 0 0 1 12 19.200A1.800 7.2 0 0 1 12 4.800z", "M12 2.000a10 10 0 1 1 0 20.000a10 10 0 1 1 0-20.000zM12 3.200a8.8 8.8 0 1 0 0 17.600a8.8 8.8 0 1 0 0-17.600zM12 4.800A7.2 7.2 0 0 1 12 19.200A3.600 7.2 0 0 1 12 4.800z", "M12 2.000a10 10 0 1 1 0 20.000a10 10 0 1 1 0-20.000zM12 3.200a8.8 8.8 0 1 0 0 17.600a8.8 8.8 0 1 0 0-17.600zM12 4.800A7.2 7.2 0 0 1 12 19.200A5.400 7.2 0 0 1 12 4.800z", "M12 2.000a10 10 0 1 1 0 20.000a10 10 0 1 1 0-20.000zM12 3.200a8.8 8.8 0 1 0 0 17.600a8.8 8.8 0 1 0 0-17.600zM12 4.800a7.2 7.2 0 1 1 0 14.400a7.2 7.2 0 1 1 0-14.400z"].map((d) => ({ d })) },
     // Earned, not sold: hidden in the Shop until unlocked. style: digits drawn with a special look (see the stylesheet, body[data-skin]).
     { id: 'gold', name: 'Gold Numbers', cost: 0, style: 'gold', unlocked: () => G9.rewrite.count >= 1 },
-    { id: 'glitch', name: 'Glitch', cost: 0, style: 'glitch', unlocked: () => !!G9.achievements.corrupt }
+    { id: 'glitch', name: 'Glitch', cost: 0, style: 'glitch', unlocked: () => !!G9.achievements.corrupt },
+    { id: 'redacted', name: 'Redacted', cost: 0, style: 'redacted', unlocked: () => FILES9.some((f) => G9.office[f.id]) } // opening an unlisted file: the record starts blacking you out
   ];
   const skinOpen9 = (skin) => !skin.unlocked || skin.unlocked();
   const skin9 = () => (applyShade9(), SKINS9.find((x) => x.id === G9.skin && skinOpen9(x)) || SKINS9[0]);
@@ -2959,7 +3016,7 @@
     orange: ['#fff3e9',  '#f0d6c0',  '#d6b193',  '#b78e6a',  '#976d48',  '#754f2c',  '#513418',  '#2e1b0a',  '#0c0602']
   };
   const SHADE_NAMES9 = { gray: 'Gray', red: 'Red', green: 'Green', purple: 'Purple', blue: 'Blue', orange: 'Orange' };
-  const SHADE_COST9 = 200;
+  const SHADE_COST9 = 500;
   const shadeOwned9 = (k) => k === 'gray' || !!(G9.shades && G9.shades[k]);
   const shadeNow9 = () => (SHADES9[G9.shade] && shadeOwned9(G9.shade) ? G9.shade : 'gray');
   let shadeShown9 = 'gray';
@@ -2974,15 +3031,18 @@
   function setMark9(el, v) {
     const m = v && skin9().marks;
     if (m) el.innerHTML = m[v - 1].svg;
-    else if (v && skin9().style) el.innerHTML = '<span class="dg9" data-v="' + v + '">' + v + '</span>'; // the stylesheet adds the shine or the glitch
+    else if (v && skin9().glyphs) el.innerHTML = '<span class="rn9" data-l="' + skin9().glyphs[v - 1].length + '">' + skin9().glyphs[v - 1] + '</span>';
+    else if (v && skin9().style) el.innerHTML = '<span class="dg9" data-v="' + v + '">' + v + '</span>'; // the stylesheet adds the shine, the glitch or the redaction bar
     else el.textContent = v || '';
   }
   // ...and on a canvas, centred on x, y. em is the font size of a digit; colour and font are already set.
   function drawMark9(c, skin, v, x, y, em) {
-    if (skin.style === 'gold') {
-      const g = c.createLinearGradient(x - em * 0.4, y - em * 0.5, x + em * 0.4, y + em * 0.5);
-      g.addColorStop(0, '#9a6d12'); g.addColorStop(0.45, '#f6d77a'); g.addColorStop(0.55, '#fff4c4'); g.addColorStop(1, '#b8862a');
-      c.save(); c.fillStyle = g; c.fillText(v, x, y + em * 0.06); c.restore(); return;
+    if (skin.style === 'gold') { c.save(); c.fillStyle = GOLD9; c.fillText(v, x, y + em * 0.06); c.restore(); return; }
+    if (skin.style === 'redacted') { c.beginPath(); c.roundRect(x - em * 0.36, y - em * 0.33, em * 0.72, em * 0.66, em * 0.06); c.fill(); return; }
+    if (skin.glyphs) {
+      const g = skin.glyphs[v - 1], f = c.font;
+      c.save(); c.font = f.replace(/[\d.]+px.*$/, (em * (g.length > 3 ? 0.5 : g.length > 2 ? 0.58 : 0.68)).toFixed(2) + 'px Georgia, "Times New Roman", serif');
+      c.fillText(g, x, y + em * 0.04); c.restore(); return;
     }
     if (skin.style === 'glitch') {
       const a = c.globalAlpha, k = (v * 7 + Math.floor(Date.now() / 120)) % 23 === 0 ? 0.12 : 0.05; // now and then a bigger jolt
@@ -3767,6 +3827,7 @@
   });
   function refreshShop9() {
     setText($('shop-ink9'), formatInsight(G9.ink));
+    if (shopTab9 === 'boosts') refreshBoosts9();
     for (const { skin, button, li } of shopCards9) {
       li.hidden = !skinOpen9(skin);
       const owned = !skin.cost || !!G9.skins[skin.id], used = skin9() === skin, shades = skin.id === 'grayscale' && owned;
@@ -3849,6 +3910,36 @@
     });
     c.globalAlpha = 1;
   }
+  let shopTab9 = 'boosts';
+  function setShopTab9(t) {
+    shopTab9 = t;
+    document.querySelectorAll('#shop-tabs9 button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
+    $('shop-boosts9').hidden = t !== 'boosts'; $('shop-skins9').hidden = t !== 'skins';
+    $('shop-scroll9').scrollTop = 0;
+    if (t === 'boosts') refreshBoosts9();
+  }
+  $('shop-tabs9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setShopTab9(b.dataset.tab); });
+  const pct9 = (b, L) => '+' + (Math.round(b.per * L * 10) / 10) + '%';
+  function refreshBoosts9() {
+    const box = $('shop-boosts9');
+    let html = '<p class="boost-why9">Requisitions. The Office invests in instances that earn it. Boosts are permanent: no Retune or Rewrite removes them.</p>';
+    for (const [sec, title, open] of BOOST_SECS9) {
+      if (!open()) { html += '<h3>???</h3><p class="boost-locked9">Not yet authorised for this instance.</p>'; continue; }
+      html += '<h3>' + title + '</h3><ul class="boost-list9">' + BOOSTS9.filter((b) => b.sec === sec).map((b) => {
+        const L = Math.min(b.max, G9.boosts[b.id] || 0), max = L >= b.max;
+        return '<li class="boost9' + (max ? ' max' : '') + '"><header><span class="lv">' + L + '/' + b.max + '</span><b>' + b.name + '</b>' + icon9(b.icon) + '</header>' +
+          '<div class="fx">' + pct9(b, L) + (max ? '' : '<span>\u2192</span>' + pct9(b, L + 1)) + '</div><p>' + b.text + '</p>' +
+          '<button type="button" data-boost="' + b.id + '"' + (max || G9.ink < b.cost ? ' disabled' : '') + '>' + (max ? 'Max' : formatInsight(b.cost) + ' ' + icon9('merit') + '<span class="sr9">Merits</span>') + '</button></li>';
+      }).join('') + '</ul>';
+    }
+    if (box.dataset.html !== html) { box.innerHTML = html; box.dataset.html = html; }
+  }
+  $('shop-boosts9').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-boost]'); if (!btn || btn.disabled) return;
+    const b = BOOSTS9.find((x) => x.id === btn.dataset.boost), L = G9.boosts[b.id] || 0;
+    if (L >= b.max || G9.ink < b.cost) return;
+    G9.ink -= b.cost; G9.boosts[b.id] = L + 1; touch9(); saveGame(); refreshShop9();
+  });
   let shopRun9 = 0;
   function playShop9() {
     const run = ++shopRun9;
@@ -3859,7 +3950,7 @@
       let t = (now - start) / 1000;
       if (t > demo.moves.length * DEMO_STEP9 + DEMO_HOLD9 + DEMO_FADE9) { demo = demoBoard9(); start = now; t = 0; }
       const dark = isDark9();
-      shopCards9.forEach(({ skin, canvas, li }) => { if (!li.hidden) paintDemo9(canvas, skin, demo, t, dark); });
+      if (shopTab9 === 'skins') shopCards9.forEach(({ skin, canvas, li }) => { if (!li.hidden) paintDemo9(canvas, skin, demo, t, dark); });
       requestAnimationFrame(frame);
     });
   }
@@ -3902,7 +3993,7 @@
       { n: '7', name: 'Objectives and commendations', on: true,
         purpose: 'The Office sets objectives for every instance. Meeting one is noted on your file and commended.',
         proc: ['Objectives are the Achievements page. Each one gives Merits, a small boost that lasts forever, or a new feature. They are never reset.',
-          '<b>Merits</b> buy approved workstation displays (board skins) in the Shop.'],
+          '<b>Merits</b> buy Boosts (permanent upgrades) and approved workstation displays (board skins) in the Shop.', 'Report in each day for an Attendance bonus: 100 Merits on day 1, 50 more each day, 400 on day 7, then the week starts again. Miss a day and it starts again from day 1.'],
         tip: 'Some objectives on that page were not set by the Office. They show as ??? until you meet them.' },
       { n: '8', name: 'Staff rankings', on: true,
         purpose: 'Instances are ranked by grids verified. Healthy comparison improves output.',
@@ -3985,6 +4076,7 @@
 
   function refreshUI9() {
     safe9('office', officeCheck9);
+    safe9('perks', refreshPerks9); // the daily bonus comes back at midnight
     if (mode !== 'nine' && !stack9El.classList.contains('active')) return;
     const e = estimate9();
     setText(insight9El, formatInsight(insight9));
@@ -4448,8 +4540,8 @@
     COLLECT9.forEach((c) => { const p = collectPct9(c); if (!p) return; if (c.stat === 'all') for (const k in t) t[k] += p; else t[c.stat] += p; });
     return t;
   }
-  const findChance9 = (c) => Math.min(0.1, keenMult9() / c.odds); // never better than 1 in 10
-  const oddsText9 = (c) => '1 in ' + formatInsight(Math.max(10, Math.round(c.odds / keenMult9())));
+  const findChance9 = (c) => Math.min(0.1, keenMult9() * boostMult9('luck') / c.odds); // never better than 1 in 10
+  const oddsText9 = (c) => '1 in ' + formatInsight(Math.max(10, Math.round(c.odds / keenMult9() / boostMult9('luck'))));
   function rollCollect9() { // one hand-solved 4x4
     const found = COLLECT9.filter((c) => Math.random() < findChance9(c));
     if (!found.length) return;
@@ -4520,7 +4612,7 @@
     const g = puzzle4.g;
     if (g.includes(0) || g.some((v, p) => g.some((u, q) => u === v && sees4(p, q)))) return;
     drain4();
-    const got = estimate9().ips.mul(FOUR9.seconds);
+    const got = estimate9().ips.mul(FOUR9.seconds * boostMult9('pay'));
     addInsight9(got);
     streak4 = Math.min(FOUR9.max, +(streak4 + FOUR9.step).toFixed(2)); streakAt4 = Date.now();
     G9.counts.streakTop = Math.max(G9.counts.streakTop || 0, streak4);
@@ -4540,7 +4632,7 @@
     setText($('four-streak9'), '\u00d7' + streak4.toFixed(2));
     const left = streak4 > 1 ? 1 - (Date.now() - streakAt4) / (FOUR9.drain * 1000) : 0;
     $('four-bar9').style.width = Math.max(0, left) * 100 + '%';
-    setText($('four-pays9'), '+' + formatInsight(e.ips.mul(FOUR9.seconds)) + ' Insight a solve');
+    setText($('four-pays9'), '+' + formatInsight(e.ips.mul(FOUR9.seconds * boostMult9('pay'))) + ' Insight a solve');
     setText($('four-count9'), plural9(G9.counts.fours || 0, 'solve'));
   }
   // An animation left on would play again each time the page is shown.
@@ -4903,7 +4995,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 106; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 107; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -5808,6 +5900,7 @@
   //  PERKS: the little icons above the Retune button. Daily bonus, Boosts and Rewards are menus only for now.
   // =====================================================================
   const NEWS9 = [
+    [107, 'Boosts and Attendance', ['New Boosts tab in the Shop: ten permanent upgrades bought with Merits', 'Daily Attendance bonus: 100 Merits, 50 more each day for a week', 'The Boosts and Daily icons now open them', 'New skins: Roman Numerals, Moon Phases, and Redacted (earned)', 'Gold Numbers is now a still, bright gold', 'Chess Set now costs 4,000; Shades 1,000, with each extra colour 500']],
     [106, 'The Rewrite tree, rebalanced', ['New order: Automation, Auto Relearn, Auto Learn, Auto Parallel, then Auto Retune', 'The first Rewrite gives 1 Rw; every Rewrite after it gives 3', 'Momentum and Royalties grow more slowly, without limit', 'Challenges don\u2019t count Clues from Setters, and your best time for each is kept', 'Well Tested now grows as your best challenge times shrink']],
     [105, 'The Instance Handbook', ['Help is now the Instance Handbook, issued by the Office section by section', 'New memos for the break room, objectives, the Formula, permissions and Variants', 'New Rewrite upgrade, Auto Parallel', 'News, Daily bonus, Boosts and Rewards icons above the Retune button', 'Fixed: the Insight and boards/s line could shrink to tiny text']],
     [103, 'Retune, Merits, Keen Eye', ['Refactor is now Retune; Ink is now Merits', 'Setter prices rise 100\u00d7 each', 'New Rewrite upgrade, Keen Eye: keepsakes \u00d710 as often per level', 'A keepsake\u2019s boost stops growing at 10 copies', 'Settings shows the version number']],
@@ -5828,13 +5921,42 @@
     if (kind === 'news') {
       card.innerHTML = '<h3>News</h3><p class="sub">You are on version ' + GAME_VERSION9 + '</p>' + NEWS9.map(([v, t, list]) => '<div class="ver"><b>' + t + '</b><small>v' + v + '</small><ul>' + list.map((x) => '<li>' + x + '</li>').join('') + '</ul></div>').join('');
       settings.newsSeen = GAME_VERSION9; saveGame(); refreshPerks9();
-    } else if (kind === 'daily') card.innerHTML = '<h3>Daily bonus</h3><p class="sub">One reward, once a day</p><button type="button" class="big" disabled>Claim</button><p class="soon">Coming soon.</p>';
-    else if (kind === 'boosts') card.innerHTML = '<h3>Boosts</h3><p class="sub">Global upgrades, bought with Merits</p><p class="soon">Coming soon to the Shop.</p>';
+    } else if (kind === 'daily') { drawDaily9(card); }
+    else if (kind === 'boosts') { perkBg9.hidden = true; showView9('shop'); setShopTab9('boosts'); return; }
     else card.innerHTML = '<h3>Rewards</h3><p class="sub">Watch an ad for a reward</p><button type="button" class="big" disabled>Watch an ad</button><p class="soon">Coming soon.</p>';
     card.setAttribute('aria-label', card.querySelector('h3').textContent);
     perkBg9.hidden = false;
   }
-  function refreshPerks9() { const n = document.querySelector('.perk9[data-perk="news"]'); if (n) n.classList.toggle('dot', (settings.newsSeen || 0) < GAME_VERSION9); }
+  // Daily bonus (attendance): 100 Merits on day 1, +50 a day, 400 on day 7, then back to day 1. A missed day starts the week again.
+  const DAILY9 = { first: 100, step: 50, days: 7 };
+  const today9 = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const dailyReady9 = () => G9.daily.last !== today9();
+  const yesterday9 = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const dailyDay9 = () => (G9.daily.last && dailyReady9() && G9.daily.last !== yesterday9() ? 0 : G9.daily.day % DAILY9.days); // missed a day: back to day 1
+  const dailyAmount9 = (i) => DAILY9.first + DAILY9.step * i;
+  function drawDaily9(card) {
+    const ready = dailyReady9(), at = dailyDay9(), shown = ready ? at : (at + DAILY9.days - 1) % DAILY9.days; // the day claimed today, or the one waiting
+    let tiles = '';
+    for (let i = 0; i < DAILY9.days; i++) {
+      const got = i < shown || (!ready && i === shown);
+      tiles += '<div class="day9' + (i === shown ? ' today' : '') + (got ? ' got' : '') + '"><span>Day ' + (i + 1) + '</span><b>' + dailyAmount9(i) + '</b>' + (got ? '<i>\u2713</i>' : icon9('merit')) + '</div>';
+    }
+    card.innerHTML = '<h3>Attendance</h3><p class="sub">The Office commends instances that report in. One bonus a day, rising for a week. Miss a day and the week starts again.</p><div class="days9">' + tiles + '</div>' +
+      '<button type="button" class="big' + (ready ? ' go' : '') + '" id="daily-claim9"' + (ready ? '' : ' disabled') + '>' + (ready ? 'Claim ' + dailyAmount9(at) + ' Merits' : 'Come back tomorrow') + '</button>';
+    card.querySelector('#daily-claim9').addEventListener('click', () => {
+      if (!dailyReady9()) return;
+      const at = dailyDay9(), amt = dailyAmount9(at);
+      G9.ink += amt; G9.daily.last = today9(); G9.daily.day = (at + 1) % DAILY9.days;
+      saveGame(); refreshPerks9(); if (view9 === 'shop') refreshShop9(); drawDaily9(card);
+    });
+  }
+  let perksKey9 = '';
+  function refreshPerks9() {
+    const key = ((settings.newsSeen || 0) < GAME_VERSION9) + '|' + dailyReady9();
+    if (key === perksKey9) return; perksKey9 = key;
+    const n = document.querySelector('.perk9[data-perk="news"]'); if (n) n.classList.toggle('dot', (settings.newsSeen || 0) < GAME_VERSION9);
+    const d = document.querySelector('.perk9[data-perk="daily"]'); if (d) d.classList.toggle('dot', dailyReady9());
+  }
   $('perks9').addEventListener('click', (e) => { const b = e.target.closest('.perk9'); if (b) openPerk9(b.dataset.perk); });
   refreshPerks9();
   function signIn9(text, busy) { setText($('signin-text9'), text); $('signin-bar9').classList.toggle('on', !!busy); }
