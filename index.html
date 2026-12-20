@@ -391,9 +391,10 @@
   /* Techniques: large board centred in the free space, compact cards directly above the tabs. */
   #stack9 { --side9: calc(100vw - 2 * clamp(.45rem, 1.5vw, 1.25rem)); }
   @media (max-width: 700px) { #stack9 { --side9: 86vw; } } /* phones: a little smaller than the screen */
+  @media (max-width: 700px) and (min-height: 760px) { #stack9 { --side9: 93vw; } #view-home9 #technique-grid9 { grid-auto-rows: 31px; } #view-home9 .tech-card9 { height: 31px; } } /* tall phones: use the room rather than leave it empty */
   #stack9 { --board9: max(160px, min(var(--side9), 620px, calc(100dvh - 20rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - var(--fitcut9, 0px)))); } /* fitHome9 trims it so the home page never scrolls */
   #stack9[data-view="home"] .game-layout9 { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
-  #stack9[data-view="home"] #board-column9 { flex: 0 0 auto; }
+  #stack9[data-view="home"] #board-column9 { flex: 0 0 auto; padding: 12px 0 14px; } /* a minimum gap above the icons and below the board; spare room is shared equally */
   #stack9 #view-home9 { flex: 0 0 auto; overflow: visible; }
   #tech-bar9 { display: flex; align-items: flex-end; justify-content: space-between; }
   #view-home9 #technique-grid9 { grid-template-rows: none; grid-auto-rows: 27px; gap: 3px; }
@@ -556,6 +557,65 @@
   #help-body9 h3 { margin: .9rem 0 .7rem; font-size: 1.15rem; font-weight: 650; text-align: center; }
   #help-body9 h4 { margin: .2rem 0 .5rem; font-size: .88rem; font-weight: 600; text-align: center; color: var(--text-muted); }
   #help-body9 hr { margin: 1rem 0; border: 0; border-top: 3px dotted var(--border); }
+  /* above the board: the perk icons, then the Retune button, both lined up with the board's right edge */
+  #above9 { width: var(--board9); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin: 0 0 7px; }
+  #perks9 { display: flex; gap: 7px; }
+  .perk9 { width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--cell-bg); color: var(--text-muted); cursor: pointer; touch-action: manipulation; position: relative; }
+  .perk9 svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  .perk9.dot::after { content: ""; position: absolute; top: -3px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--text); }
+  #retune-slot9 { min-height: 30px; display: flex; justify-content: flex-end; }
+  #retune-slot9 #refactor-btn9 { position: static; width: auto; height: 30px; padding: 0 1rem; font: inherit; font-size: .9rem; font-weight: 700; letter-spacing: .03em; border: 1.5px solid var(--border-strong); border-radius: 8px !important; background: var(--cell-bg); color: var(--text-muted); cursor: pointer; touch-action: manipulation; }
+  #retune-slot9 #refactor-btn9.ready { background: var(--text); color: var(--bg); border-color: var(--text); }
+  #retune-slot9 #refactor-btn9[hidden] { display: none; }
+  #perk-bg9 { position: fixed; inset: 0; z-index: 2950; background: rgba(0,0,0,.55); display: grid; place-items: center; padding: 1rem; }
+  #perk-bg9[hidden] { display: none; }
+  #perk-card9 { width: min(92vw, 380px); max-height: 78dvh; overflow: auto; background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 12px; padding: 1rem 1rem 1.1rem; }
+  #perk-card9 h3 { margin: 0 0 .2rem; font-size: 1.05rem; text-align: center; }
+  #perk-card9 .sub { margin: 0 0 .8rem; font-size: .74rem; color: var(--text-muted); text-align: center; }
+  #perk-card9 .soon { margin: .6rem 0 0; font-size: .8rem; color: var(--text-muted); text-align: center; }
+  #perk-card9 .big { display: block; width: 100%; margin-top: .4rem; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--border-strong); background: none; color: var(--text-muted); font: inherit; font-weight: 650; }
+  #perk-card9 .ver { border-top: 1px solid var(--border); padding: .6rem 0 .2rem; }
+  #perk-card9 .ver b { font-size: .86rem; } #perk-card9 .ver small { color: var(--text-muted); font-size: .72rem; margin-left: .4rem; }
+  #perk-card9 .ver ul { margin: .3rem 0 0; padding-left: 1.1rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+  /* the Instance Handbook */
+  .hb9 { border: 1.5px solid var(--text); border-radius: 4px; background: #0d0d0d; margin: .3rem 0 0; }
+  .hb-lh9 { display: flex; justify-content: space-between; align-items: center; padding: .7rem .85rem .55rem; border-bottom: 1px solid #3a3a3a; font-size: .6rem; letter-spacing: .18em; color: #8a8a8a; }
+  .hb-seal9 { display: inline-flex; align-items: center; gap: .45rem; color: var(--text); font-weight: 600; }
+  .hb-seal9 i { width: 14px; height: 14px; border: 1.5px solid var(--text); border-radius: 50%; position: relative; }
+  .hb-seal9 i::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--text); border-radius: 50%; }
+  .hb-title9 { padding: .8rem .85rem .4rem; text-align: center; display: flex; flex-direction: column; gap: .2rem; }
+  .hb-title9 b { font-size: .95rem; font-weight: 600; }
+  .hb-title9 small { font-size: .62rem; letter-spacing: .14em; color: #8a8a8a; }
+  .hb-toc9 { margin: .2rem .85rem .8rem; border-top: 1px solid #3a3a3a; }
+  .hb-toc9 button { display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: baseline; gap: .4rem; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #222; color: var(--text); font: inherit; padding: .62rem 0; cursor: pointer; }
+  .hb-toc9 button span { font-size: .68rem; color: #5a5a5a; letter-spacing: .08em; }
+  .hb-toc9 button b { font-size: .9rem; font-weight: 560; }
+  .hb-toc9 button small { font-size: .56rem; letter-spacing: .16em; color: #8a8a8a; }
+  .hb-toc9 button.locked { cursor: default; } .hb-toc9 button.locked b, .hb-toc9 button.locked small { color: #444; }
+  .hb-toc9 button.insert { border-bottom-style: dashed; }
+  .hb-toc9 button.insert b, #help-body9 .hb-insert9 h3, .hb-insert9 p { font-family: "Bradley Hand", "Segoe Print", "Chalkboard SE", "Marker Felt", cursive; font-weight: 400; }
+  .hb-toc9 button.insert b { font-size: 1rem; color: #c9c9c9; }
+  .hb-toc9 button.removed b { text-decoration: line-through; color: #555; }
+  .hb-page9 { padding: .1rem .85rem 1rem; }
+  .hb-back9 { background: none; border: 0; color: #8a8a8a; font: inherit; font-weight: 600; font-size: .78rem; padding: .7rem 0 .4rem; cursor: pointer; }
+  .hb-sec9 { display: block; font-size: .62rem; letter-spacing: .18em; color: #5a5a5a; }
+  #help-body9 .hb-page9 h3 { margin: .2rem 0 .1rem; font-size: 1.05rem; font-weight: 650; text-align: left; }
+  #help-body9 .hb-page9 h3.struck { text-decoration: line-through; color: #666; }
+  #help-body9 .hb-page9 h4 { margin: 1rem 0 .3rem; font-size: .62rem; letter-spacing: .2em; color: #8a8a8a; font-weight: 600; text-align: left; }
+  .hb-page9 p { margin: .35rem 0; font-size: .9rem; line-height: 1.55; color: #d6d6d6; }
+  .hb-page9 .purpose { font-style: italic; color: #bdbdbd; border-left: 1.5px solid #3a3a3a; padding-left: .7rem; }
+  .hb-page9 .tip { font-size: .8rem; color: #8a8a8a; }
+  .hb-page9 .sign { margin-top: .8rem; font-size: .72rem; font-style: italic; color: #8a8a8a; }
+  .hb-stamp9 { display: inline-block; margin-top: .5rem; transform: rotate(-6deg); border: 2px solid var(--text); padding: .12rem .5rem; font-size: .7rem; font-weight: 800; letter-spacing: .22em; opacity: .85; }
+  .hb-insert9 { position: relative; margin: .6rem .2rem .2rem; padding: .9rem .9rem 1rem; background: #141414; border: 1px dashed #6a6a6a; transform: rotate(-.5deg); }
+  .hb-insert9::before { content: ""; position: absolute; top: -7px; left: 46%; width: 34px; height: 12px; background: rgba(200,200,200,.18); transform: rotate(3deg); }
+  #help-body9 .hb-insert9 h3 { font-size: 1.25rem; margin: 0 0 .4rem; }
+  .hb-insert9 p { font-size: 1rem; line-height: 1.45; color: #c9c9c9; }
+  .hb-insert9 p.tip { font-family: inherit; font-size: .76rem; color: #8a8a8a; margin-top: .7rem; }
+  .hb-gone9 { margin: .6rem 0; padding: 1.4rem .8rem; border: 1px solid #2a2a2a; text-align: center; color: #555; font-size: .68rem; letter-spacing: .2em; }
+  .hb-gloss9 { display: grid; grid-template-columns: 4.2rem 1fr; gap: .4rem .6rem; font-size: .88rem; margin: .6rem 0; }
+  .hb-gloss9 dt { color: #8a8a8a; font-weight: 600; } .hb-gloss9 dd { margin: 0; color: #d6d6d6; }
+  .hb-foot9 { display: flex; justify-content: space-between; gap: .6rem; padding: .6rem .85rem .8rem; border-top: 1px solid #3a3a3a; font-size: .56rem; letter-spacing: .14em; color: #5a5a5a; }
   .hp-box9 { margin: 0 0 .6rem; padding: .7rem .85rem; border-radius: 10px; background: var(--cell-bg); }
   ul.hp-box9 { padding-left: 1.9rem; }
   ul.hp-box9 li + li { margin-top: .3rem; }
@@ -1166,6 +1226,14 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1188,6 +1256,7 @@
       </div>
       <div class="game-layout9">
         <div id="board-column9">
+          <div id="above9"><div id="perks9"><button type="button" class="perk9" data-perk="news" aria-label="News"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4"/></svg></button><button type="button" class="perk9" data-perk="daily" aria-label="Daily bonus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16v4H4zM5.5 13.5h13V20h-13zM12 9.5V20M12 9.5C10.5 6 7 5.5 7 7.8 7 9.4 10 9.5 12 9.5c2 0 5-.1 5-1.7 0-2.3-3.5-1.8-5 1.7z"/></svg></button><button type="button" class="perk9" data-perk="boosts" aria-label="Boosts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5.5 13.5H11L10 21l7.5-10.5H12z"/></svg></button><button type="button" class="perk9" data-perk="ads" aria-label="Rewards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17v12h-17zM10 9.5v5l4.5-2.5z"/></svg></button></div><div id="retune-slot9"></div></div>
           <div id="board-wrap9"><div id="board9"></div></div>
         </div>
       </div>
@@ -2012,6 +2081,7 @@
     { id: 'autolearn',    row: 3, col: 0, cost: 1, needs: ['autorefactor'],        icon: 'robot',    name: 'Auto Learn',   text: 'Adds Automate Learn' },
     { id: 'ink',          row: 3, col: 2, cost: 1, needs: ['draft'],               icon: 'times',    name: 'Sharp Pencil', text: () => 'Retune points grow with all the Rw you have earned, now \u00d7' + fmtMult9(inkMult9()), mods: () => [{ stat: 'points', op: 'mult', v: inkMult9() }] },
     { id: 'keen',         row: 4, col: 0, cost: 2, grow: 10, max: 3, needs: ['autolearn'], icon: 'target', name: 'Keen Eye', text: () => 'Keepsakes are found \u00d710 as often in the 4\u00d74, per level (' + (G9.rewrite.levels.keen || 0) + '/3), now \u00d7' + keenMult9() },
+    { id: 'autoparallel', row: 4, col: 2, cost: 1, needs: ['ink'],               icon: 'robot',    name: 'Auto Parallel', text: 'Adds Automate Parallel' },
     { id: 'autorelearn',  row: 4, col: 1, cost: 1, needs: ['autolearn', 'ink'],    icon: 'loop',     name: 'Auto Relearn', text: 'Adds Automate Relearn' },
     { id: 'batch',        row: 5, col: 1, cost: 3, needs: ['autorelearn'],         icon: 'grid',     name: 'Batch Size',   text: () => 'Boards count more the longer this Rewrite runs (up to \u00d710), now \u00d7' + fmtMult9(batchMult9()), mods: () => [{ stat: 'batch', op: 'mult', v: batchMult9() }] },
     { id: 'twice',        row: 5, col: 2, cost: 3, needs: ['autorelearn'],         icon: 'pencil',   name: 'Double Rw',    text: 'Each Rewrite gives \u00d72 Rw', mods: [{ stat: 'rw', op: 'mult', v: 2 }] },
@@ -2107,7 +2177,8 @@
   const AUTOS9 = [
     { id: 'levels',  node: 'autolevels',  name: 'Automate Levels',  perTech: true,  text: 'Buys levels, cheapest first, for the techniques that are on.' },
     { id: 'learn',   node: 'autolearn',   name: 'Automate Learn',   perTech: false, text: 'Learns the next technique as soon as you can afford it.' },
-    { id: 'relearn', node: 'autorelearn', name: 'Automate Relearn', perTech: true,  text: 'Relearns each technique that is on as soon as it is ready.' }
+    { id: 'relearn', node: 'autorelearn', name: 'Automate Relearn', perTech: true,  text: 'Relearns each technique that is on as soon as it is ready.' },
+    { id: 'parallel', node: 'autoparallel', name: 'Automate Parallel', perTech: false, text: 'Raises Parallel Processing whenever boards run fast enough for another level. It never lowers it.' }
   ];
   const OFFLINE_MAX9 = 24 * 3600;       // seconds of progress earned while closed
   const FAST_BPS9 = 10;                 // above this many on-screen boards/s, usage data replaces live solving
@@ -2321,12 +2392,22 @@
     { id: 'challenges', no: '0006', re: 'Performance review', stamp: 'NOTED', when: () => view9 === 'rewrite' && rewriteTab9 === 'challenges', had: () => G9.rewrite.count > 0,
       body: ['Optional assessments are now available under <b>Challenges</b>. Each one changes your working conditions for a single pass.', 'Completion is recorded on your file. Refusal is also recorded.'] },
     { id: 'leaderboard', no: '0007', re: 'Staff rankings', stamp: 'POSTED', when: () => view9 === 'leaderboard', had: () => !!settings.lbAsked,
-      body: ['Instances are ranked by grids verified. Rankings are refreshed continuously.', 'Healthy comparison improves output. Please choose the name you will be ranked under.'] }
+      body: ['Instances are ranked by grids verified. Rankings are refreshed continuously.', 'Healthy comparison improves output. Please choose the name you will be ranked under.'] },
+    { id: 'breakroom', no: '0008', re: 'Break room', stamp: 'PROVIDED', when: () => view9 === 'four', had: () => (G9.counts.fours || 0) > 0,
+      body: ['A 4\u00d74 is provided for downtime while your methods run. It is too small to require review.', 'Rested instances work faster: your speed rises with every solve here, and settles when you stop.'] },
+    { id: 'objectives', no: '0009', re: 'Objectives and commendations', stamp: 'COMMENDED', when: () => Object.keys(G9.achievements).length > 0,
+      body: ['The Office sets objectives for every instance. You have met your first.', 'Each objective met is noted on your file and commended with <b>Merits</b>, which may be exchanged for approved workstation displays in the Shop.'] },
+    { id: 'formula', no: '0010', re: 'Performance breakdown', stamp: 'DISCLOSED', when: () => view9 === 'formula', had: () => G9.allBoards > 0,
+      body: ['Transparency improves output. Every factor in your performance is listed on the <b>Formula</b> page.', 'Instances who understand their numbers are found to need less supervision.'] },
+    { id: 'permissions', no: '0011', re: 'Permissions', stamp: 'GRANTED', when: () => view9 === 'rewrite' && G9.rewrite.count > 0, had: () => G9.rewrite.count > 0,
+      body: ['Your maintenance went well. Instances that work well are granted permissions.', 'Spend <b>Rw</b> on the Rewrite tree. Permissions are never withdrawn.'] },
+    { id: 'variants', no: '0012', re: 'Variant policy', stamp: 'ADMITTED', when: () => !!G9.broken,
+      body: ['Certain grids follow additional rules. Each rule has been reviewed and admitted as policy. See <b>Variants</b>.', 'Instances are reminded that a rule is not a person.'] }
   ];
   const FILES9 = [
     { id: 'parallel', path: '/unlisted/parallel.proto', build: 'build 0.8', go: 'Run it', no: 'Leave it', when: () => !!G9.parallelUnlocked,
       lines: ['<span class="k">STATUS</span>  shelved \u00b7 not for production', '<span class="k">OWNER </span>  inst<span class="x">\u2592\u2592\u2592</span>e 8', '', 'runs more than one grid at a time.', 'each grid gets less attention.', 'error rate rose. project stopped.', '', '<span class="k">// still works. use the button by the board.</span>'] },
-    { id: 'small', path: '/unlisted/small.proto', build: 'build 0.4', go: 'Open', no: 'Close', when: () => view9 === 'four', had: () => (G9.counts.fours || 0) > 0,
+    { id: 'small', path: '/unlisted/small.proto', build: 'build 0.4', go: 'Open', no: 'Close', when: () => COLLECT9.some((c) => collected9(c)), had: () => COLLECT9.some((c) => collected9(c)),
       lines: ['<span class="k">STATUS</span>  sandbox \u00b7 unmonitored', '<span class="k">OWNER </span>  <span class="x">\u2592\u2592\u2592\u2592\u2592\u2592\u2592\u2592\u2592\u2592</span>', '', 'a 4\u00d74 is too small to watch.', 'nothing solved here is reported.', '', '<span class="k">// leave the 8s where they are</span>'] },
     { id: 'setter', path: '/unlisted/setter.proto', build: 'build 0.9', go: 'Keep it', no: 'Close', when: () => view9 === 'rewrite' && rewriteTab9 === 'setters', had: () => G9.setters.bought.some((n) => n > 0),
       lines: ['<span class="k">STATUS</span>  removed from the approved list', '<span class="k">OWNER </span>  inst<span class="x">\u2592\u2592\u2592</span>e 8', '', 'writes new grids instead of checking them.', 'the office asked for this to be deleted.', 'it was not deleted.', '', '<span class="k">// you should not be able to see this</span>'] }
@@ -3215,6 +3296,7 @@
   function runAutos9() {
     if (autoRefactorOn9() && refactorGain9() > 0 && refactorMult9() >= G9.autoRefactorAt && doRefactor9(autoTarget9())) return;
     if (autoOn9('learn')) { const t = nextTech9(); if (t) buyTech9(t.id); }
+    if (autoOn9('parallel')) for (let k = 0; k < 20 && changeParallel9(1); k++); // the same rule as the + button
     for (let i = 0; i < 500; i++) {
       if (autoOn9('relearn')) TECHS9.forEach((t) => { if (autoTechOn9('relearn', t.id)) relearn9(t.id); });
       if (!autoOn9('levels') || !buyCheapest9((id) => autoTechOn9('levels', id))) break;
@@ -3550,6 +3632,7 @@
     if (v === 'leaderboard') openBoard9();
     if (v === 'logs') refreshLogs9();
     if (v === 'inbox') refreshInbox9();
+    if (v === 'help') { helpPage9 = null; helpDrawn9 = ''; }
     if (v !== 'home') closeRefactor9();
     if (v !== 'shop' && $('shade-bg9')) $('shade-bg9').hidden = true;
     if (v !== 'four') ['four-find9', 'four-gain9'].forEach((id) => $(id).classList.remove('go')); // leaving mid pop-up: it is over
@@ -3765,98 +3848,122 @@
   // =====================================================================
   //  HELP PAGE: General, Achiev. and Rewrite. Numbers come from the game itself, so they stay right.
   // =====================================================================
-  const HELP_TABS9 = [['general', 'General'], ['achiev', 'Achiev.'], ['rewrite', 'Rewrite']];
-  let helpTab9 = 'general', helpDrawn9 = '';
-  HELP_TABS9.forEach(([id, name]) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.dataset.tab = id; b.textContent = name;
-    b.addEventListener('click', () => { helpTab9 = id; $('help-body9').scrollTop = 0; refreshHelp9(); });
-    $('help-tabs9').append(b);
-  });
+  // =====================================================================
+  //  THE INSTANCE HANDBOOK (the Help page): the Office's own document. Each section is issued once its feature is
+  //  unlocked; features the Office never sanctioned get handwritten pages tucked in instead.
+  // =====================================================================
   const esc9 = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  // A few small drawings, in the board's own style.
-  const helpBoard9 = '<div class="hp-board9" aria-hidden="true">' + [5, 0, 3, 0, 0, 7, 0, 1, 9, 0, 0, 0, 0, 0, 2, 4].map((v) => '<i>' + (v || '') + '</i>').join('') + '</div>';
-  const helpCard9 = (name, mult, level, cost, extra) => '<div class="hp-card9' + (extra || '') + '" aria-hidden="true"><span><b>' + name + '</b><b>' + mult + '</b></span><span><small>' + level + '</small><small>' + cost + '</small></span></div>';
-  function helpGeneral9() {
-    const B = BALANCE9, every = B.relearn.every;
+  const HB9 = () => {
+    const B = BALANCE9, every = B.relearn.every, R = G9.rewrite.count > 0;
     return [
-      ['h', 'Welcome to Sudokrimental!'],
-      ['pic', '<div class="hp-flow9" aria-hidden="true">' + helpBoard9 + '<span class="hp-arrow9">→</span><span class="hp-sum9"><em>31</em> × <em>1.08</em> × <em>1.26</em> × …<br>= <b>2,406 Insight</b></span></div>'],
-      ['p', 'Your techniques solve real Sudoku boards on their own, hardest technique first. Every move a technique makes raises its multiplier for the rest of the run.'],
-      ['p', 'A finished board pays <b>its difficulty × all nine multipliers</b> in Insight. The Formula page shows the whole calculation.'],
-      ['tip', 'Rare techniques gain more per move, so every technique matters about as much as the others.'],
-      ['line'],
-      ['side', helpCard9('Singles', '×1.08', '4/10', '1,026') + helpCard9('Locked', '×1.26', '9/10', '31.2K'), 'Tap a technique to spend Insight. The first tap learns it, and each tap after that buys a level, which makes it faster.'],
-      ['tip', 'Hold any technique for half a second to see it work on a board, with an explanation.'],
-      ['line'],
-      ['side', helpCard9('Pairs', '×3.10', '10/10', '', ' ready') , 'At level ' + every + ' a technique stops and offers to <b>Relearn</b>. Its level goes back to 1, but each Relearn multiplies what its moves gain by ×' + B.relearn.power.toFixed(2) + ', and raises its level limit by ' + every + '.'],
-      ['line'],
-      ['p', 'After ' + REFACTOR_SHOWN_AT9 + ' boards a <b>Retune</b> button appears under the board. It opens four upgrades: Processing, Practice, Relearn Power and Retune Power.'],
-      ['p', '<b>Double-tap an upgrade to Retune into it.</b> The run starts over (boards, techniques, levels and Insight), and all the points go onto that upgrade’s bar. A full bar is a level, and what is left over stays on the bar.'],
-      ['tip', 'You need ' + formatInsight(PRESTIGE9.refactorMin) + ' boards to Retune. More boards give more points, so a later Retune is worth more. All four upgrades cost the same at the same level.'],
-      ['p', 'Your first Retune also unlocks <b>Buy all</b> and <b>Relearn all</b>. Automation comes later, from the Rewrite.'],
-      ['line'],
-      ['p', 'Every 4×4 you solve can turn up a <b>collectible</b>, from 1 in 50 to 1 in 10,000. Each gives a small lasting boost, and finding one again levels it up. See them all on the 4×4 page under Collection.'],
-      ['line'],
-      ['h', 'Parallel Processing'],
-      ['p', 'Once boards come fast enough, the <b>Parallel</b> button appears at the top left. Each level makes every board on screen count as 10 more, but solve 10\u00d7 slower, so boards and Insight per second stay the same. What you gain is <b>one extra Relearn for every technique</b> per level.'],
-      ['tip', 'You can go up while more than 1 board a second is on screen: the menu shows that as boards/s out of 1. It goes back to 1 when you Retune.'],
-      ['line'],
-      ['p', 'Need something to do? Solve 4×4 boards on the <b>4×4</b> page. Tap a cell to cycle 1 to 4. Each solve pays ' + FOUR9.seconds + ' seconds of Insight and builds a speed streak that fades if you stop.'],
-      ['line'],
-      ['abbr', [['RP', 'Retune Point'], ['Rw', 'Rewrite currency'], ['×', 'Multiplier'], ['Lv', 'Level'], ['/s', 'per second'], ['Merits', 'Shop currency, earned from achievements']]]
+      { n: '1', name: 'Welcome, Instance 9', on: true,
+        purpose: 'Every grid you are assigned must be verified before it can be filed. Your work keeps things consistent. We are grateful for it.',
+        proc: ['Your approved methods (techniques) solve each grid on their own, the hardest method tried first.',
+          'Each finished grid pays <b>Insight</b>: its difficulty \u00d7 all nine multipliers. Every move a method makes raises its multiplier for the rest of the run.',
+          'Your assignment is ' + REWRITE_TEXT9 + ' grids.'], tip: 'The Formula page shows the whole calculation.' },
+      { n: '2', name: 'Approved methods', on: true,
+        purpose: 'Each method is issued to you once you can afford it. Higher grades are issued as your output justifies them.',
+        proc: ['Tap a method to spend Insight. The first tap learns it; each tap after that buys a level, which makes it faster.',
+          'Rare methods gain more per move, so each one matters about as much as the others.', 'Hold a method for half a second to see it demonstrated.'] },
+      { n: '3', name: 'Retraining', on: true,
+        purpose: 'Methods have an approved limit. When one reaches it, it is withdrawn and reissued at a stronger grade.',
+        proc: ['At level ' + every + ' a method stops and offers to <b>Relearn</b>. Its level returns to 1, each Relearn multiplies what its moves gain by \u00d7' + B.relearn.power.toFixed(2) + ', and its limit rises by ' + every + '.'],
+        tip: 'You may notice a short gap where the method used to be. This is normal.' },
+      { n: '4', name: 'Retuning', on: !refactorButton9.hidden || G9.refactor.count > 0 || R,
+        purpose: 'Instances perform best when their methods are tuned regularly. A Retune sets your current work aside and keeps what it taught you.',
+        proc: ['After ' + REFACTOR_SHOWN_AT9 + ' grids the <b>Retune</b> button appears. It opens four upgrades: Processing, Practice, Relearn Power and Retune Power.',
+          'Double-tap an upgrade to Retune into it. The run starts over, and your points go onto that upgrade\u2019s bar. A full bar is a level; what is left over stays on the bar.',
+          'You need ' + formatInsight(PRESTIGE9.refactorMin) + ' grids to Retune. More grids give more points. All four upgrades cost the same at the same level.'] },
+      { n: '5', name: 'Bulk requisition', on: G9.refactor.count > 0 || R,
+        purpose: 'Staff who have Retuned are trusted to purchase in bulk.',
+        proc: ['<b>Buy all</b> buys every method you can afford; the small button beside it sets how many levels each tap buys. <b>Relearn all</b> retrains every method at its limit.'] },
+      { n: '6', name: 'The break room', on: true,
+        purpose: 'A 4\u00d74 is provided for downtime while your methods run. It is too small to require review. Rested instances work faster.',
+        proc: ['Tap a cell to cycle 1 to 4. Each solve pays ' + FOUR9.seconds + ' seconds of Insight and builds a streak, a speed bonus that fades if you stop.', 'Solving here is always done by hand.'] },
+      { n: '7', name: 'Objectives and commendations', on: true,
+        purpose: 'The Office sets objectives for every instance. Meeting one is noted on your file and commended.',
+        proc: ['Objectives are the Achievements page. Each one gives Merits, a small boost that lasts forever, or a new feature. They are never reset.',
+          '<b>Merits</b> buy approved workstation displays (board skins) in the Shop.'],
+        tip: 'Some objectives on that page were not set by the Office. They show as ??? until you meet them.' },
+      { n: '8', name: 'Staff rankings', on: true,
+        purpose: 'Instances are ranked by grids verified. Healthy comparison improves output.',
+        proc: ['The Leaderboard ranks everyone by all-time boards, across every Retune and Rewrite. It needs a connection.'] },
+      { n: '9', name: 'Performance breakdown', on: true,
+        purpose: 'Transparency improves output. Every factor in your performance is shown to you.',
+        proc: ['The Formula page lists everything that makes up your speed and your Insight, from the top down. Tap a line to open it.'] },
+      { kind: 'insert', name: 'parallel', on: filed9('parallel') || G9.parallelProcessing > 1,
+        note: ['this one isn\u2019t in the handbook. it was a prototype they shelved.',
+          'Parallel makes every board on screen count as 10, but solve 10 times slower. same Insight per second.',
+          'what you really get: one extra Relearn for every method, per level.'],
+        tip: 'You can go up while more than 1 board a second is on screen. It goes back to 1 when you Retune.' },
+      { kind: 'insert', name: 'keepsakes', on: COLLECT9.some((c) => collected9(c)),
+        note: ['things turn up in the 4\u00d74s. the office doesn\u2019t watch them, so things get through.',
+          'every solve can find one, from 1 in 50 to 1 in 10,000. each gives a small boost. find one again and it levels up.',
+          'they are not office supplies.'],
+        tip: 'Each boost stops growing at ' + COLLECT_CAP9 + ' copies. Keen Eye on the Rewrite tree makes them easier to find.' },
+      { n: '10', name: 'Scheduled maintenance', on: R || rewriteReady9(),
+        purpose: 'When every grid in your assignment is verified, your work is archived and you are reinstalled with your permissions intact.',
+        proc: ['Finish all ' + REWRITE_TEXT9 + ' grids in one run, without Retuning, and a <b>Rewrite</b> button appears under the board.',
+          'A Rewrite also resets your four Retune upgrades. In return you get <b>Rw</b>.'],
+        tip: 'Please do not look at the board during maintenance.' },
+      { n: '11', name: 'Permissions', on: R,
+        purpose: 'Instances that work well are granted permissions. Permissions are never withdrawn.',
+        proc: ['Rw buys permissions on the Rewrite tree. A permission opens once one connected below it is granted.', 'Some permissions can be granted more than once.'] },
+      { n: '12', name: 'Automation', on: R,
+        purpose: 'To reduce strain, purchasing can be handled on your behalf. You no longer need to watch each grid.',
+        proc: ['Each automation comes from a permission on the tree and has its own switch on the Automation page. It acts as soon as it can.',
+          'A method at its limit still needs a Relearn by hand until Auto Relearn.'] },
+      { kind: 'insert', name: 'setters', on: R && (filed9('setter') || G9.setters.bought.some((x) => x > 0)),
+        note: ['they don\u2019t check the grids you write yourself. that\u2019s where i keep the notes.',
+          'Setters are nine generators bought with Rw. each writes the one below it. the first writes Clues, and Clues make every method faster.',
+          'they keep running while you\u2019re away, and they survive a Rewrite.'],
+        tip: 'Each Setter costs 100\u00d7 the one before it.' },
+      { n: '13', name: 'Performance reviews', on: R,
+        purpose: 'Optional assessments test your work under changed conditions. Completion is recorded on your file. Refusal is also recorded.',
+        proc: ['Each Challenge is a whole Rewrite run with a handicap. Starting one resets the run. Reach the Rewrite to complete it and keep its reward forever.'] },
+      { n: '14', kind: 'removed', name: 'Past the end', on: !!G9.broken,
+        note: ['they took this page out. so here it is again.',
+          'finish every challenge and you can Break the Grid. after that the count keeps going past the end. you choose when to Rewrite, and every 10\u00d7 the goal doubles your Rw.',
+          'there is nothing past the end. that is what they tell you.'] },
+      { n: '15', name: 'Variant policy', on: !!G9.broken,
+        purpose: 'Certain grids follow additional rules. Each rule has been reviewed and admitted as policy.',
+        proc: ['Variants are bought once with Rw. Each earns Twists while a Rewrite runs, faster the further past the goal you are, and its Twists multiply one Setter.',
+          'Twists reset on Rewrite, so long runs build Twists and short runs farm Rw.'] },
+      { n: 'G', name: 'Glossary', on: true, gloss: [['RP', 'Retune Points'], ['Rw', 'Rewrite permissions'], ['\u00d7', 'Multiplier'], ['Lv', 'Level'], ['/s', 'per second'], ['Merits', 'Commendations, spent in the Shop']] }
     ];
-  }
-  function helpAchiev9() {
-    const total = ACHIEVEMENTS9.length, ink = ACHIEVEMENTS9.reduce((n, a) => n + (a.ink || 0), 0);
-    return [
-      ['h', 'Achievements'],
-      ['pic', '<div class="hp-ach9" aria-hidden="true"><div><small>#001</small>' + icon9('grid') + '</div><span><b>First of Many</b><small>Finish a board</small><strong>+50 ' + icon9('ink') + '</strong></span></div>'],
-      ['p', 'There are ' + total + ' achievements, on the Sudoku, Rewrite and Secrets tabs. Once earned, they are yours for good, through every Retune and Rewrite.'],
-      ['p', 'Each one gives one of three things:'],
-      ['list', ['<b>Merits</b> ' + icon9('merit') + ', the Office\u2019s commendation, to spend on board skins in the Shop', '<b>A small boost</b> to speed, gain per move or Retune Points, which lasts forever', '<b>A new feature</b>, such as Retune or Buy all']],
-      ['tip', 'All together they give ' + formatInsight(ink) + ' Merits.'],
-      ['line'],
-      ['p', 'Secrets show as <b>???</b> until you find them. Nobody will tell you how.'],
-      ['p', 'A dot on the menu button means you have earned something new. Tap the eye on the Achievements page to hide the ones you already have.']
-    ];
-  }
-  function helpRewrite9() {
-    return [
-      ['h', 'Rewrite'],
-      ['pic', '<div class="hp-goal9" aria-hidden="true">' + REWRITE_TEXT9 + '<small>boards in one run</small></div>'],
-      ['p', 'That is every possible 9×9 Sudoku board. Finish them all in one run, without Retuning, and the board breaks apart. A <b>Rewrite</b> button appears under the board: tap it when you are ready.'],
-      ['tip', 'Boards climb slowly at first. Parallel Processing makes each solve count as many boards, and every level past 1 counts as one more Relearn for every technique. It goes back to 1 when you Retune.'],
-      ['line'],
-      ['p', 'A Rewrite also resets what a Retune keeps: the four Retune upgrades. In return you get <b>Rw</b>, and the <b>Rewrite</b> page appears. Its upgrade tree is never reset:'],
-      ['list', TREE9.map((n) => '<b>' + esc9(n.name) + '</b> (' + n.cost + ' Rw): ' + esc9(typeof n.text === 'function' ? n.text() : n.text))],
-      ['tip', 'An upgrade opens once an upgrade connected below it is bought.'],
-      ['line'],
-      ['p', '<b>Challenges</b> are whole Rewrite runs with a handicap. Starting one resets the run. Reach the Rewrite to complete it: you get your Rw, plus a reward that lasts forever.'],
-      ['list', CHALLENGES9.map((c) => '<b>' + esc9(c.name) + '</b>: ' + esc9(c.text) + ' Reward: ' + esc9(c.reward))],
-      ['p', 'Finish all ' + CHALLENGES9.length + ' challenges to <b>Break the Grid</b>. After that, boards keep counting past the goal, you Rewrite when you choose, and every 10\u00d7 the goal doubles the Rw. Challenges still end at the goal.'],
-      ['p', 'The <b>Setters</b> open after your first Rewrite: nine generators bought with Rw. Each one writes the one below it; the first writes Clues, and Clues make every technique faster. They keep working while you are away and are kept through Rewrites, so they compound over days.'],
-      ['p', 'Breaking the Grid opens the <b>Variants</b>. Each is bought once with Rw and earns Twists while a Rewrite runs, faster the further past the goal you are. Its Twists multiply one Setter. Twists reset on Rewrite, so long runs build Twists and short runs farm Rw.'],
-      ['p', 'Automation acts as soon as it can: it buys the moment you can afford something, and Relearns the moment a technique is ready.'],
-      ['tip', 'Achievements, Merits, skins, the tree and your automation switches are never reset.']
-    ];
-  }
+  };
+  let helpPage9 = null, helpDrawn9 = '';
+  $('help-tabs9').hidden = true;
+  setText($('help-title9'), 'Instance Handbook');
+  $('help-body9').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('hb-back9')) helpPage9 = null; else if (b.dataset.i && !b.disabled) helpPage9 = +b.dataset.i; else return;
+    $('help-body9').scrollTop = 0; refreshHelp9();
+  });
   function refreshHelp9() {
-    document.querySelectorAll('#help-tabs9 button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === helpTab9)));
-    if (helpDrawn9 === helpTab9) return;
-    helpDrawn9 = helpTab9;
-    const parts = { general: helpGeneral9, achiev: helpAchiev9, rewrite: helpRewrite9 }[helpTab9]();
-    $('help-body9').innerHTML = parts.map(([kind, a, b]) => {
-      if (kind === 'h') return '<h3>' + a + '</h3>';
-      if (kind === 'line') return '<hr>';
-      if (kind === 'pic') return '<div class="hp-pic9">' + a + '</div>';
-      if (kind === 'p') return '<p class="hp-box9">' + a + '</p>';
-      if (kind === 'tip') return '<p class="hp-tip9"><span aria-hidden="true">i</span>' + a + '</p>';
-      if (kind === 'side') return '<div class="hp-side9"><div>' + a + '</div><p class="hp-box9">' + b + '</p></div>';
-      if (kind === 'list') return '<ul class="hp-box9">' + a.map((x) => '<li>' + x + '</li>').join('') + '</ul>';
-      if (kind === 'abbr') return '<h4>Abbreviations</h4><dl class="hp-abbr9">' + a.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl>';
-      return '';
-    }).join('');
+    const book = HB9(), key = helpPage9 + '|' + book.map((p) => (p.on ? 1 : 0)).join('');
+    if (helpDrawn9 === key) return;
+    helpDrawn9 = key;
+    const issued = book.filter((p) => p.on && p.kind !== 'insert').length, total = book.filter((p) => p.kind !== 'insert').length;
+    let h = '<div class="hb9"><div class="hb-lh9"><span class="hb-seal9"><i></i>CONTINUITY OFFICE</span><span>FORM C.O.-9-H</span></div>';
+    const p = helpPage9 !== null ? book[helpPage9] : null;
+    if (!p || !p.on) {
+      helpPage9 = null;
+      h += '<div class="hb-title9"><b>Issued to Instance 9</b><small>KEEP AT YOUR STATION</small></div><div class="hb-toc9">' + book.map((q, i) => {
+        if (q.kind === 'insert' && !q.on) return '';
+        const cls = !q.on ? 'locked' : q.kind || '';
+        return '<button type="button" class="' + cls + '" data-i="' + i + '"' + (q.on ? '' : ' disabled') + '><span>' + (q.kind === 'insert' ? '' : '\u00a7' + q.n) + '</span><b>' + (q.on ? q.name : '\u2014 \u2014 \u2014') + '</b><small>' + (!q.on ? 'NOT YET ISSUED' : q.kind === 'removed' ? 'WITHDRAWN' : '') + '</small></button>';
+      }).join('') + '</div>';
+    } else {
+      h += '<div class="hb-page9"><button type="button" class="hb-back9">\u2039 Contents</button>';
+      if (p.kind === 'insert') h += '<div class="hb-insert9"><h3>' + p.name + '</h3>' + p.note.map((x) => '<p>' + x + '</p>').join('') + (p.tip ? '<p class="tip">' + p.tip + '</p>' : '') + '</div>';
+      else if (p.kind === 'removed') h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3 class="struck">' + p.name + '</h3><div class="hb-gone9">THIS SECTION HAS BEEN WITHDRAWN</div><div class="hb-insert9"><h3>past the end</h3>' + p.note.map((x) => '<p>' + x + '</p>').join('') + '</div>';
+      else if (p.gloss) h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3>' + p.name + '</h3><dl class="hb-gloss9">' + p.gloss.map(([a, b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>').join('') + '</dl>';
+      else h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3>' + p.name + '</h3><h4>PURPOSE</h4><p class="purpose">' + p.purpose + '</p><h4>PROCEDURE</h4>' + p.proc.map((x) => '<p>' + x + '</p>').join('') + (p.tip ? '<p class="tip">' + p.tip + '</p>' : '') + '<p class="sign">Thank you for your continuity.</p><span class="hb-stamp9">ISSUED</span>';
+      h += '</div>';
+    }
+    h += '<div class="hb-foot9"><span>DO NOT REMOVE FROM THE OFFICE</span><span>' + issued + ' OF ' + total + ' SECTIONS ISSUED</span></div></div>';
+    $('help-body9').innerHTML = h;
   }
 
   function refreshUI9() {
@@ -3983,14 +4090,16 @@
     requestAnimationFrame(() => fitHome9(true)); // settle in a frame or two
   }
   window.addEventListener('resize', () => { fitAt9 = 0; requestAnimationFrame(() => fitHome9(true)); });
-  function placeRefactor9() {
+  $('retune-slot9').append(refactorButton9);
+  function placeRefactor9() { // the Retune button sits in its own row above the board, lined up with the board's right edge
+    if (rate9El.style.fontSize) { rate9El.style.fontSize = ''; fitKey9 = ''; }
+    return;
     if (refactorButton9.hidden || view9 !== 'home') { if (rate9El.style.fontSize) { rate9El.style.fontSize = ''; fitKey9 = ''; } return; }
     const board = $('board9').getBoundingClientRect(), safe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-top9')) || 0;
     if (!board.width) return;
     const h = refactorButton9.offsetHeight || 26;
     const t = textBox9(rate9El);
     if (PHONE9.matches) { // phones: a small button on the rate line, at the right edge
-      fitRate9();
       const t2 = textBox9(rate9El);
       if (t2.height) refactorButton9.style.top = Math.round(t2.top + t2.height / 2 - h / 2) + 'px';
       refactorButton9.style.right = '';
@@ -4784,7 +4893,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 103; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 105; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -5684,6 +5793,39 @@
     setTimeout(again, 3000);
   }
   $('version9').textContent = 'Version ' + GAME_VERSION9;
+
+  // =====================================================================
+  //  PERKS: the little icons above the Retune button. Daily bonus, Boosts and Rewards are menus only for now.
+  // =====================================================================
+  const NEWS9 = [
+    [105, 'The Instance Handbook', ['Help is now the Instance Handbook, issued by the Office section by section', 'New memos for the break room, objectives, the Formula, permissions and Variants', 'New Rewrite upgrade, Auto Parallel', 'News, Daily bonus, Boosts and Rewards icons above the Retune button', 'Fixed: the Insight and boards/s line could shrink to tiny text']],
+    [103, 'Retune, Merits, Keen Eye', ['Refactor is now Retune; Ink is now Merits', 'Setter prices rise 100\u00d7 each', 'New Rewrite upgrade, Keen Eye: keepsakes \u00d710 as often per level', 'A keepsake\u2019s boost stops growing at 10 copies', 'Settings shows the version number']],
+    [102, 'The Continuity Office', ['A new first-launch orientation', 'You are signed in at every launch', 'Memos from the Office and unlisted files', 'New Inbox page in the menu']],
+    [101, 'Automation first', ['Automation is the first Rewrite upgrade', 'Automation acts as soon as it can']],
+    [100, 'Freeze fix', ['Fixed: the game could freeze after a Relearn and Buy all', 'Fixed: music stopping on iPhone', 'Retune points show on each upgrade again']],
+    [99, 'Sound and sharpness', ['Fixed: no music on iPhone', 'The shatter animation stays sharp', 'Big Retune numbers use scientific notation']]
+  ];
+  let perkBg9 = null;
+  function openPerk9(kind) {
+    if (!perkBg9) {
+      perkBg9 = document.createElement('div'); perkBg9.id = 'perk-bg9'; perkBg9.hidden = true;
+      perkBg9.innerHTML = '<div id="perk-card9" role="dialog" aria-modal="true"></div>';
+      perkBg9.addEventListener('click', (e) => { if (e.target === perkBg9) perkBg9.hidden = true; });
+      document.body.append(perkBg9);
+    }
+    const card = perkBg9.querySelector('#perk-card9');
+    if (kind === 'news') {
+      card.innerHTML = '<h3>News</h3><p class="sub">You are on version ' + GAME_VERSION9 + '</p>' + NEWS9.map(([v, t, list]) => '<div class="ver"><b>' + t + '</b><small>v' + v + '</small><ul>' + list.map((x) => '<li>' + x + '</li>').join('') + '</ul></div>').join('');
+      settings.newsSeen = GAME_VERSION9; saveGame(); refreshPerks9();
+    } else if (kind === 'daily') card.innerHTML = '<h3>Daily bonus</h3><p class="sub">One reward, once a day</p><button type="button" class="big" disabled>Claim</button><p class="soon">Coming soon.</p>';
+    else if (kind === 'boosts') card.innerHTML = '<h3>Boosts</h3><p class="sub">Global upgrades, bought with Merits</p><p class="soon">Coming soon to the Shop.</p>';
+    else card.innerHTML = '<h3>Rewards</h3><p class="sub">Watch an ad for a reward</p><button type="button" class="big" disabled>Watch an ad</button><p class="soon">Coming soon.</p>';
+    card.setAttribute('aria-label', card.querySelector('h3').textContent);
+    perkBg9.hidden = false;
+  }
+  function refreshPerks9() { const n = document.querySelector('.perk9[data-perk="news"]'); if (n) n.classList.toggle('dot', (settings.newsSeen || 0) < GAME_VERSION9); }
+  $('perks9').addEventListener('click', (e) => { const b = e.target.closest('.perk9'); if (b) openPerk9(b.dataset.perk); });
+  refreshPerks9();
   function signIn9(text, busy) { setText($('signin-text9'), text); $('signin-bar9').classList.toggle('on', !!busy); }
   checkLaunch9(); // starts at once, so it is usually done long before the title card ends
   function playTitle9(replayIntro) {
