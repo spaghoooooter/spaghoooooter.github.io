@@ -426,6 +426,8 @@
   #buy9 button { touch-action: manipulation; min-height: 22px; padding: 0; font: inherit; font-size: .66rem; font-weight: 600; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--cell-bg); color: var(--text); cursor: pointer; }
   #buy9 button:disabled { opacity: .48; cursor: default; }
   #buy9 #buy-amount9 { position: relative; font-size: .64rem; font-variant-numeric: tabular-nums; }
+  #buy9.early #buy-amount9 { grid-column: 1; grid-row: 2; } /* alone, in Relearn all's place, until Buy all and Relearn all unlock */
+  #buy9.early::before { content: ''; grid-column: 1; grid-row: 1; min-height: 22px; }
   #buy-amount9::after { content: ''; position: absolute; inset: -8px -10px -14px -2px; } /* easier to hit than it looks */
   #buy9 #relearn-all9:not(:disabled) { background: var(--text); color: var(--bg); } /* stands out like the techniques that are ready */
   #buy9 button:active:not(:disabled):not(#relearn-all9) { background: var(--cell-selected); }
@@ -456,6 +458,24 @@
   .auto-at9 input { width: 4.6rem; height: 36px; padding: 0 .5rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; text-align: right; }
   .auto-state9 { font-weight: 700; font-size: .75rem; white-space: nowrap; }
   #formula9 { margin: 0; padding: .2rem 0 1rem; font-size: .84rem; }
+  #ff9 { margin-top: 1.4rem; }
+  #lock9 { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, .86); }
+  #lock9[hidden] { display: none; }
+  #lock9 > div { width: min(340px, 100%); padding: 1.3rem 1.2rem; border: 1.5px solid var(--border-strong); border-radius: 14px; background: var(--bg); color: var(--text); text-align: center; }
+  #lock9 h3 { margin: 0 0 .5rem; font-size: 1.1rem; } #lock9 p { margin: 0 0 1rem; font-size: .88rem; line-height: 1.4; color: var(--text-muted); }
+  #lock9 button { width: 100%; min-height: 46px; border: 1.5px solid var(--text); border-radius: 10px; background: var(--text); color: var(--bg); font: inherit; font-weight: 700; cursor: pointer; }
+  #lock9 button[hidden] { display: none; }
+  #ff9 h3 { margin: 0 0 .5rem; font-size: 1rem; }
+  #ff9 h4 { margin: 1rem 0 .4rem; font-size: .8rem; color: var(--text-muted); font-weight: 600; }
+  .ff-eq9 { padding: .7rem .8rem; border: 1.5px solid var(--border-strong); border-radius: 10px; font-family: Georgia, 'Times New Roman', serif; font-size: .95rem; line-height: 1.5; overflow-x: auto; }
+  .ff-eq9 p { margin: 0 0 .35rem; white-space: nowrap; } .ff-eq9 p:last-child { margin: .2rem 0 0; font-family: inherit; font-weight: 700; }
+  .ff-eq9 i, .ff-var9 i { font-style: italic; }
+  .ff-var9 { padding: .5rem .2rem; border-bottom: 1px solid var(--border); }
+  .ff-var9 p { margin: 0; display: flex; gap: .4rem; align-items: baseline; } .ff-var9 p i { font-family: Georgia, 'Times New Roman', serif; min-width: 2.2em; } .ff-var9 p b { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .ff-var9 small { display: block; margin: .1rem 0 0 2.6em; color: var(--text-muted); font-size: .72rem; }
+  .ff-var9 ul { list-style: none; margin: .3rem 0 0 2.6em; padding: 0; }
+  .ff-var9 li { display: flex; justify-content: space-between; gap: .6rem; padding: .12rem 0; font-size: .76rem; color: var(--text-muted); } .ff-var9 li b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ff-note9 { margin: .5rem 0 0; font-size: .75rem; color: var(--text-muted); }
   #formula9 .fr9 { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; padding: .42rem .2rem; border-bottom: 1px solid var(--border); list-style: none; }
   #formula9 summary.fr9 { cursor: pointer; touch-action: manipulation; }
   #formula9 summary::-webkit-details-marker { display: none; }
@@ -1153,6 +1173,18 @@
   #board9[data-stat-tier="8"] .cell.hl::after { border: 4px dotted var(--border-strong); }
   #board9[data-stat-tier="9"] .cell.hl::after { border: 4px dashed var(--border-strong); }
   #board9[data-stat-tier] .cell.hl-aff:not(.hl)::after { border: 2px dashed var(--border-strong); }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
   /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -3377,7 +3409,7 @@
     else buyLevels9(id);
   }
   const BUY_AMOUNTS9 = [1, 5, 10, 25, 100, 0];
-  function buyLimit9() { return !G9.achievements.refactor1 ? 1 : G9.buyAmount || Infinity; }
+  function buyLimit9() { return G9.buyAmount || Infinity; } // the amount button works from the start
   // Price of the chosen number of levels, up to the next Relearn. MAX: the levels affordable now, or the next one.
   function purchase9(id) {
     const room = Math.min(buyLimit9(), levelCap9(id) - techLevel9(id));
@@ -3617,6 +3649,7 @@
   }
   function safe9(where, fn) { try { fn(); } catch (err) { noteError9(where, err); } } // one failing side step never stops the boards
   function tickInner9() {
+    if (!lockHeld9()) return; // signed in and not confirmed as the device playing: nothing runs, and the time waits for later
     const now = Date.now();
     const real = Math.max(0, (now - lastTick9) / 1000);
     lastTick9 = now;
@@ -4404,10 +4437,10 @@
       techCards9[t.id]({ name: t.name, side: (left + speed + right).length <= 19 ? speed : '', mid: '×' + fmtTight9(multiplier9(t.id)), // long numbers need the room
         left, right, cover: pending, on: pending || (!full && big9(insight9).gte(cost)) });
     });
-    $('buy9').hidden = !G9.achievements.refactor1;
+    { const early = !G9.achievements.refactor1; $('buy9').hidden = false; $('buy9').classList.toggle('early', early); $('buy-all9').hidden = early; } // before Buy all and Relearn all, the amount button sits alone where Relearn all goes
     $('buy-all9').disabled = !canBuy9();
     $('relearn-all9').disabled = !TECHS9.some((t) => relearnPending9(t.id));
-    $('relearn-all9').hidden = challengeOn9('norelearn');
+    $('relearn-all9').hidden = challengeOn9('norelearn') || !G9.achievements.refactor1;
     setText(amountButton9, amountName9(G9.buyAmount));
     amountButton9.setAttribute('aria-label', 'Amount to buy: ' + amountName9(G9.buyAmount));
   }
@@ -4773,7 +4806,38 @@
         frow9('All boards ever', formatInsight(G9.allBoards)), frow9('Retunes', String(G9.refactor.count)), frow9('Rewrites', String(G9.rewrite.count)),
         ...(G9.rewrite.best ? [frow9('Best Rewrite', fmtTime9(G9.rewrite.best))] : [])], 'totals')
     ].join('');
-    $('formula9').innerHTML = html;
+    $('formula9').innerHTML = html + fullFormula9(e);
+  }
+  // THE FULL FORMULA: the whole Insight reward written out, every variable named, every source listed with its value.
+  function fullFormula9(e) {
+    const owned = TECHS9.filter((t) => owned9.has(t.id)), moves = usage9(e.stage, e.clues), E = 81 - e.clues, mods = collectMods9();
+    const val = (m) => (m.op === 'mult' ? (m.lv !== undefined ? Big9.fromLog10(m.lv) : m.v) : m.v);
+    const live = (m) => !(m.op === 'mult' && +val(m) === 1) && !(m.op === 'add' && +m.v === 0);
+    const list = (stat) => mods.filter((m) => m.stat === stat && live(m));
+    const term = (m) => '<li><span>' + esc9(m.source) + '</span><b>' + (m.op === 'mult' ? '\u00d7' + fx9(val(m)) : m.op === 'add' ? (m.v < 0 ? '\u2212' : '+') + fx9(Math.abs(m.v)) : '= ' + fx9(m.v)) + '</b></li>';
+    const block = (sym, name, value, rows, how) => '<div class="ff-var9"><p><i>' + sym + '</i> ' + name + ' <b>' + value + '</b></p>' + (how ? '<small>' + how + '</small>' : '') + (rows.length ? '<ul>' + rows.join('') + '</ul>' : '') + '</div>';
+    const single = challengeOn9('single'), counted = owned.filter((t) => t.id === 'singles' || !single);
+    const eq = ['<p><i>I/s</i> = <i>D</i> \u00d7 \u220f<sub>t</sub>(1 + <i>M<sub>t</sub></i>) \u00d7 <i>I<sub>b</sub></i> \u00d7 <i>B</i> \u00f7 \u2211<sub>t</sub>(<i>m<sub>t</sub></i> \u00f7 <i>r<sub>t</sub></i>)</p>',
+      '<p><i>D</i> = <i>E</i> \u00d7 (1 + (<i>E</i> \u2212 31) \u00f7 40)</p>',
+      '<p><i>r<sub>t</sub></i> = <i>r</i><sub>0,t</sub> \u00d7 <i>S</i> \u00d7 <i>S<sub>t</sub></i></p>',
+      '<p><i>M<sub>t</sub></i> += <i>m<sub>t</sub></i> \u00d7 <i>g<sub>t</sub></i> each board, <i>g<sub>t</sub></i> = <i>g</i><sub>0,t</sub> \u00d7 <i>G</i> \u00d7 <i>G<sub>t</sub></i></p>',
+      '<p><i>I<sub>b</sub></i> = ' + fx9(STAT_DEFS9.insight.base) + ' \u00d7 every Insight bonus \u00b7 <i>B</i> = ' + fx9(STAT_DEFS9.batch.base) + ' \u00d7 every Batch bonus</p>',
+      '<p>= ' + formatInsight(e.ips) + ' Insight a second</p>'].join('');
+    const vars = [
+      block('E', 'empty cells', String(E), [], challengeOn9('hard') ? 'Hard Mode: 22 clues' : '81 minus the clues (' + e.clues + ')'),
+      block('D', 'difficulty', fx9(difficulty9(E)), [], ''),
+      ...counted.map((t) => block('M<sub>' + t.name + '</sub>', t.name + ' multiplier', fmtMult9(multiplier9(t.id)), [], 'grows by ' + fx9(e.gain[t.id]) + ' a board')),
+      block('I<sub>b</sub>', 'Insight bonus', '\u00d7' + fx9(statB9('insight')), list('insight').map(term), ''),
+      block('B', 'Batch', '\u00d7' + fx9(statB9('batch')), list('batch').map(term), 'each board counts as this many'),
+      block('m<sub>t</sub>', 'moves per board', '', owned.map((t) => '<li><span>' + t.name + '</span><b>' + fx9(moves[t.id]) + '</b></li>'), 'how many of each board\u2019s moves each technique makes'),
+      block('r<sub>0,t</sub>', 'base speed', '', owned.map((t) => '<li><span>' + t.name + '</span><b>' + fx9(STAT_DEFS9['rate.' + t.id].base) + ' moves/s</b></li>'), 'each technique\u2019s own'),
+      block('S', 'speed bonuses for every technique', '\u00d7' + fx9(list('rate.*').reduce((a, m) => (m.op === 'mult' ? a.mul(val(m)) : a), Big9.ONE)), list('rate.*').map(term), ''),
+      ...owned.map((t) => block('S<sub>' + t.name + '</sub>', t.name + ' speed', '\u00d7' + fx9(list('rate.' + t.id).reduce((a, m) => (m.op === 'mult' ? a.mul(val(m)) : a), Big9.ONE)), list('rate.' + t.id).map(term), 'r = ' + fx9(statB9('rate.' + t.id)) + ' moves/s')),
+      block('g<sub>0,t</sub>', 'base gain per move', '', owned.map((t) => '<li><span>' + t.name + '</span><b>' + fx9(STAT_DEFS9['gain.' + t.id].base) + '</b></li>'), 'its growth \u00f7 its share of the moves, so rarer techniques gain more per move'),
+      block('G', 'gain bonuses for every technique', '\u00d7' + fx9(list('gain.*').reduce((a, m) => (m.op === 'mult' ? a.mul(val(m)) : a), Big9.ONE)), list('gain.*').map(term), ''),
+      ...owned.map((t) => block('G<sub>' + t.name + '</sub>', t.name + ' gain', '\u00d7' + fx9(list('gain.' + t.id).reduce((a, m) => (m.op === 'mult' ? a.mul(val(m)) : a), Big9.ONE)), list('gain.' + t.id).map(term), 'g = ' + fx9(statB9('gain.' + t.id)) + ' a move'))
+    ];
+    return '<section id="ff9"><h3>The full formula</h3><div class="ff-eq9">' + eq + '</div><h4>Every variable</h4>' + vars.join('') + (single ? '<p class="ff-note9">Single Digit: only Singles\u2019 multiplier counts.</p>' : '') + '</section>';
   }
   $('formula9').addEventListener('toggle', (ev) => { const d = ev.target; if (d.dataset && d.dataset.k) d.open ? fopen9.add(d.dataset.k) : fopen9.delete(d.dataset.k); }, true);
 
@@ -5119,6 +5183,64 @@
   //  anonymous account, so its leaderboard line comes along.
   // =====================================================================
   const CLOUD_EVERY9 = 2 * 60 * 1000; // ms between uploads while playing
+  let localAt9 = 0; // when this device's save was last written to the cloud (or loaded), for "most recent wins"
+  // ONE DEVICE AT A TIME (signed in only): sessions/{uid} says which device is playing; it checks in every 15 s.
+  // Another device sees it and offers "Play here instead": the first one uploads its save, then stops; the new one loads it.
+  // Signed in needs a connection to play. Not signed in: no lock, as before.
+  const DEVICE9 = (() => { try { let d = localStorage.getItem('sudokrimental_device'); if (!d) { d = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem('sudokrimental_device', d); } return d; } catch (_) { return 'd' + Math.random().toString(36).slice(2); } })();
+  const LOCK_BEAT9 = 15000, LOCK_STALE9 = 45000, LOCK_WAIT9 = 20000;
+  const lock9 = { state: 'off', busy: false }; // off (not signed in) | checking | mine | elsewhere | offline | waiting
+  const lockHeld9 = () => lock9.state === 'off' || lock9.state === 'mine';
+  function drawLock9() {
+    let el = document.getElementById('lock9');
+    if (!el) { el = document.createElement('div'); el.id = 'lock9'; el.innerHTML = '<div><h3 id="lock-h9"></h3><p id="lock-p9"></p><button type="button" id="lock-take9">Play here instead</button><button type="button" id="lock-retry9">Try again</button></div>'; document.body.append(el);
+      el.querySelector('#lock-take9').addEventListener('click', () => lockCheck9(true)); el.querySelector('#lock-retry9').addEventListener('click', () => lockCheck9(false)); }
+    const st = lock9.state, txt = { checking: ['Checking in\u2026', 'Making sure no other device is playing.'], elsewhere: ['Open on another device', 'Your game is running on another device. Play here and that one will save and stop.'],
+      offline: ['No connection', 'You\u2019re signed in, so the game needs the internet to make sure it isn\u2019t open on another device.'], waiting: ['Moving your game here\u2026', 'Waiting for your other device to save.'] }[st];
+    el.hidden = !txt; if (!txt) return;
+    el.querySelector('#lock-h9').textContent = txt[0]; el.querySelector('#lock-p9').textContent = txt[1];
+    el.querySelector('#lock-take9').hidden = st !== 'elsewhere'; el.querySelector('#lock-retry9').hidden = st !== 'offline';
+  }
+  async function lockCheck9(take) {
+    if (!settings.cloud) { lock9.state = 'off'; drawLock9(); return; }
+    if (lock9.busy) return; lock9.busy = true;
+    if (lock9.state !== 'mine') { lock9.state = 'checking'; drawLock9(); }
+    try {
+      if (navigator.onLine === false) throw new Error('offline');
+      await firebase9();
+      if (!googleUser9()) { lock9.state = 'off'; return; } // signed out elsewhere: plays as before
+      const { fs, db } = fb9, ref = fs.doc(db, 'sessions', fb9.uid), snap = await fs.getDoc(ref), d = snap.exists() ? snap.data() : null;
+      const age = d && d.at && d.at.toMillis ? Date.now() - d.at.toMillis() : Infinity, other = d && d.device !== DEVICE9 && age < LOCK_STALE9;
+      if (other && !take) { lock9.state = 'elsewhere'; return; }
+      await fs.setDoc(ref, other ? { device: DEVICE9, at: fs.serverTimestamp(), handoff: d.device } : { device: DEVICE9, at: fs.serverTimestamp() });
+      if (other) { // wait for the other device to upload, then take its save
+        lock9.state = 'waiting'; drawLock9();
+        for (let t = 0; t < LOCK_WAIT9; t += 2000) { await new Promise((res) => setTimeout(res, 2000)); const s2 = await fs.getDoc(ref); if (s2.exists() && s2.data().saved === d.device) break; }
+      }
+      lock9.busy = false; lock9.state = 'mine'; drawLock9();
+      await syncCloud9(false, true); // the newest save wins: reloads if the cloud has a newer one
+    } catch (_) { lock9.state = 'offline'; }
+    finally { lock9.busy = false; drawLock9(); }
+  }
+  async function lockBeat9() { // every 15 s while playing
+    if (!settings.cloud || lock9.state !== 'mine' || lock9.busy || document.hidden || !fb9 || !googleUser9()) return;
+    lock9.busy = true;
+    try {
+      const { fs, db } = fb9, ref = fs.doc(db, 'sessions', fb9.uid), snap = await fs.getDoc(ref), d = snap.exists() ? snap.data() : null;
+      if (d && d.device !== DEVICE9) { // another device took over: hand over the newest save, then stop
+        saveGame();
+        if (d.handoff === DEVICE9 && d.saved !== DEVICE9) {
+          const mine = saveData();
+          await fs.setDoc(fs.doc(db, 'saves', fb9.uid), { save: JSON.stringify(mine), boards: progress9(mine), updated: fs.serverTimestamp() });
+          await fs.setDoc(ref, { saved: DEVICE9 }, { merge: true });
+        }
+        lock9.state = 'elsewhere';
+      } else await fs.setDoc(ref, { device: DEVICE9, at: fs.serverTimestamp() });
+    } catch (_) {} // a missed check-in is fine; 45 s of silence frees the lock
+    lock9.busy = false; drawLock9();
+  }
+  setInterval(lockBeat9, LOCK_BEAT9);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && settings.cloud && lock9.state === 'mine') syncCloud9(false); /* going to the background: upload now so the next device gets the newest */ if (!document.hidden && settings.cloud && lock9.state === 'mine') { lock9.state = 'checking'; lockCheck9(false); } }); // back from the background: check before the time away counts
   let cloud9 = { at: 0, busy: false, note: '' };
   const googleUser9 = () => (fb9 && fb9.au.currentUser && !fb9.au.currentUser.isAnonymous ? fb9.au.currentUser : null);
   const progress9 = (d) => (d && d.nine && d.nine.G ? +d.nine.G.allBoards || 0 : -1);
@@ -5132,7 +5254,7 @@
         await auth.signInWithCredential(au, auth.GoogleAuthProvider.credentialFromError(err)); // another device linked this account first
       }
       settings.cloud = true; saveGame();
-      await syncCloud9(true);
+      lock9.state = 'checking'; await lockCheck9(false);
     } catch (err) {
       const why = { 'auth/popup-closed-by-user': 'Sign-in was closed', 'auth/popup-blocked': 'The sign-in window was blocked', 'auth/network-request-failed': 'No connection' }[err && err.code];
       toast((why || 'Sign-in didn\u2019t work') + '. Try again.', 3500);
@@ -5141,11 +5263,11 @@
   }
   async function signOutGoogle9() {
     try { const { auth, au } = await firebase9(); await auth.signOut(au); await auth.signInAnonymously(au); } catch (_) {}
-    settings.cloud = false; saveGame(); cloud9.note = 'Signed out. This device keeps its progress.';
+    settings.cloud = false; saveGame(); cloud9.note = 'Signed out. This device keeps its progress.'; lock9.state = 'off'; drawLock9();
     refreshCloud9();
   }
   // Pulls the cloud save if it is further along, otherwise pushes this one.
-  async function syncCloud9(announce) {
+  async function syncCloud9(announce, pull) { // pull: at launch or a hand-over, take the cloud copy if it is newer; otherwise just upload
     if (cloud9.busy || !googleUser9() || navigator.onLine === false) return;
     cloud9.busy = true; refreshCloud9();
     try {
@@ -5160,7 +5282,7 @@
         return;
       }
       const theirs = data && data.save ? JSON.parse(data.save) : null, mine = saveData();
-      if (theirs && theirs.epoch >= SAVE_EPOCH9 && progress9(theirs) > progress9(mine)) { // a save from before the last reset never wins
+      if (pull && theirs && theirs.epoch >= SAVE_EPOCH9 && (theirs.at || 0) > localAt9) { // v114: the most recent save wins (only one device plays at a time); one from before the last reset never does
         cloud9.busy = false;
         savingOff = true;
         theirs.settings = Object.assign({}, theirs.settings, { cloud: true, lbName: settings.lbName || (theirs.settings || {}).lbName });
@@ -5169,13 +5291,13 @@
         setTimeout(() => location.reload(), 900);
         return;
       }
-      await fs.setDoc(ref, { save: JSON.stringify(mine), boards: progress9(mine), updated: fs.serverTimestamp() });
+      await fs.setDoc(ref, { save: JSON.stringify(mine), boards: progress9(mine), updated: fs.serverTimestamp() }); localAt9 = mine.at;
       cloud9.at = Date.now(); cloud9.note = '';
       if (announce) toast('Synced. This device has your newest progress.', 2500);
     } catch (_) { cloud9.note = 'Couldn\u2019t sync. It will try again.'; }
     cloud9.busy = false; refreshCloud9();
   }
-  setInterval(() => { if (mode === 'nine' && settings.cloud && Date.now() - cloud9.at > CLOUD_EVERY9) syncCloud9(false); }, 30000);
+  setInterval(() => { if (mode === 'nine' && settings.cloud && lock9.state === 'mine' && Date.now() - cloud9.at > CLOUD_EVERY9) syncCloud9(false); }, 30000);
   function refreshCloud9() {
     const user = googleUser9();
     setText($('cloud-status9'), cloud9.busy ? 'Syncing\u2026' : user ? 'Signed in as ' + (user.email || user.displayName || 'Google account') + (cloud9.at ? ' \u00b7 synced ' + fmtTime9((Date.now() - cloud9.at) / 1000) + ' ago' : '') : settings.cloud ? 'Connecting\u2026' : 'Sign in with Google on each device to share one save.');
@@ -5184,7 +5306,7 @@
   }
   $('cloud-in9').addEventListener('click', signInGoogle9);
   $('cloud-out9').addEventListener('click', signOutGoogle9);
-  $('cloud-sync9').addEventListener('click', () => syncCloud9(true));
+  $('cloud-sync9').addEventListener('click', () => { if (lock9.state === 'mine') syncCloud9(true); });
 
   // =====================================================================
   //  MUSIC: Scott Buckley's tracks (CC BY 4.0), played in turn with a crossfade.
@@ -5293,7 +5415,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 112; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 114; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -6203,6 +6325,8 @@
   //  PERKS: the little icons above the Retune button. Daily bonus, Boosts and Rewards are menus only for now.
   // =====================================================================
   const NEWS9 = [
+    [114, 'One device at a time', ['Signed in, your game plays on one device at a time; opening it elsewhere offers Play here instead', 'Sync keeps the most recent save']],
+    [113, 'The full formula', ['The bottom of the Formula page writes out the whole Insight reward, with every variable and every bonus', 'The buy amount button works from the start; it moves beside Buy all once Buy all and Relearn all unlock']],
     [112, 'Challenge rankings', ['The Leaderboard has a Challenges tab: pick 1 to 9 to see the fastest best times', 'Your saved best times go up on your next visit', 'Skins are filed in four grades: Standard Issue, Approved, Classified and Unlisted', 'Gold Numbers are polished gold now', 'The handbook has a Review register listing each open challenge']],
     [111, 'Numbers without limits', ['Every number can now go far past 1e308: boards, speed, Insight, Retune points and Rw', 'Retune points keep growing past the end; past level 50 each Retune level costs more', 'The last permissions now cost up to 1.5e185 Rw']],
     [110, 'Tidier automation', ['Automate Retune comes before Automate Rewrite', 'Automate Retune is set only by its steps, and does nothing without them', 'Redacted: the starting clues of each board are barred from the start', 'How each automation works is now in the handbook, not on the page', 'Parallel needs 10 boards a second to go up, so at least 1 a second stays on screen']],
@@ -6360,7 +6484,8 @@
       toast('Your save could not be loaded. It has not been changed.', 8000);
     }
   }
-  if (settings.cloud) setTimeout(() => firebase9().then(() => syncCloud9(false), () => {}), 1500); // signed in before: check the cloud on launch
+  localAt9 = (loaded && loaded.at) || 0;
+  if (settings.cloud) { lock9.state = 'checking'; setTimeout(() => lockCheck9(false), 300); } // signed in: only one device plays at a time (lockCheck9 also syncs)
   if (wiped9) { saveGame(); toast('Sudokrimental has been rebalanced. Your progress was reset.', 9000); }
   playTitle9();
 })();
