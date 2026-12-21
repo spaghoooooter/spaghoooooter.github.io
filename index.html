@@ -534,7 +534,7 @@
   #insight9 { cursor: default; -webkit-tap-highlight-color: transparent; }
   /* Gold Numbers: a shine that sweeps across the board */
   .dg9 { display: inline-block; line-height: 1; }
-  body[data-skin="gold"] .dg9 { color: #f4c542; -webkit-text-fill-color: #f4c542; filter: drop-shadow(0 0 .5px #6b4708); }
+  body[data-skin="gold"] .dg9 { background: linear-gradient(180deg, #fff7d1 0%, #ffd84d 30%, #e5a50a 52%, #ffe27a 70%, #b97a06 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 .6px #5a3a00) drop-shadow(0 .5px .6px rgba(0, 0, 0, .35)); } /* polished, still */
   body[data-skin="gold"] .given .dg9, body[data-skin="gold"] .auto-filled .dg9 { filter: drop-shadow(0 0 .5px #6b4708) brightness(.82); }
   /* Glitch: digits twitch, split into red and cyan, then settle */
   body[data-skin="glitch"] .dg9 { animation: glitch9 calc(4s + var(--h, .5) * 7s) steps(1) infinite; animation-delay: calc(var(--g, .5) * -11s); } /* every cell on its own random clock */
@@ -721,7 +721,7 @@
   #four-board9 button.bad { color: #d9534f; }
   #four-board9 .mark9 { width: 1.7em; height: 1.7em; }
   #four-board9 button.bad .mark9 path, #board9 .bad .mark9 path { stroke: #d9534f; stroke-width: 1.8px; } /* wrong, whatever the skin */
-  body[data-skin="gold"] .bad .dg9 { color: #d9534f; -webkit-text-fill-color: #d9534f; filter: none; }
+  body[data-skin="gold"] .bad .dg9 { background: none; color: #d9534f; -webkit-text-fill-color: #d9534f; filter: none; }
   .rn9 { font-family: Georgia, "Times New Roman", serif; font-size: .74em; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
   .rn9[data-l="3"] { font-size: .62em; } .rn9[data-l="4"] { font-size: .52em; letter-spacing: -.05em; }
   body[data-skin="redacted"] .dg9 { position: relative; display: inline-block; width: .66em; text-align: center; }
@@ -771,15 +771,15 @@
   #perk-card9 .big.go { background: var(--text); color: var(--bg); border-color: var(--text); cursor: pointer; }
   #shop-scroll9 { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 1rem; }
   #shop-scroll9 h3 { margin: 1.1rem 0 .9rem; font-size: 1.1rem; font-weight: 650; text-align: center; }
-  #shop-list9 { list-style: none; margin: 0 auto; padding: 0 4px; max-width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 1.7rem 18px; }
-  #shop-list9 li { display: flex; flex-direction: column; align-items: center; gap: .5rem; min-width: 0; }
-  #shop-list9 canvas { display: block; width: 100%; aspect-ratio: 1; }
-  #shop-list9 b { margin-top: .15rem; font-weight: 600; }
-  #shop-list9 button { width: 82%; min-height: 44px; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--text); color: var(--bg); font: inherit; font-weight: 650; cursor: pointer; }
-  #shop-list9 button .icon9 { width: 15px; height: 15px; vertical-align: -2px; }
-  #shop-list9 button:disabled { background: none; color: var(--text-muted); border-color: var(--border); cursor: default; }
-  #shop-list9 button.used { color: var(--text); border-color: var(--border-strong); }
-  #shop-list9 button.shade-btn9.used { background: none; color: var(--text); border-color: var(--text); } /* Shades in use: outlined like "In use", but still tappable */
+  .shop-list9 { list-style: none; margin: 0 auto; padding: 0 4px; max-width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 1.7rem 18px; }
+  .shop-list9 li { display: flex; flex-direction: column; align-items: center; gap: .5rem; min-width: 0; }
+  .shop-list9 canvas { display: block; width: 100%; aspect-ratio: 1; }
+  .shop-list9 b { margin-top: .15rem; font-weight: 600; }
+  .shop-list9 button { width: 82%; min-height: 44px; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--text); color: var(--bg); font: inherit; font-weight: 650; cursor: pointer; }
+  .shop-list9 button .icon9 { width: 15px; height: 15px; vertical-align: -2px; }
+  .shop-list9 button:disabled { background: none; color: var(--text-muted); border-color: var(--border); cursor: default; }
+  .shop-list9 button.used { color: var(--text); border-color: var(--border-strong); }
+  .shop-list9 button.shade-btn9.used { background: none; color: var(--text); border-color: var(--text); } /* Shades in use: outlined like "In use", but still tappable */
   .page-title9 { margin: .2rem .2rem .1rem; font-size: 1.15rem; font-weight: 650; }
   /* Other pages: no board, smaller stats. */
   #stack9:not([data-view="home"]) .game-layout9, #stack9:not([data-view="home"]) #solved-count9 { display: none; }
@@ -1079,6 +1079,11 @@
   #problem9 button { min-height: 30px; padding: 0 .8rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: .8rem; }
   /* ---------- Leaderboard ---------- */
   #view-leaderboard9 { gap: .5rem; }
+  #lb-tabs9 { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
+  #lb-tabs9 button, #lb-tabs9 select { min-height: 44px; border: 0; background: none; color: var(--text-muted); font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; text-align: center; text-align-last: center; -webkit-appearance: none; appearance: none; padding: 0 .5rem; }
+  #lb-tabs9 select { border-left: 1.5px solid var(--border-strong); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 14px) 20px, calc(100% - 9px) 20px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 1.4rem; }
+  #lb-tabs9 .on { background: var(--text); color: var(--bg); }
+  #lb-tabs9 option { color: var(--text); background: var(--bg); }
   #lb-status9 { margin: 0 .2rem; font-size: .82rem; color: var(--text-muted); }
   #lb-me9, #lb-edit9 { display: flex; align-items: center; gap: .5rem; }
   #lb-me9[hidden], #lb-edit9[hidden] { display: none; }
@@ -1336,6 +1341,14 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1383,6 +1396,7 @@
       </div>
       <div class="view9" id="view-leaderboard9" hidden>
         <h2 class="page-title9">Leaderboard</h2>
+        <div id="lb-tabs9"><button type="button" id="lb-tab-boards9" class="on">Total Boards</button><select id="lb-tab-ch9" aria-label="Challenges"></select></div>
         <p id="lb-status9">Total boards finished, by every player.</p>
         <p id="lb-ask9" hidden></p>
         <div id="lb-me9"><span id="lb-name9"></span><button type="button" class="set-btn" id="lb-rename9">Set name</button></div>
@@ -3136,7 +3150,7 @@
     king: 'M11 1.500h2v1.700h1.700v1.900H13V7h-2V5.100H9.300V3.200H11zM12 9.300c1.200-1.500 2.900-2.100 4.600-1.700 2.700.6 4 3 3 5.400-.7 1.700-1.700 3-2.200 4.800H6.600c-.5-1.800-1.500-3.100-2.200-4.800-1-2.400.3-4.800 3-5.400 1.700-.4 3.400.2 4.600 1.700z' + BASE9
   };
   const SWATCH9 = 'M6 2.500h12A3.500 3.500 0 0 1 21.500 6v12a3.500 3.500 0 0 1-3.500 3.500H6A3.500 3.500 0 0 1 2.500 18V6A3.500 3.500 0 0 1 6 2.500z';
-  const GOLD9 = '#f4c542'; // Gold Numbers: one bright, still gold
+  const GOLD9 = [[0, '#fff7d1'], [0.3, '#ffd84d'], [0.52, '#e5a50a'], [0.7, '#ffe27a'], [1, '#b97a06']]; // Gold Numbers: shiny, still
   const SKINS9 = [
     { id: 'numbers', name: 'Numbers', cost: 0 },
     { id: 'grayscale', name: 'Shades', cost: 1000, edge: '#777777', // nine swatches evenly spaced to the eye, white to black; colour picked in the Shop
@@ -3187,7 +3201,11 @@
   }
   // ...and on a canvas, centred on x, y. em is the font size of a digit; colour and font are already set.
   function drawMark9(c, skin, v, x, y, em) {
-    if (skin.style === 'gold') { c.save(); c.fillStyle = GOLD9; c.fillText(v, x, y + em * 0.06); c.restore(); return; }
+    if (skin.style === 'gold') { // polished gold: light at the top, a dark band, a second shine, deep at the foot (no animation)
+      const g = c.createLinearGradient(0, y - em * 0.42, 0, y + em * 0.42);
+      GOLD9.forEach(([at, col]) => g.addColorStop(at, col));
+      c.save(); c.fillStyle = g; c.fillText(v, x, y + em * 0.06); c.restore(); return;
+    }
     if (skin.style === 'redacted') { c.beginPath(); c.roundRect(x - em * 0.36, y - em * 0.33, em * 0.72, em * 0.66, em * 0.06); c.fill(); return; }
     if (skin.glyphs) {
       const g = skin.glyphs[v - 1], f = c.font;
@@ -4047,7 +4065,16 @@
   // =====================================================================
   //  SHOP: one section for now. Every skin shows the same board being solved, over and over.
   // =====================================================================
-  const shopCards9 = SKINS9.map((skin) => {
+  // Skins are filed in four grades, cheapest first. Unlisted ones are earned (objectives, challenges, the Office's files), never sold.
+  const SKIN_TIERS9 = [['Standard Issue', ['numbers', 'grayscale']], ['Approved', ['roman']], ['Classified', ['chess', 'moon']], ['Unlisted', ['gold', 'glitch', 'redacted']]];
+  const tierLists9 = SKIN_TIERS9.map(([name]) => {
+    const h = document.createElement('h3'), ul = document.createElement('ul');
+    h.textContent = name; ul.className = 'shop-list9';
+    $('shop-skins9').append(h, ul);
+    return { h, ul };
+  });
+  $('shop-list9').remove(); $('shop-skins9').querySelector('h3').remove(); // the old single list
+  const shopCards9 = SKIN_TIERS9.flatMap(([, ids]) => ids).map((id) => SKINS9.find((x) => x.id === id)).map((skin) => {
     const li = document.createElement('li');
     li.innerHTML = '<canvas role="img" aria-label="' + skin.name + ' skin on a board"></canvas><b>' + skin.name + '</b><button type="button"></button>';
     li.querySelector('button').addEventListener('click', () => {
@@ -4060,7 +4087,7 @@
       G9.skin = skin.id; // a new skin is put on straight away
       render9(); saveGame(); refreshShop9();
     });
-    $('shop-list9').append(li);
+    tierLists9[SKIN_TIERS9.findIndex(([, ids]) => ids.includes(skin.id))].ul.append(li);
     return { skin, li, canvas: li.querySelector('canvas'), button: li.querySelector('button') };
   });
   function refreshShop9() {
@@ -4078,6 +4105,7 @@
       if (shades) { const c = SHADES9[shadeNow9()]; button.innerHTML = '<i class="dot9" style="background:linear-gradient(90deg,' + c[2] + ',' + c[5] + ')"></i>' + SHADE_NAMES9[shadeNow9()] + '<span class="sr9">' + (used ? ', in use' : '') + '. Choose a colour</span>'; }
       else button.innerHTML = owned ? state : formatInsight(skin.cost) + ' ' + icon9('merit') + '<span class="sr9">Merits</span>';
     }
+    tierLists9.forEach(({ h, ul }) => { h.hidden = ul.hidden = ![...ul.children].some((li) => !li.hidden); }); // a grade with nothing to show yet stays out of sight
   }
   const shadeSkins9 = Object.fromEntries(Object.keys(SHADES9).map((k) => [k, { edge: '#777777', marks: SHADES9[k].map((fill) => ({ fill, path: new Path2D(SWATCH9) })) }]));
   let shadeArm9 = '', shadeArmT9 = 0, shadeDemo9 = null;
@@ -4235,7 +4263,7 @@
         tip: 'Some objectives on that page were not set by the Office. They show as ??? until you meet them.' },
       { n: '8', name: 'Staff rankings', on: true,
         purpose: 'Instances are ranked by grids verified. Healthy comparison improves output.',
-        proc: ['The Leaderboard ranks everyone by all-time boards, across every Retune and Rewrite. It needs a connection.'] },
+        proc: ['The Leaderboard ranks everyone by all-time boards, across every Retune and Rewrite. It needs a connection.', 'Challenges ranks the best time for each challenge, fastest first. A time stays on the board even after a Compile clears it here.'] },
       { n: '9', name: 'Performance breakdown', on: true,
         purpose: 'Transparency improves output. Every factor in your performance is shown to you.',
         proc: ['The Formula page lists everything that makes up your speed and your Insight, from the top down. Tap a line to open it.'] },
@@ -4272,6 +4300,10 @@
         purpose: 'Optional assessments test your work under changed conditions. Completion is recorded on your file. Refusal is also recorded.',
         proc: ['Each Challenge is a whole Rewrite run with a handicap. Starting one resets the run. Reach the Rewrite to complete it and keep its reward forever.',
           'Challenges are taken in order. Some are withheld until you hold every permission in the rows below them.'] },
+      { n: '13A', name: 'Review register', on: R && treeOwned9('testbench'),
+        purpose: 'Every performance review open to this instance, with its conditions and its reward. Reviews not yet open are not listed.',
+        proc: CHALLENGES9.map((c, i) => [c, i]).filter(([c]) => !challengeLock9(c.id) || challengeDone9(c.id)).map(([c, i]) => '<b>' + (i + 1) + ' \u00b7 ' + c.name + '.</b> ' + c.text + ' <b>Reward:</b> ' + c.reward + '.' + (G9.challengeBest && G9.challengeBest[c.id] ? ' <b>Best time:</b> ' + fmtBest9(G9.challengeBest[c.id]) + '.' : challengeDone9(c.id) ? '' : ' Not done yet.')),
+        tip: 'Your best time for each review also goes on the Leaderboard, under Challenges.' },
       { n: '14', kind: 'removed', name: 'Past the end', on: !!G9.broken,
         note: ['they took this page out. so here it is again.',
           'finish every challenge and you can Break the Grid. after that the count keeps going past the end. you choose when to Rewrite, and every 10\u00d7 the goal adds about 11% to your Rw.',
@@ -5001,15 +5033,18 @@
     submitBoard9(true);
   }
   setTimeout(registerPlayer9, 4000);
+  // Best challenge times go on the same line, one field per challenge (ch_<id>, in seconds); a challenge never finished has no field,
+  // so its list only shows players who finished it.
+  const lbTimes9 = () => { const out = {}, cb = G9.challengeBest || {}; CHALLENGES9.forEach((c) => { const t = cb[c.id]; if (t > 0) out['ch_' + c.id] = Math.round(t * 1000) / 1000; }); return out; }; // the best times the game already keeps; the upload merges, so a time stays up even after a Compile clears it here
   async function submitBoard9(force) {
-    const name = settings.lbName, boards = Math.floor(G9.allBoards);
+    const name = settings.lbName, boards = Math.floor(G9.allBoards), times = lbTimes9(), tkey = JSON.stringify(times);
     if (!name || navigator.onLine === false || Date.now() - lbSent9.at < 61000) return false;
-    if (!force && (Date.now() - lbSent9.at < LB_EVERY9 || (boards <= lbSent9.boards && name === lbSent9.name))) return false;
+    if (!force && (Date.now() - lbSent9.at < LB_EVERY9 || (boards <= lbSent9.boards && name === lbSent9.name && tkey === lbSent9.times))) return false;
     lbSent9.at = Date.now();
     try {
       const { fs, db } = await firebase9(), uid = fb9.uid;
-      await fs.setDoc(fs.doc(db, 'scores', uid), { name, boards, updated: fs.serverTimestamp() });
-      lbSent9.boards = boards; lbSent9.name = name;
+      await fs.setDoc(fs.doc(db, 'scores', uid), Object.assign({ name, boards, updated: fs.serverTimestamp() }, times), { merge: true });
+      lbSent9.boards = boards; lbSent9.name = name; lbSent9.times = tkey;
       return true;
     } catch (_) { return false; } // offline, or refused: the next try may work
   }
@@ -5018,13 +5053,14 @@
     lb9.error = ''; lb9.loading = true; refreshBoard9();
     try {
       const { fs, db } = await firebase9(), uid = fb9.uid, col = fs.collection(db, 'scores');
-      const snap = await fs.getDocs(fs.query(col, fs.orderBy('boards', 'desc'), fs.limit(LB_SHOWN9)));
+      const key = lbTab9 ? 'ch_' + lbTab9 : 'boards', dir = lbTab9 ? 'asc' : 'desc'; // challenges: fastest first, finishers only
+      const snap = await fs.getDocs(fs.query(col, fs.orderBy(key, dir), fs.limit(LB_SHOWN9)));
       lb9.rows = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
-      lb9.uid = uid; lb9.me = null;
+      lb9.uid = uid; lb9.me = null; lb9.tab = lbTab9;
       if (!lb9.rows.some((x) => x.id === uid)) {
         const mine = await fs.getDoc(fs.doc(db, 'scores', uid));
-        if (mine.exists()) {
-          const above = await fs.getCountFromServer(fs.query(col, fs.where('boards', '>', mine.data().boards)));
+        if (mine.exists() && mine.data()[key] !== undefined) {
+          const above = await fs.getCountFromServer(fs.query(col, fs.where(key, lbTab9 ? '<' : '>', mine.data()[key])));
           lb9.me = Object.assign({ id: uid, rank: above.data().count + 1 }, mine.data());
         }
       }
@@ -5047,13 +5083,21 @@
   function refreshBoard9() {
     setText($('lb-name9'), settings.lbName ? 'You: ' + settings.lbName : 'Set a name to appear here');
     setText($('lb-rename9'), settings.lbName ? 'Change name' : 'Set name');
-    setText($('lb-status9'), lb9.loading ? 'Loading\u2026' : lb9.error || 'Total boards finished, through every Retune and Rewrite.');
-    const key = JSON.stringify([lb9.rows, lb9.me, settings.lbName]);
+    const ch = lbTab9 && CHALLENGES9.find((c) => c.id === lbTab9);
+    setText($('lb-status9'), lb9.loading ? 'Loading\u2026' : lb9.error || (ch ? 'Best times for ' + ch.name + '.' + (lb9.rows && !lb9.rows.length ? ' Nobody has finished it yet.' : '') : 'Total boards finished, through every Retune and Rewrite.'));
+    $('lb-tab-boards9').classList.toggle('on', !lbTab9); $('lb-tab-ch9').classList.toggle('on', !!lbTab9);
+    const key = JSON.stringify([lb9.rows, lb9.me, settings.lbName, lb9.tab]);
     if (key === lb9.drawn) return;
     lb9.drawn = key;
-    const line = (x, rank) => '<li' + (x.id === lb9.uid ? ' class="me"' : '') + '><span>' + rank + '</span><b>' + esc9(x.name) + '</b><span>' + formatInsight(x.boards) + '</span></li>';
+    const val = (x) => (lb9.tab ? fmtBest9(+x['ch_' + lb9.tab] || 0) : formatInsight(x.boards));
+    const line = (x, rank) => '<li' + (x.id === lb9.uid ? ' class="me"' : '') + '><span>' + rank + '</span><b>' + esc9(x.name) + '</b><span>' + val(x) + '</span></li>';
     $('lb-list9').innerHTML = (lb9.rows || []).map((x, k) => line(x, k + 1)).join('') + (lb9.me ? '<li class="gap">\u22ee</li>' + line(lb9.me, lb9.me.rank) : '');
   }
+  let lbTab9 = ''; // '' = Total Boards, or a challenge id
+  { const sel = $('lb-tab-ch9');
+    sel.innerHTML = '<option value="" disabled selected hidden>Challenges</option>' + CHALLENGES9.map((c, i) => '<option value="' + c.id + '">' + (i + 1) + ' \u00b7 ' + esc9(c.name) + '</option>').join('');
+    sel.addEventListener('change', () => { lbTab9 = sel.value; lb9.rows = null; lb9.me = null; lb9.drawn = ''; loadBoard9(); });
+    $('lb-tab-boards9').addEventListener('click', () => { if (!lbTab9) return; lbTab9 = ''; sel.selectedIndex = 0; lb9.rows = null; lb9.me = null; lb9.drawn = ''; loadBoard9(); }); }
   $('lb-rename9').addEventListener('click', () => { $('lb-me9').hidden = true; $('lb-edit9').hidden = false; $('lb-input9').value = settings.lbName || ''; $('lb-input9').focus(); });
   const saveName9 = async () => {
     const name = cleanName9($('lb-input9').value);
@@ -5249,7 +5293,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 111; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 112; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -6159,6 +6203,7 @@
   //  PERKS: the little icons above the Retune button. Daily bonus, Boosts and Rewards are menus only for now.
   // =====================================================================
   const NEWS9 = [
+    [112, 'Challenge rankings', ['The Leaderboard has a Challenges tab: pick 1 to 9 to see the fastest best times', 'Your saved best times go up on your next visit', 'Skins are filed in four grades: Standard Issue, Approved, Classified and Unlisted', 'Gold Numbers are polished gold now', 'The handbook has a Review register listing each open challenge']],
     [111, 'Numbers without limits', ['Every number can now go far past 1e308: boards, speed, Insight, Retune points and Rw', 'Retune points keep growing past the end; past level 50 each Retune level costs more', 'The last permissions now cost up to 1.5e185 Rw']],
     [110, 'Tidier automation', ['Automate Retune comes before Automate Rewrite', 'Automate Retune is set only by its steps, and does nothing without them', 'Redacted: the starting clues of each board are barred from the start', 'How each automation works is now in the handbook, not on the page', 'Parallel needs 10 boards a second to go up, so at least 1 a second stays on screen']],
     [109, 'Retune sequences', ['Automate Retune can follow a sequence: add steps, drag \u2261 to reorder, and give each a minimum of levels and a delay', 'Setters and Clues keep growing while a run waits at the goal for its Rewrite']],
