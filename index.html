@@ -1381,6 +1381,22 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1480,9 +1496,6 @@
         <p id="now-playing9"></p>
         <button class="set-btn" id="set-calm" type="button"></button>
         <div id="cloud9"><b>Cloud save</b><p id="cloud-status9"></p><p id="cloud-note9" hidden></p><button class="set-btn" id="cloud-in9" type="button">Sign in with Google</button><div id="cloud-row9"><button class="set-btn" id="cloud-sync9" type="button" hidden>Sync now</button><button class="set-btn" id="cloud-out9" type="button" hidden>Sign out</button></div></div>
-        <button class="set-btn" id="set-export" type="button">Copy save code</button>
-        <button class="set-btn" id="set-import" type="button">Load save code</button>
-        <div id="save-box" hidden><textarea id="save-text" aria-label="Save code"></textarea><button class="set-btn" id="save-load" type="button">Load this save</button></div>
         <button class="set-btn" id="set-reset" type="button">Erase everything</button>
         <div id="credits9"></div>
         <p id="version9"></p>
@@ -1552,6 +1565,8 @@
     </div>
     <div class="dp-row"><label>Fracture preview <input type="range" id="dp-fracture" min="0" max="100" value="0"></label><button id="dp-fracture-off">Follow board count</button></div>
     <div class="dp-row"><button id="dp-intro">Play intro</button><button id="dp-ink">+1,000 Merits</button><button id="dp-hide">Hide DEV</button></div>
+    <div class="dp-row"><button id="set-export" type="button">Copy save code</button><button id="set-import" type="button">Load save code</button></div>
+    <div id="save-box" hidden><textarea id="save-text" aria-label="Save code" style="width:100%;min-height:70px"></textarea><button id="save-load" type="button">Load this save</button></div>
     <div class="dp-row"><button id="dp-balance">Load balance</button> using: <span id="dp-balance-status"></span></div>
     <div class="dp-row"><label>Usage data <input type="file" id="dp-data" accept=".csv,text/csv" style="max-width:180px"></label> using: <span id="dp-data-status"></span></div>
     <pre id="dp-stats-out"></pre>
@@ -2212,7 +2227,8 @@
   // Past level RETUNE_STEEP9 (beyond anything reached before Break) each level also costs RETUNE_STEEP9.k^(levels past it) more,
   // so the huge Retunes past the end add levels steadily instead of running away. Before that the price is unchanged.
   const RETUNE_STEEP9 = { from: 50, k: 1.1 }; // the bot reaches about level 47 before Break
-  const refactorCost9 = (L) => { const p = Math.max(0, L - RETUNE_STEEP9.from), l = Math.log10(BALANCE9.boosts.cost) + L * Math.log10(BALANCE9.boosts.costGrowth) + p * p / 2 * Math.log10(RETUNE_STEEP9.k); return l < 15 ? Big9.of(Math.max(1, Math.round(Math.pow(10, l)))) : Big9.fromLog10(l); }; // a Big9
+  const RETUNE_FIRST9 = 3; // v116: level 1 of each Retune upgrade costs 3; every later level keeps the price from a start of 4 (BALANCE9.boosts.cost)
+  const refactorCost9 = (L) => { if (L === 0) return Big9.of(RETUNE_FIRST9); const p = Math.max(0, L - RETUNE_STEEP9.from), l = Math.log10(BALANCE9.boosts.cost) + L * Math.log10(BALANCE9.boosts.costGrowth) + p * p / 2 * Math.log10(RETUNE_STEEP9.k); return l < 15 ? Big9.of(Math.max(1, Math.round(Math.pow(10, l)))) : Big9.fromLog10(l); }; // a Big9
   const boost9 = (id, o) => { const b = BALANCE9.boosts[id]; return Object.assign({ max: b.max || Infinity, cost: refactorCost9 }, o(b.effect)); };
   const REFACTOR_BOOSTS9 = {
     processing: boost9('processing', (e) => ({ name: 'Processing', powered: true, mods: (L) => [{ stat: 'rate.*', op: 'mult', v: Math.pow(e, L), lv: L * Math.log10(e) }], text: (L) => 'speed \u00d7' + fmtMult9(Big9.fromLog10(L * Math.log10(e))) })),
@@ -5188,15 +5204,15 @@
   // Another device sees it and offers "Play here instead": the first one uploads its save, then stops; the new one loads it.
   // Signed in needs a connection to play. Not signed in: no lock, as before.
   const DEVICE9 = (() => { try { let d = localStorage.getItem('sudokrimental_device'); if (!d) { d = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem('sudokrimental_device', d); } return d; } catch (_) { return 'd' + Math.random().toString(36).slice(2); } })();
-  const LOCK_BEAT9 = 15000, LOCK_STALE9 = 45000, LOCK_WAIT9 = 20000;
+  const LOCK_BEAT9 = 15000, LOCK_STALE9 = 180000, LOCK_WAIT9 = 20000;
   const lock9 = { state: 'off', busy: false }; // off (not signed in) | checking | mine | elsewhere | offline | waiting
   const lockHeld9 = () => lock9.state === 'off' || lock9.state === 'mine';
   function drawLock9() {
     let el = document.getElementById('lock9');
     if (!el) { el = document.createElement('div'); el.id = 'lock9'; el.innerHTML = '<div><h3 id="lock-h9"></h3><p id="lock-p9"></p><button type="button" id="lock-take9">Play here instead</button><button type="button" id="lock-retry9">Try again</button></div>'; document.body.append(el);
-      el.querySelector('#lock-take9').addEventListener('click', () => lockCheck9(true)); el.querySelector('#lock-retry9').addEventListener('click', () => lockCheck9(false)); }
-    const st = lock9.state, txt = { checking: ['Checking in\u2026', 'Making sure no other device is playing.'], elsewhere: ['Open on another device', 'Your game is running on another device. Play here and that one will save and stop.'],
-      offline: ['No connection', 'You\u2019re signed in, so the game needs the internet to make sure it isn\u2019t open on another device.'], waiting: ['Moving your game here\u2026', 'Waiting for your other device to save.'] }[st];
+      el.querySelector('#lock-take9').addEventListener('click', () => lockCheck9(true)); el.querySelector('#lock-retry9').addEventListener('click', () => lockCheck9(true)); }
+    const st = lock9.state, txt = { elsewhere: ['Open on another device', 'Your game is running on another device. Play here and that one will save and stop.'],
+      offline: ['No connection', 'You\u2019re signed in, so the game needs the internet to make sure it isn\u2019t open on another device.'] }[st]; // checking in and moving the game here happen silently (v117)
     el.hidden = !txt; if (!txt) return;
     el.querySelector('#lock-h9').textContent = txt[0]; el.querySelector('#lock-p9').textContent = txt[1];
     el.querySelector('#lock-take9').hidden = st !== 'elsewhere'; el.querySelector('#lock-retry9').hidden = st !== 'offline';
@@ -5223,7 +5239,7 @@
     finally { lock9.busy = false; drawLock9(); }
   }
   async function lockBeat9() { // every 15 s while playing
-    if (!settings.cloud || lock9.state !== 'mine' || lock9.busy || document.hidden || !fb9 || !googleUser9()) return;
+    if (!settings.cloud || lock9.state !== 'mine' || lock9.busy || !fb9 || !googleUser9()) return; // keeps checking in while the tab is in the background
     lock9.busy = true;
     try {
       const { fs, db } = fb9, ref = fs.doc(db, 'sessions', fb9.uid), snap = await fs.getDoc(ref), d = snap.exists() ? snap.data() : null;
@@ -5236,11 +5252,11 @@
         }
         lock9.state = 'elsewhere';
       } else await fs.setDoc(ref, { device: DEVICE9, at: fs.serverTimestamp() });
-    } catch (_) {} // a missed check-in is fine; 45 s of silence frees the lock
+    } catch (_) {} // a missed check-in is fine; 3 min of silence frees the lock (background tabs check in about once a minute)
     lock9.busy = false; drawLock9();
   }
   setInterval(lockBeat9, LOCK_BEAT9);
-  document.addEventListener('visibilitychange', () => { if (document.hidden && settings.cloud && lock9.state === 'mine') syncCloud9(false); /* going to the background: upload now so the next device gets the newest */ if (!document.hidden && settings.cloud && lock9.state === 'mine') { lock9.state = 'checking'; lockCheck9(false); } }); // back from the background: check before the time away counts
+  document.addEventListener('visibilitychange', () => { if (document.hidden && settings.cloud && lock9.state === 'mine') syncCloud9(false); /* going to the background: upload now so the next device gets the newest */ if (!document.hidden && settings.cloud && lock9.state === 'mine') lockBeat9(); }); // back from the background: a quiet check-in; the game keeps running
   let cloud9 = { at: 0, busy: false, note: '' };
   const googleUser9 = () => (fb9 && fb9.au.currentUser && !fb9.au.currentUser.isAnonymous ? fb9.au.currentUser : null);
   const progress9 = (d) => (d && d.nine && d.nine.G ? +d.nine.G.allBoards || 0 : -1);
@@ -5254,7 +5270,7 @@
         await auth.signInWithCredential(au, auth.GoogleAuthProvider.credentialFromError(err)); // another device linked this account first
       }
       settings.cloud = true; saveGame();
-      lock9.state = 'checking'; await lockCheck9(false);
+      lock9.state = 'checking'; await lockCheck9(true);
     } catch (err) {
       const why = { 'auth/popup-closed-by-user': 'Sign-in was closed', 'auth/popup-blocked': 'The sign-in window was blocked', 'auth/network-request-failed': 'No connection' }[err && err.code];
       toast((why || 'Sign-in didn\u2019t work') + '. Try again.', 3500);
@@ -5415,7 +5431,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 114; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 117; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -5478,7 +5494,6 @@
 
   // ---------------- settings ----------------
   function openSettings() {
-    $('save-box').hidden = true;
     $('set-reset').textContent = 'Erase everything';
     refreshCloud9();
     if (settings.cloud && !fb9) firebase9().then(refreshCloud9, () => { cloud9.note = 'Offline: connect to sync.'; refreshCloud9(); });
@@ -5506,7 +5521,8 @@
     try {
       const text = atob($('save-text').value.trim()), d = JSON.parse(text);
       if (!d.nine) throw new Error();
-      localStorage.setItem(SAVE_KEY, text);
+      d.at = Date.now(); // newest save, so a signed-in game keeps it over the cloud copy (most recent wins)
+      localStorage.setItem(SAVE_KEY, JSON.stringify(d));
     } catch (_) { toast('That save code did not work'); return; }
     savingOff = true;
     location.reload();
@@ -6325,6 +6341,9 @@
   //  PERKS: the little icons above the Retune button. Daily bonus, Boosts and Rewards are menus only for now.
   // =====================================================================
   const NEWS9 = [
+    [117, 'Runs in the background', ['The game no longer stops to check in when you come back to it; it keeps running in a background tab', 'Opening the game always moves it here from your other device, quietly during the title']],
+    [116, 'Cheaper first Retune', ['The first level of each Retune upgrade now costs 3 points']],
+    [115, 'Save codes moved', ['Copy save code and Load save code are now on the DEV board']],
     [114, 'One device at a time', ['Signed in, your game plays on one device at a time; opening it elsewhere offers Play here instead', 'Sync keeps the most recent save']],
     [113, 'The full formula', ['The bottom of the Formula page writes out the whole Insight reward, with every variable and every bonus', 'The buy amount button works from the start; it moves beside Buy all once Buy all and Relearn all unlock']],
     [112, 'Challenge rankings', ['The Leaderboard has a Challenges tab: pick 1 to 9 to see the fastest best times', 'Your saved best times go up on your next visit', 'Skins are filed in four grades: Standard Issue, Approved, Classified and Unlisted', 'Gold Numbers are polished gold now', 'The handbook has a Review register listing each open challenge']],
@@ -6485,7 +6504,7 @@
     }
   }
   localAt9 = (loaded && loaded.at) || 0;
-  if (settings.cloud) { lock9.state = 'checking'; setTimeout(() => lockCheck9(false), 300); } // signed in: only one device plays at a time (lockCheck9 also syncs)
+  if (settings.cloud) { lock9.state = 'checking'; setTimeout(() => lockCheck9(true), 300); } // signed in: only one device plays at a time (lockCheck9 also syncs)
   if (wiped9) { saveGame(); toast('Sudokrimental has been rebalanced. Your progress was reset.', 9000); }
   playTitle9();
 })();
