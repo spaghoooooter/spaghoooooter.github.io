@@ -685,6 +685,23 @@
   .chip9[aria-pressed="true"] { color: var(--text); border-color: var(--border-strong); }
   .chip9[aria-pressed="true"]::before { background: var(--text); border-color: var(--text); box-shadow: inset 0 0 0 2px var(--cell-bg); }
   .chip9:disabled { cursor: default; }
+  .seq-info9 { margin: .8rem 0 .4rem; font-size: .8rem; line-height: 1.35; color: var(--text-muted); }
+  .seq9 { list-style: none; margin: 0 0 .6rem; padding: 4px; display: flex; flex-direction: column; gap: 5px; border: 1.5px solid var(--border-strong); border-radius: 9px; }
+  .seq9 li { display: grid; grid-template-columns: 30px 1fr auto auto auto; align-items: center; gap: .5rem; min-height: 44px; padding: 0 4px 0 0; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); font-size: .84rem; font-variant-numeric: tabular-nums; }
+  .seq9 li.now { border-color: var(--text); }
+  .seq9 li.drag { box-shadow: 0 0 0 2px var(--text); }
+  .seq9 li.empty { display: block; padding: .7rem; border-style: dashed; background: none; color: var(--text-muted); font-size: .8rem; }
+  .seq9 b { font-weight: 650; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .grip9 { display: grid; place-items: center; height: 44px; font-size: 1.2rem; color: var(--text-muted); cursor: grab; touch-action: none; user-select: none; }
+  .seq9 button { min-height: 34px; padding: 0 .6rem; border: 1.5px solid var(--border-strong); border-radius: 7px; background: none; color: var(--text); font: inherit; font-size: .78rem; font-weight: 650; cursor: pointer; }
+  .seq-form9 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+  .seq-form9 > *, .seq9 li > * { min-width: 0; }
+  .seq-form9 select, .seq-form9 input { width: 100%; box-sizing: border-box; }
+  .seq-form9 label { display: flex; flex-direction: column; gap: 3px; font-size: .76rem; font-weight: 600; color: var(--text-muted); }
+  .seq-form9 label:first-child { grid-column: 1 / -1; }
+  .seq-form9 select, .seq-form9 input { height: 40px; padding: 0 .5rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+  .seq-form9 button { grid-column: 1 / -1; min-height: 44px; border: 1.5px solid var(--text); border-radius: 9px; background: var(--text); color: var(--bg); font: inherit; font-weight: 700; cursor: pointer; }
+  .seq-form9 button:disabled { background: none; color: var(--text-muted); border-color: var(--border); }
   .auto9 .auto-at9 { display: flex; align-items: center; gap: .35rem; font-weight: 700; }
   .auto9 .auto-at9 input { width: 6rem; height: 40px; padding: 0 .6rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
   #view-four9 { align-items: center; gap: .7rem; }
@@ -1129,6 +1146,14 @@
   #board9[data-stat-tier="8"] .cell.hl::after { border: 4px dotted var(--border-strong); }
   #board9[data-stat-tier="9"] .cell.hl::after { border: 4px dashed var(--border-strong); }
   #board9[data-stat-tier] .cell.hl-aff:not(.hl)::after { border: 2px dashed var(--border-strong); }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
   /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -2672,6 +2697,7 @@
       compile: { count: 0, builds: 0, earned: 0 },          // survives everything
       autos: {}, autoTechs: { levels: {}, relearn: {} }, autoRefactor: false, // switches, kept forever
       autoRefactorAt: 2, autoRefactorInto: 'lowest', buyAmount: 1, // levels per purchase; 0 = MAX
+      autoRefactorSeq: [], autoRefactorStep: 0,             // Automate Retune's sequence (like Revolution Idle's Automate Promote): [{ into, lv, t }], and the step it is on
      
       runTime: 0,                                           // seconds since last Retune
       time: 0, rewriteTime: 0, allBoards: 0,                // seconds played / seconds since last Rewrite / lifetime boards
@@ -3397,6 +3423,12 @@
     st.levels[id] = L; st.xp[id] = L >= def.max ? 0 : xp;
     touch9();
   }
+  function levelsFrom9(id, x) { // how many levels x points would add to one Retune upgrade
+    const st = G9.refactor, def = REFACTOR_BOOSTS9[id];
+    let L = st.levels[id] || 0, xp = (st.xp[id] || 0) + x; const L0 = L;
+    while (L < def.max && xp >= def.cost(L) && L - L0 < 1e6) { xp -= def.cost(L); L++; }
+    return L - L0;
+  }
   function doRefactor9(into) {
     const gain = refactorGain9();
     if (!gain || !refactorInto9(into)) return false;
@@ -3495,7 +3527,18 @@
   // How many times the points earned so far a Retune would leave you with (x2 = doubled).
   function refactorMult9() { const had = G9.refactor.earned; return had ? (had + refactorGain9()) / had : Infinity; }
   function runAutos9() {
-    if (autoRefactorOn9() && refactorGain9() > 0 && refactorMult9() >= G9.autoRefactorAt && doRefactor9(autoTarget9())) return;
+    if (autoRefactorOn9() && refactorGain9() > 0 && refactorMult9() >= G9.autoRefactorAt) {
+      const seq = G9.autoRefactorSeq || [];
+      if (!seq.length) { if (doRefactor9(autoTarget9())) return; }
+      else { // the sequence: each step in order, then back to the top; a step whose upgrade is maxed is skipped
+        for (let k = 0; k < seq.length; k++) {
+          const i = (G9.autoRefactorStep || 0) % seq.length, step = seq[i];
+          if (!refactorInto9(step.into)) { G9.autoRefactorStep = i + 1; continue; }
+          if (G9.runTime >= (step.t || 0) && levelsFrom9(step.into, refactorGain9()) >= (step.lv || 1) && doRefactor9(step.into)) { G9.autoRefactorStep = (i + 1) % seq.length; return; }
+          break;
+        }
+      }
+    }
     if (autoOn9('learn')) { const t = nextTech9(); if (t) buyTech9(t.id); }
     if (autoOn9('parallel')) for (let k = 0; k < 20 && changeParallel9(1); k++); // the same rule as the + button
     for (let i = 0; i < 500; i++) {
@@ -3534,13 +3577,14 @@
     lastTick9 = now;
     if (mode !== 'nine') return;
     if (autoRewriteReady9() && doRewrite9()) { saveGame(); return; }
+    safe9('setters', () => runSetters9(real)); safe9('background', () => runBackground9(real)); // Setters keep writing even while the run waits at the goal
     if (rewriteReady9() && !gridBroken9()) return; // waits for the Rewrite button under the board
     safe9('4x4 streak', drain4);
     touch9();
     G9.time += real; G9.rewriteTime += real;
     if (real <= 2) G9.runTime += real; // catchUp9 keeps its own count
     safe9('secrets', () => noticeSecrets9(real));
-    safe9('variants', () => runVariants9(real)); safe9('setters', () => runSetters9(real)); safe9('background', () => runBackground9(real));
+    safe9('variants', () => runVariants9(real));
     safe9('achievements', checkAchievements9);
     if (real > 2) { // the page was asleep or in the background
       const got = catchUp9(real);
@@ -3762,7 +3806,44 @@
       b.addEventListener('click', () => { G9.autoRefactorInto = id; refreshUI9(); saveGame(); });
       into.append(b); return [id, b];
     });
-    body.append(p, label, p2, into);
+    // The sequence, like Revolution Idle's Automate Promote: steps run in order, each when its levels and time are met. Drag ≡ to reorder.
+    const p3 = document.createElement('p'), list = document.createElement('ol'), form = document.createElement('div');
+    p3.className = 'seq-info9'; p3.textContent = 'Or build a sequence. Steps run in order, then start again from the top. A step runs once its Retune adds at least its levels and at least its time has passed since the last Retune.';
+    list.className = 'seq9';
+    form.className = 'seq-form9';
+    form.innerHTML = '<label>Upgrade<select id="seq-into9">' + Object.keys(REFACTOR_BOOSTS9).map((id) => '<option value="' + id + '">' + REFACTOR_BOOSTS9[id].name + '</option>').join('') + '</select></label>' +
+      '<label>Min levels<input id="seq-lv9" type="number" inputmode="numeric" min="1" value="1"></label><label>Min time (s)<input id="seq-t9" type="number" inputmode="numeric" min="0" value="0"></label>' +
+      '<button type="button" id="seq-add9">Add step</button>';
+    body.append(p, label, p2, into, p3, list, form);
+    const seq = () => (G9.autoRefactorSeq = G9.autoRefactorSeq || []);
+    let seqKey = '';
+    function drawSeq() {
+      const s = seq(), key = JSON.stringify(s) + '|' + (G9.autoRefactorStep % Math.max(1, s.length)) + '|' + treeOwned9('autorefactor');
+      if (key === seqKey) return; seqKey = key;
+      list.innerHTML = s.length ? s.map((st, i) => '<li data-i="' + i + '"' + (i === (G9.autoRefactorStep || 0) % s.length ? ' class="now"' : '') + '><span class="grip9" aria-label="Drag to reorder">\u2261</span><b>#' + (i + 1) + ' ' + REFACTOR_BOOSTS9[st.into].name + '</b><span>+' + st.lv + ' lvl</span><span>' + st.t + ' s</span><button type="button" data-del="' + i + '">Delete</button></li>').join('') : '<li class="empty">No steps: Retunes go where the buttons above say.</li>';
+    }
+    list.addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (!b) return; seq().splice(+b.dataset.del, 1); G9.autoRefactorStep = 0; saveGame(); drawSeq(); refreshUI9(); });
+    form.querySelector('#seq-add9').addEventListener('click', () => {
+      const lv = Math.max(1, Math.floor(+form.querySelector('#seq-lv9').value || 1)), t = Math.max(0, Math.floor(+form.querySelector('#seq-t9').value || 0));
+      seq().push({ into: form.querySelector('#seq-into9').value, lv, t }); saveGame(); drawSeq(); refreshUI9();
+    });
+    // dragging: hold ≡ and move; the row swaps with its neighbours as it passes them
+    let drag = null;
+    list.addEventListener('pointerdown', (e) => {
+      const g = e.target.closest('.grip9'); if (!g) return;
+      const li = g.closest('li'); drag = { i: +li.dataset.i, y: e.clientY, h: li.getBoundingClientRect().height + 5 };
+      li.classList.add('drag'); g.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    list.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const s = seq(), d = Math.round((e.clientY - drag.y) / drag.h), j = Math.max(0, Math.min(s.length - 1, drag.i + d));
+      if (j === drag.i) return;
+      const [m] = s.splice(drag.i, 1); s.splice(j, 0, m);
+      drag.y += (j - drag.i) * drag.h; drag.i = j; seqKey = ''; drawSeq();
+      const li = list.querySelector('li[data-i="' + j + '"]'); if (li) li.classList.add('drag');
+    });
+    const endDrag = () => { if (!drag) return; drag = null; G9.autoRefactorStep = 0; seqKey = ''; drawSeq(); saveGame(); };
+    list.addEventListener('pointerup', endDrag); list.addEventListener('pointercancel', endDrag);
     const { card, head } = autoPanel9('Automate Retune', false, body), main = document.createElement('button'), need = document.createElement('span');
     main.type = 'button'; main.className = 'switch9'; need.className = 'need9'; need.textContent = 'Auto Retune';
     head.append(main, need);
@@ -3776,7 +3857,10 @@
     autoPanels9.push(() => {
       const owned = treeOwned9('autorefactor');
       card.classList.toggle('owned', owned); main.hidden = !owned; need.hidden = owned; input.disabled = !owned;
-      targets.forEach(([id, b]) => { b.setAttribute('aria-pressed', String(G9.autoRefactorInto === id)); b.disabled = !owned; });
+      const seqOn = (G9.autoRefactorSeq || []).length > 0;
+      targets.forEach(([id, b]) => { b.setAttribute('aria-pressed', String(!seqOn && G9.autoRefactorInto === id)); b.disabled = !owned || seqOn; });
+      form.querySelectorAll('input,select,button').forEach((x) => { x.disabled = !owned; });
+      if (!drag) drawSeq();
       setText(main, G9.autoRefactor ? 'On' : 'Off'); main.setAttribute('aria-pressed', String(!!G9.autoRefactor));
       if (document.activeElement !== input) input.value = G9.autoRefactorAt;
     });
@@ -4148,7 +4232,8 @@
       { n: '12', name: 'Automation', on: R,
         purpose: 'To reduce strain, purchasing can be handled on your behalf. You no longer need to watch each grid.',
         proc: ['Each automation comes from a permission on the tree and has its own switch on the Automation page. It acts as soon as it can.',
-          'A method at its limit still needs a Relearn by hand until Auto Relearn.'] },
+          'A method at its limit still needs a Relearn by hand until Auto Relearn.',
+          'Automate Retune can follow a sequence of steps, in an order you set. Each step waits for its levels and its delay.'] },
       { kind: 'insert', name: 'setters', on: R && (filed9('setter') || G9.setters.bought.some((x) => x > 0)),
         note: ['they don\u2019t check the grids you write yourself. that\u2019s where i keep the notes.',
           'Setters are nine generators bought with Rw. each writes the one below it. the first writes Clues, and Clues make every method faster.',
@@ -5135,7 +5220,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 108; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 109; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -6040,6 +6125,7 @@
   //  PERKS: the little icons above the Retune button. Daily bonus, Boosts and Rewards are menus only for now.
   // =====================================================================
   const NEWS9 = [
+    [109, 'Retune sequences', ['Automate Retune can follow a sequence: add steps, drag \u2261 to reorder, and give each a minimum of levels and a delay', 'Setters and Clues keep growing while a run waits at the goal for its Rewrite']],
     [108, 'The Rewrite tree, Break and Compile', ['The Rewrite tree now has 42 permissions in 21 rows', 'Test Bench opens Challenges; they come in order, and some need whole rows of the tree', 'Auto Rewrite only runs once the Grid is broken', 'Compile: the top of the tree resets the Rewrite layer for Builds', 'Variant logs rewritten', 'Processing and Retune Power are back to their old values']],
     [107, 'Boosts and Attendance', ['New Boosts tab in the Shop: ten permanent upgrades bought with Merits', 'Daily Attendance bonus: 100 Merits, 50 more each day for a week', 'The Boosts and Daily icons now open them', 'New skins: Roman Numerals, Moon Phases, and Redacted (earned)', 'Gold Numbers is now a still, bright gold', 'Chess Set now costs 4,000; Shades 1,000, with each extra colour 500']],
     [106, 'The Rewrite tree, rebalanced', ['New order: Automation, Auto Relearn, Auto Learn, Auto Parallel, then Auto Retune', 'The first Rewrite gives 1 Rw; every Rewrite after it gives 3', 'Momentum and Royalties grow more slowly, without limit', 'Challenges don\u2019t count Clues from Setters, and your best time for each is kept', 'Well Tested now grows as your best challenge times shrink']],
