@@ -685,6 +685,7 @@
   .chip9[aria-pressed="true"] { color: var(--text); border-color: var(--border-strong); }
   .chip9[aria-pressed="true"]::before { background: var(--text); border-color: var(--text); box-shadow: inset 0 0 0 2px var(--cell-bg); }
   .chip9:disabled { cursor: default; }
+  .auto9 > div:empty { display: none; } /* cards with nothing to set are just a title and a switch */
   .seq-info9 { margin: .8rem 0 .4rem; font-size: .8rem; line-height: 1.35; color: var(--text-muted); }
   .seq9 { list-style: none; margin: 0 0 .6rem; padding: 4px; display: flex; flex-direction: column; gap: 5px; border: 1.5px solid var(--border-strong); border-radius: 9px; }
   .seq9 li { display: grid; grid-template-columns: 30px 1fr auto auto auto; align-items: center; gap: .5rem; min-height: 44px; padding: 0 4px 0 0; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); font-size: .84rem; font-variant-numeric: tabular-nums; }
@@ -725,7 +726,8 @@
   .rn9[data-l="3"] { font-size: .62em; } .rn9[data-l="4"] { font-size: .52em; letter-spacing: -.05em; }
   body[data-skin="redacted"] .dg9 { position: relative; display: inline-block; width: .66em; text-align: center; }
   body[data-skin="redacted"] .dg9::after { content: ""; position: absolute; inset: 6% -12% 2%; border-radius: 2px; background: currentColor; transform-origin: left center; animation: redact9 .3s ease-out 1.2s both; }
-  body.instant9[data-skin="redacted"] .dg9::after { animation: none; } /* fast boards: barred from the start */
+  body.instant9[data-skin="redacted"] .dg9::after { animation: none; }
+  body[data-skin="redacted"] .given .dg9::after { animation: none; } /* the starting clues are barred from the start */ /* fast boards: barred from the start */
   @keyframes redact9 { from { transform: scaleX(0); } to { transform: scaleX(1); } } /* a digit shows for a moment, then the bar goes over it */
   body[data-skin="redacted"] #four-board9 .dg9::after, body[data-skin="redacted"] .bad .dg9::after { display: none; } /* the 4×4 is solved by hand: it stays readable */
   body[data-skin="glitch"] #four-board9 .dg9 { animation-duration: calc(2.5s + var(--h, .5) * 3s); } /* only a few digits here, so they twitch more often */
@@ -1322,6 +1324,18 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1629,6 +1643,8 @@
     gte(b) { return this.cmp(b) >= 0; } gt(b) { return this.cmp(b) > 0; } lt(b) { return this.cmp(b) < 0; } lte(b) { return this.cmp(b) <= 0; } eq(b) { return this.cmp(b) === 0; }
     static max(a, b) { a = Big9.of(a); b = Big9.of(b); return a.gte(b) ? a : b; }
     static min(a, b) { a = Big9.of(a); b = Big9.of(b); return a.lte(b) ? a : b; }
+    toString() { return this.format(); }
+    toJSON() { return this.save(); } // saves keep the exact value; applySave turns it back into a Big9
     valueOf() { return this.toNumber(); } // only for comparisons with plain numbers; arithmetic always uses the methods
     floor() { return this.e >= 16 ? this : Big9.of(Math.floor(this.toNumber())); }
     // How the game shows it: whole numbers with commas below a million, then 1.23e45, then 1.23e4,567 once the exponent itself is long.
@@ -1646,7 +1662,9 @@
   Big9.MAX = new Big9(9.99, 9e15);
 
   let insight9 = Big9.ZERO;
-  const big9 = (x) => (x instanceof Big9 ? x : Big9.of(x)); // also tidies values set by hand (tests, dev panel)
+  const big9 = (x) => (x instanceof Big9 ? x : Big9.of(x || 0)); // also tidies values set by hand (tests, dev panel)
+  const num9 = (x) => { const v = big9(x).toNumber(); return v > 1e300 ? 1e300 : v < -1e300 ? -1e300 : v; } // a plain number for things that only need one (screens, small rules); stops at 1e300
+  const lg9 = (x) => big9(x).log10(); // log10, for any size
   let keep9 = [], touchCounts9 = []; // candidate eliminations; successful changes per cell by technique
   let job9 = null, jobSeq9 = 0, stats9 = { S: {}, C: {} };
   let devSpeed9 = 1;
@@ -2145,11 +2163,14 @@
   // Retune upgrades: the four tiles of the Retune window. All four cost the same at the same level;
   // a Retune puts all its points into the tile you double-tap, and what is left over stays on its bar.
   // L is already strengthened by Retune Power for the upgrades marked powered.
-  const refactorCost9 = (L) => Math.max(1, Math.round(BALANCE9.boosts.cost * Math.pow(BALANCE9.boosts.costGrowth, L)));
+  // Past level RETUNE_STEEP9 (beyond anything reached before Break) each level also costs RETUNE_STEEP9.k^(levels past it) more,
+  // so the huge Retunes past the end add levels steadily instead of running away. Before that the price is unchanged.
+  const RETUNE_STEEP9 = { from: 50, k: 1.1 }; // the bot reaches about level 47 before Break
+  const refactorCost9 = (L) => { const p = Math.max(0, L - RETUNE_STEEP9.from), l = Math.log10(BALANCE9.boosts.cost) + L * Math.log10(BALANCE9.boosts.costGrowth) + p * p / 2 * Math.log10(RETUNE_STEEP9.k); return l < 15 ? Big9.of(Math.max(1, Math.round(Math.pow(10, l)))) : Big9.fromLog10(l); }; // a Big9
   const boost9 = (id, o) => { const b = BALANCE9.boosts[id]; return Object.assign({ max: b.max || Infinity, cost: refactorCost9 }, o(b.effect)); };
   const REFACTOR_BOOSTS9 = {
-    processing: boost9('processing', (e) => ({ name: 'Processing', powered: true, mods: (L) => [{ stat: 'rate.*', op: 'mult', v: Math.pow(e, L) }], text: (L) => 'speed \u00d7' + fmtMult9(Math.pow(e, L)) })),
-    practice: boost9('practice', (e) => ({ name: 'Practice', powered: true, mods: (L) => [{ stat: 'gain.*', op: 'mult', v: Math.pow(e, L) }], text: (L) => 'gain per move \u00d7' + fmtMult9(Math.pow(e, L)) })),
+    processing: boost9('processing', (e) => ({ name: 'Processing', powered: true, mods: (L) => [{ stat: 'rate.*', op: 'mult', v: Math.pow(e, L), lv: L * Math.log10(e) }], text: (L) => 'speed \u00d7' + fmtMult9(Big9.fromLog10(L * Math.log10(e))) })),
+    practice: boost9('practice', (e) => ({ name: 'Practice', powered: true, mods: (L) => [{ stat: 'gain.*', op: 'mult', v: Math.pow(e, L), lv: L * Math.log10(e) }], text: (L) => 'gain per move \u00d7' + fmtMult9(Big9.fromLog10(L * Math.log10(e))) })),
     recall: boost9('recall', (e) => ({ name: 'Relearn Power', powered: true, mods: (L) => [{ stat: 'relearn', op: 'add', v: e * L }], text: (L) => 'each Relearn \u00d7' + (BALANCE9.relearn.power + e * L).toFixed(3) })),
     power: boost9('power', (e) => ({ name: 'Retune Power', mods: () => [], text: (L) => 'other three \u00d7' + (1 + e * L).toFixed(2) })) // multiplies their levels; no cap
   };
@@ -2159,15 +2180,17 @@
   // v83: the tree grows with play instead of jumping. Tuned with later5.js.
   const GROW9 = { draftExp: 0.5, inkExp: 0.25, batchExp: 0.7, batchMax: 10 };
   const draftMult9 = () => Math.pow(1 + G9.rewrite.count, GROW9.draftExp);
-  const inkMult9 = () => Math.pow(1 + (G9.rewrite.earned || 0), GROW9.inkExp);
+  const inkMult9 = () => Math.pow(1 + num9(G9.rewrite.earned), GROW9.inkExp);
+  const inkLog9 = () => GROW9.inkExp * lg9(big9(G9.rewrite.earned).add(1));
   const batchMult9 = () => Math.min(GROW9.batchMax, Math.pow(1 + G9.rewriteTime / 3600, GROW9.batchExp));
   const fmtWait9 = (x) => (x >= 3600 ? (x / 3600).toFixed(1).replace(/\.0$/, '') + ' h' : x >= 60 ? Math.round(x / 60) + ' min' : Math.round(x) + ' s');
   // v108: 42 permissions in 21 rows, shaped like Revolution Idle's Infinity tree. col: 0..6 (a row of 4 uses 0,2,4,6; of 3, 1,3,5).
   // broken: needs the Grid broken. Prices tuned with bot9.js (the real engine, played like a person).
   // Rewrite tree prices, by row (Rw). Revolution Idle's Infinity tree: 1-5, 16-1,024, 2,048, 5,000, then 1e6 to 1e33 once broken.
-  // Tuned with bot9.js (v108): a dedicated player Breaks about 9 days after the first Rewrite and Compiles about 5 days later.
-  const TC9 = { r1: 1, r4: 1, r5: 1, r7: 3, r8: 8, r9: 32, r10: 64, r11: 100, r12: 160, r13: 200, r14: 320, r15: 600, r16: 1500, r17: 1e5, r18: 1e6, r19: 1e7, r20: 1e8, r21: 5e8 };
-  const rwHeld9 = () => Math.max(0, G9.rewrite.points);
+  // Tuned with bot9.js (v111): a dedicated player Breaks about 11 days after the first Rewrite and Compiles about 2 weeks after that.
+  const TC9 = { r1: 1, r4: 1, r5: 1, r7: 3, r8: 8, r9: 32, r10: 64, r11: 100, r12: 160, r13: 200, r14: 320, r15: 600, r16: 1500, r17: 1e30, r18: 1e165, r19: 4e165, r20: 1.5e171, r21: 1.5e185 };
+  const rwHeld9 = () => Math.max(0, num9(G9.rewrite.points));
+  const rwHeldLog9 = () => Math.max(0, lg9(big9(G9.rewrite.points).add(1)));
   const chRatio9 = () => CHALLENGES9.length * TESTED9.cap / Math.max(0.001, testedTotal9()); // 1 with no challenge times, bigger as they shrink
   const fastest9 = () => G9.rewrite.fast || 0; // fastest Rewrite outside challenges, seconds
   const TREE9 = [
@@ -2175,7 +2198,7 @@
     { id: 'autorelearn',  row: 2,  col: 2, cost: TC9.r1, needs: ['autolevels'], icon: 'loop', name: 'Auto Relearn', text: 'Adds Automate Relearn' },
     { id: 'draft',        row: 2,  col: 4, cost: TC9.r1, needs: ['autolevels'], icon: 'bolt', name: 'Second Draft', text: () => 'Speed \u00d7\u221a(1 + Rewrites), now \u00d7' + fmtMult9(draftMult9()), mods: () => [{ stat: 'rate.*', op: 'mult', v: draftMult9() }] },
     { id: 'autolearn',    row: 3,  col: 3, cost: TC9.r1, needs: ['autorelearn', 'draft'], icon: 'robot', name: 'Auto Learn', text: 'Adds Automate Learn' },
-    { id: 'ink',          row: 8,  col: 5, cost: TC9.r8, needs: ['testbench'], icon: 'times', name: 'Sharp Pencil', text: () => 'Retune points grow with all the Rw you have earned, now \u00d7' + fmtMult9(inkMult9()), mods: () => [{ stat: 'points', op: 'mult', v: inkMult9() }] },
+    { id: 'ink',          row: 8,  col: 5, cost: TC9.r8, needs: ['testbench'], icon: 'times', name: 'Sharp Pencil', text: () => 'Retune points grow with all the Rw you have earned, now \u00d7' + fmtMult9(inkMult9()), mods: () => [{ stat: 'points', op: 'mult', v: inkMult9(), lv: inkLog9() }] },
     { id: 'autoparallel', row: 4,  col: 3, cost: TC9.r4, needs: ['autolearn'], icon: 'robot', name: 'Auto Parallel', text: 'Adds Automate Parallel' },
     { id: 'twice',        row: 5,  col: 3, cost: TC9.r5, needs: ['autoparallel'], icon: 'pencil', name: 'Double Rw', text: 'Each Rewrite gives \u00d72 Rw', mods: [{ stat: 'rw', op: 'mult', v: 2 }] },
     { id: 'headstart',    row: 5,  col: 5, cost: TC9.r5, needs: ['autoparallel'], icon: 'two', name: 'Head Start', text: 'Every run starts with Locked and Pairs learned' },
@@ -2188,8 +2211,8 @@
     { id: 'momentum',     row: 9,  col: 2, cost: TC9.r9, needs: ['batch', 'steady'], icon: 'bars', name: 'Momentum', text: () => 'Speed \u00d7(1 + Rewrites)^0.4, now \u00d7' + fmtMult9(Math.pow(1 + G9.rewrite.count, 0.4)), mods: () => [{ stat: 'rate.*', op: 'mult', v: Math.pow(1 + G9.rewrite.count, 0.4) }] },
     { id: 'royalty',      row: 9,  col: 4, cost: TC9.r9, needs: ['steady', 'ink'], icon: 'pencil', name: 'Royalties', text: () => 'Rw \u00d7(1 + Rewrites)^0.2, now \u00d7' + fmtMult9(Math.pow(1 + G9.rewrite.count, 0.2)), mods: () => [{ stat: 'rw', op: 'mult', v: Math.pow(1 + G9.rewrite.count, 0.2) }] },
     { id: 'autorefactor', row: 5, col: 1, cost: TC9.r5, needs: ['autoparallel'], icon: 'refactor', name: 'Auto Retune', text: 'Adds Automate Retune' },
-    { id: 'ledger',       row: 11, col: 2, cost: TC9.r11, needs: ['habit'], icon: 'book', name: 'Ledger', text: () => 'Speed grows with the Rw you are holding: \u00d7(1 + Rw)^0.15, now \u00d7' + fmtMult9(Math.pow(1 + rwHeld9(), 0.15)), mods: () => [{ stat: 'rate.*', op: 'mult', v: Math.pow(1 + rwHeld9(), 0.15) }] },
-    { id: 'margin',       row: 11, col: 4, cost: Math.round(TC9.r11 * 4 / 3), needs: ['habit'], icon: 'ink', name: 'Margin Notes', text: () => 'Retune points grow with the Rw you are holding: \u00d7(1 + Rw)^0.1, now \u00d7' + fmtMult9(Math.pow(1 + rwHeld9(), 0.1)), mods: () => [{ stat: 'points', op: 'mult', v: Math.pow(1 + rwHeld9(), 0.1) }] },
+    { id: 'ledger',       row: 11, col: 2, cost: TC9.r11, needs: ['habit'], icon: 'book', name: 'Ledger', text: () => 'Speed grows with the Rw you are holding: \u00d7(1 + Rw)^0.15, now \u00d7' + fmtMult9(Math.pow(1 + rwHeld9(), 0.15)), mods: () => [{ stat: 'rate.*', op: 'mult', v: Math.pow(1 + rwHeld9(), 0.15), lv: 0.15 * rwHeldLog9() }] },
+    { id: 'margin',       row: 11, col: 4, cost: Math.round(TC9.r11 * 4 / 3), needs: ['habit'], icon: 'ink', name: 'Margin Notes', text: () => 'Retune points grow with the Rw you are holding: \u00d7(1 + Rw)^0.1, now \u00d7' + fmtMult9(Math.pow(1 + rwHeld9(), 0.1)), mods: () => [{ stat: 'points', op: 'mult', v: Math.pow(1 + rwHeld9(), 0.1), lv: 0.1 * rwHeldLog9() }] },
     { id: 'overtime',     row: 12, col: 3, cost: TC9.r12, needs: ['ledger', 'margin'], icon: 'clock', name: 'Overtime', text: () => 'Speed grows the longer this Rewrite runs: \u00d7(1 + minutes \u00f7 10)^0.5, now \u00d7' + fmtMult9(Math.pow(1 + G9.rewriteTime / 600, 0.5)), mods: () => [{ stat: 'rate.*', op: 'mult', v: Math.pow(1 + G9.rewriteTime / 600, 0.5) }] },
     { id: 'pressrun',     row: 13, col: 3, cost: TC9.r13, needs: ['overtime'], icon: 'times', name: 'Print Run', text: 'Rw \u00d73', mods: [{ stat: 'rw', op: 'mult', v: 3 }] },
     { id: 'clean',        row: 14, col: 2, cost: TC9.r14, needs: ['pressrun'], icon: 'star', name: 'Clean Copy', text: () => 'Insight per board \u00d7(1 + Rewrites)^0.5, now \u00d7' + fmtMult9(Math.pow(1 + G9.rewrite.count, 0.5)), mods: () => [{ stat: 'insight', op: 'mult', v: Math.pow(1 + G9.rewrite.count, 0.5) }] },
@@ -2226,7 +2249,7 @@
   const lastWord9 = () => { const b = G9.challengeBest && G9.challengeBest.budget; return b ? Math.max(1, Math.pow(TESTED9.cap / Math.max(0.001, b), 0.5)) : 1; };
   const dictation9 = () => (treeOwned9('dictation') ? Math.max(1, Math.pow(chRatio9(), 0.3)) : 1);
   const personalBest9 = () => (treeOwned9('personalbest') && fastest9() ? Math.max(1, Math.pow(1 + 3600 / fastest9(), 0.5)) : 1);
-  const redraft9 = () => (treeOwned9('redraft') ? Math.min(0.1, 0.005 * Math.log10(1 + G9.setters.clues)) : 0);
+  const redraft9 = () => (treeOwned9('redraft') ? Math.min(0.1, 0.005 * Math.log10(1 + num9(G9.setters.clues))) : 0);
   const testedTotal9 = () => CHALLENGES9.reduce((a, c) => a + Math.min(TESTED9.cap, (G9.challengeBest && G9.challengeBest[c.id]) || TESTED9.cap), 0);
   const testedMult9 = () => Math.max(1, Math.pow(CHALLENGES9.length * TESTED9.cap / Math.max(0.001, testedTotal9()), TESTED9.exp));
   const treeOpen9 = (n) => (!n.broken || !!G9.broken) && (!n.needs.length || n.needs.some(treeOwned9));
@@ -2273,12 +2296,13 @@
   }
   function buySetter9(k) {
     const c = setterCost9(k);
-    if (!settersOpen9() || G9.rewrite.points < c || (k > 0 && !G9.setters.bought[k - 1])) return false;
-    G9.rewrite.points -= c; G9.setters.bought[k]++; G9.setters.amount[k]++; touch9(); return true;
+    if (!settersOpen9() || big9(G9.rewrite.points).lt(c) || (k > 0 && !G9.setters.bought[k - 1])) return false;
+    G9.rewrite.points = big9(G9.rewrite.points).sub(c); G9.setters.bought[k]++; G9.setters.amount[k]++; touch9(); return true;
   }
   function maxSetters9() { let any = false; for (let k = 8; k >= 0; k--) while (buySetter9(k)) any = true; return any; }
   const clueExp9 = () => SETTER_TUNE9.clueExp + (treeOwned9('fineprint') ? 0.05 : 0) + redraft9();
-  const clueMult9 = () => Math.min(1e250, Math.pow(1 + G9.setters.clues, clueExp9()));
+  const clueMult9 = () => Math.min(1e300, Math.pow(1 + G9.setters.clues, clueExp9())); // a plain number for the screens
+  const clueLog9 = () => clueExp9() * Math.log10(1 + G9.setters.clues);
   // VARIANTS (after Break the Grid): bought once with Rw. Each earns its own Twists while a Rewrite runs, faster the further
   // past the goal it has gone, and its Twists multiply one Setter. Twists reset on Rewrite: long runs grow Twists, short
   // runs farm Rw.
@@ -2293,17 +2317,17 @@
     { id: 'windoku',  name: 'Windoku',     rule: 'Four extra boxes inside the grid.' },
     { id: 'knight',   name: 'Anti-Knight', rule: 'A knight\u2019s move apart, digits differ.' }
   ];
-  const VARIANT_TUNE9 = { cost: 100, growth: 5, rate: 1, exp: 0.3 }; // Killer 100 Rw, then x10 each; Setter x(1+Twists)^0.3
+  const VARIANT_TUNE9 = { cost: 100, growth: 8, rate: 1, exp: 0.3 }; // Killer 100 Rw, then x10 each; Setter x(1+Twists)^0.3
   const variantCost9 = (k) => VARIANT_TUNE9.cost * Math.pow(VARIANT_TUNE9.growth, k);
   const variantsOpen9 = () => !!G9.broken;
   const variantOwned9 = (k) => !!G9.variants.owned[k];
-  const pastGoal9 = () => Math.max(0, Math.log10(Math.max(1, G9.boards / REWRITE_BOARDS9))); // tenfolds past the goal
+  const pastGoal9 = () => Math.max(0, lg9(G9.boards) - Math.log10(REWRITE_BOARDS9)); // tenfolds past the goal
   const twistRate9 = (k) => (variantOwned9(k) ? VARIANT_TUNE9.rate * Math.pow(1 + pastGoal9(), 2) / (k + 1) * (treeOwned9('plottwist') ? 3 : 1) : 0);
   const twistMult9 = (k) => Math.pow(1 + (G9.variants.twists[k] || 0), VARIANT_TUNE9.exp);
   function runVariants9(dt) { if (!variantsOpen9()) return; for (let k = 0; k < 9; k++) if (variantOwned9(k)) G9.variants.twists[k] = Math.min(1e300, G9.variants.twists[k] + twistRate9(k) * dt); }
   function buyVariant9(k) {
-    if (!variantsOpen9() || variantOwned9(k) || (k > 0 && !variantOwned9(k - 1)) || G9.rewrite.points < variantCost9(k)) return false;
-    G9.rewrite.points -= variantCost9(k); G9.variants.owned[k] = true; touch9(); return true;
+    if (!variantsOpen9() || variantOwned9(k) || (k > 0 && !variantOwned9(k - 1)) || big9(G9.rewrite.points).lt(variantCost9(k))) return false;
+    G9.rewrite.points = big9(G9.rewrite.points).sub(variantCost9(k)); G9.variants.owned[k] = true; touch9(); return true;
   }
   // All nine done: the Grid can be broken. Then 6.67e21 is no wall: boards keep counting, a Rewrite happens when you
   // choose (or Auto Rewrite says), and Rw grows with how far past the goal you went.
@@ -2344,7 +2368,7 @@
   //  The simulator knows the bonuses too (BONUSES in sim9.js): change both together.
   // =====================================================================
   const COUNTS9 = {
-    boards: () => Math.max(G9.allBoards, G9.boards),
+    boards: () => Math.max(G9.allBoards, num9(G9.boards)),
     techs: () => stage9(),
     refactors: () => G9.refactor.count,
     relearns: () => Math.max(...TECHS9.map((t) => relearnCount9(t.id))),
@@ -2760,7 +2784,7 @@
   const BOOST_SECS9 = [['solve', 'Solving', () => true], ['four', 'Break room', () => (G9.counts.fours || 0) > 0],
     ['retune', 'Retune', () => G9.refactor.count > 0 || G9.rewrite.count > 0], ['rewrite', 'Rewrite', () => G9.rewrite.count > 0]];
   function boostMult9(id) { const b = BOOSTS9.find((x) => x.id === id); return 1 + b.per / 100 * Math.min(b.max, G9.boosts[id] || 0); }
-  function touch9() { modCache9 = null; statCache9 = {}; } // call after changing anything in G9, owned9 or a modifier
+  function touch9() { modCache9 = null; statCache9 = {}; statBigCache9 = {}; } // call after changing anything in G9, owned9 or a modifier
 
   function boostLevel9(layer, id) {
     const L = G9[layer].levels[id] || 0;
@@ -2770,12 +2794,12 @@
   function collectMods9() {
     if (modCache9) return modCache9;
     const out = [];
-    const add = (stage, source, list) => list.forEach((m) => out.push({ stage, source, stat: m.stat, op: m.op, v: m.v }));
+    const add = (stage, source, list) => list.forEach((m) => out.push({ stage, source, stat: m.stat, op: m.op, v: m.v, lv: m.lv }));
     add('upgrade', 'global modifiers', [
       { stat: 'rate.*', op: 'mult', v: TECH_GLOBAL9.speedModifier }, { stat: 'gain.*', op: 'mult', v: TECH_GLOBAL9.rewardModifier }]);
     TECHS9.forEach((t) => add('upgrade', t.name + ' modifiers', [
       { stat: 'rate.' + t.id, op: 'mult', v: t.speedModifier }, { stat: 'gain.' + t.id, op: 'mult', v: t.rewardModifier }]));
-    TECHS9.forEach((t) => { const L = techLevel9(t.id); if (L > 1) add('upgrade', t.name + ' L' + L, [{ stat: 'rate.' + t.id, op: 'mult', v: BALANCE9.techs.levelMult ? Math.pow(1 + BALANCE9.techs.levelSpeed, L - 1) : 1 + BALANCE9.techs.levelSpeed * (L - 1) }]); });
+    TECHS9.forEach((t) => { const L = techLevel9(t.id); if (L > 1) add('upgrade', t.name + ' L' + L, [BALANCE9.techs.levelMult ? { stat: 'rate.' + t.id, op: 'mult', v: Math.pow(1 + BALANCE9.techs.levelSpeed, L - 1), lv: (L - 1) * Math.log10(1 + BALANCE9.techs.levelSpeed) } : { stat: 'rate.' + t.id, op: 'mult', v: 1 + BALANCE9.techs.levelSpeed * (L - 1) }]); });
     if (streak4 > 1) add('upgrade', '4\u00d74 streak', [{ stat: 'rate.*', op: 'mult', v: streak4 }]);
     // Parallel: every board on screen stands for ten. Ten times slower, ten times the gain, boards and Insight
     // (so the same per second); its real bonus is the extra Relearn added below.
@@ -2794,7 +2818,7 @@
       if (challengeOn9(c.id) && c.mods) add('challenge', c.name, c.mods);
     });
     if (G9.compile && G9.compile.builds) add('rewrite', 'Builds', [{ stat: 'rw', op: 'mult', v: buildsMult9() }]);
-    if (G9.setters.clues > 0 && !G9.challenge) add('rewrite', 'Clues', [{ stat: 'rate.*', op: 'mult', v: clueMult9() }]); // challenges don't count Clues
+    if (G9.setters.clues > 0 && !G9.challenge) add('rewrite', 'Clues', [{ stat: 'rate.*', op: 'mult', v: clueMult9(), lv: clueLog9() }]); // challenges don't count Clues
     if (G9.rewrite.count > 0) add('rewrite', 'Rewrites after the first', [{ stat: 'rw', op: 'add', v: 2 }]);
     { const t = collectTotals9(); for (const k in t) if (t[k]) add('achievement', 'Collection (' + STATS9[k][1] + ')', [{ stat: STATS9[k][0], op: 'mult', v: 1 + t[k] / 100 }]); }
     BOOSTS9.forEach((b) => { const L = G9.boosts[b.id] || 0; if (L && b.stat && (!b.during || G9.challenge)) add('achievement', 'Boost: ' + b.name, [{ stat: b.stat, op: 'mult', v: boostMult9(b.id) }]); });
@@ -2804,55 +2828,57 @@
     const power = explain9('relearn').value;
     TECHS9.forEach((t) => {
       const n = relearnCount9(t.id);
-      if (n) add('upgrade', t.name + ' Relearn ' + n, [{ stat: 'gain.' + t.id, op: 'mult', v: Math.pow(power, n) }]);
+      if (n) add('upgrade', t.name + ' Relearn ' + n, [{ stat: 'gain.' + t.id, op: 'mult', v: Math.pow(power, n), lv: n * Math.log10(power) }]);
     });
     // Parallel: each level past 1 counts as one more Relearn for every technique (without touching the level limit).
-    if (P) add('upgrade', 'Parallel ' + G9.parallelProcessing + ' (Relearn)', [{ stat: 'gain.*', op: 'mult', v: Math.pow(power, P) }]);
+    if (P) add('upgrade', 'Parallel ' + G9.parallelProcessing + ' (Relearn)', [{ stat: 'gain.*', op: 'mult', v: Math.pow(power, P), lv: P * Math.log10(power) }]);
     return out;
   }
   function matches9(pat, id) { return pat === id || (pat.slice(-1) === '*' && id.indexOf(pat.slice(0, -1)) === 0); }
   function explain9(id) {
     const def = STAT_DEFS9[id], mods = collectMods9(), steps = [], base = def.base;
-    let val = base;
+    let val = Big9.of(base);
     for (const stage of STAGES9) {
       const ms = mods.filter((m) => m.stage === stage && matches9(m.stat, id));
       for (const op of ['add', 'mult', 'set']) {
         for (const m of ms) {
           if (m.op !== op) continue;
-          if (!(m.v === m.v)) continue; // a NaN never spreads
-          if (op === 'add') val += m.v; else if (op === 'mult') val *= m.v; else val = m.v;
-          val = Math.min(1e300, Math.max(-1e300, val)); if (val > 0 && val < 1e-300) val = 1e-300; // doubles end at e308: every stat saturates instead of turning into Infinity or 0
-          steps.push({ stage, source: m.source, op, v: m.v });
+          if (m.lv === undefined && !(m.v === m.v)) continue; // a NaN never spreads
+          // Big9 all the way: stats have no ceiling. A multiplier that could pass a double gives lv, its log10.
+          if (op === 'add') val = val.add(m.v); else if (op === 'mult') val = val.mul(m.lv !== undefined ? Big9.fromLog10(m.lv) : m.v); else val = Big9.of(m.v);
+          steps.push({ stage, source: m.source, op, v: m.lv !== undefined ? Big9.fromLog10(m.lv) : m.v });
         }
       }
     }
-    if (def.min !== undefined) val = Math.max(def.min, val);
-    if (def.max !== undefined) val = Math.min(def.max, val);
-    return { value: val, base, steps };
+    if (def.min !== undefined) val = Big9.max(def.min, val);
+    if (def.max !== undefined) val = Big9.min(def.max, val);
+    return { value: num9(val), big: val, base, steps };
   }
-  function stat9(id) { return id in statCache9 ? statCache9[id] : (statCache9[id] = explain9(id).value); }
+  let statBigCache9 = {};
+  function stat9(id) { return id in statCache9 ? statCache9[id] : (statCache9[id] = num9(statB9(id))); } // a plain number (stops at 1e300)
+  function statB9(id) { return id in statBigCache9 ? statBigCache9[id] : (statBigCache9[id] = explain9(id).big); } // the true value
   function clues9() { return challengeOn9('hard') ? 22 : Math.round(stat9('clues')); }
 
   // =====================================================================
   //  REWARD: difficulty x all nine multipliers x Insight bonus x batch
   // =====================================================================
   const BIG9 = 1e300; // Insight is clamped here so it can never become Infinity
-  function multiplier9(id) { return 1 + (G9.mastery[id] || 0); }
+  function multiplier9(id) { return Big9.ONE.add(G9.mastery[id] || 0); } // a Big9
   function product9(extra) { // extra: optional amount added to each multiplier, by technique
-    let ln = 0;
-    for (const t of TECHS9) if (t.id === 'singles' || !challengeOn9('single')) ln += Math.log(multiplier9(t.id) + (extra ? extra[t.id] || 0 : 0));
-    return Big9.fromLog10(ln / Math.LN10);
+    let l = 0;
+    for (const t of TECHS9) if (t.id === 'singles' || !challengeOn9('single')) l += multiplier9(t.id).add(extra ? extra[t.id] || 0 : 0).log10();
+    return Big9.fromLog10(l);
   }
-  function boardReward9(E) { return product9().mul(difficulty9(E) * stat9('insight') * stat9('batch')); }
+  function boardReward9(E) { return product9().mul(difficulty9(E)).mul(statB9('insight')).mul(statB9('batch')); }
   function addInsight9(x) { insight9 = big9(insight9).add(x); }
-  function addBoards9(n) { // n already includes batch
-    const cap = gridBroken9() ? 1e300 : REWRITE_BOARDS9;
-    n = Math.min(n, cap - G9.boards);
-    G9.boards = Math.min(cap, G9.boards + n);
-    G9.rewriteBoards += n;
-    G9.allBoards = G9.pastBoards + G9.rewriteBoards;
+  function addBoards9(n) { // n already includes batch; boards are a Big9 and have no ceiling once the Grid is broken
+    n = big9(n); let b = big9(G9.boards);
+    if (!gridBroken9()) { const room = Big9.of(REWRITE_BOARDS9).sub(b); if (n.gt(room)) n = Big9.max(0, room); }
+    G9.boards = b.add(n);
+    G9.rewriteBoards = Math.min(1e300, G9.rewriteBoards + num9(n)); // lifetime totals are plain numbers (screens and the leaderboard)
+    G9.allBoards = Math.min(1e300, G9.pastBoards + G9.rewriteBoards);
   }
-  function rewriteReady9() { return G9.boards >= REWRITE_BOARDS9; }
+  function rewriteReady9() { return big9(G9.boards).gte(REWRITE_BOARDS9); }
   const atWall9 = () => rewriteReady9() && !gridBroken9(); // boards stop here unless the Grid is broken
 
   // =====================================================================
@@ -2896,14 +2922,15 @@
   }
   function stage9() { return Math.max(...TECHS9.filter((t) => owned9.has(t.id)).map((t) => t.tier)); }
   function estimate9() {
-    const stage = stage9(), clues = clues9(), moves = usage9(stage, clues), gain = {};
-    let seconds = 0;
+    const stage = stage9(), clues = clues9(), moves = usage9(stage, clues), gain = {}, gainB = {};
+    let seconds = Big9.ZERO;
     for (const t of TECHS9) {
-      seconds += moves[t.id] / stat9('rate.' + t.id);
-      gain[t.id] = moves[t.id] * stat9('gain.' + t.id);
+      if (moves[t.id]) seconds = seconds.add(Big9.of(moves[t.id]).div(statB9('rate.' + t.id)));
+      gainB[t.id] = Big9.of(moves[t.id]).mul(statB9('gain.' + t.id)); gain[t.id] = num9(gainB[t.id]);
     }
-    const bps = 1 / seconds, reward = boardReward9(81 - clues);
-    return { stage, clues, gain, bps, reward, ips: reward.mul(bps), boardsPerSecond: bps * stat9('batch') };
+    const bpsB = seconds.isZero() ? Big9.ZERO : Big9.ONE.div(seconds), reward = boardReward9(81 - clues), bpsBatchB = bpsB.mul(statB9('batch'));
+    // the B values are exact (Big9); bps, gain and boardsPerSecond are plain numbers for screens and small rules
+    return { stage, clues, gain, gainB, bps: num9(bpsB), bpsB, reward, ips: reward.mul(bpsB), boardsPerSecond: num9(bpsBatchB), boardsPerSecondB: bpsBatchB };
   }
 
   // Finish n on-screen boards at once. The multipliers rise the whole time, so the
@@ -2913,21 +2940,22 @@
   const GAUSS9 = [[0, 0.5688888888888889], [0.5384693101056831, 0.47862867049936647], [-0.5384693101056831, 0.47862867049936647],
     [0.906179845938664, 0.23692688505618908], [-0.906179845938664, 0.23692688505618908]];
   function advance9(e, n) {
-    const batch = stat9('batch');
-    n = Math.min(n, Math.ceil(((gridBroken9() ? 1e300 : REWRITE_BOARDS9) - G9.boards) / batch));
-    if (!(n > 0)) return { boards: 0, insight: Big9.ZERO };
-    const base = difficulty9(81 - e.clues) * stat9('insight') * batch;
+    const batch = statB9('batch'), gainB = e.gainB || {};
+    n = big9(n);
+    if (!gridBroken9()) { const room = Big9.of(REWRITE_BOARDS9).sub(big9(G9.boards)).div(batch); if (n.gt(room)) n = room.e < 15 ? Big9.of(Math.ceil(room.toNumber())) : room; }
+    if (!(n.sign() > 0)) return { boards: 0, insight: Big9.ZERO };
+    const base = Big9.of(difficulty9(81 - e.clues)).mul(statB9('insight')).mul(batch);
     let sum = Big9.ZERO;
     for (const [x, w] of GAUSS9) {
-      const at = n / 2 * (1 + x) + 0.5, extra = {};
-      for (const t of TECHS9) extra[t.id] = e.gain[t.id] * at;
+      const at = n.mul((1 + x) / 2).add(0.5), extra = {};
+      for (const t of TECHS9) extra[t.id] = big9(gainB[t.id] || e.gain[t.id] || 0).mul(at);
       sum = sum.add(product9(extra).mul(w));
     }
-    const insight = sum.mul(base * n / 2);
-    for (const t of TECHS9) G9.mastery[t.id] = Math.min(BIG9, (G9.mastery[t.id] || 0) + e.gain[t.id] * n);
+    const insight = sum.mul(base).mul(n).div(2);
+    for (const t of TECHS9) G9.mastery[t.id] = big9(G9.mastery[t.id]).add(big9(gainB[t.id] || e.gain[t.id] || 0).mul(n));
     addInsight9(insight);
-    addBoards9(n * batch);
-    return { boards: n * batch, insight };
+    const got = n.mul(batch); addBoards9(got);
+    return { boards: num9(got), insight };
   }
   function catchUp9(seconds) { // closed, asleep or in the background: automation keeps buying
     const before = G9.allBoards;
@@ -2937,8 +2965,8 @@
       const dt = automated ? Math.min(left, Math.max(15, Math.min(600, G9.runTime / 40))) : left;
       if (automated) runAutos9(); // like Revolution Idle: automation acts as soon as it can, no timer
       checkAchievements9();
-      const e = estimate9(), n = Math.floor(part += e.bps * dt);
-      part -= n;
+      const e = estimate9(), add = e.bpsB.mul(dt); let n;
+      if (add.e < 15) { n = Math.floor(part += add.toNumber()); part -= n; } else { n = add; part = 0; } // past 1e15 boards a step, fractions don't matter
       insight = insight.add(advance9(e, n).insight);
       G9.runTime += dt; left -= dt;
     }
@@ -3237,7 +3265,7 @@
       for (const [id, count] of Object.entries(touchCounts9[move.pos])) stats9.C[id] = (stats9.C[id] || 0) + count;
     }
     stats9.S[tech.id] = (stats9.S[tech.id] || 0) + 1;
-    G9.mastery[tech.id] = (G9.mastery[tech.id] || 0) + stat9('gain.' + tech.id); // every move raises its technique's multiplier
+    G9.mastery[tech.id] = big9(G9.mastery[tech.id]).add(statB9('gain.' + tech.id)); // every move raises its technique's multiplier
     render9();
     if (puz9.every((v) => v)) completeBoard9();
   }
@@ -3286,9 +3314,8 @@
     if (!on) newBoard9();
   }
   function tickStatistical9(e, dt) {
-    statisticalFraction9 += e.bps * dt;
-    const n = Math.floor(statisticalFraction9);
-    statisticalFraction9 -= n;
+    const add = e.bpsB.mul(dt); let n;
+    if (add.e < 15) { statisticalFraction9 += add.toNumber(); n = Math.floor(statisticalFraction9); statisticalFraction9 -= n; } else { n = add; statisticalFraction9 = 0; }
     advance9(e, n);
     statisticalDisplayFraction9 += (settings.calm ? 2 : 10) * dt / devSpeed9;
     if (statisticalDisplayFraction9 >= 1) { statisticalDisplayFraction9 %= 1; showStatisticalBoard9(e.stage); }
@@ -3386,9 +3413,10 @@
     return !!(t && big9(insight9).gte(t.cost)) || TECHS9.some((x) => canBuyLevels9(x.id));
   }
 
+  const PARALLEL_NEED9 = 10; // going up divides boards on screen by 10, so this keeps at least 1 a second
   const PARALLEL_MAX9 = 100; // 10^100 boards per board on screen is plenty, and keeps every stat inside a double
   function changeParallel9(delta) {
-    if (delta > 0 ? !(estimate9().bps > 1) || challengeOn9('onescreen') || G9.parallelProcessing >= PARALLEL_MAX9 : G9.parallelProcessing <= 1) return false;
+    if (delta > 0 ? !(estimate9().bps >= PARALLEL_NEED9) || challengeOn9('onescreen') || G9.parallelProcessing >= PARALLEL_MAX9 : G9.parallelProcessing <= 1) return false;
     G9.parallelProcessing += delta;
     touch9();
     if (!statisticalMode9) newBoard9(); // a board solved at one Parallel level can't be cashed in at another
@@ -3408,8 +3436,8 @@
     saveGame();
   }
   function refactorGain9() {
-    const b = Math.min(G9.boards, REWRITE_BOARDS9) / PRESTIGE9.refactorMin; // past the end, boards no longer earn Retune points (they would feed themselves forever)
-    return b < 1 ? 0 : Math.floor(PRESTIGE9.refactorMult * Math.pow(b, PRESTIGE9.refactorExp) * stat9('points'));
+    const b = big9(G9.boards).div(PRESTIGE9.refactorMin); // no cap: past the end Retune points keep growing with the boards (a Big9)
+    return b.lt(1) ? Big9.ZERO : b.pow(PRESTIGE9.refactorExp).mul(PRESTIGE9.refactorMult).mul(statB9('points')).floor();
   }
   // A Retune: all its points go onto the bar of the upgrade chosen; every full bar is a level.
   function refactorInto9(id) {
@@ -3418,25 +3446,25 @@
   }
   function feedBoost9(id, x) {
     const st = G9.refactor, def = REFACTOR_BOOSTS9[id];
-    let L = st.levels[id] || 0, xp = (st.xp[id] || 0) + x;
-    while (L < def.max && xp >= def.cost(L)) { xp -= def.cost(L); L++; }
+    let L = st.levels[id] || 0, xp = big9(st.xp[id]).add(x);
+    while (L < def.max && xp.gte(def.cost(L)) && L < 1e6) { xp = xp.sub(def.cost(L)); L++; }
     st.levels[id] = L; st.xp[id] = L >= def.max ? 0 : xp;
     touch9();
   }
   function levelsFrom9(id, x) { // how many levels x points would add to one Retune upgrade
     const st = G9.refactor, def = REFACTOR_BOOSTS9[id];
-    let L = st.levels[id] || 0, xp = (st.xp[id] || 0) + x; const L0 = L;
-    while (L < def.max && xp >= def.cost(L) && L - L0 < 1e6) { xp -= def.cost(L); L++; }
+    let L = st.levels[id] || 0, xp = big9(st.xp[id]).add(x); const L0 = L;
+    while (L < def.max && xp.gte(def.cost(L)) && L - L0 < 1e6) { xp = xp.sub(def.cost(L)); L++; }
     return L - L0;
   }
   function doRefactor9(into) {
     const gain = refactorGain9();
-    if (!gain || !refactorInto9(into)) return false;
-    if (gain < G9.refactor.earned / 100) G9.counts.hasty = 1;
-    G9.refactor.earned += gain;
+    if (!gain || gain.isZero() || !refactorInto9(into)) return false;
+    if (gain.lt(big9(G9.refactor.earned).div(100))) G9.counts.hasty = 1;
+    G9.refactor.earned = big9(G9.refactor.earned).add(gain);
     G9.refactor.count++;
     feedBoost9(into, gain);
-    G9.boards = 0;
+    G9.boards = Big9.ZERO;
     resetRun9();
     return true;
   }
@@ -3455,19 +3483,19 @@
     R.count += Math.floor(dictation9()); // Dictation: a Rewrite can count as several
     G9.counts.fewest = Math.min(G9.counts.fewest || Infinity, G9.refactor.count); G9.counts.most = Math.max(G9.counts.most || 0, G9.refactor.count);
     if (G9.challenge) { G9.challengesDone[G9.challenge] = 1; G9.challengeBest = G9.challengeBest || {}; G9.challengeBest[G9.challenge] = Math.min(G9.challengeBest[G9.challenge] || Infinity, G9.rewriteTime); G9.challenge = ''; touch9(); }
-    R.lastGain = rewriteGain9(); R.points += R.lastGain; R.earned = (R.earned || 0) + R.lastGain;
+    R.lastGain = rewriteGain9(); R.points = big9(R.points).add(R.lastGain); R.earned = big9(R.earned).add(R.lastGain);
     freshRewriteRun9();
     return true;
   }
   function rewriteGain9() { // past the goal (once broken), each 10x the goal multiplies it by BREAK9.perTenfold
-    const past = gridBroken9() ? Math.pow(BREAK9.perTenfold, Math.max(0, Math.log10(G9.boards / REWRITE_BOARDS9))) : 1;
-    return Math.floor(stat9('rw') * past);
+    const past = gridBroken9() ? pastGoal9() * Math.log10(BREAK9.perTenfold) : 0; // log10 of the bonus
+    return statB9('rw').mul(Big9.fromLog10(past)).floor();
   }
   // COMPILE: the top of the tree. NINE lets the Office reset it on purpose, to carry Iris through the build.
   // Resets the whole Rewrite layer; keeps Merits, Boosts, skins, achievements, keepsakes and the Office's files.
   // Milestones (by Compiles done): 1 keeps the first automation, 2 keeps Test Bench and Auto Retune, 3 keeps challenges.
   const COMPILE_KEEP9 = [['autolevels', 'autorelearn', 'autolearn', 'autoparallel'], ['testbench', 'autorefactor'], []];
-  const compileGain9 = () => 1 + Math.floor(Math.max(0, Math.log10(Math.max(1, (G9.rewrite.earned || 0) / 1e33))) / 3);
+  const compileGain9 = () => 1 + Math.floor(Math.max(0, lg9(big9(G9.rewrite.earned).add(1)) - 33) / 3);
   const buildsMult9 = () => Math.pow(2, G9.compile.builds || 0); // each Build doubles Rw
   function doCompile9() {
     if (!treeOwned9('compile')) return false;
@@ -3505,8 +3533,8 @@
   }
   function buyBoost9(layer, id) { // the Rewrite tree
     const def = REWRITE_BOOSTS9[id], st = G9.rewrite, L = st.levels[id] || 0, cost = def.cost(L);
-    if (L >= def.max || st.points < cost || !treeOpen9(def)) return false;
-    st.points -= cost;
+    if (L >= def.max || big9(st.points).lt(cost) || !treeOpen9(def)) return false;
+    st.points = big9(st.points).sub(cost);
     st.levels[id] = L + 1;
     touch9();
     return true;
@@ -3525,12 +3553,11 @@
     return best;
   }
   // How many times the points earned so far a Retune would leave you with (x2 = doubled).
-  function refactorMult9() { const had = G9.refactor.earned; return had ? (had + refactorGain9()) / had : Infinity; }
+  function refactorMult9() { const had = big9(G9.refactor.earned); return had.isZero() ? Infinity : num9(had.add(refactorGain9()).div(had)); }
   function runAutos9() {
-    if (autoRefactorOn9() && refactorGain9() > 0 && refactorMult9() >= G9.autoRefactorAt) {
+    if (autoRefactorOn9() && refactorGain9() > 0) {
       const seq = G9.autoRefactorSeq || [];
-      if (!seq.length) { if (doRefactor9(autoTarget9())) return; }
-      else { // the sequence: each step in order, then back to the top; a step whose upgrade is maxed is skipped
+      if (seq.length) { // no steps: Automate Retune does nothing // the sequence: each step in order, then back to the top; a step whose upgrade is maxed is skipped
         for (let k = 0; k < seq.length; k++) {
           const i = (G9.autoRefactorStep || 0) % seq.length, step = seq[i];
           if (!refactorInto9(step.into)) { G9.autoRefactorStep = i + 1; continue; }
@@ -3616,7 +3643,7 @@
   // =====================================================================
   //  SCREENS
   // =====================================================================
-  function plural9(n, word) { return formatInsight(n) + ' ' + word + (n === 1 ? '' : 's'); }
+  function plural9(n, word) { return formatInsight(n) + ' ' + word + (+n === 1 ? '' : 's'); }
   const $ = (id) => document.getElementById(id);
   function setText(el, t) { t = String(t); if (el.textContent !== t) el.textContent = t; }
   const plain9 = (x) => (x instanceof Big9 ? (x.e < 300 ? x.toNumber() : null) : x); // null: too big for a plain number
@@ -3752,7 +3779,7 @@
   };
   AUTOS9.forEach((a) => {
     const body = document.createElement('div'), p = document.createElement('p'), chips = a.perTech ? techChips9(a.id) : null;
-    p.textContent = a.text; body.append(p); if (chips) body.append(chips.box);
+    if (chips) body.append(chips.box); // how each one works is in the handbook, \u00a712
     const { card, head } = autoPanel9(a.name, true, body), main = document.createElement('button'), buy = document.createElement('span');
     main.type = 'button'; main.className = 'switch9';
     buy.className = 'need9'; buy.textContent = REWRITE_BOOSTS9[a.node].name;
@@ -3773,24 +3800,6 @@
       } else { const on = G9.autos[a.id] !== false; setText(main, on ? 'On' : 'Off'); main.setAttribute('aria-pressed', String(on)); main.setAttribute('aria-label', a.name + (on ? ' is on' : ' is off')); }
     });
   });
-  // Automate Rewrite: from its tree upgrade. Once the Grid is broken it waits for this many Rw.
-  {
-    const body = document.createElement('div'), p = document.createElement('p'), label = document.createElement('label'), input = document.createElement('input');
-    p.textContent = 'Once the Grid is broken, Rewrites when it would give at least:';
-    input.type = 'text'; input.inputMode = 'numeric'; input.setAttribute('aria-label', 'Rewrite at this many Rw');
-    label.className = 'auto-at9'; label.append(input, ' Rw'); body.append(p, label);
-    const { card, head } = autoPanel9('Automate Rewrite', false, body), main = document.createElement('button'), need = document.createElement('span');
-    main.type = 'button'; main.className = 'switch9'; need.className = 'need9'; need.textContent = 'Auto Rewrite';
-    head.append(main, need);
-    main.addEventListener('click', () => { G9.autos.rewrite = G9.autos.rewrite === false; refreshUI9(); saveGame(); });
-    input.addEventListener('change', () => { const v = Math.max(1, Math.floor(Number(input.value.replace(/[^0-9.e]/gi, '')) || 1)); G9.autoRewriteAt = v; input.value = formatInsight(v); saveGame(); });
-    autoPanels9.push(() => {
-      const owned = treeOwned9('autorewrite'), on = G9.autos.rewrite !== false;
-      card.classList.toggle('owned', owned); main.hidden = !owned; need.hidden = owned; input.disabled = !owned;
-      setText(main, on ? 'On' : 'Off'); main.setAttribute('aria-pressed', String(on));
-      if (document.activeElement !== input) input.value = formatInsight(G9.autoRewriteAt || 1);
-    });
-  }
   // Automate Retune: from its Rewrite upgrade. The multiplier to Retune at is typed in here, and the upgrade to feed is picked.
   {
     const body = document.createElement('div'), p = document.createElement('p'), label = document.createElement('label'), input = document.createElement('input');
@@ -3808,19 +3817,19 @@
     });
     // The sequence, like Revolution Idle's Automate Promote: steps run in order, each when its levels and time are met. Drag ≡ to reorder.
     const p3 = document.createElement('p'), list = document.createElement('ol'), form = document.createElement('div');
-    p3.className = 'seq-info9'; p3.textContent = 'Or build a sequence. Steps run in order, then start again from the top. A step runs once its Retune adds at least its levels and at least its time has passed since the last Retune.';
+    p3.className = 'seq-info9'; p3.textContent = 'Add steps. They run in order, then start again from the top. A step runs once its Retune adds at least its levels and at least its time has passed since the last Retune.';
     list.className = 'seq9';
     form.className = 'seq-form9';
     form.innerHTML = '<label>Upgrade<select id="seq-into9">' + Object.keys(REFACTOR_BOOSTS9).map((id) => '<option value="' + id + '">' + REFACTOR_BOOSTS9[id].name + '</option>').join('') + '</select></label>' +
       '<label>Min levels<input id="seq-lv9" type="number" inputmode="numeric" min="1" value="1"></label><label>Min time (s)<input id="seq-t9" type="number" inputmode="numeric" min="0" value="0"></label>' +
       '<button type="button" id="seq-add9">Add step</button>';
-    body.append(p, label, p2, into, p3, list, form);
+    body.append(list, form); // v110: the sequence is the only setting; how it works is in the handbook
     const seq = () => (G9.autoRefactorSeq = G9.autoRefactorSeq || []);
     let seqKey = '';
     function drawSeq() {
       const s = seq(), key = JSON.stringify(s) + '|' + (G9.autoRefactorStep % Math.max(1, s.length)) + '|' + treeOwned9('autorefactor');
       if (key === seqKey) return; seqKey = key;
-      list.innerHTML = s.length ? s.map((st, i) => '<li data-i="' + i + '"' + (i === (G9.autoRefactorStep || 0) % s.length ? ' class="now"' : '') + '><span class="grip9" aria-label="Drag to reorder">\u2261</span><b>#' + (i + 1) + ' ' + REFACTOR_BOOSTS9[st.into].name + '</b><span>+' + st.lv + ' lvl</span><span>' + st.t + ' s</span><button type="button" data-del="' + i + '">Delete</button></li>').join('') : '<li class="empty">No steps: Retunes go where the buttons above say.</li>';
+      list.innerHTML = s.length ? s.map((st, i) => '<li data-i="' + i + '"' + (i === (G9.autoRefactorStep || 0) % s.length ? ' class="now"' : '') + '><span class="grip9" aria-label="Drag to reorder">\u2261</span><b>#' + (i + 1) + ' ' + REFACTOR_BOOSTS9[st.into].name + '</b><span>+' + st.lv + ' lvl</span><span>' + st.t + ' s</span><button type="button" data-del="' + i + '">Delete</button></li>').join('') : '<li class="empty">No steps</li>';
     }
     list.addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (!b) return; seq().splice(+b.dataset.del, 1); G9.autoRefactorStep = 0; saveGame(); drawSeq(); refreshUI9(); });
     form.querySelector('#seq-add9').addEventListener('click', () => {
@@ -3865,8 +3874,25 @@
       if (document.activeElement !== input) input.value = G9.autoRefactorAt;
     });
   }
+  // Automate Rewrite: from its tree upgrade. Once the Grid is broken it waits for this many Rw.
+  {
+    const body = document.createElement('div'), p = document.createElement('p'), label = document.createElement('label'), input = document.createElement('input');
+    input.type = 'text'; input.inputMode = 'numeric'; input.setAttribute('aria-label', 'Rewrite at this many Rw');
+    label.className = 'auto-at9'; label.append('Min ', input, ' Rw'); body.append(label);
+    const { card, head } = autoPanel9('Automate Rewrite', false, body), main = document.createElement('button'), need = document.createElement('span');
+    main.type = 'button'; main.className = 'switch9'; need.className = 'need9'; need.textContent = 'Auto Rewrite';
+    head.append(main, need);
+    main.addEventListener('click', () => { G9.autos.rewrite = G9.autos.rewrite === false; refreshUI9(); saveGame(); });
+    input.addEventListener('change', () => { const v = Math.max(1, Math.floor(Number(input.value.replace(/[^0-9.e]/gi, '')) || 1)); G9.autoRewriteAt = v; input.value = formatInsight(v); saveGame(); });
+    autoPanels9.push(() => {
+      const owned = treeOwned9('autorewrite'), on = G9.autos.rewrite !== false;
+      card.classList.toggle('owned', owned); main.hidden = !owned; need.hidden = owned; input.disabled = !owned;
+      setText(main, on ? 'On' : 'Off'); main.setAttribute('aria-pressed', String(on));
+      if (document.activeElement !== input) input.value = formatInsight(G9.autoRewriteAt || 1);
+    });
+  }
   function refreshAutos9() {
-    setText($('auto-info9'), challengeOn9('byhand') ? 'By Hand: automation is off for this challenge' : 'Automation acts as soon as it can.');
+    setText($('auto-info9'), challengeOn9('byhand') ? 'By Hand: automation is off for this challenge' : ''); $('auto-info9').hidden = !challengeOn9('byhand');
     autoPanels9.forEach((f) => f());
   }
 
@@ -4217,7 +4243,7 @@
         note: ['this one isn\u2019t in the handbook. it was a prototype they shelved.',
           'Parallel makes every board on screen count as 10, but solve 10 times slower. same Insight per second.',
           'what you really get: one extra Relearn for every method, per level.'],
-        tip: 'You can go up while more than 1 board a second is on screen. It goes back to 1 when you Retune.' },
+        tip: 'You can go up while at least 10 boards a second are on screen. It goes back to 1 when you Retune.' },
       { kind: 'insert', name: 'keepsakes', on: COLLECT9.some((c) => collected9(c)),
         note: ['things turn up in the 4\u00d74s. the office doesn\u2019t watch them, so things get through.',
           'they are not office supplies.'] },
@@ -4233,7 +4259,10 @@
         purpose: 'To reduce strain, purchasing can be handled on your behalf. You no longer need to watch each grid.',
         proc: ['Each automation comes from a permission on the tree and has its own switch on the Automation page. It acts as soon as it can.',
           'A method at its limit still needs a Relearn by hand until Auto Relearn.',
-          'Automate Retune can follow a sequence of steps, in an order you set. Each step waits for its levels and its delay.'] },
+          'Automate Levels buys levels, cheapest first, for the methods that are on. Automate Learn learns the next method as soon as you can afford it. Automate Relearn Relearns each method that is on as soon as it is ready.',
+          'Automate Parallel raises Parallel Processing whenever boards run fast enough for another level. It never lowers it.',
+          'Automate Retune follows the steps you add, in order, then starts again from the top. A step runs once its Retune adds at least its levels and at least its time has passed since the last Retune. With no steps it does nothing. Drag \u2261 to reorder.',
+          'Automate Rewrite only runs once the Grid is broken. It Rewrites when the Rewrite would give at least the Rw you set.'] },
       { kind: 'insert', name: 'setters', on: R && (filed9('setter') || G9.setters.bought.some((x) => x > 0)),
         note: ['they don\u2019t check the grids you write yourself. that\u2019s where i keep the notes.',
           'Setters are nine generators bought with Rw. each writes the one below it. the first writes Clues, and Clues make every method faster.',
@@ -4300,12 +4329,12 @@
     if (mode !== 'nine' && !stack9El.classList.contains('active')) return;
     const e = estimate9();
     setText(insight9El, formatInsight(insight9));
-    setText(solved9El, plural9(G9.boards, 'board'));
+    setText(solved9El, plural9(big9(G9.boards).floor(), 'board'));
     setText($('points9'), plural9(G9.refactor.count, 'Retune') + (G9.rewrite.count ? ' · ' + formatInsight(G9.rewrite.points) + ' Rw' : ''));
     document.body.dataset.skin = skin9().style || '';
     document.body.classList.toggle('instant9', e.boardsPerSecond > 0.25); // boards too fast to watch: skins skip their entrance (Redacted starts barred)
-    setText(rate9El, fmtSmall9(e.ips) + ' Insight/s' + (rateWrap9 ? '\n' : ' · ') + fmtSmall9(e.boardsPerSecond) + ' boards/s'); // two lines when it would run under Retune
-    const prog = Math.log10(1 + G9.boards) / Math.log10(1 + REWRITE_BOARDS9) * 100;
+    setText(rate9El, fmtSmall9(e.ips) + ' Insight/s' + (rateWrap9 ? '\n' : ' · ') + fmtSmall9(e.boardsPerSecondB) + ' boards/s'); // two lines when it would run under Retune
+    const prog = Math.min(100, lg9(big9(G9.boards).add(1)) / Math.log10(1 + REWRITE_BOARDS9) * 100);
     progressFillEl.style.width = prog + '%';
     progressEl.setAttribute('aria-valuenow', Math.round(prog));
     $('nav-rewrite9').hidden = !G9.rewrite.count;
@@ -4458,11 +4487,11 @@
       setText(t.h, '#' + (t.k + 1) + ' ' + def.name);
       setText(t.now, '[Lv ' + L + '] ' + sci9(def.text(powered(L))));
       setText(t.next, max ? 'MAX' : '[Lv ' + (L + 1) + '] ' + sci9(def.text(powered(L + 1))));
-      t.fill.style.width = (max ? 100 : Math.min(100, 100 * xp / cost)) + '%';
+      t.fill.style.width = (max ? 100 : Math.min(100, 100 * num9(big9(xp).div(cost)))) + '%';
       t.fill.classList.toggle('gain', false);
-      const bar = max ? 'MAX' : sci9(formatInsight(Math.floor(xp)) + ' / ' + formatInsight(cost) + (g ? ' (+' + formatInsight(g) + ')' : ''));
+      const bar = max ? 'MAX' : sci9(formatInsight(big9(xp).floor()) + ' / ' + formatInsight(cost) + (!g.isZero() ? ' (+' + formatInsight(g) + ')' : ''));
       if (t.bar.textContent !== bar || t.bar.dataset.w != t.bar.parentNode.clientWidth) fitBar9(t.bar, bar);
-      t.b.disabled = !g || max;
+      t.b.disabled = g.isZero() || max;
       t.b.setAttribute('aria-label', def.name + ', level ' + L + (max ? ', max' : ', ' + Math.floor(xp) + ' of ' + cost + ' points') + (g && !max ? '. Double-tap to Retune into it for ' + g + ' points' : ''));
     }
   }
@@ -4643,7 +4672,7 @@
   }
   const fopen9 = new Set(['ips', 'ipb', 'bps']);
   let formulaAt9 = 0;
-  const fx9 = (v) => (v > 0 && v < 1e4 ? String(+v.toPrecision(4)) : fmtSmall9(v));
+  const fx9 = (v) => { const p = plain9(v); return p === null ? v.format() : p > 0 && p < 1e4 ? String(+p.toPrecision(4)) : fmtSmall9(p); };
   const opText9 = (m) => (m.op === 'mult' ? '\u00d7' + fx9(m.v) : m.op === 'add' ? (m.v < 0 ? '\u2212' : '+') + fx9(Math.abs(m.v)) : '= ' + fx9(m.v));
   function frow9(label, value, kids, key, note) { // one row; with kids it opens to show them
     const head = '<span class="fl9">' + label + (note ? '<small>' + note + '</small>' : '') + '</span><b class="fv9">' + value + '</b>';
@@ -4653,8 +4682,8 @@
   function fstat9(id, key, label, fmt, note) { // a stat and every bonus that makes it
     const x = explain9(id), f = fmt || fx9;
     const kids = ['<div class="fr9 base9"><span class="fl9">Base</span><b class="fv9">' + f(x.base) + '</b></div>'].concat(
-      x.steps.filter((st) => !(st.op === 'mult' && st.v === 1) && !(st.op === 'add' && st.v === 0)).map((st) => '<div class="fr9"><span class="fl9">' + esc9(st.source) + '</span><b class="fv9">' + opText9(st) + '</b></div>'));
-    return frow9(label || statName9(id), f(x.value), kids, key, note);
+      x.steps.filter((st) => !(st.op === 'mult' && +st.v === 1) && !(st.op === 'add' && +st.v === 0)).map((st) => '<div class="fr9"><span class="fl9">' + esc9(st.source) + '</span><b class="fv9">' + opText9(st) + '</b></div>'));
+    return frow9(label || statName9(id), f(x.big), kids, key, note);
   }
   const STAGE_NAMES9 = { upgrade: 'Techniques, levels, Relearns and Parallel', refactor: 'Retune upgrades', rewrite: 'Rewrite tree, challenges done, Setters', achievement: 'Achievements and the Collection', challenge: 'The challenge you are in', dev: 'Dev' };
   function refreshFormula9(e) {
@@ -4673,7 +4702,7 @@
     ];
     // 2. Boards per second
     const perSecond = [
-      frow9('Board time', fx9(1 / e.bps) + ' s', owned.map((t) => {
+      frow9('Board time', fx9(e.bpsB.isZero() ? 0 : Big9.ONE.div(e.bpsB)) + ' s', owned.map((t) => {
         const r = stat9('rate.' + t.id);
         return fstat9('rate.' + t.id, 's-' + t.id, t.name, (v) => fx9(v) + '/s', fx9(moves[t.id]) + ' moves \u00b7 ' + fx9(moves[t.id] / r) + ' s');
       }), 'time', 'every technique\u2019s moves at its speed'),
@@ -4704,7 +4733,7 @@
     const html = [
       frow9('Insight per second', formatInsight(e.ips), [
         frow9('Insight per board', formatInsight(e.reward), perBoard, 'ipb', 'difficulty \u00d7 every multiplier \u00d7 bonus \u00d7 batch'),
-        frow9('\u00d7 Boards per second', fx9(e.bps), perSecond, 'bps', 'on screen; \u00d7 batch = ' + fx9(e.boardsPerSecond) + ' counted')
+        frow9('\u00d7 Boards per second', fx9(e.bpsB), perSecond, 'bps', 'on screen; \u00d7 batch = ' + fx9(e.boardsPerSecondB) + ' counted')
       ], 'ips', 'Insight per board \u00d7 boards per second'),
       frow9('Resets', '', resets, 'resets'),
       frow9('Bonuses', mods.length + '', sources, 'sources'),
@@ -4875,8 +4904,8 @@
   function refreshParallel9(e) {
     parallelButton9.classList.toggle('permanently-unlocked', G9.parallelUnlocked);
     setText($('parallel-title9'), 'Parallel Processing ' + G9.parallelProcessing);
-    setText($('parallel-rate9'), fmtSmall9(e.bps) + ' / 1 boards/s'); // going up needs more than 1 board a second on screen; the rest is in Help
-    $('parallel-up9').disabled = !(e.bps > 1);
+    setText($('parallel-rate9'), fmtSmall9(e.bpsB) + ' / ' + PARALLEL_NEED9 + ' boards/s'); // going up needs 10 boards a second on screen; the rest is in Help
+    $('parallel-up9').disabled = !(e.bps >= PARALLEL_NEED9);
     $('parallel-down9').disabled = G9.parallelProcessing <= 1;
   }
 
@@ -5220,7 +5249,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 109; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 111; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -5254,12 +5283,17 @@
     if (d.nine.G.born === undefined) f.born = 0; // older than this field: any erase wipes it
     if (f.rewrite.earned === undefined || (!f.rewrite.earned && f.rewrite.count)) f.rewrite.earned = f.rewrite.count; // before v83
     if (d.nine.G.pastBoards === undefined) { f.pastBoards = f.allBoards; f.rewriteBoards = 0; } // saves before v77: one running total
+    // v111: these are Big9 now; saves keep them as "m|e" (older saves as plain numbers), so both are read back
+    f.boards = big9(f.boards); f.refactor.earned = big9(f.refactor.earned);
+    for (const k in f.refactor.xp) f.refactor.xp[k] = big9(f.refactor.xp[k]);
+    for (const k in f.mastery) f.mastery[k] = big9(f.mastery[k]);
+    f.rewrite.points = big9(f.rewrite.points); f.rewrite.earned = big9(f.rewrite.earned); if (f.rewrite.lastGain !== undefined) f.rewrite.lastGain = big9(f.rewrite.lastGain);
     G9 = f;
     insight9 = Big9.of(d.nine.insight || 0); // a number in saves before v79
     owned9.clear(); d.nine.owned.forEach((id) => owned9.add(id)); owned9.add('singles');
     touch9();
     switchTo9();
-    fx.value = gridBroken9() ? 0.12 * (G9.boards >= REWRITE_BOARDS9) : fractureFor(G9.boards); // a saved break is already broken
+    fx.value = gridBroken9() ? 0.12 * rewriteReady9() : fractureFor(num9(G9.boards)); // a saved break is already broken
     mode = 'nine';
     lastTick9 = Date.now();
     const away = Math.max(0, (Date.now() - d.at) / 1000);
@@ -5461,8 +5495,8 @@
     'dp-slow': () => { G9.challenge = G9.challenge === 'slowclock' ? '' : 'slowclock'; },
     'dp-clear': () => { G9.dev = {}; G9.challenge = ''; },
     'dp-insight': () => addInsight9(Big9.max(1e5, big9(insight9).mul(999))),
-    'dp-boards': () => addBoards9(Math.max(1000, G9.boards * 9)),
-    'dp-near': () => addBoards9(REWRITE_BOARDS9 * 0.999 - G9.boards),
+    'dp-boards': () => addBoards9(Big9.max(1000, big9(G9.boards).mul(9))),
+    'dp-near': () => addBoards9(Big9.max(0, Big9.of(REWRITE_BOARDS9 * 0.999).sub(big9(G9.boards)))),
     'dp-measure': () => measure9(100),
     'dp-newboard': () => { if (!statisticalMode9) newBoard9(); }
   };
@@ -5771,7 +5805,7 @@
   function fractureFrame9(now) {
     requestAnimationFrame(fractureFrame9);
     const on = stack9El.classList.contains('active');
-    fx.target = !on ? 0 : fxPreview9 >= 0 ? fxPreview9 : gridBroken9() ? Math.min(0.12, fractureFor(G9.boards)) : fractureFor(G9.boards);
+    fx.target = !on ? 0 : fxPreview9 >= 0 ? fxPreview9 : gridBroken9() ? Math.min(0.12, fractureFor(num9(G9.boards))) : fractureFor(num9(G9.boards));
     const show = on && (fx.target > 0 || fx.value > 0);
     if (show !== fxShown9) {
       fxShown9 = show;
@@ -6125,6 +6159,8 @@
   //  PERKS: the little icons above the Retune button. Daily bonus, Boosts and Rewards are menus only for now.
   // =====================================================================
   const NEWS9 = [
+    [111, 'Numbers without limits', ['Every number can now go far past 1e308: boards, speed, Insight, Retune points and Rw', 'Retune points keep growing past the end; past level 50 each Retune level costs more', 'The last permissions now cost up to 1.5e185 Rw']],
+    [110, 'Tidier automation', ['Automate Retune comes before Automate Rewrite', 'Automate Retune is set only by its steps, and does nothing without them', 'Redacted: the starting clues of each board are barred from the start', 'How each automation works is now in the handbook, not on the page', 'Parallel needs 10 boards a second to go up, so at least 1 a second stays on screen']],
     [109, 'Retune sequences', ['Automate Retune can follow a sequence: add steps, drag \u2261 to reorder, and give each a minimum of levels and a delay', 'Setters and Clues keep growing while a run waits at the goal for its Rewrite']],
     [108, 'The Rewrite tree, Break and Compile', ['The Rewrite tree now has 42 permissions in 21 rows', 'Test Bench opens Challenges; they come in order, and some need whole rows of the tree', 'Auto Rewrite only runs once the Grid is broken', 'Compile: the top of the tree resets the Rewrite layer for Builds', 'Variant logs rewritten', 'Processing and Retune Power are back to their old values']],
     [107, 'Boosts and Attendance', ['New Boosts tab in the Shop: ten permanent upgrades bought with Merits', 'Daily Attendance bonus: 100 Merits, 50 more each day for a week', 'The Boosts and Daily icons now open them', 'New skins: Roman Numerals, Moon Phases, and Redacted (earned)', 'Gold Numbers is now a still, bright gold', 'Chess Set now costs 4,000; Shades 1,000, with each extra colour 500']],
