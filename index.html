@@ -1401,6 +1401,10 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -2793,13 +2797,14 @@
       time: 0, rewriteTime: 0, allBoards: 0,                // seconds played / seconds since last Rewrite / lifetime boards
       pastBoards: 0, rewriteBoards: 0, // lifetime = boards from finished Rewrite runs + this one, kept apart so small additions are never lost to rounding
       achievements: {}, unseen: 0, ink: 0, counts: {},      // survive everything; ink is spent in the shop
-      boosts: {}, daily: { day: 0, last: '' },              // Shop boosts bought (id: level) and the attendance bonus; survive everything
+      boosts: {}, daily: { day: 0, at: 0, last: '' },            // Shop boosts bought (id: level) and the attendance bonus; survive everything
       lore: {}, logsSeen: 0,                                 // story beats already shown (id: when), logs read
       office: {}, officeV: 0, shifts: 0,                     // memos and files shown (id: how it ended); 0 until the first check
       skins: {}, skin: 'numbers',                           // bought / in use
       crack: 0,                                             // seed of the current crack pattern
       challenge: '', challengesDone: {}, challengeBest: {}, dev: {}, // the challenge being played; those completed; best times (s)
       shade: 'gray', shades: {},                            // the Shades skin's colour, and the colours bought
+      awayPart: 0,                                          // share of a board left over from the last time away
       collection: {},                                       // 4x4 collectibles: id -> copies; never reset
       born: Date.now(),                                     // when this game started; an erase made later wipes it
       broken: false, autoRewriteAt: 1,                      // Break the Grid; Auto Rewrite's Rw target
@@ -3023,20 +3028,41 @@
     const got = n.mul(batch); addBoards9(got);
     return { boards: num9(got), insight };
   }
-  function catchUp9(seconds) { // closed, asleep or in the background: automation keeps buying
-    const before = G9.allBoards;
-    let left = Math.min(seconds, OFFLINE_MAX9), insight = Big9.ZERO, part = 0;
-    while (left > 0 && !atWall9()) {
-      const automated = AUTOS9.some((a) => autoOn9(a.id)) || autoRefactorOn9();
-      const dt = automated ? Math.min(left, Math.max(15, Math.min(600, G9.runTime / 40))) : left;
-      if (automated) runAutos9(); // like Revolution Idle: automation acts as soon as it can, no timer
-      checkAchievements9();
-      const e = estimate9(), add = e.bpsB.mul(dt); let n;
-      if (add.e < 15) { n = Math.floor(part += add.toNumber()); part -= n; } else { n = add; part = 0; } // past 1e15 boards a step, fractions don't matter
-      insight = insight.add(advance9(e, n).insight);
-      G9.runTime += dt; left -= dt;
+  // Time spent closed, asleep or in the background, up to OFFLINE_MAX9. Each step does what a live tick does: Setters, Variants,
+  // Background Process, automation and Auto Rewrite all keep going. Steps are fine for short absences and coarser for long ones,
+  // and get longer still if a slow phone needs over 2.5 s for them, so opening the game never hangs.
+  let catching9 = false, boardStale9 = false; // while catching up, nothing is drawn or saved half-way
+  function catchUp9(seconds) {
+    let left = Math.min(seconds, OFFLINE_MAX9), insight = Big9.ZERO, boards = Big9.ZERO, part = G9.awayPart || 0; // part: the unfinished share of a board, kept for next time
+    const least = Math.max(1, left / 5000), t0 = performance.now();
+    catching9 = true; boardStale9 = false;
+    try {
+      while (left > 0) {
+        touch9();
+        if (autoRewriteReady9()) doRewrite9();
+        const wall = atWall9(), automated = AUTOS9.some((a) => autoOn9(a.id)) || autoRefactorOn9();
+        if (!wall) { if (automated) runAutos9(); checkAchievements9(); }
+        const growing = G9.setters.amount.some((x) => x > 0) || G9.variants.owned.some(Boolean); // speed changes with time, so it goes in steps
+        let dt = wall ? 600 : automated ? Math.max(least, Math.min(600, G9.runTime / 40)) : growing ? 600 : left;
+        if (performance.now() - t0 > 2500) dt = Math.max(dt, left / 20);
+        dt = Math.min(left, dt); left -= dt;
+        runSetters9(dt); runBackground9(dt);
+        if (wall) continue; // the run is finished and waits for its Rewrite
+        touch9();
+        G9.time += dt; G9.rewriteTime += dt; G9.runTime += dt;
+        runVariants9(dt);
+        const e = estimate9(), add = e.bpsB.mul(dt); let n;
+        if (add.e < 15) { n = Math.floor(part += add.toNumber()); part -= n; } else { n = add; part = 0; } // past 1e15 boards a step, fractions don't matter
+        const room = gridBroken9() ? null : Big9.of(REWRITE_BOARDS9).sub(big9(G9.boards)); let got = big9(n).mul(statB9('batch'));
+        if (room && got.gt(room)) got = room;
+        insight = insight.add(advance9(e, n).insight);
+        boards = boards.add(got); // counted here: the lifetime total is a rounded number, and its difference came out as 0 once it was large
+      }
+    } finally {
+      G9.awayPart = part; catching9 = false; touch9();
+      if (boardStale9) { statisticalMode9 = false; newBoard9(); }
     }
-    return { boards: G9.allBoards - before, insight };
+    return { boards, insight };
   }
 
   // =====================================================================
@@ -3147,6 +3173,7 @@
   }
   let lastPuzzle9 = null;
   function newBoard9() {
+    if (catching9) { boardStale9 = true; return; }
     const queued = syncGenerator9() ? boardQueue9.shift() : null;
     refillBoards9();
     const p = loreOnce9('repeat') && lastPuzzle9 ? lastPuzzle9 : queued || generateBoard9(clues9(), owned9);
@@ -3665,30 +3692,31 @@
       noteError9('tick', err);
       if (++tickErrors9 <= 3) { try { job9 = null; statisticalFraction9 = 0; if (!statisticalMode9) newBoard9(); } catch (_) {} }
     }
-    try { refreshUI9(); } catch (err) { noteError9('screen', err); }
+    try { refreshUI9(); showAway9(); } catch (err) { noteError9('screen', err); }
   }
   function safe9(where, fn) { try { fn(); } catch (err) { noteError9(where, err); } } // one failing side step never stops the boards
   function tickInner9() {
     if (!lockHeld9()) return; // signed in and not confirmed as the device playing: nothing runs, and the time waits for later
     const now = Date.now();
     const real = Math.max(0, (now - lastTick9) / 1000);
-    lastTick9 = now;
-    if (mode !== 'nine') return;
+    if (mode !== 'nine') return; // the title or the offline box: the time waits and is credited once play starts
+    lastTick9 = now; // everything up to here is credited below; saves carry this time, so no second is lost or paid twice
+    if (real > 2) { // the page was asleep or in the background
+      safe9('4x4 streak', drain4);
+      safe9('secrets', () => noticeSecrets9(real));
+      const got = catchUp9(real); noteAway9(real, got);
+      return;
+    }
     if (autoRewriteReady9() && doRewrite9()) { saveGame(); return; }
     safe9('setters', () => runSetters9(real)); safe9('background', () => runBackground9(real)); // Setters keep writing even while the run waits at the goal
     if (rewriteReady9() && !gridBroken9()) return; // waits for the Rewrite button under the board
     safe9('4x4 streak', drain4);
     touch9();
     G9.time += real; G9.rewriteTime += real;
-    if (real <= 2) G9.runTime += real; // catchUp9 keeps its own count
+    G9.runTime += real;
     safe9('secrets', () => noticeSecrets9(real));
     safe9('variants', () => runVariants9(real));
     safe9('achievements', checkAchievements9);
-    if (real > 2) { // the page was asleep or in the background
-      const got = catchUp9(real);
-      if (real > 60) welcomeBack9(real, got);
-      return;
-    }
     safe9('automation', runAutos9); // every tick: buys and Relearns as soon as they can happen
     const dt = real * devSpeed9, e = estimate9();
     if (e.bps > FAST_BPS9) G9.parallelUnlocked = true;
@@ -4312,7 +4340,7 @@
       { n: '7', name: 'Objectives and commendations', on: true,
         purpose: 'The Office sets objectives for every instance. Meeting one is noted on your file and commended.',
         proc: ['Objectives are the Achievements page. Each one gives Merits, a small boost that lasts forever, or a new feature. They are never reset.',
-          '<b>Merits</b> buy Boosts (permanent upgrades) and approved workstation displays (board skins) in the Shop.', 'Report in each day for an Attendance bonus: 100 Merits on day 1, 50 more each day, 400 on day 7, then the week starts again. Miss a day and it starts again from day 1.'],
+          '<b>Merits</b> buy Boosts (permanent upgrades) and approved workstation displays (board skins) in the Shop.', 'Report in every 24 hours for an Attendance bonus: 100 Merits on day 1, 50 more each day, 400 on day 7, then the week starts again. Leave one unclaimed for a day and it starts again from day 1.'],
         tip: 'Some objectives on that page were not set by the Office. They show as ??? until you meet them.' },
       { n: '8', name: 'Staff rankings', on: true,
         purpose: 'Instances are ranked by grids verified. Healthy comparison improves output.',
@@ -4410,7 +4438,7 @@
 
   function refreshUI9() {
     safe9('office', officeCheck9);
-    safe9('perks', refreshPerks9); // the daily bonus comes back at midnight
+    safe9('perks', refreshPerks9); // the daily bonus comes back 24 hours after the last one
     if (mode !== 'nine' && !stack9El.classList.contains('active')) return;
     const e = estimate9();
     setText(insight9El, formatInsight(insight9));
@@ -5035,8 +5063,13 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => $('toast').classList.remove('open'), ms || 2500);
   }
-  function welcomeBack9(sec, got) {
-    toast('Away ' + fmtTime9(sec) + ': +' + formatInsight(got.insight) + ' Insight, +' + formatInsight(got.boards) + ' boards', 6000);
+  // What happened while away is added up (a background tab catches up about once a minute) and shown once someone is looking.
+  let away9 = { sec: 0, insight: Big9.ZERO, boards: Big9.ZERO };
+  function noteAway9(sec, got) { away9 = { sec: away9.sec + sec, insight: away9.insight.add(got.insight), boards: away9.boards.add(got.boards) }; }
+  function showAway9() {
+    if (!away9.sec || document.hidden || mode !== 'nine' || !lockHeld9() || curtainEl.classList.contains('active')) return;
+    const a = away9; away9 = { sec: 0, insight: Big9.ZERO, boards: Big9.ZERO };
+    if (a.sec > 60 && a.boards.gte(1)) toast('Away ' + fmtTime9(a.sec) + ': +' + formatInsight(a.insight) + ' Insight, +' + formatInsight(a.boards) + ' boards', 6000);
   }
 
   function showRewrite9() {
@@ -5203,7 +5236,7 @@
   //  anonymous account, so its leaderboard line comes along.
   // =====================================================================
   const CLOUD_EVERY9 = 2 * 60 * 1000; // ms between uploads while playing
-  let localAt9 = 0; // when this device's save was last written to the cloud (or loaded), for "most recent wins"
+  let localAt9 = 0; // the cloud copy this device last wrote or loaded (its rev); a higher one in the cloud came from another device and wins
   // ONE DEVICE AT A TIME (signed in only): sessions/{uid} says which device is playing; it checks in every 15 s.
   // Another device sees it and offers "Play here instead": the first one uploads its save, then stops; the new one loads it.
   // Signed in needs a connection to play. Not signed in: no lock, as before.
@@ -5237,8 +5270,8 @@
         lock9.state = 'waiting'; drawLock9();
         for (let t = 0; t < LOCK_WAIT9; t += 2000) { await new Promise((res) => setTimeout(res, 2000)); const s2 = await fs.getDoc(ref); if (s2.exists() && s2.data().saved === d.device) break; }
       }
-      lock9.busy = false; lock9.state = 'mine'; drawLock9();
-      await syncCloud9(false, true); // the newest save wins: reloads if the cloud has a newer one
+      if (!await syncCloud9(false, true) && !savingOff) throw new Error('sync'); // the newest save wins: reloads if the cloud has a newer one
+      if (!savingOff) lock9.state = 'mine'; // play starts only once the newest save is known
     } catch (_) { lock9.state = 'offline'; }
     finally { lock9.busy = false; drawLock9(); }
   }
@@ -5249,7 +5282,8 @@
       const { fs, db } = fb9, ref = fs.doc(db, 'sessions', fb9.uid), snap = await fs.getDoc(ref), d = snap.exists() ? snap.data() : null;
       if (d && d.device !== DEVICE9) { // another device took over: hand over the newest save, then stop
         saveGame();
-        if (d.handoff === DEVICE9 && d.saved !== DEVICE9) {
+        if (d.handoff === DEVICE9 && d.saved !== DEVICE9 && d.at && d.at.toMillis && Date.now() - d.at.toMillis() < LOCK_STALE9) { // not hours later, when a sleeping phone wakes: the other one is ahead by then
+          localAt9 = Math.max(Date.now(), localAt9 + 1); saveGame();
           const mine = saveData();
           await fs.setDoc(fs.doc(db, 'saves', fb9.uid), { save: JSON.stringify(mine), boards: progress9(mine), updated: fs.serverTimestamp() });
           await fs.setDoc(ref, { saved: DEVICE9 }, { merge: true });
@@ -5288,8 +5322,8 @@
   }
   // Pulls the cloud save if it is further along, otherwise pushes this one.
   async function syncCloud9(announce, pull) { // pull: at launch or a hand-over, take the cloud copy if it is newer; otherwise just upload
-    if (cloud9.busy || !googleUser9() || navigator.onLine === false) return;
-    cloud9.busy = true; refreshCloud9();
+    if (cloud9.busy || !googleUser9() || navigator.onLine === false) return false;
+    let ok = false; cloud9.busy = true; refreshCloud9();
     try {
       const { fs, db } = fb9, ref = fs.doc(db, 'saves', fb9.uid), snap = await fs.getDoc(ref), data = snap.exists() ? snap.data() : null;
       const erased = data && data.erasedAt && data.erasedAt.toMillis ? data.erasedAt.toMillis() : 0;
@@ -5301,8 +5335,12 @@
         setTimeout(() => location.reload(), 1200);
         return;
       }
-      const theirs = data && data.save ? JSON.parse(data.save) : null, mine = saveData();
-      if (pull && theirs && theirs.epoch >= SAVE_EPOCH9 && (theirs.at || 0) > localAt9) { // v114: the most recent save wins (only one device plays at a time); one from before the last reset never does
+      if (!pull) { // a phone waking up must not overwrite what another device has played since
+        const s = await fs.getDoc(fs.doc(db, 'sessions', fb9.uid)), who = s.exists() ? s.data().device : null;
+        if (who && who !== DEVICE9) { cloud9.busy = false; refreshCloud9(); lockBeat9(); return false; }
+      }
+      const theirs = data && data.save ? JSON.parse(data.save) : null;
+      if (pull && theirs && theirs.epoch >= SAVE_EPOCH9 && (theirs.rev || theirs.at || 0) > localAt9) { // v114: the most recent save wins (only one device plays at a time); one from before the last reset never does
         cloud9.busy = false;
         savingOff = true;
         theirs.settings = Object.assign({}, theirs.settings, { cloud: true, lbName: settings.lbName || (theirs.settings || {}).lbName });
@@ -5311,11 +5349,13 @@
         setTimeout(() => location.reload(), 900);
         return;
       }
-      await fs.setDoc(ref, { save: JSON.stringify(mine), boards: progress9(mine), updated: fs.serverTimestamp() }); localAt9 = mine.at;
-      cloud9.at = Date.now(); cloud9.note = '';
+      localAt9 = Math.max(Date.now(), localAt9 + 1); saveGame(); // the same copy here first, so this device never mistakes its own upload for another's
+      const mine = saveData();
+      await fs.setDoc(ref, { save: JSON.stringify(mine), boards: progress9(mine), updated: fs.serverTimestamp() });
+      cloud9.at = Date.now(); cloud9.note = ''; ok = true;
       if (announce) toast('Synced. This device has your newest progress.', 2500);
     } catch (_) { cloud9.note = 'Couldn\u2019t sync. It will try again.'; }
-    cloud9.busy = false; refreshCloud9();
+    cloud9.busy = false; refreshCloud9(); return ok;
   }
   setInterval(() => { if (mode === 'nine' && settings.cloud && lock9.state === 'mine' && Date.now() - cloud9.at > CLOUD_EVERY9) syncCloud9(false); }, 30000);
   function refreshCloud9() {
@@ -5435,16 +5475,16 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 118; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 119; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
   function saveData() {
-    return { version: GAME_VERSION9, epoch: SAVE_EPOCH9, at: Date.now(), settings, dev: $('dev-button').classList.contains('unlocked'),
+    return { version: GAME_VERSION9, epoch: SAVE_EPOCH9, at: lastTick9, rev: localAt9, settings, dev: /* at: credited up to here; rev: the cloud copy this one follows */ $('dev-button').classList.contains('unlocked'),
       nine: { insight: big9(insight9).save(), owned: [...owned9], G: G9 } };
   }
   function saveGame() {
-    if (savingOff) return false;
+    if (savingOff || catching9 || !lockHeld9()) return false; // a device that isn't the one playing never writes over its save
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData())); return true; } catch (_) { return false; }
   }
   // Raise this to wipe everyone's progress on their next launch (settings and the leaderboard name stay).
@@ -5482,10 +5522,13 @@
     fx.value = gridBroken9() ? 0.12 * rewriteReady9() : fractureFor(num9(G9.boards)); // a saved break is already broken
     mode = 'nine';
     lastTick9 = Date.now();
-    const away = Math.max(0, (Date.now() - d.at) / 1000);
+    const dy = f.daily; // before v119 only the date of the last bonus was kept, not its time
+    if (!dy.at && dy.last) dy.at = dy.last === new Date().toLocaleDateString('en-CA') ? lastTick9 : Date.parse(dy.last + 'T00:00') || 0;
+    dy.last = ''; dy.at = Math.min(dy.at || 0, lastTick9); // a phone clock that was ahead can't lock the bonus for longer than a day
+    const away = Math.max(0, (lastTick9 - d.at) / 1000) || 0;
     if (away >= 8 * 3600) G9.counts.slept = 1;
     checkAchievements9();
-    if (away > 2 && !atWall9()) { const got = catchUp9(away); if (away > 60) welcomeBack9(away, got); } // shown once the title card has lifted
+    if (away > 2) safe9('catch-up', () => noteAway9(away, catchUp9(away))); // shown once the title card has lifted
     refreshUI9();
   }
   setInterval(saveGame, 10000);
@@ -5525,7 +5568,7 @@
     try {
       const text = atob($('save-text').value.trim()), d = JSON.parse(text);
       if (!d.nine) throw new Error();
-      d.at = Date.now(); // newest save, so a signed-in game keeps it over the cloud copy (most recent wins)
+      d.at = Date.now(); d.rev = Math.max(d.at, localAt9 + 1); // newest save, so a signed-in game keeps it over the cloud copy (most recent wins)
       localStorage.setItem(SAVE_KEY, JSON.stringify(d));
     } catch (_) { toast('That save code did not work'); return; }
     savingOff = true;
@@ -6309,15 +6352,41 @@
     const key = 'sudokrimental_updating', tries = +(sessionStorage.getItem(key + latest) || 0);
     if (tries >= 2) return false; // the site is still serving the old page: play this one rather than reload forever
     sessionStorage.setItem(key + latest, String(tries + 1));
-    showGate9('Updating to version ' + latest + '\u2026', true);
-    saveGame();
+    showGate9('Updating to version ' + latest + '\u2026', true); // not saved here: the new version credits the time away and says so
+    reloadInto9(latest);
+    return true;
+  }
+  function reloadInto9(latest) {
     (async () => {
       try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch (_) {}
       try { const keys = await caches.keys(); await Promise.all(keys.map((k) => caches.delete(k))); } catch (_) {}
       location.replace(location.pathname + '?v=' + latest); // a new address, so no cache in between serves the old page
     })();
-    return true;
   }
+  // WHILE PLAYING: the game looks for a new version every minute, and when it comes back to the front. Finding one, it says so,
+  // saves and reloads by itself. Only on the device that is playing: a reload elsewhere would take the game over from it.
+  const LIVE_CHECK9 = 60000, LIVE_RETRY9 = 600000; // the same version is tried again after 10 minutes if the site still served the old page
+  let liveBusy9 = false;
+  async function checkLive9() {
+    if (!LIVE9 || liveBusy9 || !launch9.ok || mode !== 'nine' || savingOff || !lockHeld9() || navigator.onLine === false) return;
+    liveBusy9 = true;
+    try {
+      const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+      const latest = res.ok ? +(await res.json()).version || 0 : 0, last = (sessionStorage.getItem('sudokrimental_live') || '').split('|');
+      if (latest > GAME_VERSION9 && !(+last[0] === latest && Date.now() - last[1] < LIVE_RETRY9)) {
+        toast('Version ' + latest + ' is out. Saving and updating\u2026', 6000);
+        await new Promise((ok) => setTimeout(ok, 3000));
+        if (saveGame()) { // never reload over a save that could not be written
+          sessionStorage.setItem('sudokrimental_live', latest + '|' + Date.now());
+          reloadInto9(latest);
+          return; // stays busy until the page goes
+        }
+      }
+    } catch (_) {} // no connection: the next check tries again
+    liveBusy9 = false;
+  }
+  setInterval(checkLive9, LIVE_CHECK9);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkLive9(); });
   function showGate9(text, busy) {
     let box = $('gate9');
     if (!box) {
@@ -6345,6 +6414,7 @@
   //  PERKS: the little icons above the Retune button. Daily bonus, Boosts and Rewards are menus only for now.
   // =====================================================================
   const NEWS9 = [
+    [119, 'Working while you\u2019re away', ['Setters, Variants, Background Process and Auto Rewrite now keep going while the game is closed, up to 24 hours', 'The time away message counts every board', 'The Attendance bonus is ready 24 hours after your last claim, and shows a countdown', 'New versions load by themselves while you play: the game saves, then reloads', 'Signed in, an older save on another device can no longer replace a newer one']],
     [118, 'Hard Mode', ['Hard Mode boards now have 24 clues instead of 22']],
     [117, 'Runs in the background', ['The game no longer stops to check in when you come back to it; it keeps running in a background tab', 'Opening the game always moves it here from your other device, quietly during the title']],
     [116, 'Cheaper first Retune', ['The first level of each Retune upgrade now costs 3 points']],
@@ -6384,12 +6454,13 @@
     card.setAttribute('aria-label', card.querySelector('h3').textContent);
     perkBg9.hidden = false;
   }
-  // Daily bonus (attendance): 100 Merits on day 1, +50 a day, 400 on day 7, then back to day 1. A missed day starts the week again.
-  const DAILY9 = { first: 100, step: 50, days: 7 };
-  const today9 = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-  const dailyReady9 = () => G9.daily.last !== today9();
-  const yesterday9 = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-  const dailyDay9 = () => (G9.daily.last && dailyReady9() && G9.daily.last !== yesterday9() ? 0 : G9.daily.day % DAILY9.days); // missed a day: back to day 1
+  // Daily bonus (attendance): 100 Merits on day 1, +50 a day, 400 on day 7, then back to day 1. Ready 24 hours after the last
+  // claim, whatever the date or time zone. Left unclaimed for a further 24 hours, the week starts again.
+  const DAILY9 = { first: 100, step: 50, days: 7, wait: 24 * 3600e3, lapse: 48 * 3600e3 };
+  const dailyLeft9 = () => (G9.daily.at ? Math.max(0, G9.daily.at + DAILY9.wait - Date.now()) : 0); // ms
+  const dailyReady9 = () => dailyLeft9() === 0;
+  const dailyWait9 = () => 'Next bonus in ' + fmtTime9(Math.ceil(dailyLeft9() / 1000));
+  const dailyDay9 = () => (G9.daily.at && Date.now() - G9.daily.at >= DAILY9.lapse ? 0 : G9.daily.day % DAILY9.days);
   const dailyAmount9 = (i) => DAILY9.first + DAILY9.step * i;
   function drawDaily9(card) {
     const ready = dailyReady9(), at = dailyDay9(), shown = ready ? at : (at + DAILY9.days - 1) % DAILY9.days; // the day claimed today, or the one waiting
@@ -6398,13 +6469,14 @@
       const got = i < shown || (!ready && i === shown);
       tiles += '<div class="day9' + (i === shown ? ' today' : '') + (got ? ' got' : '') + '"><span>Day ' + (i + 1) + '</span><b>' + dailyAmount9(i) + '</b>' + (got ? '<i>\u2713</i>' : icon9('merit')) + '</div>';
     }
-    card.innerHTML = '<h3>Attendance</h3><p class="sub">The Office commends instances that report in. One bonus a day, rising for a week. Miss a day and the week starts again.</p><div class="days9">' + tiles + '</div>' +
-      '<button type="button" class="big' + (ready ? ' go' : '') + '" id="daily-claim9"' + (ready ? '' : ' disabled') + '>' + (ready ? 'Claim ' + dailyAmount9(at) + ' Merits' : 'Come back tomorrow') + '</button>';
+    card.innerHTML = '<h3>Attendance</h3><p class="sub">The Office commends instances that report in. One bonus every 24 hours, rising for a week. Leave one unclaimed for a day and the week starts again.</p><div class="days9">' + tiles + '</div>' +
+      '<button type="button" class="big' + (ready ? ' go' : '') + '" id="daily-claim9"' + (ready ? '' : ' disabled') + '>' + (ready ? 'Claim ' + dailyAmount9(at) + ' Merits' : dailyWait9()) + '</button>';
     card.querySelector('#daily-claim9').addEventListener('click', () => {
       if (!dailyReady9()) return;
+      if (!lockHeld9()) { toast('Still loading your newest save. Try again in a moment.', 2500); return; }
       const at = dailyDay9(), amt = dailyAmount9(at);
-      G9.ink += amt; G9.daily.last = today9(); G9.daily.day = (at + 1) % DAILY9.days;
-      saveGame(); refreshPerks9(); if (view9 === 'shop') refreshShop9(); drawDaily9(card);
+      G9.ink += amt; G9.daily.at = Date.now(); G9.daily.day = (at + 1) % DAILY9.days;
+      saveGame(); if (settings.cloud) { cloud9.at = 0; syncCloud9(false); } refreshPerks9(); if (view9 === 'shop') refreshShop9(); drawDaily9(card);
     });
   }
   let compileArmed9 = 0;
@@ -6426,6 +6498,8 @@
   }
   let perksKey9 = '';
   function refreshPerks9() {
+    const claim = !perkBg9 || perkBg9.hidden ? null : document.getElementById('daily-claim9'); // the open card counts down
+    if (claim && claim.disabled) { if (dailyReady9()) drawDaily9(claim.parentElement); else setText(claim, dailyWait9()); }
     const key = ((settings.newsSeen || 0) < GAME_VERSION9) + '|' + dailyReady9();
     if (key === perksKey9) return; perksKey9 = key;
     const n = document.querySelector('.perk9[data-perk="news"]'); if (n) n.classList.toggle('dot', (settings.newsSeen || 0) < GAME_VERSION9);
@@ -6508,7 +6582,7 @@
       toast('Your save could not be loaded. It has not been changed.', 8000);
     }
   }
-  localAt9 = (loaded && loaded.at) || 0;
+  localAt9 = (loaded && ((settings.cloud && loaded.rev) || loaded.at)) || 0;
   if (settings.cloud) { lock9.state = 'checking'; setTimeout(() => lockCheck9(true), 300); } // signed in: only one device plays at a time (lockCheck9 also syncs)
   if (wiped9) { saveGame(); toast('Sudokrimental has been rebalanced. Your progress was reset.', 9000); }
   playTitle9();
