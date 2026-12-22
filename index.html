@@ -1397,6 +1397,10 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -2322,7 +2326,7 @@
   const CHALLENGES9 = [
     { id: 'onescreen', name: 'One at a Time',  icon: 'bolt',    text: 'Parallel is off.',                       flag: true,                                       reward: 'Boards and Insight \u00d73', rewardMods: [{ stat: 'batch', op: 'mult', v: 3 }] },
     { id: 'thinink',   name: 'Thin Ink',       icon: 'ink',     text: 'Every move adds 1% as much.',          mods: [{ stat: 'gain.*', op: 'mult', get v() { return CHALLENGE_TUNE9.thin; } }], reward: 'Gain per move \u00d71.5',   rewardMods: [{ stat: 'gain.*', op: 'mult', v: 1.5 }] },
-    { id: 'hard',      name: 'Hard Mode',      icon: 'target',  text: 'Every board has only 22 clues.',         flag: true,                                       reward: 'Boards pay \u00d72 Insight', rewardMods: [{ stat: 'insight', op: 'mult', v: 2 }] },
+    { id: 'hard',      name: 'Hard Mode',      icon: 'target',  text: 'Every board has only 24 clues.',         flag: true,                                       reward: 'Boards pay \u00d72 Insight', rewardMods: [{ stat: 'insight', op: 'mult', v: 2 }] },
     { id: 'norelearn', name: 'No Going Back',  icon: 'loop',    text: 'You can\u2019t Relearn.',                flag: true,                                       reward: 'Each Relearn \u00d7+0.03', rewardMods: [{ stat: 'relearn', op: 'add', v: 0.03 }] },
     { id: 'single',    name: 'Single Digit',   icon: 'two',     text: 'Only Singles\u2019 multiplier pays.',    flag: true,                                       reward: 'Multipliers grow \u00d71.5', rewardMods: [{ stat: 'gain.*', op: 'mult', v: 1.5 }] },
     { id: 'byhand',    name: 'By Hand',        icon: 'robot',   text: 'All automation is off.',                 flag: true,                                       reward: '+1 Rw every Rewrite',      rewardMods: [{ stat: 'rw', op: 'add', v: 1 }] },
@@ -2919,7 +2923,7 @@
   let statBigCache9 = {};
   function stat9(id) { return id in statCache9 ? statCache9[id] : (statCache9[id] = num9(statB9(id))); } // a plain number (stops at 1e300)
   function statB9(id) { return id in statBigCache9 ? statBigCache9[id] : (statBigCache9[id] = explain9(id).big); } // the true value
-  function clues9() { return challengeOn9('hard') ? 22 : Math.round(stat9('clues')); }
+  function clues9() { return challengeOn9('hard') ? 24 : Math.round(stat9('clues')); }
 
   // =====================================================================
   //  REWARD: difficulty x all nine multipliers x Insight bonus x batch
@@ -4773,7 +4777,7 @@
     const owned = TECHS9.filter((t) => owned9.has(t.id)), moves = usage9(e.stage, e.clues), E = 81 - e.clues;
     // 1. Insight per board
     const perBoard = [
-      frow9('Difficulty', fx9(difficulty9(E)), null, '', E + ' empty cells' + (challengeOn9('hard') ? ' \u00b7 Hard Mode: 22 clues' : '')),
+      frow9('Difficulty', fx9(difficulty9(E)), null, '', E + ' empty cells' + (challengeOn9('hard') ? ' \u00b7 Hard Mode: 24 clues' : '')),
       ...owned.map((t) => frow9('\u00d7 ' + t.name, fmtMult9(multiplier9(t.id)), [
         frow9('Grows by', '+' + fx9(e.gain[t.id]) + ' a board', null, '', fx9(moves[t.id]) + ' moves \u00d7 gain per move'),
         fstat9('gain.' + t.id, 'g-' + t.id, 'Gain per move')
@@ -4840,7 +4844,7 @@
       '<p><i>I<sub>b</sub></i> = ' + fx9(STAT_DEFS9.insight.base) + ' \u00d7 every Insight bonus \u00b7 <i>B</i> = ' + fx9(STAT_DEFS9.batch.base) + ' \u00d7 every Batch bonus</p>',
       '<p>= ' + formatInsight(e.ips) + ' Insight a second</p>'].join('');
     const vars = [
-      block('E', 'empty cells', String(E), [], challengeOn9('hard') ? 'Hard Mode: 22 clues' : '81 minus the clues (' + e.clues + ')'),
+      block('E', 'empty cells', String(E), [], challengeOn9('hard') ? 'Hard Mode: 24 clues' : '81 minus the clues (' + e.clues + ')'),
       block('D', 'difficulty', fx9(difficulty9(E)), [], ''),
       ...counted.map((t) => block('M<sub>' + t.name + '</sub>', t.name + ' multiplier', fmtMult9(multiplier9(t.id)), [], 'grows by ' + fx9(e.gain[t.id]) + ' a board')),
       block('I<sub>b</sub>', 'Insight bonus', '\u00d7' + fx9(statB9('insight')), list('insight').map(term), ''),
@@ -5431,7 +5435,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 117; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 118; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -6341,6 +6345,7 @@
   //  PERKS: the little icons above the Retune button. Daily bonus, Boosts and Rewards are menus only for now.
   // =====================================================================
   const NEWS9 = [
+    [118, 'Hard Mode', ['Hard Mode boards now have 24 clues instead of 22']],
     [117, 'Runs in the background', ['The game no longer stops to check in when you come back to it; it keeps running in a background tab', 'Opening the game always moves it here from your other device, quietly during the title']],
     [116, 'Cheaper first Retune', ['The first level of each Retune upgrade now costs 3 points']],
     [115, 'Save codes moved', ['Copy save code and Load save code are now on the DEV board']],
