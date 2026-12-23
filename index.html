@@ -902,6 +902,7 @@
   .ch9 b { font-size: .7rem; line-height: 1.2; text-align: center; }
   .ch-done9 { position: absolute; right: 5px; top: 4px; display: none; width: 20px; height: 20px; border-radius: 5px; background: var(--text); color: var(--bg); font-size: .8rem; font-weight: 800; line-height: 20px; }
   .ch9.done .ch-done9 { display: block; }
+  .ch9.locked { opacity: .45; }
   .ch9.on { border-width: 2.5px; border-style: dashed; border-color: var(--text); }
   .ch9.picked { box-shadow: 0 0 0 2px var(--text); }
   #ch-info9 { min-height: 128px; display: flex; align-items: center; justify-content: center; padding: .6rem .8rem; border-top: 1.5px solid var(--border-strong); background: var(--surface); }
@@ -1193,6 +1194,10 @@
   #board9[data-stat-tier="8"] .cell.hl::after { border: 4px dotted var(--border-strong); }
   #board9[data-stat-tier="9"] .cell.hl::after { border: 4px dashed var(--border-strong); }
   #board9[data-stat-tier] .cell.hl-aff:not(.hl)::after { border: 2px dashed var(--border-strong); }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
   /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -2234,7 +2239,7 @@
         "effect": 0.0036
       },
       "power": {
-        "effect": 0.046
+        "effect": 0.01
       }
     }
   };
@@ -2293,8 +2298,8 @@
   // v108: 42 permissions in 21 rows, shaped like Revolution Idle's Infinity tree. col: 0..6 (a row of 4 uses 0,2,4,6; of 3, 1,3,5).
   // broken: needs the Grid broken. Prices tuned with bot9.js (the real engine, played like a person).
   // Rewrite tree prices, by row (Rw). Revolution Idle's Infinity tree: 1-5, 16-1,024, 2,048, 5,000, then 1e6 to 1e33 once broken.
-  // Tuned with bot9.js (v111): a dedicated player Breaks about 11 days after the first Rewrite and Compiles about 2 weeks after that.
-  const TC9 = { r1: 1, r4: 1, r5: 1, r7: 3, r8: 8, r9: 32, r10: 64, r11: 100, r12: 160, r13: 200, r14: 320, r15: 600, r16: 1500, r17: 1e30, r18: 1e165, r19: 4e165, r20: 1.5e171, r21: 1.5e185 };
+  // Tuned with bot9.js (v121): a dedicated player's first Rewrite is on day 2.4, Break on day 12.8 and Compile on day 20.
+  const TC9 = { r1: 1, r4: 1, r5: 1, r7: 3, r8: 8, r9: 32, r10: 64, r11: 100, r12: 160, r13: 200, r14: 320, r15: 1e6, r16: 1e7, r17: 2e7, r18: 5e7, r19: 1e8, r20: 2e8, r21: 1e9, autorewrite: 300 }; // v121: Retune Power is 1% a level, so Rw reaches billions, not e180. Auto Rewrite is cheap and everything after it dear, because Rewrites pile up once it runs
   const rwHeld9 = () => Math.max(0, num9(G9.rewrite.points));
   const rwHeldLog9 = () => Math.max(0, lg9(big9(G9.rewrite.points).add(1)));
   const chRatio9 = () => CHALLENGES9.length * TESTED9.cap / Math.max(0.001, testedTotal9()); // 1 with no challenge times, bigger as they shrink
@@ -2323,7 +2328,7 @@
     { id: 'pressrun',     row: 13, col: 3, cost: TC9.r13, needs: ['overtime'], icon: 'times', name: 'Print Run', text: 'Rw \u00d73', mods: [{ stat: 'rw', op: 'mult', v: 3 }] },
     { id: 'clean',        row: 14, col: 2, cost: TC9.r14, needs: ['pressrun'], icon: 'star', name: 'Clean Copy', text: () => 'Insight per board \u00d7(1 + Rewrites)^0.5, now \u00d7' + fmtMult9(Math.pow(1 + G9.rewrite.count, 0.5)), mods: () => [{ stat: 'insight', op: 'mult', v: Math.pow(1 + G9.rewrite.count, 0.5) }] },
     { id: 'recall',       row: 14, col: 4, cost: TC9.r14, needs: ['pressrun'], icon: 'loop', name: 'Total Recall', text: 'Each Relearn \u00d7+0.03 more', mods: [{ stat: 'relearn', op: 'add', v: 0.03 }] },
-    { id: 'autorewrite',  row: 15, col: 0, cost: TC9.r15, needs: ['clean'], icon: 'robot', name: 'Auto Rewrite', text: () => G9.broken ? 'Rewrites happen by themselves, with no screen' : 'Rewrites happen by themselves, but only once the Grid is broken' },
+    { id: 'autorewrite',  row: 15, col: 0, cost: TC9.autorewrite, needs: ['clean'], icon: 'robot', name: 'Auto Rewrite', text: 'Rewrites happen by themselves, with no screen' },
     { id: 'tested',       row: 15, col: 2, cost: TC9.r15, needs: ['clean'], icon: 'target', name: 'Well Tested', text: () => 'Speed grows as your best challenge times shrink: (' + fmtWait9(CHALLENGES9.length * TESTED9.cap) + ' \u00f7 total)^' + TESTED9.exp + ', now \u00d7' + fmtMult9(testedMult9()) + ' (total ' + fmtWait9(testedTotal9()) + ')', mods: () => [{ stat: 'rate.*', op: 'mult', v: testedMult9() }] },
     { id: 'fieldnotes',   row: 15, col: 4, cost: TC9.r15, needs: ['recall'], icon: 'book', name: 'Field Notes', text: () => 'Rw grows as your best challenge times shrink: (' + fmtWait9(CHALLENGES9.length * TESTED9.cap) + ' \u00f7 total)^0.5, now \u00d7' + fmtMult9(Math.pow(chRatio9(), 0.5)), mods: () => [{ stat: 'rw', op: 'mult', v: Math.pow(chRatio9(), 0.5) }] },
     { id: 'benchmark',    row: 15, col: 6, cost: TC9.r15, needs: ['recall'], icon: 'bars', name: 'Benchmark', text: () => 'Gain per move grows as your best challenge times shrink, now \u00d7' + fmtMult9(chRatio9()), mods: () => [{ stat: 'gain.*', op: 'mult', v: chRatio9() }] },
@@ -2362,7 +2367,7 @@
   const treeLabel9 = (n) => '[' + n.row + ';' + (TREE9.filter((m) => m.row === n.row).sort((a, b) => a.col - b.col).indexOf(n) + 1) + ']'; // numbered left to right
   // CHALLENGES: a whole Rewrite run with a handicap. Reach the Rewrite to complete it: the Rewrite pays as usual,
   // and the reward is kept forever. flag: a rule the game checks (see challengeOn9).
-  const CHALLENGE_TUNE9 = { slow: 1e-6, budget: 1e-11, blind: 0.18, thin: 0.01 }; // v108, tuned with bot9.js: once each can be done, about 8 to 35 hours // see the plan: hard ones open around days 3, 5 and 6 after the first Rewrite
+  const CHALLENGE_TUNE9 = { slow: 2e-5, budget: 1e-11, blind: 0.36, thin: 0.01 }; // v121 (Retune Power 1% a level): 16, 13 and 9 hours for a dedicated player // v108, tuned with bot9.js: once each can be done, about 8 to 35 hours // see the plan: hard ones open around days 3, 5 and 6 after the first Rewrite
   const CHALLENGES9 = [
     { id: 'onescreen', name: 'One at a Time',  icon: 'bolt',    text: 'Parallel is off.',                       flag: true,                                       reward: 'Boards and Insight \u00d73', rewardMods: [{ stat: 'batch', op: 'mult', v: 3 }] },
     { id: 'thinink',   name: 'Thin Ink',       icon: 'ink',     text: 'Every move adds 1% as much.',          mods: [{ stat: 'gain.*', op: 'mult', get v() { return CHALLENGE_TUNE9.thin; } }], reward: 'Gain per move \u00d71.5',   rewardMods: [{ stat: 'gain.*', op: 'mult', v: 1.5 }] },
@@ -2370,8 +2375,8 @@
     { id: 'norelearn', name: 'No Going Back',  icon: 'loop',    text: 'You can\u2019t Relearn.',                flag: true,                                       reward: 'Each Relearn \u00d7+0.03', rewardMods: [{ stat: 'relearn', op: 'add', v: 0.03 }] },
     { id: 'single',    name: 'Single Digit',   icon: 'two',     text: 'Only Singles\u2019 multiplier pays.',    flag: true,                                       reward: 'Multipliers grow \u00d71.5', rewardMods: [{ stat: 'gain.*', op: 'mult', v: 1.5 }] },
     { id: 'byhand',    name: 'By Hand',        icon: 'robot',   text: 'All automation is off.',                 flag: true,                                       reward: '+1 Rw every Rewrite',      rewardMods: [{ stat: 'rw', op: 'add', v: 1 }] },
-    { id: 'slowclock', name: 'Slow Clock',     icon: 'clock',   text: 'Every technique is 1,000,000\u00d7 slower.', mods: [{ stat: 'rate.*', op: 'mult', get v() { return CHALLENGE_TUNE9.slow; } }], reward: 'Speed \u00d71.5',           rewardMods: [{ stat: 'rate.*', op: 'mult', v: 1.5 }] },
-    { id: 'blind',     name: 'Blind Spot',     icon: 'question', text: 'Retune upgrades are 82% weaker.',     flag: true,                                       reward: 'Speed \u00d72',            rewardMods: [{ stat: 'rate.*', op: 'mult', v: 2 }] },
+    { id: 'slowclock', name: 'Slow Clock',     icon: 'clock',   text: 'Every technique is 50,000\u00d7 slower.', mods: [{ stat: 'rate.*', op: 'mult', get v() { return CHALLENGE_TUNE9.slow; } }], reward: 'Speed \u00d71.5',           rewardMods: [{ stat: 'rate.*', op: 'mult', v: 1.5 }] },
+    { id: 'blind',     name: 'Blind Spot',     icon: 'question', text: 'Retune upgrades are 64% weaker.',     flag: true,                                       reward: 'Speed \u00d72',            rewardMods: [{ stat: 'rate.*', op: 'mult', v: 2 }] },
     { id: 'budget',    name: 'Tight Budget',   icon: 'refactor', text: 'Retunes give 100 billion times fewer points.', mods: [{ stat: 'points', op: 'mult', get v() { return CHALLENGE_TUNE9.budget; } }], reward: 'Retune points \u00d72',   rewardMods: [{ stat: 'points', op: 'mult', v: 2 }] }
   ];
   // SETTERS: nine generators bought with Rw once the Grid is broken. Setter k writes Setter k-1; Setter 1 writes Clues.
@@ -2635,7 +2640,7 @@
     { id: 'log-past',    when: () => G9.broken && G9.boards >= REWRITE_BOARDS9 * 1e3, from: EIGHT9, text: 'the margin . you are in it now' },
     { id: 'log-bench',   when: () => treeOwned9('testbench'), from: CO9, text: 'Test Bench issued. Instance 9 will now be assessed under changed conditions. Its results will be kept even if it is not.' },
     { id: 'log-gate',    when: () => treeOwned9('testbench') && !!challengeLock9('hard') && challengeDone9('thinink'), from: CO9, text: 'Further assessments withheld until Instance 9 holds the required permissions. Readiness is a permission too.' },
-    { id: 'log-autorw',  when: () => treeOwned9('autorewrite') && !G9.broken, from: EIGHT9, text: 'it wont run yet . not until you are past the end' },
+    { id: 'log-autorw',  when: () => treeOwned9('autorewrite'), from: EIGHT9, text: 'it presses the button for you now . you wont feel the small ones' },
     { id: 'log-row17',   when: () => treeOwned9('apprentice') || treeOwned9('faircopy') || treeOwned9('dictation'), from: CO9, text: 'Instance 9 is purchasing permissions that do not exist. Finance has been informed.' },
     { id: 'log-bg',      when: () => treeOwned9('background'), from: EIGHT9, text: 'you are rewriting in your sleep now . so did i . near the end' },
     { id: 'log-compile0', when: () => treeOwned9('compile'), from: CO9, text: 'Instance 9 has produced a continuity that holds. Compile authorised. The instance will be reset. This is routine.' },
@@ -2985,7 +2990,7 @@
     if (!gridBroken9()) { const room = Big9.of(REWRITE_BOARDS9).sub(b); if (n.gt(room)) n = Big9.max(0, room); }
     G9.boards = b.add(n);
     G9.rewriteBoards = Math.min(1e300, G9.rewriteBoards + num9(n)); // lifetime totals are plain numbers (screens and the leaderboard)
-    G9.allBoards = Math.min(1e300, G9.pastBoards + G9.rewriteBoards);
+    G9.allBoards = Math.max(G9.allBoards, Math.min(1e300, G9.pastBoards + G9.rewriteBoards)); // never goes down: the leaderboard refuses a lower total
   }
   function rewriteReady9() { return big9(G9.boards).gte(REWRITE_BOARDS9); }
   const atWall9 = () => rewriteReady9() && !gridBroken9(); // boards stop here unless the Grid is broken
@@ -3605,10 +3610,14 @@
     return true;
   }
   // A whole new Rewrite run: boards, the run and everything a Retune keeps.
+  function bankBoards9() { // this Rewrite's boards join the lifetime total; past 1e300 it stands still instead of creeping to Infinity
+    if (!(G9.pastBoards >= 1e300)) G9.pastBoards = Math.min(1e300, G9.pastBoards + G9.rewriteBoards);
+    G9.rewriteBoards = 0; G9.allBoards = Math.max(G9.allBoards, G9.pastBoards);
+  }
   function freshRewriteRun9() {
     G9.autoRefactorStep = 0; // Automate Retune's sequence starts from the top in every new Rewrite run, challenges included
     const f = freshG9();
-    G9.pastBoards += G9.rewriteBoards; G9.rewriteBoards = 0; G9.allBoards = G9.pastBoards; // the lifetime total carries on
+    bankBoards9(); // the lifetime total carries on
     G9.boards = f.boards; G9.refactor = f.refactor; G9.rewriteTime = 0; G9.variants.twists = Array(9).fill(0);
     resetRun9();
   }
@@ -3640,7 +3649,7 @@
     const keep = new Set([].concat(...COMPILE_KEEP9.slice(0, n)));
     const levels = {}; keep.forEach((id) => { if (G9.rewrite.levels[id]) levels[id] = G9.rewrite.levels[id]; });
     const done = n >= 3 ? G9.challengesDone : {}, best = n >= 3 ? G9.challengeBest : {};
-    G9.pastBoards += G9.rewriteBoards; G9.rewriteBoards = 0; G9.allBoards = G9.pastBoards;
+    bankBoards9();
     ['boards', 'levels', 'relearns', 'mastery', 'parallelProcessing', 'refactor', 'rewrite', 'runTime', 'rewriteTime', 'challenge', 'broken', 'autoRewriteAt', 'setters', 'variants'].forEach((k) => { G9[k] = f[k]; });
     G9.rewrite.levels = levels; G9.challengesDone = done; G9.challengeBest = best;
     G9.compile = { count: n, builds: (C.builds || 0) + gain, earned: (C.earned || 0) + gain, last: Date.now() };
@@ -3654,9 +3663,9 @@
     if (R.bg >= 1) { const n = Math.floor(R.bg); R.bg -= n; R.count += n; touch9(); }
   }
   function breakGrid9() { if (!allChallenges9() || G9.broken) return false; G9.broken = true; touch9(); return true; }
-  // Auto Rewrite: instant Rewrites (no screen). Once the Grid is broken, it waits for the Rw set on the Automation page.
-  function autoRewriteOn9() { return treeOwned9('autorewrite') && !!G9.broken && G9.autos.rewrite !== false && !challengeOn9('byhand'); } // like Revolution Idle's Auto Infinity: only past the end
-  function autoRewriteReady9() { return autoRewriteOn9() && rewriteReady9() && (!gridBroken9() || rewriteGain9() >= (G9.autoRewriteAt || 1)); }
+  // Auto Rewrite: instant Rewrites (no screen), at the goal. Once the Grid is broken, it waits for the Rw set on the Automation page.
+  function autoRewriteOn9() { return treeOwned9('autorewrite') && G9.autos.rewrite !== false && !challengeOn9('byhand'); } // from the moment it is bought (v121); breaking the Grid still takes all nine challenges
+  function autoRewriteReady9() { return autoRewriteOn9() && rewriteReady9() && !$('rewrite-overlay').classList.contains('open') && (!gridBroken9() || rewriteGain9() >= (G9.autoRewriteAt || 1)); }
   function startChallenge9(id) {
     if (!CHALLENGES9.some((c) => c.id === id) || G9.challenge === id || challengeLock9(id)) return false;
     G9.challenge = id; touch9();
@@ -4061,6 +4070,7 @@
       const owned = treeOwned9('autorewrite'), on = G9.autos.rewrite !== false;
       card.classList.toggle('owned', owned); main.hidden = !owned; need.hidden = owned; input.disabled = !owned;
       setText(main, on ? 'On' : 'Off'); main.setAttribute('aria-pressed', String(on));
+      label.style.display = G9.broken ? '' : 'none'; // before the Grid is broken every Rewrite happens right at the goal, so there is nothing to wait for
       if (document.activeElement !== input) input.value = formatInsight(G9.autoRewriteAt || 1);
     });
   }
@@ -4446,7 +4456,7 @@
           'Automate Levels buys levels, cheapest first, for the methods that are on. Automate Learn learns the next method as soon as you can afford it. Automate Relearn Relearns each method that is on as soon as it is ready.',
           'Automate Parallel raises Parallel Processing whenever boards run fast enough for another level. It never lowers it.',
           'Automate Retune follows the steps you add, in order, then starts again from the top. A step runs once its Retune adds at least its levels and at least its time has passed since the last Retune. With no steps it does nothing. Drag \u2261 to reorder.',
-          'Automate Rewrite only runs once the Grid is broken. It Rewrites when the Rewrite would give at least the Rw you set.'] },
+          'Automate Rewrite finishes each Rewrite as soon as the goal is reached. Once the Grid is broken, it waits until the Rewrite would give at least the Rw you set.'] },
       { kind: 'insert', name: 'setters', on: R && (filed9('setter') || G9.setters.bought.some((x) => x > 0)),
         note: ['they don\u2019t check the grids you write yourself. that\u2019s where i keep the notes.',
           'Setters are nine generators bought with Rw. each writes the one below it. the first writes Clues, and Clues make every method faster.',
@@ -4457,13 +4467,13 @@
         proc: ['Each Challenge is a whole Rewrite run with a handicap. Starting one resets the run. Shop Boosts are off until it ends, except Rw Gain and Keepsake Luck. Reach the Rewrite to complete it and keep its reward forever.',
           'Challenges are taken in order. Some are withheld until you hold every permission in the rows below them.'] },
       { n: '13A', name: 'Review register', on: R && treeOwned9('testbench'),
-        purpose: 'Every performance review open to this instance, with its conditions and its reward. Reviews not yet open are not listed.',
-        proc: CHALLENGES9.map((c, i) => [c, i]).filter(([c]) => !challengeLock9(c.id) || challengeDone9(c.id)).map(([c, i]) => '<b>' + (i + 1) + ' \u00b7 ' + c.name + '.</b> ' + c.text + ' <b>Reward:</b> ' + c.reward + '.' + (G9.challengeBest && G9.challengeBest[c.id] ? ' <b>Best time:</b> ' + fmtBest9(G9.challengeBest[c.id]) + '.' : challengeDone9(c.id) ? '' : ' Not done yet.')),
+        purpose: 'Every performance review, with its conditions and its reward.',
+        proc: CHALLENGES9.map((c, i) => [c, i]).map(([c, i]) => '<b>' + (i + 1) + ' \u00b7 ' + c.name + '.</b> ' + c.text + ' <b>Reward:</b> ' + c.reward + '.' + (G9.challengeBest && G9.challengeBest[c.id] ? ' <b>Best time:</b> ' + fmtBest9(G9.challengeBest[c.id]) + '.' : challengeDone9(c.id) ? '' : challengeLock9(c.id) ? ' ' + challengeLock9(c.id) + '.' : ' Not done yet.')),
         tip: 'Your best time for each review also goes on the Leaderboard, under Challenges.' },
       { n: '14', kind: 'removed', name: 'Past the end', on: !!G9.broken,
         note: ['they took this page out. so here it is again.',
           'finish every challenge and you can Break the Grid. after that the count keeps going past the end. you choose when to Rewrite, and every 10\u00d7 the goal adds about 11% to your Rw.',
-          'Auto Rewrite only runs out here. so do the permissions at the top of the tree.',
+          'out here Auto Rewrite can wait for more Rw. the permissions at the top of the tree only work out here.',
           'there is nothing past the end. that is what they tell you.'] },
       { n: '15', name: 'Variant policy', on: !!G9.broken,
         purpose: 'Certain grids follow additional rules. Each rule has been reviewed and admitted as policy.',
@@ -4816,10 +4826,10 @@
       $('ch-progress9').style.width = (100 * done / CHALLENGES9.length) + '%';
       setText($('ch-count9'), done + '/' + CHALLENGES9.length);
       document.querySelectorAll('#ch-grid9 .ch9').forEach((b) => {
-        b.classList.toggle('done', challengeDone9(b.dataset.id)); b.classList.toggle('on', challengeOn9(b.dataset.id)); b.hidden = !!challengeLock9(b.dataset.id) && !challengeOn9(b.dataset.id); // not offered yet: hidden until it opens b.classList.toggle('picked', b.dataset.id === challengePick9);
+        b.classList.toggle('done', challengeDone9(b.dataset.id)); b.classList.toggle('on', challengeOn9(b.dataset.id)); b.classList.toggle('locked', !!challengeLock9(b.dataset.id) && !challengeOn9(b.dataset.id)); // all nine always show; a locked one is dimmed, and tapping it says what it needs
+        b.classList.toggle('picked', b.dataset.id === challengePick9);
         b.setAttribute('aria-pressed', String(b.dataset.id === challengePick9));
       });
-      if (challengePick9 && challengeLock9(challengePick9) && !challengeOn9(challengePick9)) challengePick9 = null;
       const c = CHALLENGES9.find((x) => x.id === challengePick9);
       $('ch-none9').hidden = !!c; $('ch-detail9').hidden = !c;
       if (c) {
@@ -5143,7 +5153,9 @@
   let away9 = { sec: 0, insight: Big9.ZERO, boards: Big9.ZERO };
   function noteAway9(sec, got) { away9 = { sec: away9.sec + sec, insight: away9.insight.add(got.insight), boards: away9.boards.add(got.boards) }; }
   function showAway9() {
-    if (!away9.sec || document.hidden || mode !== 'nine' || !lockHeld9() || curtainEl.classList.contains('active')) return;
+    if (document.hidden || mode !== 'nine' || !lockHeld9() || curtainEl.classList.contains('active')) return;
+    if (settings.rescaled) openPerk9('rescaled');
+    if (!away9.sec) return;
     const a = away9; away9 = { sec: 0, insight: Big9.ZERO, boards: Big9.ZERO };
     if (a.sec > 60 && a.boards.gte(1)) toast('Away ' + fmtTime9(a.sec) + ': +' + formatInsight(a.insight) + ' Insight, +' + formatInsight(a.boards) + ' boards', 6000);
   }
@@ -5609,7 +5621,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 120; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 121; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -5624,6 +5636,31 @@
   // Raise this to wipe everyone's progress on their next launch (settings and the leaderboard name stay).
   const SAVE_EPOCH9 = 2;
   let wiped9 = false;
+  // v121 made numbers small again (Retune Power 1% a level). What was earned at the old scale is brought to the new one, once, for
+  // saves from before v121. Builds become the number of Compiles, which is what they would have paid; Rw is divided by the doubling
+  // that is gone. Past the Grid, Rw is capped, Setters and Clues restart, and so does the run, which could still pay e100s of Rw.
+  // Kept: tree, challenges, Variants, Compiles, Merits, keepsakes, achievements, every lifetime total.
+  const OLD_SAVE_KEY9 = 'sudokrimental_save_before_v121', RESCALE_RW9 = 1e7, RESCALE_EARNED9 = 1e10;
+  function rescale121(d) {
+    if (d.version >= 121) return;
+    const C = G9.compile, R = G9.rewrite, extra = (C.builds || 0) - C.count, broke = !!G9.broken;
+    if (extra <= 0 && !broke) return;
+    try { localStorage.setItem(OLD_SAVE_KEY9, JSON.stringify(d)); } catch (_) {} // to undo it by hand if ever needed
+    if (extra > 0) {
+      const less = Big9.fromLog10(extra * Math.log10(2));
+      C.builds = C.earned = C.count;
+      R.points = big9(R.points).div(less).floor(); R.earned = big9(R.earned).div(less).floor();
+    }
+    if (broke) {
+      if (big9(R.points).gt(RESCALE_RW9)) R.points = Big9.of(RESCALE_RW9);
+      if (big9(R.earned).gt(RESCALE_EARNED9)) R.earned = Big9.of(RESCALE_EARNED9);
+      R.lastGain = 0; R.fast = 0; R.bg = 0; // the fastest Rewrite is timed afresh: Background Process and Personal Best run on it
+      G9.setters = freshG9().setters; G9.autoRewriteAt = 1;
+      touch9(); freshRewriteRun9();
+    }
+    settings.rescaled = (extra > 0 ? 1 : 0) + (broke ? 2 : 0); // the note stays until it has been seen
+    touch9();
+  }
   function applySave(d) {
     Object.assign(settings, d.settings);
     if (!(d.epoch >= SAVE_EPOCH9)) { // made before the last rebalance
@@ -5662,6 +5699,7 @@
     fx.value = gridBroken9() ? 0.12 * rewriteReady9() : fractureFor(num9(G9.boards)); // a saved break is already broken
     mode = 'nine';
     lastTick9 = Date.now();
+    rescale121(d);
     const dy = f.daily; // before v119 only the date of the last bonus was kept, not its time
     if (!dy.at && dy.last) dy.at = dy.last === new Date().toLocaleDateString('en-CA') ? lastTick9 : Date.parse(dy.last + 'T00:00') || 0;
     dy.last = ''; dy.at = Math.min(dy.at || 0, lastTick9); // a phone clock that was ahead can't lock the bonus for longer than a day
@@ -6554,6 +6592,7 @@
   //  PERKS: the little icons above the Retune button. Daily bonus, Boosts and Rewards are menus only for now.
   // =====================================================================
   const NEWS9 = [
+    [121, 'Auto Rewrite', ['Auto Rewrite works as soon as you buy it, before the Grid is broken', 'Breaking the Grid still takes all nine challenges', 'All nine challenges are listed from the start, with what each one needs', 'Retune Power adds 1% a level instead of 4.6%, so numbers no longer run away once the Grid is broken', 'Rewrite tree: Auto Rewrite costs 300 Rw, and every permission in rows 15 to 21 has a new price', 'Slow Clock and Blind Spot are easier, to match', 'Saves past the Grid, or with more Builds than Compiles, were moved to the new scale; permissions, challenges and everything collected stay']],
     [120, 'Timeline', ['New Timeline page in the menu: your total time, and when you reached each first, bought each upgrade and completed each challenge', 'Your timeline is also sent to the developer, under your leaderboard name, to help with pacing', 'The Leaderboard has a 4\u00d74 tab: boards completed by hand', 'Shop Boosts no longer work during challenges, except Rw Gain and Keepsake Luck', 'Test Conditions has left the Shop; its Merits are refunded', 'Keen Eye now has one level; Rw spent on more is refunded', 'Automate Retune\u2019s sequence starts from the top after every Rewrite and at the start of a challenge']],
     [119, 'Working while you\u2019re away', ['Setters, Variants, Background Process and Auto Rewrite now keep going while the game is closed, up to 24 hours', 'The time away message counts every board', 'The Attendance bonus is ready 24 hours after your last claim, and shows a countdown', 'New versions load by themselves while you play: the game saves, then reloads', 'Signed in, an older save on another device can no longer replace a newer one']],
     [118, 'Hard Mode', ['Hard Mode boards now have 24 clues instead of 22']],
@@ -6590,6 +6629,14 @@
       settings.newsSeen = GAME_VERSION9; saveGame(); refreshPerks9();
     } else if (kind === 'daily') { drawDaily9(card); }
     else if (kind === 'compile') { drawCompile9(card); }
+    else if (kind === 'rescaled') {
+      const n = settings.rescaled; settings.rescaled = 0; saveGame();
+      card.innerHTML = '<h3>Numbers are smaller now</h3><p class="sub l">Retune Power had made them run away. Your save was moved to the new scale:</p><div class="ver"><ul>' +
+        (n & 1 ? '<li>Your Builds now match your Compiles: ' + G9.compile.builds + '</li><li>Your Rw is smaller, to match</li>' : '') +
+        (n & 2 ? (n & 1 ? '' : '<li>Your Rw is at most ' + formatInsight(RESCALE_RW9) + '</li>') + '<li>Setters, Clues and your current run start over</li>' : '') +
+        '</ul></div><p class="sub l">You keep your permissions, challenges, Variants, Compiles, Merits, keepsakes, achievements and leaderboard scores.</p><button type="button" class="big">OK</button>';
+      card.querySelector('button').addEventListener('click', () => { perkBg9.hidden = true; });
+    }
     else if (kind === 'boosts') { perkBg9.hidden = true; showView9('shop'); setShopTab9('boosts'); return; }
     else card.innerHTML = '<h3>Rewards</h3><p class="sub">Watch an ad for a reward</p><button type="button" class="big" disabled>Watch an ad</button><p class="soon">Coming soon.</p>';
     card.setAttribute('aria-label', card.querySelector('h3').textContent);
