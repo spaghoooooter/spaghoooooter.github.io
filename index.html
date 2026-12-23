@@ -1099,8 +1099,9 @@
   #problem9 button { min-height: 30px; padding: 0 .8rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: .8rem; }
   /* ---------- Leaderboard ---------- */
   #view-leaderboard9 { gap: .5rem; }
-  #lb-tabs9 { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
+  #lb-tabs9 { display: grid; grid-template-columns: 1.15fr .7fr 1.15fr; border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
   #lb-tabs9 button, #lb-tabs9 select { min-height: 44px; border: 0; background: none; color: var(--text-muted); font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; text-align: center; text-align-last: center; -webkit-appearance: none; appearance: none; padding: 0 .5rem; }
+  #lb-tab-fours9 { border-left: 1.5px solid var(--border-strong) !important; }
   #lb-tabs9 select { border-left: 1.5px solid var(--border-strong); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 14px) 20px, calc(100% - 9px) 20px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 1.4rem; }
   #lb-tabs9 .on { background: var(--text); color: var(--bg); }
   #lb-tabs9 option { color: var(--text); background: var(--bg); }
@@ -1110,6 +1111,25 @@
   #lb-name9 { flex: 1; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #lb-me9 .set-btn, #lb-edit9 .set-btn { padding: 0 .9rem; }
   #lb-input9 { flex: 1; min-width: 0; height: 42px; padding: 0 .7rem; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+  #view-timeline9 { gap: .5rem; }
+  #tl-top9 { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  #tl-top9 div { padding: .55rem .7rem; border: 1.5px solid var(--border-strong); border-radius: 10px; font-size: .78rem; color: var(--text-muted); }
+  #tl-top9 b { display: block; font-size: 1.15rem; color: var(--text); font-variant-numeric: tabular-nums; }
+  #tl-dev9 { display: flex; gap: .5rem; }
+  #tl-dev9[hidden], #tl-note9:empty { display: none; }
+  #tl-dev9 select { flex: 1; min-width: 0; height: 42px; padding: 0 .6rem; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+  #tl-note9 { margin: 0 .2rem; font-size: .82rem; color: var(--text-muted); }
+  #tl-list9 { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0; list-style: none; border: 1.5px solid var(--border-strong); border-radius: 10px; }
+  #tl-list9 li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .6rem; min-height: 44px; padding: .3rem .7rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  #tl-list9.two li { grid-template-columns: 1fr 4.6rem 4.6rem; font-size: .85rem; }
+  #tl-list9.two li span { text-align: right; overflow: hidden; text-overflow: ellipsis; }
+  #tl-list9 li:last-child { border-bottom: 0; }
+  #tl-list9 b { font-weight: 500; }
+  #tl-list9 small { display: block; font-size: .74rem; font-weight: 400; color: var(--text-muted); }
+  #tl-list9 .major b, #tl-list9 .major span { font-weight: 750; }
+  #tl-list9 .major { box-shadow: inset 3px 0 0 var(--text); }
+  #tl-list9 .major small { font-weight: 400; }
+  #tl-list9 li.old, #tl-list9.two li.old { display: block; padding: .7rem; font-size: .82rem; color: var(--text-muted); }
   #lb-list9 { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0; list-style: none; border: 1.5px solid var(--border-strong); border-radius: 10px; }
   #lb-list9 li { display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: center; gap: .4rem; min-height: 40px; padding: 0 .7rem 0 .4rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
   #lb-list9 li:last-child { border-bottom: 0; }
@@ -1405,6 +1425,14 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1452,7 +1480,7 @@
       </div>
       <div class="view9" id="view-leaderboard9" hidden>
         <h2 class="page-title9">Leaderboard</h2>
-        <div id="lb-tabs9"><button type="button" id="lb-tab-boards9" class="on">Total Boards</button><select id="lb-tab-ch9" aria-label="Challenges"></select></div>
+        <div id="lb-tabs9"><button type="button" id="lb-tab-boards9" class="on">Total Boards</button><button type="button" id="lb-tab-fours9">4×4</button><select id="lb-tab-ch9" aria-label="Challenges"></select></div>
         <p id="lb-status9">Total boards finished, by every player.</p>
         <p id="lb-ask9" hidden></p>
         <div id="lb-me9"><span id="lb-name9"></span><button type="button" class="set-btn" id="lb-rename9">Set name</button></div>
@@ -1495,6 +1523,13 @@
         <div id="shop-scroll9"><div id="shop-boosts9"></div><div id="shop-skins9" hidden><h3>Board Skins</h3><ul id="shop-list9"></ul></div></div>
       </div>
       <div class="view9" id="view-inbox9" hidden><h2 class="page-title9">Inbox</h2><p id="inbox-sub9"></p><div id="inbox-tabs9" hidden><button type="button" data-tab="memos">Memos</button><button type="button" data-tab="files">unlisted</button></div><div id="inbox9"></div></div>
+      <div class="view9" id="view-timeline9" hidden>
+        <h2 class="page-title9">Timeline</h2>
+        <div id="tl-top9"><div><b id="tl-all9"></b>Total time, away included</div><div><b id="tl-open9"></b>With the game open</div></div>
+        <div id="tl-dev9" hidden><select id="tl-who9" aria-label="Player"><option value="">Your timeline</option></select><button type="button" class="set-btn" id="tl-copy9">Copy table</button></div>
+        <p id="tl-note9"></p>
+        <ol id="tl-list9"></ol>
+      </div>
       <div class="view9" id="view-logs9" hidden><h2 class="page-title9">Logs</h2><ol id="logs9"></ol></div>
       <div class="view9" id="view-formula9" hidden><h2 class="page-title9">Formula</h2><div id="formula9"></div></div>
       <div class="view9" id="view-settings9" hidden>
@@ -1518,6 +1553,7 @@
         <div id="menu-back9" hidden></div>
         <div id="menu9" hidden>
           <button type="button" data-view="leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13h5v7M9.5 20V8h5v12M15 20v-9h5v9M3 20.5h18"/></svg>Leaderboard</button>
+          <button type="button" data-view="timeline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M6 6h12M6 12h8M6 18h10"/><circle cx="6" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="6" cy="18" r="1.8"/></svg>Timeline</button>
           <button type="button" data-view="achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H3.500c0 3.500 1.500 5 4 5.300M17 5.500h3.500c0 3.500-1.500 5-4 5.300M12 14v3.500M8 20.500h8M9.500 17.500h5"/></svg>Achievements</button>
           <button type="button" data-view="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500h14l-1 12H6zM9 8.500V7a3 3 0 0 1 6 0v1.500"/></svg>Shop</button>
           <button type="button" data-view="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.300 9.300a2.800 2.800 0 1 1 3.900 2.600c-.8.400-1.200 1-1.200 1.900v.4"/><circle cx="12" cy="17.300" r=".9" fill="currentColor" stroke="none"/></svg>Help</button>
@@ -2272,7 +2308,7 @@
     { id: 'autoparallel', row: 4,  col: 3, cost: TC9.r4, needs: ['autolearn'], icon: 'robot', name: 'Auto Parallel', text: 'Adds Automate Parallel' },
     { id: 'twice',        row: 5,  col: 3, cost: TC9.r5, needs: ['autoparallel'], icon: 'pencil', name: 'Double Rw', text: 'Each Rewrite gives \u00d72 Rw', mods: [{ stat: 'rw', op: 'mult', v: 2 }] },
     { id: 'headstart',    row: 5,  col: 5, cost: TC9.r5, needs: ['autoparallel'], icon: 'two', name: 'Head Start', text: 'Every run starts with Locked and Pairs learned' },
-    { id: 'keen',         row: 6,  col: 2, cost: TC9.r5, grow: 10, max: 3, needs: ['autorefactor', 'twice'], icon: 'target', name: 'Keen Eye', text: () => 'Keepsakes are found \u00d710 as often in the 4\u00d74, per level (' + (G9.rewrite.levels.keen || 0) + '/3), now \u00d7' + keenMult9() },
+    { id: 'keen',         row: 6,  col: 2, cost: TC9.r5, needs: ['autorefactor', 'twice'], icon: 'target', name: 'Keen Eye', text: 'Keepsakes are found \u00d710 as often in the 4\u00d74' },
     { id: 'memory',       row: 6,  col: 4, cost: TC9.r5, needs: ['twice', 'headstart'], icon: 'book', name: 'Long Memory', text: 'Each Relearn \u00d7+0.02 more', mods: [{ stat: 'relearn', op: 'add', v: 0.02 }] },
     { id: 'testbench',    row: 7,  col: 3, cost: TC9.r7, needs: ['keen', 'memory'], icon: 'clock', name: 'Test Bench', text: 'Opens Challenges' },
     { id: 'batch',        row: 8,  col: 1, cost: TC9.r8, needs: ['testbench'], icon: 'grid', name: 'Batch Size', text: () => 'Boards count more the longer this Rewrite runs (up to \u00d710), now \u00d7' + fmtMult9(batchMult9()), mods: () => [{ stat: 'batch', op: 'mult', v: batchMult9() }] },
@@ -2310,7 +2346,7 @@
   const REWRITE_BOOSTS9 = Object.fromEntries(TREE9.map((n) => [n.id, Object.assign({ max: 1 }, n, { cost: (L) => n.cost * Math.pow(n.grow || 1, L || 0), mods: () => (typeof n.mods === 'function' ? n.mods() : n.mods || []) })]));
   const treeMaxed9 = (id) => (G9.rewrite.levels[id] || 0) >= REWRITE_BOOSTS9[id].max;
   const treeNext9 = (id) => REWRITE_BOOSTS9[id].cost(G9.rewrite.levels[id] || 0);
-  const keenMult9 = () => Math.pow(10, G9.rewrite.levels.keen || 0); // Keen Eye: keepsakes x10 as often per level
+  const keenMult9 = () => (treeOwned9('keen') ? 10 : 1); // Keen Eye: keepsakes x10 as often; one level only since v120
   const treeOwned9 = (id) => !!G9.rewrite.levels[id];
   // Best challenge times (seconds of play). Well Tested turns their total into speed; it grows faster the closer the total
   // gets to zero, so all nine under 100 ms (under 0.9 s in all) is enormous. A challenge not done yet counts as cap.
@@ -2804,6 +2840,7 @@
       crack: 0,                                             // seed of the current crack pattern
       challenge: '', challengesDone: {}, challengeBest: {}, dev: {}, // the challenge being played; those completed; best times (s)
       shade: 'gray', shades: {},                            // the Shades skin's colour, and the colours bought
+      marks: {}, clock: { all: 0, open: 0 },                // timeline: when each milestone first happened, and total / game-open seconds; never reset
       awayPart: 0,                                          // share of a board left over from the last time away
       collection: {},                                       // 4x4 collectibles: id -> copies; never reset
       born: Date.now(),                                     // when this game started; an erase made later wipes it
@@ -2849,12 +2886,13 @@
     { sec: 'four',    id: 'luck',      name: 'Keepsake Luck',  icon: 'target',   per: 10, max: 15, cost: 1500,                  text: 'Keepsakes turn up more often, never better than 1 in 10' },
     { sec: 'retune',  id: 'points',    name: 'Retune Points',  icon: 'refactor', per: 10, max: 15, cost: 2000, stat: 'points',  text: 'More points from every Retune' },
     { sec: 'retune',  id: 'power',     name: 'Retune Power',   icon: 'moon',     per: 3,  max: 7,  cost: 3000,                  text: 'Retune upgrades are stronger' },
-    { sec: 'rewrite', id: 'rw',        name: 'Rw Gain',        icon: 'book',     per: 10, max: 15, cost: 3000, stat: 'rw',      text: 'More Rw from every Rewrite' },
-    { sec: 'rewrite', id: 'challenge', name: 'Test Conditions', icon: 'lock',    per: 20, max: 15, cost: 2500, stat: 'rate.*', during: true, text: 'Techniques are faster during a challenge' }
+    { sec: 'rewrite', id: 'rw',        name: 'Rw Gain',        icon: 'book',     per: 10, max: 15, cost: 3000, stat: 'rw',      text: 'More Rw from every Rewrite' }
   ];
   const BOOST_SECS9 = [['solve', 'Solving', () => true], ['four', 'Break room', () => (G9.counts.fours || 0) > 0],
     ['retune', 'Retune', () => G9.refactor.count > 0 || G9.rewrite.count > 0], ['rewrite', 'Rewrite', () => G9.rewrite.count > 0]];
-  function boostMult9(id) { const b = BOOSTS9.find((x) => x.id === id); return 1 + b.per / 100 * Math.min(b.max, G9.boosts[id] || 0); }
+  // Off during a challenge, so challenge times compare play and not Merits (v120). Rw Gain and Keepsake Luck stay: neither makes a challenge faster.
+  const BOOST_STAYS9 = ['rw', 'luck'], boostOff9 = (id) => !!G9.challenge && !BOOST_STAYS9.includes(id);
+  function boostMult9(id) { if (boostOff9(id)) return 1; const b = BOOSTS9.find((x) => x.id === id); return 1 + b.per / 100 * Math.min(b.max, G9.boosts[id] || 0); }
   function touch9() { modCache9 = null; statCache9 = {}; statBigCache9 = {}; } // call after changing anything in G9, owned9 or a modifier
 
   function boostLevel9(layer, id) {
@@ -2892,7 +2930,7 @@
     if (G9.setters.clues > 0 && !G9.challenge) add('rewrite', 'Clues', [{ stat: 'rate.*', op: 'mult', v: clueMult9(), lv: clueLog9() }]); // challenges don't count Clues
     if (G9.rewrite.count > 0) add('rewrite', 'Rewrites after the first', [{ stat: 'rw', op: 'add', v: 2 }]);
     { const t = collectTotals9(); for (const k in t) if (t[k]) add('achievement', 'Collection (' + STATS9[k][1] + ')', [{ stat: STATS9[k][0], op: 'mult', v: 1 + t[k] / 100 }]); }
-    BOOSTS9.forEach((b) => { const L = G9.boosts[b.id] || 0; if (L && b.stat && (!b.during || G9.challenge)) add('achievement', 'Boost: ' + b.name, [{ stat: b.stat, op: 'mult', v: boostMult9(b.id) }]); });
+    BOOSTS9.forEach((b) => { const L = G9.boosts[b.id] || 0; if (L && b.stat && !boostOff9(b.id)) add('achievement', 'Boost: ' + b.name, [{ stat: b.stat, op: 'mult', v: boostMult9(b.id) }]); });
     if (G9.dev.clues !== undefined) add('dev', 'dev clues', [{ stat: 'clues', op: 'set', v: G9.dev.clues }]);
     modCache9 = out;
     // Relearns use the 'relearn' stat, so they are added once everything it depends on is in place.
@@ -3046,6 +3084,7 @@
         let dt = wall ? 600 : automated ? Math.max(least, Math.min(600, G9.runTime / 40)) : growing ? 600 : left;
         if (performance.now() - t0 > 2500) dt = Math.max(dt, left / 20);
         dt = Math.min(left, dt); left -= dt;
+        G9.clock.all += dt; markTimes9();
         runSetters9(dt); runBackground9(dt);
         if (wall) continue; // the run is finished and waits for its Rewrite
         touch9();
@@ -3567,6 +3606,7 @@
   }
   // A whole new Rewrite run: boards, the run and everything a Retune keeps.
   function freshRewriteRun9() {
+    G9.autoRefactorStep = 0; // Automate Retune's sequence starts from the top in every new Rewrite run, challenges included
     const f = freshG9();
     G9.pastBoards += G9.rewriteBoards; G9.rewriteBoards = 0; G9.allBoards = G9.pastBoards; // the lifetime total carries on
     G9.boards = f.boards; G9.refactor = f.refactor; G9.rewriteTime = 0; G9.variants.twists = Array(9).fill(0);
@@ -3604,6 +3644,7 @@
     ['boards', 'levels', 'relearns', 'mastery', 'parallelProcessing', 'refactor', 'rewrite', 'runTime', 'rewriteTime', 'challenge', 'broken', 'autoRewriteAt', 'setters', 'variants'].forEach((k) => { G9[k] = f[k]; });
     G9.rewrite.levels = levels; G9.challengesDone = done; G9.challengeBest = best;
     G9.compile = { count: n, builds: (C.builds || 0) + gain, earned: (C.earned || 0) + gain, last: Date.now() };
+    G9.autoRefactorStep = 0;
     touch9(); resetRun9();
     return true;
   }
@@ -3672,6 +3713,37 @@
   }
 
   // =====================================================================
+  //  TIMELINE: the time played at which each milestone first happened. Kept in the save, never reset, and only the first time
+  //  counts. Everything is found by looking at the state each tick, so taps, automation and time away are all covered.
+  //  G9.marks[key] = [total seconds, seconds with the game open, date], or -1 for things done before v120 began tracking.
+  // =====================================================================
+  const MARKS9 = [ // key, name, has it happened, major?
+    ...TECHS9.filter((t) => t.id !== 'singles').map((t) => ['tech_' + t.id, 'Learned ' + t.name, () => owned9.has(t.id)]),
+    ['relearn', 'First Relearn', () => Object.values(G9.relearns).some((n) => n > 0)],
+    ['parallel', 'First Parallel level', () => G9.parallelProcessing > 1],
+    ['retune', 'First Retune', () => G9.refactor.count > 0, true],
+    ...Object.keys(REFACTOR_BOOSTS9).map((id) => ['retune_' + id, 'Retune upgrade: ' + REFACTOR_BOOSTS9[id].name, () => (G9.refactor.levels[id] || 0) > 0]),
+    ['rewrite', 'First Rewrite', () => G9.rewrite.count > 0, true],
+    ...[].concat(...TREE9.map((n) => Array.from({ length: n.max || 1 }, (_, k) => ['tree_' + n.id + (k ? '_' + (k + 1) : ''), 'Rewrite tree: ' + n.name + (n.max > 1 ? ' ' + (k + 1) : ''), () => (G9.rewrite.levels[n.id] || 0) > k]))),
+    ...CHALLENGES9.map((c, k) => ['challenge_' + c.id, 'Challenge ' + (k + 1) + ' completed: ' + c.name, () => challengeDone9(c.id), true]),
+    ...SETTERS9.map((x, k) => ['setter_' + (k + 1), 'First ' + x.name, () => G9.setters.bought[k] > 0]),
+    ['break', 'Broke the Grid', () => !!G9.broken, true],
+    ...VARIANTS9.map((v, k) => ['variant_' + v.id, 'Variant: ' + v.name, () => variantOwned9(k)]),
+    ['compile', 'First Compile', () => G9.compile.count > 0, true],
+    ...BOOSTS9.map((b) => ['boost_' + b.id, 'Shop Boost: ' + b.name, () => (G9.boosts[b.id] || 0) > 0])
+  ].map(([key, name, done, major]) => ({ key, name, done, major: !!major }));
+  function markTimes9() {
+    for (const m of MARKS9) if (G9.marks[m.key] === undefined && m.done()) G9.marks[m.key] = [Math.round(G9.clock.all * 10) / 10, Math.round(G9.clock.open * 10) / 10, Date.now()];
+  }
+  // A game from before v120: the total starts from its time played, and whatever it has done, or must have done before a reset, has no time.
+  function beginMarks9() {
+    G9.marks = {}; G9.clock = { all: G9.time || 0, open: 0 };
+    const rw = G9.rewrite.count > 0 || G9.compile.count > 0, learned = Math.max(rw ? TECHS9.length : 1, ...ACHIEVEMENTS9.filter((a) => a.id !== undefined && G9.achievements[a.id] && Array.isArray(a.when) && a.when[0] === 'techs').map((a) => a.when[1]));
+    const had = (k) => (/^tech_/.test(k) ? TECHS9.findIndex((t) => 'tech_' + t.id === k) < learned : /^(relearn|parallel)$/.test(k) ? rw || G9.refactor.count > 0 : /^retune/.test(k) ? rw : /^(rewrite|tree_|challenge_|setter_|variant_|break$)/.test(k) ? G9.compile.count > 0 : false);
+    MARKS9.forEach((m) => { if (m.done() || had(m.key)) G9.marks[m.key] = -1; });
+  }
+
+  // =====================================================================
   //  CLOCK
   // =====================================================================
   let lastTick9 = Date.now();
@@ -3707,6 +3779,8 @@
       const got = catchUp9(real); noteAway9(real, got);
       return;
     }
+    G9.clock.all += real; if (!document.hidden) G9.clock.open += real;
+    safe9('timeline', markTimes9);
     if (autoRewriteReady9() && doRewrite9()) { saveGame(); return; }
     safe9('setters', () => runSetters9(real)); safe9('background', () => runBackground9(real)); // Setters keep writing even while the run waits at the goal
     if (rewriteReady9() && !gridBroken9()) return; // waits for the Rewrite button under the board
@@ -4041,6 +4115,7 @@
     if (v === 'collection' && collReady9) { const first = COLLECT9.findIndex((c) => collected9(c)); collPick9 = Math.max(0, first); }
     if (v === 'leaderboard') openBoard9();
     if (v === 'logs') refreshLogs9();
+    if (v === 'timeline') openTimeline9();
     if (v === 'rewrite') { // 21 rows: open on the next permission to buy
       const nx = TREE9.filter((n) => !treeMaxed9(n.id) && treeOpen9(n)).sort((p, q) => p.cost - q.cost)[0];
       if (treeOwned9('compile')) treePick9 = 'compile'; // Compile is waiting
@@ -4269,7 +4344,7 @@
   const pct9 = (b, L) => '+' + (Math.round(b.per * L * 10) / 10) + '%';
   function refreshBoosts9() {
     const box = $('shop-boosts9');
-    let html = '<p class="boost-why9">Requisitions. The Office invests in instances that earn it. Boosts are permanent: no Retune or Rewrite removes them.</p>';
+    let html = '<p class="boost-why9">Requisitions. The Office invests in instances that earn it. Boosts are permanent: no Retune or Rewrite removes them. During a challenge only Rw Gain and Keepsake Luck work.</p>';
     for (const [sec, title, open] of BOOST_SECS9) {
       if (!open()) { html += '<h3>???</h3><p class="boost-locked9">Not yet authorised for this instance.</p>'; continue; }
       html += '<h3>' + title + '</h3><ul class="boost-list9">' + BOOSTS9.filter((b) => b.sec === sec).map((b) => {
@@ -4344,7 +4419,7 @@
         tip: 'Some objectives on that page were not set by the Office. They show as ??? until you meet them.' },
       { n: '8', name: 'Staff rankings', on: true,
         purpose: 'Instances are ranked by grids verified. Healthy comparison improves output.',
-        proc: ['The Leaderboard ranks everyone by all-time boards, across every Retune and Rewrite. It needs a connection.', 'Challenges ranks the best time for each challenge, fastest first. A time stays on the board even after a Compile clears it here.'] },
+        proc: ['The Leaderboard ranks everyone by all-time boards, across every Retune and Rewrite. It needs a connection.', '4\u00d74 ranks the break room: boards completed by hand.', 'Challenges ranks the best time for each challenge, fastest first. A time stays on the board even after a Compile clears it here.'] },
       { n: '9', name: 'Performance breakdown', on: true,
         purpose: 'Transparency improves output. Every factor in your performance is shown to you.',
         proc: ['The Formula page lists everything that makes up your speed and your Insight, from the top down. Tap a line to open it.'] },
@@ -4363,7 +4438,7 @@
         tip: 'Please do not look at the board during maintenance.' },
       { n: '11', name: 'Permissions', on: R,
         purpose: 'Instances that work well are granted permissions. Permissions are never withdrawn.',
-        proc: ['Rw buys permissions on the Rewrite tree. A permission opens once one connected below it is granted.', 'Some permissions can be granted more than once.'] },
+        proc: ['Rw buys permissions on the Rewrite tree. A permission opens once one connected below it is granted.'] },
       { n: '12', name: 'Automation', on: R,
         purpose: 'To reduce strain, purchasing can be handled on your behalf. You no longer need to watch each grid.',
         proc: ['Each automation comes from a permission on the tree and has its own switch on the Automation page. It acts as soon as it can.',
@@ -4379,7 +4454,7 @@
         tip: 'Each Setter costs 100\u00d7 the one before it.' },
       { n: '13', name: 'Performance reviews', on: R && treeOwned9('testbench'),
         purpose: 'Optional assessments test your work under changed conditions. Completion is recorded on your file. Refusal is also recorded.',
-        proc: ['Each Challenge is a whole Rewrite run with a handicap. Starting one resets the run. Reach the Rewrite to complete it and keep its reward forever.',
+        proc: ['Each Challenge is a whole Rewrite run with a handicap. Starting one resets the run. Shop Boosts are off until it ends, except Rw Gain and Keepsake Luck. Reach the Rewrite to complete it and keep its reward forever.',
           'Challenges are taken in order. Some are withheld until you hold every permission in the rows below them.'] },
       { n: '13A', name: 'Review register', on: R && treeOwned9('testbench'),
         purpose: 'Every performance review open to this instance, with its conditions and its reward. Reviews not yet open are not listed.',
@@ -4460,6 +4535,7 @@
     if (view9 === 'home') refreshTechs9();
     else if (view9 === 'rewrite') refreshRewrite9();
     else if (view9 === 'leaderboard') refreshBoard9();
+    else if (view9 === 'timeline') refreshTimeline9();
     else if (view9 === 'formula') refreshFormula9(e);
     else if (view9 === 'four') refreshFour9(e);
     else if (view9 === 'help') refreshHelp9();
@@ -5152,7 +5228,8 @@
   setTimeout(registerPlayer9, 4000);
   // Best challenge times go on the same line, one field per challenge (ch_<id>, in seconds); a challenge never finished has no field,
   // so its list only shows players who finished it.
-  const lbTimes9 = () => { const out = {}, cb = G9.challengeBest || {}; CHALLENGES9.forEach((c) => { const t = cb[c.id]; if (t > 0) out['ch_' + c.id] = Math.round(t * 1000) / 1000; }); return out; }; // the best times the game already keeps; the upload merges, so a time stays up even after a Compile clears it here
+  let lbNoFours9 = false; // the Firestore rules refused the 4x4 count: leave it out, so boards and times still go up
+  const lbTimes9 = () => { const out = {}, cb = G9.challengeBest || {}; CHALLENGES9.forEach((c) => { const t = cb[c.id]; if (t > 0) out['ch_' + c.id] = Math.round(t * 1000) / 1000; }); if (G9.counts.fours > 0 && !lbNoFours9) out.fours = G9.counts.fours; return out; }; // the best times the game already keeps; the upload merges, so a time stays up even after a Compile clears it here
   async function submitBoard9(force) {
     const name = settings.lbName, boards = Math.floor(G9.allBoards), times = lbTimes9(), tkey = JSON.stringify(times);
     if (!name || navigator.onLine === false || Date.now() - lbSent9.at < 61000) return false;
@@ -5160,7 +5237,12 @@
     lbSent9.at = Date.now();
     try {
       const { fs, db } = await firebase9(), uid = fb9.uid;
-      await fs.setDoc(fs.doc(db, 'scores', uid), Object.assign({ name, boards, updated: fs.serverTimestamp() }, times), { merge: true });
+      const send = (x) => fs.setDoc(fs.doc(db, 'scores', uid), Object.assign({ name, boards, updated: fs.serverTimestamp() }, x), { merge: true });
+      try { await send(times); } catch (err) {
+        if (!times.fours || err.code !== 'permission-denied') throw err;
+        const rest = Object.assign({}, times); delete rest.fours;
+        await send(rest); lbNoFours9 = true;
+      }
       lbSent9.boards = boards; lbSent9.name = name; lbSent9.times = tkey;
       return true;
     } catch (_) { return false; } // offline, or refused: the next try may work
@@ -5170,14 +5252,14 @@
     lb9.error = ''; lb9.loading = true; refreshBoard9();
     try {
       const { fs, db } = await firebase9(), uid = fb9.uid, col = fs.collection(db, 'scores');
-      const key = lbTab9 ? 'ch_' + lbTab9 : 'boards', dir = lbTab9 ? 'asc' : 'desc'; // challenges: fastest first, finishers only
+      const key = lbKey9(lbTab9), fast = lbTab9 && lbTab9 !== 'fours', dir = fast ? 'asc' : 'desc'; // challenges: fastest first, finishers only
       const snap = await fs.getDocs(fs.query(col, fs.orderBy(key, dir), fs.limit(LB_SHOWN9)));
       lb9.rows = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
       lb9.uid = uid; lb9.me = null; lb9.tab = lbTab9;
       if (!lb9.rows.some((x) => x.id === uid)) {
         const mine = await fs.getDoc(fs.doc(db, 'scores', uid));
         if (mine.exists() && mine.data()[key] !== undefined) {
-          const above = await fs.getCountFromServer(fs.query(col, fs.where(key, lbTab9 ? '<' : '>', mine.data()[key])));
+          const above = await fs.getCountFromServer(fs.query(col, fs.where(key, fast ? '<' : '>', mine.data()[key])));
           lb9.me = Object.assign({ id: uid, rank: above.data().count + 1 }, mine.data());
         }
       }
@@ -5201,20 +5283,21 @@
     setText($('lb-name9'), settings.lbName ? 'You: ' + settings.lbName : 'Set a name to appear here');
     setText($('lb-rename9'), settings.lbName ? 'Change name' : 'Set name');
     const ch = lbTab9 && CHALLENGES9.find((c) => c.id === lbTab9);
-    setText($('lb-status9'), lb9.loading ? 'Loading\u2026' : lb9.error || (ch ? 'Best times for ' + ch.name + '.' + (lb9.rows && !lb9.rows.length ? ' Nobody has finished it yet.' : '') : 'Total boards finished, through every Retune and Rewrite.'));
-    $('lb-tab-boards9').classList.toggle('on', !lbTab9); $('lb-tab-ch9').classList.toggle('on', !!lbTab9);
+    setText($('lb-status9'), lb9.loading ? 'Loading\u2026' : lb9.error || (lbTab9 === 'fours' ? '4\u00d74 boards completed by hand.' + (lb9.rows && !lb9.rows.length ? ' Nobody is listed yet.' : '') : ch ? 'Best times for ' + ch.name + '.' + (lb9.rows && !lb9.rows.length ? ' Nobody has finished it yet.' : '') : 'Total boards finished, through every Retune and Rewrite.'));
+    $('lb-tab-boards9').classList.toggle('on', !lbTab9); $('lb-tab-fours9').classList.toggle('on', lbTab9 === 'fours'); $('lb-tab-ch9').classList.toggle('on', !!ch);
     const key = JSON.stringify([lb9.rows, lb9.me, settings.lbName, lb9.tab]);
     if (key === lb9.drawn) return;
     lb9.drawn = key;
-    const val = (x) => (lb9.tab ? fmtBest9(+x['ch_' + lb9.tab] || 0) : formatInsight(x.boards));
+    const val = (x) => (lb9.tab === 'fours' ? formatInsight(x.fours || 0) : lb9.tab ? fmtBest9(+x['ch_' + lb9.tab] || 0) : formatInsight(x.boards));
     const line = (x, rank) => '<li' + (x.id === lb9.uid ? ' class="me"' : '') + '><span>' + rank + '</span><b>' + esc9(x.name) + '</b><span>' + val(x) + '</span></li>';
     $('lb-list9').innerHTML = (lb9.rows || []).map((x, k) => line(x, k + 1)).join('') + (lb9.me ? '<li class="gap">\u22ee</li>' + line(lb9.me, lb9.me.rank) : '');
   }
-  let lbTab9 = ''; // '' = Total Boards, or a challenge id
+  let lbTab9 = ''; // '' = Total Boards, 'fours' = 4x4 boards, or a challenge id
+  const lbKey9 = (tab) => (!tab ? 'boards' : tab === 'fours' ? 'fours' : 'ch_' + tab);
   { const sel = $('lb-tab-ch9');
     sel.innerHTML = '<option value="" disabled selected hidden>Challenges</option>' + CHALLENGES9.map((c, i) => '<option value="' + c.id + '">' + (i + 1) + ' \u00b7 ' + esc9(c.name) + '</option>').join('');
     sel.addEventListener('change', () => { lbTab9 = sel.value; lb9.rows = null; lb9.me = null; lb9.drawn = ''; loadBoard9(); });
-    $('lb-tab-boards9').addEventListener('click', () => { if (!lbTab9) return; lbTab9 = ''; sel.selectedIndex = 0; lb9.rows = null; lb9.me = null; lb9.drawn = ''; loadBoard9(); }); }
+[['lb-tab-boards9', ''], ['lb-tab-fours9', 'fours']].forEach(([id, tab]) => $(id).addEventListener('click', () => { if (lbTab9 === tab) return; lbTab9 = tab; sel.selectedIndex = 0; lb9.rows = null; lb9.me = null; lb9.drawn = ''; loadBoard9(); })); }
   $('lb-rename9').addEventListener('click', () => { $('lb-me9').hidden = true; $('lb-edit9').hidden = false; $('lb-input9').value = settings.lbName || ''; $('lb-input9').focus(); });
   const saveName9 = async () => {
     const name = cleanName9($('lb-input9').value);
@@ -5228,6 +5311,57 @@
   };
   $('lb-save9').addEventListener('click', saveName9);
   $('lb-input9').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveName9(); });
+
+  // =====================================================================
+  //  TIMELINE PAGE, and its copy in Firebase: timelines/{uid}. Players see their own; with the DEV board unlocked, and the
+  //  Firestore rules allowing that Google account to read them, everyone's can be compared or copied as a table.
+  // =====================================================================
+  const TL_EVERY9 = 5 * 60 * 1000, tlSent9 = { at: 0, n: -1, all: 0 };
+  async function submitTimeline9() {
+    const n = Object.keys(G9.marks).length;
+    if (!LIVE9 || mode !== 'nine' || !settings.lbName || !lockHeld9() || navigator.onLine === false || Date.now() - tlSent9.at < TL_EVERY9) return;
+    if (n === tlSent9.n && G9.clock.all - tlSent9.all < 3600) return; // a new milestone, or an hour more on the clock
+    tlSent9.at = Date.now();
+    try {
+      const { fs, db } = await firebase9();
+      await fs.setDoc(fs.doc(db, 'timelines', fb9.uid), { name: settings.lbName, version: GAME_VERSION9, total: Math.round(G9.clock.all), open: Math.round(G9.clock.open), marks: G9.marks, updated: fs.serverTimestamp() });
+      tlSent9.n = n; tlSent9.all = G9.clock.all;
+    } catch (_) {} // offline, or the rules don't allow it yet: tried again later; the save has it either way
+  }
+  setInterval(submitTimeline9, 30000);
+  let tlAll9 = null, tlPick9 = '', tlDrawn9 = '';
+  const tlDev9 = () => $('dev-button').classList.contains('unlocked');
+  async function loadTimelines9() {
+    setText($('tl-note9'), 'Loading players\u2026');
+    try {
+      const { fs, db } = await firebase9(), snap = await fs.getDocs(fs.query(fs.collection(db, 'timelines'), fs.limit(200)));
+      tlAll9 = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())).filter((x) => x.id !== fb9.uid && x.marks).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+      setText($('tl-note9'), tlAll9.length ? '' : 'No other players have sent a timeline yet.');
+    } catch (err) { setText($('tl-note9'), err && err.code === 'permission-denied' ? 'Firebase refused: sign in with the Google account named in the Firestore rules.' : 'Players couldn\u2019t be loaded.'); }
+    const sel = $('tl-who9'); sel.innerHTML = '<option value="">Your timeline</option>' + (tlAll9 || []).map((x) => '<option value="' + x.id + '">' + esc9(x.name) + '</option>').join('');
+    if (!(tlAll9 || []).some((x) => x.id === tlPick9)) tlPick9 = '';
+    sel.value = tlPick9; tlDrawn9 = ''; refreshTimeline9();
+  }
+  function openTimeline9() { tlDrawn9 = ''; $('tl-dev9').hidden = !tlDev9(); if (tlDev9()) loadTimelines9(); else { tlPick9 = ''; setText($('tl-note9'), ''); } }
+  const tlTime9 = (m) => (Array.isArray(m) ? fmtTime9(m[0]) : m === -1 ? 'earlier' : '\u2014');
+  function refreshTimeline9() {
+    const who = tlPick9 && (tlAll9 || []).find((x) => x.id === tlPick9), all = who ? who.total : G9.clock.all, open = who ? who.open : G9.clock.open, marks = who ? who.marks : G9.marks;
+    setText($('tl-all9'), fmtTime9(all)); setText($('tl-open9'), fmtTime9(open));
+    const key = tlPick9 + '|' + Object.keys(marks).length + '|' + Object.keys(G9.marks).length; if (key === tlDrawn9) return; tlDrawn9 = key;
+    const got = MARKS9.filter((m) => Array.isArray(marks[m.key])).sort((a, b) => marks[a.key][0] - marks[b.key][0]), old = MARKS9.filter((m) => marks[m.key] === -1);
+    const date = (t) => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    $('tl-list9').innerHTML = (who ? '<li class="head"><b></b><span>' + esc9(who.name) + '</span><span>You</span></li>' : '') +
+      got.map((m) => { const x = marks[m.key]; return '<li class="' + (m.major ? 'major' : '') + '"><b>' + esc9(m.name) + (who ? '' : '<small>' + fmtTime9(x[1]) + ' with the game open \u00b7 ' + date(x[2]) + '</small>') + '</b><span>' + tlTime9(x) + '</span>' + (who ? '<span>' + tlTime9(G9.marks[m.key]) + '</span>' : '') + '</li>'; }).join('') +
+      (old.length ? '<li class="old">' + old.length + ' earlier milestone' + (old.length > 1 ? 's' : '') + ' happened before the timeline began keeping times.</li>' : '') +
+      (!got.length && !old.length ? '<li class="old">Nothing yet. Each first will be timed here.</li>' : '');
+    $('tl-list9').classList.toggle('two', !!who);
+  }
+  $('tl-who9').addEventListener('change', (e) => { tlPick9 = e.target.value; refreshTimeline9(); $('tl-list9').scrollTop = 0; });
+  $('tl-copy9').addEventListener('click', () => { // seconds of total time, one row per milestone and one column per player; pastes into a spreadsheet
+    const ps = [{ name: settings.lbName || 'You', total: G9.clock.all, open: G9.clock.open, marks: G9.marks }].concat(tlAll9 || []), sec = (m) => (Array.isArray(m) ? m[0] : m === -1 ? 'earlier' : '');
+    const text = [['Milestone', ...ps.map((x) => x.name)], ['Total seconds', ...ps.map((x) => Math.round(x.total))], ['Seconds open', ...ps.map((x) => Math.round(x.open))], ...MARKS9.map((m) => [m.name, ...ps.map((x) => sec(x.marks[m.key]))])].map((row) => row.join('\t')).join('\n');
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast('Table copied: ' + ps.length + ' player' + (ps.length > 1 ? 's' : ''), 2000), () => toast('Copying was blocked', 2000));
+  });
 
   // =====================================================================
   //  CLOUD SAVE: sign in with Google on every device and they share one save.
@@ -5475,7 +5609,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 119; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 120; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -5514,10 +5648,16 @@
     for (const k in f.refactor.xp) f.refactor.xp[k] = big9(f.refactor.xp[k]);
     for (const k in f.mastery) f.mastery[k] = big9(f.mastery[k]);
     f.rewrite.points = big9(f.rewrite.points); f.rewrite.earned = big9(f.rewrite.earned); if (f.rewrite.lastGain !== undefined) f.rewrite.lastGain = big9(f.rewrite.lastGain);
+    const shut = Math.min(15, f.boosts.challenge || 0) * 2500; // Test Conditions left the Shop in v120: its Merits come back
+    if (shut) { f.ink += shut; toast('Test Conditions has left the Shop. ' + formatInsight(shut) + ' Merits refunded.', 6000); }
+    delete f.boosts.challenge;
+    const keen = f.rewrite.levels.keen || 0; // Keen Eye had three levels until v120: the 2nd cost 10 Rw and the 3rd 100, and both come back
+    if (keen > 1) { f.rewrite.levels.keen = 1; f.rewrite.points = big9(f.rewrite.points).add(keen > 2 ? 110 : 10); }
     G9 = f;
     insight9 = Big9.of(d.nine.insight || 0); // a number in saves before v79
     owned9.clear(); d.nine.owned.forEach((id) => owned9.add(id)); owned9.add('singles');
     touch9();
+    if (d.nine.G.marks === undefined) beginMarks9();
     switchTo9();
     fx.value = gridBroken9() ? 0.12 * rewriteReady9() : fractureFor(num9(G9.boards)); // a saved break is already broken
     mode = 'nine';
@@ -5579,7 +5719,7 @@
   const ERASE_KEY9 = 'sudokrimental_erase_cloud';
   async function eraseCloud9() {
     const { fs, db, auth, au } = await firebase9(), uid = fb9.uid;
-    await Promise.all([fs.deleteDoc(fs.doc(db, 'scores', uid)), // off the leaderboard
+    await Promise.all([fs.deleteDoc(fs.doc(db, 'scores', uid)), fs.deleteDoc(fs.doc(db, 'timelines', uid)).catch(() => {}), // off the leaderboard
       // the cloud save becomes an erase mark: every other device signed in to this account wipes itself when it next syncs
       fs.setDoc(fs.doc(db, 'saves', uid), { save: '', boards: 0, erasedAt: fs.serverTimestamp(), updated: fs.serverTimestamp() })]);
     try { localStorage.removeItem(ERASE_KEY9); } catch (_) {}
@@ -6414,6 +6554,7 @@
   //  PERKS: the little icons above the Retune button. Daily bonus, Boosts and Rewards are menus only for now.
   // =====================================================================
   const NEWS9 = [
+    [120, 'Timeline', ['New Timeline page in the menu: your total time, and when you reached each first, bought each upgrade and completed each challenge', 'Your timeline is also sent to the developer, under your leaderboard name, to help with pacing', 'The Leaderboard has a 4\u00d74 tab: boards completed by hand', 'Shop Boosts no longer work during challenges, except Rw Gain and Keepsake Luck', 'Test Conditions has left the Shop; its Merits are refunded', 'Keen Eye now has one level; Rw spent on more is refunded', 'Automate Retune\u2019s sequence starts from the top after every Rewrite and at the start of a challenge']],
     [119, 'Working while you\u2019re away', ['Setters, Variants, Background Process and Auto Rewrite now keep going while the game is closed, up to 24 hours', 'The time away message counts every board', 'The Attendance bonus is ready 24 hours after your last claim, and shows a countdown', 'New versions load by themselves while you play: the game saves, then reloads', 'Signed in, an older save on another device can no longer replace a newer one']],
     [118, 'Hard Mode', ['Hard Mode boards now have 24 clues instead of 22']],
     [117, 'Runs in the background', ['The game no longer stops to check in when you come back to it; it keeps running in a background tab', 'Opening the game always moves it here from your other device, quietly during the title']],
