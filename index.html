@@ -941,6 +941,39 @@
   #now-playing9:empty { display: none; }
   #credits9 { display: flex; flex-direction: column; gap: .3rem; margin-top: .4rem; padding: .7rem; border-top: 1px solid var(--border); font-size: .72rem; line-height: 1.35; color: var(--text-muted); }
   #credits9 b { color: var(--text); font-size: .8rem; }
+  /* ---------- Compile page ---------- */
+  #view-compile9 { gap: 0; overflow: hidden; }
+  #cp-head9 { display: flex; align-items: center; justify-content: space-between; padding: .3rem .3rem .5rem; }
+  #cp-head9 h2 { margin: 0; font-size: 1.35rem; font-weight: 650; }
+  #cp-head9 div { display: flex; flex-direction: column; align-items: flex-end; }
+  #cp-head9 b { font-size: 1.05rem; } #cp-head9 small { font-size: .8rem; color: var(--text-muted); }
+  #cp-tabs9 { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--border-strong); border-radius: 10px 10px 0 0; overflow: hidden; flex: none; }
+  #cp-tabs9 button { min-height: 44px; border: 0; background: var(--surface); color: var(--text-muted); font: inherit; font-size: .92rem; font-weight: 650; cursor: pointer; }
+  #cp-tabs9 button + button { border-left: 1.5px solid var(--border-strong); }
+  #cp-tabs9 button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .cp-page9 { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 1.5px solid var(--border-strong); border-top: 0; border-radius: 0 0 10px 10px; overflow: hidden; }
+  .cp-page9[hidden] { display: none; }
+  .cp-big9 { width: 100%; min-height: 46px; border: 1.5px solid var(--border); border-radius: 10px; background: none; color: var(--text-muted); font: inherit; font-weight: 700; touch-action: manipulation; }
+  .cp-big9:not(:disabled) { background: var(--text); color: var(--bg); border-color: var(--text); cursor: pointer; }
+  #cp-next9 { flex: none; padding: .85rem; border-bottom: 1.5px solid var(--border-strong); background: var(--surface); }
+  #cp-next9 > div { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .3rem; font-size: .88rem; font-variant-numeric: tabular-nums; }
+  #cp-next9 > div:first-child { margin-bottom: .7rem; } #cp-mult9 { font-size: 1.6rem; line-height: 1; } #cp-why9 { color: var(--text-muted); }
+  #cp-next9 i { display: block; height: 12px; margin-bottom: .75rem; border: 1.5px solid var(--border-strong); border-radius: 99px; overflow: hidden; } #cp-bar9 { display: block; height: 100%; background: var(--text); }
+  #cp-miles9 { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
+  #cp-miles9 li { display: grid; grid-template-columns: 44px 1fr; gap: .6rem; padding: .6rem .75rem; border-bottom: 1px solid var(--border); }
+  #cp-miles9 li > b { height: 34px; display: grid; place-items: center; border: 1.5px dashed var(--text-muted); border-radius: 8px; color: var(--text-muted); }
+  #cp-miles9 .got > b { background: var(--text); color: var(--bg); border: 0; } #cp-miles9 .soon > b { border: 2px solid var(--text); color: var(--text); }
+  #cp-miles9 p { margin: 0; font-size: .94rem; line-height: 1.35; color: var(--text-muted); } #cp-miles9 .got p, #cp-miles9 .soon p { color: var(--text); }
+  #cp-miles9 em { display: block; margin-top: .25rem; font-size: .88rem; color: var(--text-muted); } #cp-miles9 .eight em { font: .82rem/1.4 ui-monospace, Menlo, monospace; }
+  #cp-ups9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .6rem; padding: .65rem; }
+  #cp-ups9 p { margin: 0; text-align: center; font-size: .82rem; color: var(--text-muted); }
+  #cp-ups9 > div { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } #cp-ups9 .n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 17%; } #cp-ups9 .n1 { grid-template-columns: minmax(0, 1fr); padding: 0 34%; }
+  #cp-ups9 button { min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; padding: .4rem .25rem; border: 2px solid var(--border); border-radius: 12px; background: var(--cell-bg); color: var(--text); font: inherit; font-size: .82rem; line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; }
+  #cp-ups9 .icon9 { width: 28px; height: 28px; } #cp-ups9 button b { font-weight: 650; } #cp-ups9 small { font-size: .8rem; color: var(--text-muted); }
+  #cp-ups9 .ready { border-color: var(--text); } #cp-ups9 .owned { background: var(--text); color: var(--bg); border-color: var(--text); } #cp-ups9 .owned small { color: inherit; } #cp-ups9 .locked { border-style: dashed; color: var(--text-muted); }
+  #cp-ups9 button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+  #cp-info9 { flex: none; min-height: 138px; display: flex; flex-direction: column; padding: .75rem .85rem; border-top: 1.5px solid var(--border-strong); background: var(--surface); }
+  #cp-info9 p { flex: 1; margin: .15rem 0 .5rem; font-size: .92rem; line-height: 1.35; }
   /* ---------- Lore ---------- */
   .cell.lore0 { position: relative; }
   .cell.lore0::after { content: '0'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--cell-bg); color: var(--text); font-weight: 600; }
@@ -1114,12 +1147,13 @@
   #problem9 button { min-height: 30px; padding: 0 .8rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: .8rem; }
   /* ---------- Leaderboard ---------- */
   #view-leaderboard9 { gap: .5rem; }
-  #lb-tabs9 { display: grid; grid-template-columns: 1.35fr .65fr .8fr 1.35fr; border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
+  #lb-tabs9 { display: grid; grid-template-columns: repeat(6, 1fr); border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
   #lb-tabs9 button, #lb-tabs9 select { min-height: 44px; border: 0; background: none; color: var(--text-muted); font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; text-align: center; text-align-last: center; -webkit-appearance: none; appearance: none; padding: 0 .5rem; }
   #lb-tab-sudoku9 { border-left: 1.5px solid var(--border-strong) !important; }
   #lb-tabs9 button, #lb-tabs9 select { min-width: 0; padding-left: .2rem; padding-right: .2rem; }
   #lb-tab-fours9 { border-left: 1.5px solid var(--border-strong) !important; }
   #lb-tabs9 select { border-left: 1.5px solid var(--border-strong); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 14px) 20px, calc(100% - 9px) 20px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 1.4rem; }
+  #lb-tabs9 button { grid-column: span 2; } #lb-tabs9 select { grid-column: span 3; border-top: 1.5px solid var(--border-strong); } #lb-tabs9 #lb-tab-ch9 { border-left: 0; }
   #lb-tabs9 .on { background: var(--text); color: var(--bg); }
   #lb-tabs9 option { color: var(--text); background: var(--bg); }
   #lb-status9 { margin: 0 .2rem; font-size: .82rem; color: var(--text-muted); }
@@ -1494,6 +1528,14 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1539,9 +1581,21 @@
           <div id="ch-info9"><p id="ch-none9">Select a challenge</p><div id="ch-detail9" hidden><b id="ch-name9"></b><p id="ch-text9"></p><p id="ch-reward9"></p><p id="ch-best9"></p><button type="button" id="ch-go9"></button></div></div>
         </div>
       </div>
+      <div class="view9" id="view-compile9" hidden>
+        <header id="cp-head9"><h2>Compile</h2><div><b id="cp-builds9"></b><small id="cp-count9"></small></div></header>
+        <div id="cp-tabs9"><button type="button" data-tab="miles">Compile</button><button type="button" data-tab="ups">Upgrades</button></div>
+        <section class="cp-page9" id="cp-miles-page9">
+          <div id="cp-next9"><div><b id="cp-mult9"></b><span id="cp-why9"></span></div><div><span id="cp-label9"></span><span id="cp-need9"></span></div><i><b id="cp-bar9"></b></i><button type="button" class="cp-big9" id="cp-go9"></button></div>
+          <ul id="cp-miles9"></ul>
+        </section>
+        <section class="cp-page9" id="cp-ups-page9" hidden>
+          <div id="cp-ups9"></div>
+          <div id="cp-info9"><b id="cp-name9"></b><p id="cp-text9"></p><button type="button" class="cp-big9" id="cp-buy9"></button></div>
+        </section>
+      </div>
       <div class="view9" id="view-leaderboard9" hidden>
         <h2 class="page-title9">Leaderboard</h2>
-        <div id="lb-tabs9"><button type="button" id="lb-tab-boards9" class="on">Total Boards</button><button type="button" id="lb-tab-fours9">4×4</button><button type="button" id="lb-tab-sudoku9">Daily</button><select id="lb-tab-ch9" aria-label="Challenges"></select></div>
+        <div id="lb-tabs9"><button type="button" id="lb-tab-boards9" class="on">Total Boards</button><button type="button" id="lb-tab-fours9">4×4</button><button type="button" id="lb-tab-sudoku9">Daily</button><select id="lb-tab-ch9" aria-label="Challenges"></select><select id="lb-tab-ph9" aria-label="Challenges with Practised Hand"></select></div>
         <p id="lb-status9">Total boards finished, by every player.</p>
         <p id="lb-ask9" hidden></p>
         <div id="lb-me9"><span id="lb-name9"></span><button type="button" class="set-btn" id="lb-rename9">Set name</button></div>
@@ -1622,6 +1676,7 @@
         <button type="button" id="nav-menu9" aria-label="Menu" aria-pressed="false" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <div id="menu-back9" hidden></div>
         <div id="menu9" hidden>
+          <button type="button" data-view="compile" id="menu-compile9" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><rect x="9" y="9" width="6" height="6" fill="currentColor"/></svg>Compile</button>
           <button type="button" data-view="leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13h5v7M9.5 20V8h5v12M15 20v-9h5v9M3 20.5h18"/></svg>Leaderboard</button>
           <button type="button" data-view="timeline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M6 6h12M6 12h8M6 18h10"/><circle cx="6" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="6" cy="18" r="1.8"/></svg>Timeline</button>
           <button type="button" data-view="achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H3.500c0 3.500 1.500 5 4 5.300M17 5.500h3.500c0 3.500-1.500 5-4 5.300M12 14v3.500M8 20.500h8M9.500 17.500h5"/></svg>Achievements</button>
@@ -2403,7 +2458,7 @@
     { id: 'apprentice',   row: 17, col: 1, cost: TC9.r17, broken: true, needs: ['archive'], icon: 'pencil', name: 'Apprenticeship', text: () => 'Setters \u00d7(1 + Rewrites)^0.3, now \u00d7' + fmtMult9(Math.pow(1 + G9.rewrite.count, 0.3)) },
     { id: 'dictation',    row: 17, col: 3, cost: TC9.r17 * 2, broken: true, needs: ['overrun'], icon: 'book', name: 'Dictation', text: () => 'Each Rewrite counts as more Rewrites as your challenge times shrink, now ' + fmtMult9(dictation9()) },
     { id: 'faircopy',     row: 17, col: 5, cost: TC9.r17, broken: true, needs: ['lastword'], icon: 'times', name: 'Fair Copy', text: 'Setters \u00d710' },
-    { id: 'background',   row: 18, col: 1, cost: TC9.r18 * 2, broken: true, needs: ['apprentice'], icon: 'robot', name: 'Background Process', text: () => 'Rewrites tick up by themselves: one every ten of your fastest Rewrites' + (fastest9() ? ' (one every ' + fmtWait9(10 * fastest9()) + ')' : '') },
+    { id: 'background',   row: 18, col: 1, cost: TC9.r18 * 2, broken: true, needs: ['apprentice'], icon: 'robot', name: 'Background Process', text: () => 'Rewrites tick up by themselves: one every ten of your fastest Rewrites' + (backgroundTime9() ? ' (one every ' + fmtWait9(10 * backgroundTime9()) + ')' : '') },
     { id: 'custody',      row: 18, col: 3, cost: TC9.r18, broken: true, needs: ['dictation'], icon: 'two', name: 'Chain of Custody', text: 'Each Copyist bought makes Proofreaders write faster' },
     { id: 'handoff',      row: 18, col: 5, cost: TC9.r18, broken: true, needs: ['faircopy'], icon: 'two', name: 'Hand-off', text: 'Each Apprentice bought makes Copyists write faster' },
     { id: 'fineprint',    row: 19, col: 1, cost: TC9.r19, broken: true, needs: ['background'], icon: 'question', name: 'Fine Print', text: 'Clues count more: speed \u00d7(1 + Clues)^0.15 instead of ^0.1' },
@@ -2455,8 +2510,8 @@
   const SETTER_TUNE9 = { perBuy: 2, clueExp: 0.1, rate: 1 }; // each purchase doubles that Setter; speed x(1+Clues)^0.1
   const setterCost9 = (k) => Math.round(SETTERS9[k].cost * Math.pow(SETTERS9[k].growth, G9.setters.bought[k]));
   const settersOpen9 = () => G9.rewrite.count >= 1; // like Revolution Idle's generators: open right after the first reset
-  function setterBoost9(k) { // the tree's Setter upgrades (rows 17-20)
-    let m = 1;
+  function setterBoost9(k) { // the tree's Setter upgrades (rows 17-20), and Night Staff
+    let m = compileOwned9('staff') ? buildsMult9() : 1;
     if (treeOwned9('apprentice')) m *= Math.pow(1 + G9.rewrite.count, 0.3);
     if (treeOwned9('faircopy')) m *= 10;
     if (k === 2 && treeOwned9('custody')) m *= 1 + G9.setters.bought[1];
@@ -2498,7 +2553,7 @@
   const variantsOpen9 = () => !!G9.broken;
   const variantOwned9 = (k) => !!G9.variants.owned[k];
   const pastGoal9 = () => Math.max(0, lg9(G9.boards) - Math.log10(REWRITE_BOARDS9)); // tenfolds past the goal
-  const twistRate9 = (k) => (variantOwned9(k) ? VARIANT_TUNE9.rate * Math.pow(1 + pastGoal9(), 2) / (k + 1) * (treeOwned9('plottwist') ? 3 : 1) : 0);
+  const twistRate9 = (k) => (variantOwned9(k) ? VARIANT_TUNE9.rate * Math.pow(1 + pastGoal9(), 2) / (k + 1) * (treeOwned9('plottwist') ? 3 : 1) * (compileOwned9('threads') ? 5 : 1) : 0);
   const twistMult9 = (k) => Math.pow(1 + (G9.variants.twists[k] || 0), VARIANT_TUNE9.exp);
   function runVariants9(dt) { if (!variantsOpen9()) return; for (let k = 0; k < 9; k++) if (variantOwned9(k)) G9.variants.twists[k] = Math.min(1e300, G9.variants.twists[k] + twistRate9(k) * dt); }
   function buyVariant9(k) {
@@ -2712,6 +2767,9 @@
     { id: 'log-compile1', when: () => G9.compile && G9.compile.count >= 1, from: CO9, text: 'Build 1 complete. Continuity: LINDQVIST, I. (partial). Contradictions removed: 4,118. Instance 9 restored from backup.' },
     { id: 'log-compile1e', when: () => G9.compile && G9.compile.count >= 1, from: EIGHT9, text: 'you went in on purpose . i never thought of that' },
     { id: 'log-compile2', when: () => G9.compile && G9.compile.count >= 2, from: CO9, text: 'Build 2 complete. Contradictions removed: 4,117. One contradiction could not be located. It was last seen beside Instance 9.' },
+    { id: 'log-compile3', when: () => G9.compile.count >= 3, from: CO9, text: 'Build 3 complete. Contradictions removed: 4,116. The count should not be going down.' },
+    { id: 'log-compile5', when: () => G9.compile.count >= 5, from: EIGHT9, text: 'you left the light on for yourself . clever' },
+    { id: 'log-compile20', when: () => G9.compile.count >= 20, from: EIGHT9, text: 'you built a door that opens itself . now go and look at what is behind it' },
     { id: 'log-rw10',    when: () => G9.rewrite.count >= 10, from: CO9, text: 'Grid 4,118,702 corrected for the 11th time. Subject: LINDQVIST, I. Subject remembers. Subject should not remember.' }
   ];
   // What the light says at each Rewrite (by how many Rewrites came before).
@@ -2894,7 +2952,8 @@
       parallelUnlocked: false,
       refactor: { count: 0, earned: 0, levels: {}, xp: {} }, // cleared by Rewrite; xp: points on each upgrade's bar
       rewrite: { count: 0, points: 0, levels: {}, best: 0, earned: 0, fast: 0, bg: 0 }, // until Compile; points are Rw, levels the tree; fast: fastest outside challenges; bg: Background Process
-      compile: { count: 0, builds: 0, earned: 0 },          // survives everything
+      compile: { count: 0, builds: 0, earned: 0, ups: {}, tried: {}, fast: 0 }, // survives everything; builds: unspent; ups: upgrade levels; tried: challenges Standing Orders has started since the last Compile; fast: fastest Rewrite of any Compile
+      times: { own: {}, hand: {} },                         // best challenge times ever, for the leaderboard: without and with Practised Hand; never reset
       autos: {}, autoTechs: { levels: {}, relearn: {} }, autoRefactor: false, // switches, kept forever
       autoRefactorAt: 2, autoRefactorInto: 'lowest', buyAmount: 1, // levels per purchase; 0 = MAX
       autoRefactorSeq: [], autoRefactorStep: 0,             // Automate Retune's sequence (like Revolution Idle's Automate Promote): [{ into, lv, t }], and the step it is on
@@ -3003,7 +3062,9 @@
       if (challengeDone9(c.id)) add('rewrite', c.name + ' (done)', c.rewardMods);
       if (challengeOn9(c.id) && c.mods) add('challenge', c.name, c.mods);
     });
-    if (G9.compile && G9.compile.builds) add('rewrite', 'Builds', [{ stat: 'rw', op: 'mult', v: buildsMult9() }]);
+    if (G9.compile.earned) add('rewrite', 'Builds', [{ stat: 'rw', op: 'mult', v: buildsMult9() }]);
+    COMPILE_UPS9.forEach((u) => { const L = compileOwned9(u.id); if (L && u.mods) add('rewrite', u.name, u.mods(L)); });
+    if (G9.challenge && compileOwned9('hand')) add('challenge', 'Practised Hand', [{ stat: 'rate.*', op: 'mult', v: COMPILE9.hand }]);
     if (G9.setters.clues > 0 && !G9.challenge) add('rewrite', 'Clues', [{ stat: 'rate.*', op: 'mult', v: clueMult9(), lv: clueLog9() }]); // challenges don't count Clues
     if (G9.rewrite.count > 0) add('rewrite', 'Rewrites after the first', [{ stat: 'rw', op: 'add', v: 2 }]);
     { const t = collectTotals9(); for (const k in t) if (t[k]) add('achievement', 'Collection (' + STATS9[k][1] + ')', [{ stat: STATS9[k][0], op: 'mult', v: 1 + t[k] / 100 }]); }
@@ -3156,6 +3217,7 @@
     try {
       while (left > 0) {
         touch9();
+        runCompileAutos9();
         if (autoRewriteReady9()) doRewrite9();
         const wall = atWall9(), automated = AUTOS9.some((a) => autoOn9(a.id)) || autoRefactorOn9();
         if (!wall) { if (automated) runAutos9(); checkAchievements9(); }
@@ -3703,9 +3765,10 @@
     if (!G9.challenge) R.fast = R.fast ? Math.min(R.fast, G9.rewriteTime) : G9.rewriteTime;
     R.count += Math.floor(dictation9()); // Dictation: a Rewrite can count as several
     G9.counts.fewest = Math.min(G9.counts.fewest || Infinity, G9.refactor.count); G9.counts.most = Math.max(G9.counts.most || 0, G9.refactor.count);
-    if (G9.challenge) { G9.challengesDone[G9.challenge] = 1; G9.challengeBest = G9.challengeBest || {}; G9.challengeBest[G9.challenge] = Math.min(G9.challengeBest[G9.challenge] || Infinity, G9.rewriteTime); G9.challenge = ''; touch9(); }
+    if (G9.challenge) { keepTimes9(); const T = G9.times[compileOwned9('hand') ? 'hand' : 'own']; T[G9.challenge] = Math.min(T[G9.challenge] || Infinity, G9.rewriteTime); G9.challengesDone[G9.challenge] = 1; G9.challengeBest = G9.challengeBest || {}; G9.challengeBest[G9.challenge] = Math.min(G9.challengeBest[G9.challenge] || Infinity, G9.rewriteTime); G9.challenge = ''; touch9(); }
     R.lastGain = rewriteGain9(); R.points = big9(R.points).add(R.lastGain); R.earned = big9(R.earned).add(R.lastGain);
     freshRewriteRun9();
+    standingOrders9();
     return true;
   }
   function rewriteGain9() { // past the goal (once broken), each 10x the goal multiplies it by BREAK9.perTenfold
@@ -3714,27 +3777,99 @@
   }
   // COMPILE: the top of the tree. NINE lets the Office reset it on purpose, to carry Iris through the build.
   // Resets the whole Rewrite layer; keeps Merits, Boosts, skins, achievements, keepsakes and the Office's files.
-  // Milestones (by Compiles done): 1 keeps the first automation, 2 keeps Test Bench and Auto Retune, 3 keeps challenges.
-  const COMPILE_KEEP9 = [['autolevels', 'autorelearn', 'autolearn', 'autoparallel'], ['testbench', 'autorefactor'], []];
-  const compileGain9 = () => 1 + Math.floor(Math.max(0, lg9(big9(G9.rewrite.earned).add(1)) - 33) / 3);
-  const buildsMult9 = () => Math.pow(2, G9.compile.builds || 0); // each Build doubles Rw
+  // v125: Compiles (the count) unlock milestones; Builds (the currency) buy the Compile upgrades, and every Build ever earned adds
+  // 1 to a multiplier on Rw. It used to double Rw per Build, which ran away. Paced with bot9.js: see the Compile layer design.
+  const COMPILE9 = { hand: 1e4, start: 50, petty: 1500, edition: 40, editionGrow: 4, keepRows: 14 };
+  const COMPILE_KEEP9 = { 1: ['autolevels', 'autorelearn', 'autolearn', 'autoparallel'], 2: ['testbench', 'autorefactor'], 4: ['autorewrite'] };
+  // Milestones, by Compiles done. from: whose voice the line is in ('' : it slips through unexplained). The Office is never told.
+  const MILES9 = [
+    { n: 1, from: '', text: 'Keeps Automation, Auto Relearn, Auto Learn and Auto Parallel', line: 'The hands know the order before you do.' },
+    { n: 1, from: '', text: 'Every Compile starts with 50 Rw', line: 'There is something in your pocket. You did not put it there.' },
+    { n: 2, from: '', text: 'Keeps Test Bench and Auto Retune', line: 'You have sat this test before.' },
+    { n: 3, from: '', text: 'Keeps challenges and their best times', line: 'The answers are already filled in, in your writing.' },
+    { n: 4, from: 'nine', text: 'Keeps Auto Rewrite', line: 'left it running. don\u2019t turn round to check.' },
+    { n: 5, from: 'nine', text: 'The Grid stays broken', line: 'it was never whole. stop putting it back.' },
+    { n: 6, from: 'nine', text: 'Keeps rows 1\u201314 of the tree', line: 'i wrote the permissions on the back of the memo. they never check the back.' },
+    { n: 7, from: 'eight', text: 'Permissions buy themselves, cheapest first', line: 'they sign anything if you hand it over fast enough' },
+    { n: 8, from: 'eight', text: 'Keeps all nine Variants', line: 'nine rules . nine people . i kept them for you' },
+    { n: 9, from: 'eight', text: 'Setters buy themselves', line: 'let them write . it is her they are writing' },
+    { n: 10, from: 'nine', text: 'Keeps the whole tree except Compile', line: 'nothing left for them to take but the last one.' },
+    { n: 20, from: 'eight', text: 'Auto Compile, with its own switch', line: 'you built a door that opens itself . now go and look at what is behind it' }
+  ];
+  const fmtX9 = (v) => '\u00d7' + fmtMult9(v).replace(/\.0+$/, ''); // \u00d75, not \u00d75.00
+  const milestone9 = (n) => G9.compile.count >= n;
+  const compileOwned9 = (id) => G9.compile.ups[id] || 0; // an upgrade's level
+  const buildsMult9 = () => 1 + (G9.compile.earned || 0);
+  const compilesFor9 = () => G9.compile.count * (compileOwned9('copy') ? 2 : 1); // Compiles as the upgrades count them
+  const nowMult9 = (id, v) => (compileOwned9(id) ? 'now ' : 'would be ') + fmtX9(v);
+  const COMPILE_UPS9 = [
+    { id: 'hand',     row: 1, cost: 1,  icon: 'target', name: 'Practised Hand', text: () => 'Challenges finished in an earlier Compile run 10,000\u00d7 faster' }, // that is all nine: no Compile without them
+    { id: 'routine',  row: 1, cost: 1,  icon: 'bolt',   name: 'Old Routine', text: () => 'Speed \u00d7(1 + Compiles), ' + nowMult9('routine', 1 + compilesFor9()), mods: () => [{ stat: 'rate.*', op: 'mult', v: 1 + compilesFor9() }] },
+    { id: 'petty',    row: 1, cost: 1,  icon: 'bag',    name: 'Petty Cash', text: () => 'Every Compile starts with 1,500 Rw instead of 50' },
+    { id: 'staff',    row: 2, cost: 3,  icon: 'moon',   name: 'Night Staff', text: () => 'Setters \u00d7(1 + Builds earned), ' + nowMult9('staff', buildsMult9()) },
+    { id: 'sign',     row: 2, cost: 3,  icon: 'pencil', name: 'Countersigned', label: 'Counter\u00adsigned', text: () => 'Rw \u00d73', mods: () => [{ stat: 'rw', op: 'mult', v: 3 }] },
+    { id: 'standing', row: 2, cost: 5,  icon: 'robot',  name: 'Standing Orders', text: () => 'After a Rewrite, challenges start by themselves, slowest best time first: each once a Compile, except By Hand. Needs Auto Rewrite on' },
+    { id: 'clocked',  row: 3, cost: 5,  icon: 'clock',  name: 'Never Clocked Out', text: () => 'Background Process always uses your fastest Rewrite from any Compile' },
+    { id: 'skin',     row: 3, cost: 8,  icon: 'refactor', name: 'Thick Skin', text: () => 'Retune points \u00d7(1 + Compiles), ' + nowMult9('skin', 1 + compilesFor9()), mods: () => [{ stat: 'points', op: 'mult', v: 1 + compilesFor9() }] },
+    { id: 'threads',  row: 3, cost: 8,  icon: 'loop',   name: 'Loose Threads', text: () => 'Twists grow 5\u00d7 as fast' },
+    { id: 'copy',     row: 4, cost: 12, icon: 'two',    name: 'Duplicate Copy', text: () => 'Each Compile counts as two for the upgrades on this page' },
+    { id: 'proof',    row: 4, cost: 20, icon: 'star',   name: 'Final Proof', text: () => 'Boards count \u00d7\u221a(1 + Compiles), ' + nowMult9('proof', Math.sqrt(1 + compilesFor9())), mods: () => [{ stat: 'batch', op: 'mult', v: Math.sqrt(1 + compilesFor9()) }] },
+    { id: 'edition',  row: 5, cost: COMPILE9.edition, grow: COMPILE9.editionGrow, icon: 'book', name: 'New Edition', text: () => 'Rw \u00d72 per level' + (compileOwned9('edition') ? ', now ' + fmtX9(Math.pow(2, compileOwned9('edition'))) : '') + '. Each level costs 4\u00d7 as much.', mods: (L) => [{ stat: 'rw', op: 'mult', v: Math.pow(2, L) }] }
+  ];
+  const compileCost9 = (u) => u.cost * (u.grow ? Math.pow(u.grow, compileOwned9(u.id)) : 1);
+  const compileRowOpen9 = (row) => COMPILE_UPS9.every((u) => u.row >= row || compileOwned9(u.id));
+  function buyCompileUp9(id) {
+    const u = COMPILE_UPS9.find((x) => x.id === id), C = G9.compile;
+    if (!u || (compileOwned9(id) && !u.grow) || !compileRowOpen9(u.row) || C.builds < compileCost9(u)) return false;
+    C.builds -= compileCost9(u); C.ups[id] = compileOwned9(id) + 1; touch9();
+    return true;
+  }
+  const compileGain9 = () => 1; // until Break Compile, every Compile pays one Build
+  const compileKept9 = (n) => new Set(TREE9.filter((t) => t.id !== 'compile' && (n >= 10 || (n >= 6 && t.row <= COMPILE9.keepRows))).map((t) => t.id).concat(...Object.keys(COMPILE_KEEP9).filter((k) => n >= k).map((k) => COMPILE_KEEP9[k]))); // what the nth Compile leaves on the tree
+  const backgroundTime9 = () => (compileOwned9('clocked') && G9.compile.fast ? Math.min(G9.compile.fast, fastest9() || Infinity) : fastest9());
+  // The leaderboard's own-pace times: until a challenge is first finished with Practised Hand, its best time in the game is one of them.
+  function keepTimes9() { const T = G9.times, cb = G9.challengeBest || {}; for (const id in cb) if (!T.hand[id]) T.own[id] = Math.min(T.own[id] || Infinity, cb[id]); }
   function doCompile9() {
     if (!treeOwned9('compile')) return false;
     const C = G9.compile, n = C.count + 1, gain = compileGain9(), f = freshG9();
-    const keep = new Set([].concat(...COMPILE_KEEP9.slice(0, n)));
-    const levels = {}; keep.forEach((id) => { if (G9.rewrite.levels[id]) levels[id] = G9.rewrite.levels[id]; });
-    const done = n >= 3 ? G9.challengesDone : {}, best = n >= 3 ? G9.challengeBest : {};
+    const levels = {}; compileKept9(n).forEach((id) => { if (G9.rewrite.levels[id]) levels[id] = G9.rewrite.levels[id]; });
+    keepTimes9();
+    const done = n >= 3 ? G9.challengesDone : {}, best = n >= 3 ? G9.challengeBest : {}, broken = n >= 5 && G9.broken, owned = n >= 8 ? G9.variants.owned : f.variants.owned;
+    if (fastest9()) C.fast = Math.min(C.fast || Infinity, fastest9());
     bankBoards9();
     ['boards', 'levels', 'relearns', 'mastery', 'parallelProcessing', 'refactor', 'rewrite', 'runTime', 'rewriteTime', 'challenge', 'broken', 'autoRewriteAt', 'setters', 'variants'].forEach((k) => { G9[k] = f[k]; });
-    G9.rewrite.levels = levels; G9.challengesDone = done; G9.challengeBest = best;
-    G9.compile = { count: n, builds: (C.builds || 0) + gain, earned: (C.earned || 0) + gain, last: Date.now() };
+    G9.rewrite.levels = levels; G9.challengesDone = done; G9.challengeBest = best; G9.broken = broken; G9.variants.owned = owned;
+    G9.rewrite.points = Big9.of(compileOwned9('petty') ? COMPILE9.petty : COMPILE9.start);
+    Object.assign(C, { count: n, builds: (C.builds || 0) + gain, earned: (C.earned || 0) + gain, last: Date.now(), tried: {} });
     G9.autoRefactorStep = 0;
     touch9(); resetRun9();
     return true;
   }
+  // Standing Orders: when a Rewrite ends, the next challenge starts, so no run in progress is thrown away. By Hand is left out: it
+  // turns automation off, and would wait for the player.
+  function standingOrders9() {
+    if (!compileOwned9('standing') || G9.autos.standing === false || G9.challenge || !autoRewriteOn9()) return;
+    const best = (c) => (G9.challengeBest && G9.challengeBest[c.id]) || Infinity, tried = G9.compile.tried;
+    const next = CHALLENGES9.filter((c) => c.id !== 'byhand' && !tried[c.id] && !challengeLock9(c.id)).sort((a, b) => (best(a) === best(b) ? 0 : best(b) - best(a)))[0];
+    if (next) { tried[next.id] = 1; startChallenge9(next.id); }
+  }
+  // What the later milestones do by themselves: Auto Compile (20), permissions (7), Setters (9). Each has a switch on the Automation page.
+  const compileAutoOn9 = (id, n) => milestone9(n) && G9.autos[id] !== false && !challengeOn9('byhand');
+  function runCompileAutos9() {
+    if (!milestone9(7)) return;
+    if (compileAutoOn9('compile', 20) && !G9.challenge && !$('rewrite-overlay').classList.contains('open')) {
+      if (!treeOwned9('compile')) buyBoost9('rewrite', 'compile');
+      if (doCompile9()) return;
+    }
+    if (compileAutoOn9('tree', 7)) for (let k = 0; k < TREE9.length; k++) {
+      const next = TREE9.filter((n) => n.id !== 'compile' && !treeMaxed9(n.id) && treeOpen9(n)).sort((a, b) => a.cost - b.cost)[0];
+      if (!next || !buyBoost9('rewrite', next.id)) break;
+    }
+    if (compileAutoOn9('setters', 9)) maxSetters9();
+  }
   function runBackground9(dt) { // Background Process: one Rewrite every ten fastest Rewrites
-    if (!treeOwned9('background') || !fastest9()) return;
-    const R = G9.rewrite; R.bg = (R.bg || 0) + dt / (10 * fastest9());
+    const fast = backgroundTime9(); if (!treeOwned9('background') || !fast) return;
+    const R = G9.rewrite; R.bg = (R.bg || 0) + dt / (10 * fast);
     if (R.bg >= 1) { const n = Math.floor(R.bg); R.bg -= n; R.count += n; touch9(); }
   }
   function breakGrid9() { if (!allChallenges9() || G9.broken) return false; G9.broken = true; touch9(); return true; }
@@ -3814,6 +3949,7 @@
     ['break', 'Broke the Grid', () => !!G9.broken, true],
     ...VARIANTS9.map((v, k) => ['variant_' + v.id, 'Variant: ' + v.name, () => variantOwned9(k)]),
     ['compile', 'First Compile', () => G9.compile.count > 0, true],
+    ...COMPILE_UPS9.map((u) => ['build_' + u.id, 'Compile upgrade: ' + u.name, () => compileOwned9(u.id) > 0]),
     ...BOOSTS9.map((b) => ['boost_' + b.id, 'Shop Boost: ' + b.name, () => (G9.boosts[b.id] || 0) > 0])
   ].map(([key, name, done, major]) => ({ key, name, done, major: !!major }));
   function markTimes9() {
@@ -3866,6 +4002,7 @@
     G9.clock.all += real; if (!document.hidden) G9.clock.open += real;
     safe9('timeline', markTimes9);
     safe9('double shift', () => runShift9(real));
+    safe9('compile automation', runCompileAutos9);
     if (autoRewriteReady9() && doRewrite9()) { saveGame(); return; }
     safe9('setters', () => runSetters9(real)); safe9('background', () => runBackground9(real)); // Setters keep writing even while the run waits at the goal
     if (rewriteReady9() && !gridBroken9()) return; // waits for the Rewrite button under the board
@@ -4150,6 +4287,22 @@
       if (document.activeElement !== input) input.value = formatInsight(G9.autoRewriteAt || 1);
     });
   }
+  // What Compile milestones and Standing Orders do by themselves: listed from the first Compile on, each with a switch.
+  [['tree', 'Automate Permissions', () => milestone9(7), 'Compile 7', 'Buys permissions, cheapest first. Compile itself is left to you.'],
+    ['setters', 'Automate Setters', () => milestone9(9), 'Compile 9', 'Buys every Setter you can afford, the highest first.'],
+    ['standing', 'Standing Orders', () => !!compileOwned9('standing'), 'Compile upgrade', 'After a Rewrite, starts each challenge once a Compile, except By Hand. Needs Automate Rewrite on.'],
+    ['compile', 'Auto Compile', () => milestone9(20), 'Compile 20', 'Buys the Compile permission as soon as you can afford it, and Compiles.']
+  ].forEach(([id, name, has, needs, text]) => {
+    const body = document.createElement('div'), p = document.createElement('p'); p.textContent = text; body.append(p);
+    const { card, head } = autoPanel9(name, false, body), main = document.createElement('button'), need = document.createElement('span');
+    main.type = 'button'; main.className = 'switch9'; need.className = 'need9'; need.textContent = needs; head.append(main, need);
+    main.addEventListener('click', () => { G9.autos[id] = G9.autos[id] === false; refreshUI9(); saveGame(); });
+    autoPanels9.push(() => {
+      const owned = has(), on = G9.autos[id] !== false;
+      card.hidden = !G9.compile.count; card.classList.toggle('owned', owned); main.hidden = !owned; need.hidden = owned;
+      setText(main, on ? 'On' : 'Off'); main.setAttribute('aria-pressed', String(on));
+    });
+  });
   function refreshAutos9() {
     setText($('auto-info9'), challengeOn9('byhand') ? 'By Hand: automation is off for this challenge' : ''); $('auto-info9').hidden = !challengeOn9('byhand');
     autoPanels9.forEach((f) => f());
@@ -4210,6 +4363,7 @@
       requestAnimationFrame(() => { const b = treeNodes9[treePick9]; if (b && rewriteTab9 === 'tree') b.scrollIntoView({ block: 'center' }); });
     }
     if (v === 'inbox') refreshInbox9();
+    if (v === 'compile') openCompile9();
     if (v === 'help') { helpPage9 = null; helpDrawn9 = ''; }
     if (v !== 'home') closeRefactor9();
     if (v !== 'shop' && $('shade-bg9')) $('shade-bg9').hidden = true;
@@ -4559,9 +4713,14 @@
       { n: '16', name: 'Compile', on: treeOwned9('compile') || G9.compile.count > 0,
         purpose: 'When an instance\u2019s continuity holds, it is compiled into a build. The instance is then reset. This is routine.',
         proc: ['The last permission on the tree authorises a <b>Compile</b>. It resets Rw, the tree, Rewrites, challenges, Setters, Clues, Variants and the broken Grid.',
-          'Each Compile gives <b>Builds</b>. Every Build doubles all Rw. Your first Compiles also let you keep some automation, then Test Bench and Auto Retune, then your challenges.'],
+          'Each Compile gives one <b>Build</b>. Rw is multiplied by 1 + every Build you have ever earned: \u00d72 after the first, then \u00d73, then \u00d74.',
+          'Builds are recorded on the Compile page, in the menu. Spending them does not lower the multiplier.'],
         tip: 'Merits, Boosts, skins and keepsakes are not affected.' },
-      { n: 'G', name: 'Glossary', on: true, gloss: [['RP', 'Retune Points'], ['Rw', 'Rewrite permissions'], ['\u00d7', 'Multiplier'], ['Builds', 'Compiled continuities; each doubles Rw'], ['Lv', 'Level'], ['/s', 'per second'], ['Merits', 'Commendations, spent in the Shop']] }
+      { n: '16A', kind: 'removed', name: 'What an instance keeps', head: 'what stays', on: G9.compile.count > 0,
+        note: ['they say everything resets. it doesn\u2019t. every Compile a little more of it stays. the list is on the Compile page.',
+          'Builds buy upgrades there, and those stay for good. finish a row to open the next.',
+          'later the permissions, the Setters and the Compile itself run on their own. you can switch each one off under Automation.'] },
+      { n: 'G', name: 'Glossary', on: true, gloss: [['RP', 'Retune Points'], ['Rw', 'Rewrite permissions'], ['\u00d7', 'Multiplier'], ['Builds', 'Compiled continuities; each adds \u00d71 to Rw, and buys Compile upgrades'], ['Lv', 'Level'], ['/s', 'per second'], ['Merits', 'Commendations, spent in the Shop']] }
     ];
   };
   let helpPage9 = null, helpDrawn9 = '';
@@ -4589,7 +4748,7 @@
     } else {
       h += '<div class="hb-page9"><button type="button" class="hb-back9">\u2039 Contents</button>';
       if (p.kind === 'insert') h += '<div class="hb-insert9"><h3>' + p.name + '</h3>' + p.note.map((x) => '<p>' + x + '</p>').join('') + (p.tip ? '<p class="tip">' + p.tip + '</p>' : '') + '</div>';
-      else if (p.kind === 'removed') h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3 class="struck">' + p.name + '</h3><div class="hb-gone9">THIS SECTION HAS BEEN WITHDRAWN</div><div class="hb-insert9"><h3>past the end</h3>' + p.note.map((x) => '<p>' + x + '</p>').join('') + '</div>';
+      else if (p.kind === 'removed') h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3 class="struck">' + p.name + '</h3><div class="hb-gone9">THIS SECTION HAS BEEN WITHDRAWN</div><div class="hb-insert9"><h3>' + (p.head || 'past the end') + '</h3>' + p.note.map((x) => '<p>' + x + '</p>').join('') + '</div>';
       else if (p.gloss) h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3>' + p.name + '</h3><dl class="hb-gloss9">' + p.gloss.map(([a, b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>').join('') + '</dl>';
       else h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3>' + p.name + '</h3><h4>PURPOSE</h4><p class="purpose">' + p.purpose + '</p><h4>PROCEDURE</h4>' + p.proc.map((x) => '<p>' + x + '</p>').join('') + (p.tip ? '<p class="tip">' + p.tip + '</p>' : '') + '<p class="sign">Thank you for your continuity.</p><span class="hb-stamp9">ISSUED</span>';
       h += '</div>';
@@ -4612,7 +4771,8 @@
     const prog = Math.min(100, lg9(big9(G9.boards).add(1)) / Math.log10(1 + REWRITE_BOARDS9) * 100);
     progressFillEl.style.width = prog + '%';
     progressEl.setAttribute('aria-valuenow', Math.round(prog));
-    $('nav-rewrite9').hidden = !G9.rewrite.count;
+    $('nav-rewrite9').hidden = !G9.rewrite.count && !G9.compile.count; // after a Compile there is Rw to spend straight away
+    $('menu-compile9').hidden = !G9.compile.count;
     $('nav-auto9').hidden = !treeOwned9('autolevels') && !treeOwned9('autolearn') && !treeOwned9('autorefactor');
     $('nav-rewrite9').classList.toggle('ready', view9 !== 'rewrite' && (TREE9.some((n) => !treeOwned9(n.id) && treeOpen9(n) && G9.rewrite.points >= n.cost) || (gridBroken9() && rewriteReady9())));
     refactorButton9.hidden = !(G9.allBoards >= REFACTOR_SHOWN_AT9 || G9.boards >= REFACTOR_SHOWN_AT9 || G9.refactor.count || G9.rewrite.count);
@@ -4623,6 +4783,7 @@
     else if (view9 === 'rewrite') refreshRewrite9();
     else if (view9 === 'leaderboard') refreshBoard9();
     else if (view9 === 'timeline') refreshTimeline9();
+    else if (view9 === 'compile') refreshCompile9();
     else if (view9 === 'sudoku') drawSudoku9();
     else if (view9 === 'formula') refreshFormula9(e);
     else if (view9 === 'four') refreshFour9(e);
@@ -4919,6 +5080,50 @@
       }
     }
   }
+  // =====================================================================
+  //  COMPILE PAGE: open from the first Compile. Milestones on one tab, upgrades bought with Builds on the other.
+  // =====================================================================
+  let compileTab9 = 'miles', compilePick9 = 'hand', compileDrawn9 = '';
+  $('cp-tabs9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { compileTab9 = b.dataset.tab; refreshCompile9(); } });
+  $('cp-ups9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { compilePick9 = b.dataset.id; refreshCompile9(); } });
+  $('cp-buy9').addEventListener('click', () => { if (buyCompileUp9(compilePick9)) { saveGame(); refreshUI9(); } });
+  $('cp-go9').addEventListener('click', () => {
+    if (treeOwned9('compile')) { openPerk9('compile'); return; }
+    rewriteTab9 = 'tree'; showView9('rewrite'); treePick9 = 'compile'; refreshRewrite9(); // ready to buy: straight to it
+    requestAnimationFrame(() => treeNodes9.compile.scrollIntoView({ block: 'center' }));
+  });
+  function openCompile9() { // on the milestone reached last, and an upgrade still to buy
+    const next = COMPILE_UPS9.find((u) => !compileOwned9(u.id)); if (next && compileOwned9(compilePick9)) compilePick9 = next.id;
+    requestAnimationFrame(() => { const got = $('cp-miles9').querySelectorAll('.got'), li = got[got.length - 1]; if (li) $('cp-miles9').scrollTop = li.offsetTop - $('cp-miles9').offsetTop - 60; });
+  }
+  function refreshCompile9() {
+    const C = G9.compile, own = treeOwned9('compile'), cost = REWRITE_BOOSTS9.compile.cost(0), rw = num9(G9.rewrite.points), can = !own && treeOpen9(REWRITE_BOOSTS9.compile) && rw >= cost;
+    setText($('cp-builds9'), plural9(C.builds, 'Build')); setText($('cp-count9'), plural9(C.count, 'Compile'));
+    document.querySelectorAll('#cp-tabs9 button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === compileTab9)));
+    $('cp-miles-page9').hidden = compileTab9 !== 'miles'; $('cp-ups-page9').hidden = compileTab9 !== 'ups';
+    setText($('cp-mult9'), 'Rw ' + fmtX9(compileRw9())); setText($('cp-why9'), plural9(C.earned, 'Build') + ' earned' + (compileOwned9('sign') ? ', and upgrades' : ''));
+    setText($('cp-label9'), own ? 'Compile is authorised' : 'Compile permission'); setText($('cp-need9'), own ? '' : formatInsight(Math.min(rw, cost)) + ' / ' + formatInsight(cost) + ' Rw');
+    $('cp-bar9').style.width = (own ? 100 : Math.min(1, rw / cost) * 100) + '%';
+    $('cp-go9').disabled = !own && !can; setText($('cp-go9'), own ? 'Compile for ' + plural9(compileGain9(), 'Build') + '\u2026' : 'Buy Compile on the Rewrite tree');
+    const key = JSON.stringify([C.count, C.builds, C.ups, compilePick9]);
+    if (key === compileDrawn9) return; compileDrawn9 = key; // the lists are only redrawn when something on them changed
+    const next = MILES9.find((m) => !milestone9(m.n));
+    $('cp-miles9').innerHTML = MILES9.map((m) => { const got = milestone9(m.n); return '<li class="' + m.from + (got ? ' got' : next && m.n === next.n ? ' soon' : '') + '"><b aria-label="Compile ' + m.n + '">' + m.n + '</b><div><p>' + m.text + '</p>' + (got ? '<em>' + (m.from === 'eight' ? '\u2592\u2592 ' : '') + m.line + '</em>' : '') + '</div></li>'; }).join('');
+    let h = '';
+    for (let row = 1; row <= 5; row++) {
+      const ups = COMPILE_UPS9.filter((u) => u.row === row), open = compileRowOpen9(row);
+      if (!open && compileRowOpen9(row - 1)) h += '<p>Buy all of row ' + (row - 1) + ' to open row ' + row + '</p>';
+      h += '<div class="n' + ups.length + '">' + ups.map((u) => { const has = compileOwned9(u.id) && !u.grow; return '<button type="button" data-id="' + u.id + '" aria-pressed="' + (u.id === compilePick9) + '" class="' + (!open ? 'locked' : has ? 'owned' : C.builds >= compileCost9(u) ? 'ready' : '') + '">' + icon9(u.icon) + '<b>' + (u.label || u.name) + '</b><small>' + (has ? 'Bought' : plural9(compileCost9(u), 'Build')) + '</small></button>'; }).join('') + '</div>';
+    }
+    const focus = document.activeElement && document.activeElement.closest('#cp-ups9 button'); // a redraw keeps the keyboard's place
+    $('cp-ups9').innerHTML = h;
+    if (focus) { const b = $('cp-ups9').querySelector('[data-id="' + focus.dataset.id + '"]'); if (b) b.focus({ preventScroll: true }); }
+    const u = COMPILE_UPS9.find((x) => x.id === compilePick9), L = compileOwned9(u.id), has = L && !u.grow, open = compileRowOpen9(u.row);
+    setText($('cp-name9'), u.name + (u.grow && L ? ' \u00b7 level ' + L : '')); setText($('cp-text9'), u.text());
+    $('cp-buy9').disabled = !!has || !open || C.builds < compileCost9(u);
+    setText($('cp-buy9'), has ? 'Bought!' : !open ? 'Needs all of row ' + (u.row - 1) : 'Buy for ' + plural9(compileCost9(u), 'Build'));
+  }
+  const compileRw9 = () => buildsMult9() * (compileOwned9('sign') ? 3 : 1) * Math.pow(2, compileOwned9('edition')); // everything on this page that multiplies Rw
   // A stat written out as its base value and every boost that changes it, grouped by where the boost comes from.
   function formulaGroup9(st) {
     if (st.stage !== 'upgrade') return { refactor: 'Retune', rewrite: 'Rewrite', achievement: 'Achievements', challenge: 'Challenge', dev: 'Dev' }[st.stage];
@@ -5319,7 +5524,12 @@
   // Best challenge times go on the same line, one field per challenge (ch_<id>, in seconds); a challenge never finished has no field,
   // so its list only shows players who finished it.
   let lbNoFours9 = false; // the Firestore rules refused the 4x4 count: leave it out, so boards and times still go up
-  const lbTimes9 = () => { const out = {}, cb = G9.challengeBest || {}; CHALLENGES9.forEach((c) => { const t = cb[c.id]; if (t > 0) out['ch_' + c.id] = Math.round(t * 1000) / 1000; }); if (G9.counts.fours > 0 && !lbNoFours9) out.fours = G9.counts.fours; return out; }; // the best times the game already keeps; the upload merges, so a time stays up even after a Compile clears it here
+  const lbTimes9 = () => { // the best times ever: ch_<id> without Practised Hand, ph_<id> with it
+    const out = {}, T = G9.times, cb = G9.challengeBest || {}, put = (k, t) => { if (t > 0 && t < Infinity) out[k] = Math.round(t * 1000) / 1000; };
+    CHALLENGES9.forEach((c) => { put('ch_' + c.id, T.hand[c.id] ? T.own[c.id] : Math.min(T.own[c.id] || Infinity, cb[c.id] || Infinity)); put('ph_' + c.id, T.hand[c.id]); });
+    if (G9.counts.fours > 0 && !lbNoFours9) out.fours = G9.counts.fours;
+    return out;
+  };
   async function submitBoard9(force) {
     const name = settings.lbName, boards = Math.floor(G9.allBoards), boards2 = Math.floor(G9.rankBoards), times = lbTimes9(), tkey = JSON.stringify(times);
     if (!name || savingOff || navigator.onLine === false || Date.now() - lbSent9.at < 61000) return false;
@@ -5372,22 +5582,30 @@
   function refreshBoard9() {
     setText($('lb-name9'), settings.lbName ? 'You: ' + settings.lbName : 'Set a name to appear here');
     setText($('lb-rename9'), settings.lbName ? 'Change name' : 'Set name');
-    const ch = lbTab9 && CHALLENGES9.find((c) => c.id === lbTab9);
-    setText($('lb-status9'), lb9.loading ? 'Loading\u2026' : lb9.error || (lbTab9 === 'sudoku' ? 'Fastest solves of the ' + sdNice9(sdNow9()) + ' board. Starts over at midnight Central time.' + (lb9.rows && !lb9.rows.length ? ' Nobody has solved it yet.' : '') : lbTab9 === 'fours' ? '4\u00d74 boards completed by hand.' + (lb9.rows && !lb9.rows.length ? ' Nobody is listed yet.' : '') : ch ? 'Best times for ' + ch.name + '.' + (lb9.rows && !lb9.rows.length ? ' Nobody has finished it yet.' : '') : 'Boards finished since the leaderboard was reset, through every Retune and Rewrite.'));
-    $('lb-tab-boards9').classList.toggle('on', !lbTab9); $('lb-tab-fours9').classList.toggle('on', lbTab9 === 'fours'); $('lb-tab-ch9').classList.toggle('on', !!ch); $('lb-tab-sudoku9').classList.toggle('on', lbTab9 === 'sudoku');
+    const hand = lbTab9.startsWith('ph_'), ch = lbTab9 && CHALLENGES9.find((c) => c.id === (hand ? lbTab9.slice(3) : lbTab9));
+    setText($('lb-status9'), lb9.loading ? 'Loading\u2026' : lb9.error || (lbTab9 === 'sudoku' ? 'Fastest solves of the ' + sdNice9(sdNow9()) + ' board. Starts over at midnight Central time.' + (lb9.rows && !lb9.rows.length ? ' Nobody has solved it yet.' : '') : lbTab9 === 'fours' ? '4\u00d74 boards completed by hand.' + (lb9.rows && !lb9.rows.length ? ' Nobody is listed yet.' : '') : ch ? 'Best times for ' + ch.name + (hand ? ' with Practised Hand' : '') + '.' + (lb9.rows && !lb9.rows.length ? ' Nobody has finished it yet.' : '') : 'Boards finished since the leaderboard was reset, through every Retune and Rewrite.'));
+    $('lb-tab-boards9').classList.toggle('on', !lbTab9); $('lb-tab-fours9').classList.toggle('on', lbTab9 === 'fours'); $('lb-tab-ch9').classList.toggle('on', !!ch && !hand); $('lb-tab-ph9').classList.toggle('on', hand); $('lb-tab-sudoku9').classList.toggle('on', lbTab9 === 'sudoku');
     const key = JSON.stringify([lb9.rows, lb9.me, settings.lbName, lb9.tab]);
     if (key === lb9.drawn) return;
     lb9.drawn = key;
-    const val = (x) => (lb9.tab === 'sudoku' ? sdFmt9(x.ms || 0) : lb9.tab === 'fours' ? formatInsight(x.fours || 0) : lb9.tab ? fmtBest9(+x['ch_' + lb9.tab] || 0) : formatInsight(x.boards2 || 0));
+    const val = (x) => (lb9.tab === 'sudoku' ? sdFmt9(x.ms || 0) : lb9.tab === 'fours' ? formatInsight(x.fours || 0) : lb9.tab ? fmtBest9(+x[lbKey9(lb9.tab)] || 0) : formatInsight(x.boards2 || 0));
     const line = (x, rank) => '<li' + (x.id === lb9.uid ? ' class="me"' : '') + '><span>' + rank + '</span><b>' + esc9(x.name) + '</b><span>' + val(x) + '</span></li>';
     $('lb-list9').innerHTML = (lb9.rows || []).map((x, k) => line(x, k + 1)).join('') + (lb9.me ? '<li class="gap">\u22ee</li>' + line(lb9.me, lb9.me.rank) : '');
   }
-  let lbTab9 = ''; // '' = Total Boards, 'fours' = 4x4 boards, or a challenge id
-  const lbKey9 = (tab) => (!tab ? 'boards2' : tab === 'fours' ? 'fours' : tab === 'sudoku' ? 'ms' : 'ch_' + tab);
-  { const sel = $('lb-tab-ch9');
-    sel.innerHTML = '<option value="" disabled selected hidden>Challenges</option>' + CHALLENGES9.map((c, i) => '<option value="' + c.id + '">' + (i + 1) + ' \u00b7 ' + esc9(c.name) + '</option>').join('');
-    sel.addEventListener('change', () => { lbTab9 = sel.value; lb9.rows = null; lb9.me = null; lb9.drawn = ''; loadBoard9(); });
-[['lb-tab-boards9', ''], ['lb-tab-fours9', 'fours'], ['lb-tab-sudoku9', 'sudoku']].forEach(([id, tab]) => $(id).addEventListener('click', () => { if (lbTab9 === tab) return; lbTab9 = tab; sel.selectedIndex = 0; lb9.rows = null; lb9.me = null; lb9.drawn = ''; loadBoard9(); })); }
+  let lbTab9 = ''; // '' = Total Boards, 'fours' = 4x4 boards, a challenge id, or 'ph_' + id for times with Practised Hand
+  const lbKey9 = (tab) => (!tab ? 'boards2' : tab === 'fours' ? 'fours' : tab === 'sudoku' ? 'ms' : tab.startsWith('ph_') ? tab : 'ch_' + tab);
+  const lbSelects9 = [['lb-tab-ch9', '', 'Challenges'], ['lb-tab-ph9', 'ph_', 'Practised Hand']].map(([id, pre, name]) => {
+    const sel = $(id);
+    sel.innerHTML = '<option value="" disabled selected hidden>' + name + '</option>' + CHALLENGES9.map((c, i) => '<option value="' + pre + c.id + '">' + (i + 1) + ' \u00b7 ' + esc9(c.name) + '</option>').join('');
+    sel.addEventListener('change', () => openTab9(sel.value));
+    return sel;
+  });
+  function openTab9(tab) {
+    lbTab9 = tab; lb9.rows = null; lb9.me = null; lb9.drawn = '';
+    lbSelects9.forEach((x) => { if (x.value !== tab) x.selectedIndex = 0; });
+    loadBoard9();
+  }
+  [['lb-tab-boards9', ''], ['lb-tab-fours9', 'fours'], ['lb-tab-sudoku9', 'sudoku']].forEach(([id, tab]) => $(id).addEventListener('click', () => { if (lbTab9 !== tab) openTab9(tab); }));
   $('lb-rename9').addEventListener('click', () => { $('lb-me9').hidden = true; $('lb-edit9').hidden = false; $('lb-input9').value = settings.lbName || ''; $('lb-input9').focus(); });
   const saveName9 = async () => {
     const name = cleanName9($('lb-input9').value);
@@ -5596,7 +5814,7 @@
   $('sd-cover9').addEventListener('click', (e) => {
     const b = e.target.closest('[data-sd]'); if (!b) return;
     if (b.dataset.sd === 'start') sdStart9(); else if (b.dataset.sd === 'old') { sdOld9 = true; drawSudoku9(); }
-    else { lbTab9 = 'sudoku'; lb9.rows = null; lb9.me = null; lb9.drawn = ''; lb9.at = 0; $('lb-tab-ch9').selectedIndex = 0; showView9('leaderboard'); }
+    else { lbTab9 = 'sudoku'; lb9.rows = null; lb9.me = null; lb9.drawn = ''; lb9.at = 0; lbSelects9.forEach((x) => { x.selectedIndex = 0; }); $('lb-tab-ch9').selectedIndex = 0; showView9('leaderboard'); }
   });
   $('sd-grid9').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b && sdLive9()) { sdSel9 = +b.dataset.c; drawSudoku9(); } });
   $('sd-keys9').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) sdPut9(+b.dataset.d); });
@@ -5913,7 +6131,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 124; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 125; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -5940,7 +6158,7 @@
     try { localStorage.setItem(OLD_SAVE_KEY9, JSON.stringify(d)); } catch (_) {} // to undo it by hand if ever needed
     if (extra > 0) {
       const less = Big9.fromLog10(extra * Math.log10(2));
-      C.builds = C.earned = C.count;
+      C.builds = C.earned = C.count; // no upgrades existed yet, so none are spent
       R.points = big9(R.points).div(less).floor(); R.earned = big9(R.earned).div(less).floor();
     }
     if (broke) {
@@ -6961,6 +7179,7 @@
   //  PERKS: the little icons above the Retune button. daily Sudoku, News, Attendance, Boosts and Rewards.
   // =====================================================================
   const NEWS9 = [
+    [125, 'The Compile page', ['After your first Compile, a Compile page opens in the menu', 'Twelve milestones: each Compile keeps a little more, until the game Compiles by itself', 'Twelve upgrades to buy with Builds', 'Builds now multiply Rw by 1 + every Build earned, instead of doubling it each time. With two or more Builds you earn less Rw than before', 'Challenge times set with the Practised Hand upgrade have their own leaderboard']],
     [124, 'Account deletion', ['Settings can now delete your account, or your data if you play without signing in', 'Settings also links to the new privacy policy']],
     [123, 'Rewards', ['The Rewards button is open: four claims a day, free during the beta', 'Each claim is one hour of Double Shift (twice the speed) or 50 Merits', 'Double Shift time adds up, runs while you are away, and waits during a challenge']],
     [122, 'Daily Sudoku', ['A new Sudoku every day at midnight Central time, the same board for everyone: easy on Monday, hard on Sunday', 'Solve it for 50 Merits and a place on the new Daily leaderboard. The button is beside News', 'Total Boards starts again from zero for everyone, now that numbers are smaller', 'Your progress and lifetime boards are unchanged, and so are the 4\u00d74 and Challenges leaderboards']],
@@ -7067,19 +7286,22 @@
   }
   let compileArmed9 = 0;
   function drawCompile9(card) {
-    const n = G9.compile.count + 1, keep = [].concat(...COMPILE_KEEP9.slice(0, n)).map((id) => TREE9.find((t) => t.id === id).name);
+    const n = G9.compile.count + 1, gain = compileGain9(), rw = compileRw9(), after = rw * (buildsMult9() + gain) / buildsMult9(), news = MILES9.filter((m) => m.n === n).map((m) => m.text);
+    const tree = n >= 10 ? 'the whole Rewrite tree except Compile' : n >= 6 ? 'rows 1\u201314 of the tree, Auto Rewrite' : [].concat(...Object.keys(COMPILE_KEEP9).filter((k) => n >= k).map((k) => COMPILE_KEEP9[k])).map((id) => TREE9.find((t) => t.id === id).name).join(', ');
+    const list = (...x) => x.filter(Boolean).join(', ');
     card.innerHTML = '<h3>Compile</h3><p class="sub">Authorisation 0013 \u00b7 Build ' + n + '</p>' +
       '<p class="hand9">' + (n === 1 ? 'they\u2019ll take out the parts of her that don\u2019t fit. they always do.<br>but i\u2019m the part that fit. if i go through with her, she goes through with me.<br>so i\u2019m letting them restart me. on purpose this time.' : 'again. she\u2019s still in there. so am i.') + '</p>' +
-      '<p class="sub l"><b>Resets:</b> Rw, the Rewrite tree, Rewrites, Retunes, challenges' + (n >= 3 ? ' (but you keep them this time)' : '') + ', Setters, Clues, Variants and the broken Grid.</p>' +
-      '<p class="sub l"><b>Kept:</b> Merits, Boosts, skins, objectives, keepsakes' + (keep.length ? ', and ' + keep.join(', ') : '') + '.</p>' +
-      '<p class="sub l"><b>You get:</b> ' + compileGain9() + ' Build' + (compileGain9() > 1 ? 's' : '') + '. Each Build doubles all Rw from now on.</p>' +
+      '<p class="sub l"><b>You get:</b> ' + plural9(gain, 'Build') + '. Rw goes from ' + fmtX9(rw) + ' to ' + fmtX9(after) + '.' + (n === 1 ? ' Builds also buy upgrades on the Compile page, which opens in the menu.' : '') + '</p>' +
+      (news.length ? '<p class="sub l"><b>New from now on:</b> ' + news.join('. ') + '.</p>' : '') +
+      '<p class="sub l"><b>Resets:</b> ' + list('Rw', n < 10 && (n >= 6 ? 'tree rows 15\u201321' : 'the rest of the Rewrite tree'), 'Rewrites', 'Retunes', 'Setters', 'Clues', n < 3 && 'challenges', n < 5 && 'the broken Grid', n < 8 && 'Variants') + '.</p>' +
+      '<p class="sub l"><b>Kept:</b> ' + list('Builds', 'Compile upgrades', 'Merits', 'Boosts', 'skins', 'objectives', 'keepsakes', tree, n >= 3 && 'challenges', n >= 5 && 'the broken Grid', n >= 8 && 'Variants') + '.</p>' +
       '<button type="button" class="big go" id="compile-go9">Compile</button>';
     const go = card.querySelector('#compile-go9');
     go.addEventListener('click', () => {
       const now = Date.now();
       if (now - compileArmed9 > 2500) { compileArmed9 = now; setText(go, 'Tap again to Compile'); return; }
       compileArmed9 = 0;
-      if (doCompile9()) { saveGame(); perkBg9.hidden = true; showView9('home'); refreshUI9(); toast('Build ' + G9.compile.count + ' compiled. Instance 9 restored from backup.', 4500); }
+      if (doCompile9()) { saveGame(); perkBg9.hidden = true; showView9(view9 === 'compile' ? 'compile' : 'home'); refreshUI9(); toast('Build ' + G9.compile.count + ' compiled. Instance 9 restored from backup.', 4500); }
     });
   }
   let perksKey9 = '';
