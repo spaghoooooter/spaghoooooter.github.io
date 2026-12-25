@@ -382,7 +382,7 @@
   #app { position: relative; z-index: 1; }
   #solved-count9, #rate9, .info9 { transition: color .8s; }
   .fractured #solved-count9, .fractured #rate9, .fractured .info9 { color: var(--text); text-shadow: 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 10px var(--bg); }
-  #rate9 { font-size: .8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  #rate9 { font-size: .7rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .tech-card9 * { pointer-events: none; }
   .tech-card-mult9 { font-size: clamp(.7rem, 2.8vw, .95rem); font-weight: 600; font-variant-numeric: tabular-nums; }
   .tech-card-mult9:empty { display: none; }
@@ -576,7 +576,7 @@
   #help-body9 h3 { margin: .9rem 0 .7rem; font-size: 1.15rem; font-weight: 650; text-align: center; }
   #help-body9 h4 { margin: .2rem 0 .5rem; font-size: .88rem; font-weight: 600; text-align: center; color: var(--text-muted); }
   #help-body9 hr { margin: 1rem 0; border: 0; border-top: 3px dotted var(--border); }
-  #rate9 { white-space: pre-line; }
+  #rate9 { white-space: nowrap; }
   /* above the board: the perk icons, then the Retune button, both lined up with the board's right edge */
   #above9 { position: fixed; top: calc(0.35rem + env(safe-area-inset-top, 0px)); right: calc(0.35rem + env(safe-area-inset-right, 0px)); z-index: 2900; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; } /* top right, mirroring Parallel */
   body:has(#curtain.active) #above9 { display: none; }
@@ -1291,6 +1291,10 @@
   #board9[data-stat-tier="8"] .cell.hl::after { border: 4px dotted var(--border-strong); }
   #board9[data-stat-tier="9"] .cell.hl::after { border: 4px dashed var(--border-strong); }
   #board9[data-stat-tier] .cell.hl-aff:not(.hl)::after { border: 2px dashed var(--border-strong); }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
   /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -4954,7 +4958,7 @@
     setText($('points9'), plural9(G9.refactor.count, 'Retune') + (G9.rewrite.count ? ' · ' + formatInsight(G9.rewrite.points) + ' Rw' : ''));
     document.body.dataset.skin = skin9().style || '';
     document.body.classList.toggle('instant9', e.boardsPerSecond > 0.25); // boards too fast to watch: skins skip their entrance (Redacted starts barred)
-    setText(rate9El, fmtSmall9(e.ips) + ' Insight/s' + (rateWrap9 ? '\n' : ' · ') + fmtSmall9(e.boardsPerSecondB) + ' boards/s'); // two lines when it would run under Retune
+    setText(rate9El, fmtSmall9(e.ips) + ' Insight/s · ' + fmtSmall9(e.boardsPerSecondB) + ' boards/s'); // always one line: placeRefactor9 shrinks it if it would run under Retune
     const prog = Math.min(100, lg9(big9(G9.boards).add(1)) / Math.log10(1 + REWRITE_BOARDS9) * 100);
     progressFillEl.style.width = prog + '%';
     progressEl.setAttribute('aria-valuenow', Math.round(prog));
@@ -5033,15 +5037,6 @@
   const PHONE9 = window.matchMedia('(max-width: 700px)');
   function textBox9(el) { const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect(); }
   let fitKey9 = '';
-  function fitRate9() { // on narrow phones, shrink the rate line until it clears the button; only when its length changes
-    const key = rate9El.textContent.length + '|' + window.innerWidth + '|' + refactorButton9.hidden;
-    if (key === fitKey9) return;
-    fitKey9 = key; rate9El.style.fontSize = '';
-    if (refactorButton9.hidden) return;
-    const left = refactorButton9.getBoundingClientRect().left;
-    let f = parseFloat(getComputedStyle(rate9El).fontSize);
-    for (let i = 0; i < 12 && textBox9(rate9El).right + 6 > left; i++) { f -= 0.5; rate9El.style.fontSize = f + 'px'; }
-  }
   // The Rewrite button under the board: at the goal (and, once the Grid is broken, whenever past it).
   const rwHome9 = $('rw-home9');
   function refreshRwHome9() {
@@ -5075,20 +5070,15 @@
   }
   window.addEventListener('resize', () => { fitAt9 = 0; requestAnimationFrame(() => fitHome9(true)); });
   $('retune-slot9').append(refactorButton9);
-  let rateWrap9 = false;
-  function placeRefactor9() { // the Retune button sits under the icons, top right; a long rate line wraps onto two lines to clear it
-    if (view9 !== 'home' || refactorButton9.hidden) { rateWrap9 = false; return; }
+  function placeRefactor9() { // the Retune button sits under the icons, top right; the rate line stays on one line and shrinks only as much as it must to clear it
+    if (view9 !== 'home' || refactorButton9.hidden) { fitKey9 = ''; rate9El.style.fontSize = ''; return; }
     const btn = refactorButton9.getBoundingClientRect();
     if (!btn.width || btn.left <= 0) return; // not laid out yet: measure on a later frame, never shrink blind
-    const key = rate9El.textContent.replace('\n', ' · ').length + '|' + window.innerWidth + '|' + Math.round(btn.left);
+    const key = rate9El.textContent.length + '|' + window.innerWidth + '|' + Math.round(btn.left);
     if (key === fitKey9) return;
     fitKey9 = key; rate9El.style.fontSize = '';
-    const one = rate9El.textContent.replace('\n', ' \u00b7 ');
-    rate9El.textContent = one; // measure it as one line
-    const t = textBox9(rate9El);
-    rateWrap9 = !!(t.width && t.right + 6 > btn.left && t.top < btn.bottom); // too long to clear the button: two lines, full size
-    if (rateWrap9) rate9El.textContent = one.replace(' \u00b7 ', '\n');
-
+    const t = textBox9(rate9El), mid = (t.left + t.right) / 2, room = 2 * (btn.left - 6 - mid); // the line is centred, so it shrinks from both ends
+    if (t.width > room && room > 0) rate9El.style.fontSize = Math.floor(parseFloat(getComputedStyle(rate9El).fontSize) * room / t.width * 10) / 10 + 'px';
   }
   window.addEventListener('resize', () => requestAnimationFrame(placeRefactor9));
   function openRefactor9() { refactorWin9.hidden = false; refreshRefactor9(); }
@@ -6373,7 +6363,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 126; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 127; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -7421,6 +7411,7 @@
   //  PERKS: the little icons above the Retune button. daily Sudoku, News, Attendance, Boosts and Rewards.
   // =====================================================================
   const NEWS9 = [
+    [127, 'One line', ['Insight and boards/s always stay on one line, in slightly smaller text']],
     [126, 'The Archive', ['The Compile page has a new Archive tab: 81 case files on a 9\u00d79 grid', 'Files open at goals all over the game, and never close again', 'Each case file gives speed \u00d71.05. Each complete row, column or cabinet gives Rw \u00d71.2', 'The middle cabinet is different. Its files ask you a question']],
     [125, 'The Compile page', ['After your first Compile, a Compile page opens in the menu', 'Twelve milestones: each Compile keeps a little more, until the game Compiles by itself', 'Twelve upgrades to buy with Builds', 'Builds now multiply Rw by 1 + every Build earned, instead of doubling it each time. With two or more Builds you earn less Rw than before', 'Challenge times set with the Practised Hand upgrade have their own leaderboard']],
     [124, 'Account deletion', ['Settings can now delete your account, or your data if you play without signing in', 'Settings also links to the new privacy policy']],
