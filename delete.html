@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delete your Sudokrimental account</title><style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#121212;color:#ececec;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}main{max-width:680px;margin:0 auto;padding:32px 18px 64px}h1{font-size:1.7rem;line-height:1.2;margin:0 0 .4rem}h2{font-size:1.15rem;margin:2rem 0 .4rem}p,li{color:#c4c4c4}a{color:#fff}dl{margin:0}dt{font-weight:650;margin-top:.9rem}dd{margin:0;color:#c4c4c4}button{display:block;width:100%;max-width:380px;min-height:48px;margin-top:.8rem;border:1.5px solid #ececec;border-radius:10px;background:none;color:#ececec;font:inherit;font-weight:650;cursor:pointer}button.go{background:#ececec;color:#121212}button:disabled{opacity:.5}:focus-visible{outline:2px solid #fff;outline-offset:3px}.err{color:#ff6b6b}[hidden]{display:none}</style></head><body><main>
+<h1>Delete your Sudokrimental account</h1>
+<p>Sign in with the Google account you used in the game. You do not need the game installed.</p>
+<p>This removes, for good:</p>
+<ul><li>Your cloud save</li><li>Your leaderboard name, boards and challenge times</li><li>Your daily Sudoku times and timeline</li><li>The link between the game and your Google account</li></ul>
+<p>Your Google account itself is not affected. Devices signed in to this game account are erased when they next connect. We keep only your old random player ID and the time of the deletion, so that they can.</p>
+<p id="msg" role="status"></p>
+<button class="go" id="in">Sign in with Google</button><button class="go" id="yes" hidden>Delete this account</button><button id="no" hidden>Cancel</button>
+<h2>Never signed in with Google?</h2>
+<p>Open the game on the device you played on, go to Settings and choose Delete my data. If you no longer have that device, write to <a href="mailto:Sudokrimental@gmail.com">Sudokrimental@gmail.com</a> with your leaderboard name.</p>
+<p><a href="privacy.html">Privacy policy</a></p>
+</main><script type="module">
+const FIREBASE_CONFIG9 = { apiKey: 'AIzaSyBWSZ4pL6CeZxFB25zolzBglqKogrBy4VM', authDomain: 'sudokrimental-6411e.firebaseapp.com', projectId: 'sudokrimental-6411e', storageBucket: 'sudokrimental-6411e.firebasestorage.app', messagingSenderId: '431616286820', appId: '1:431616286820:web:75f1f8a281bfbe9c033f71' };
+const FIREBASE_SDK9 = 'https://www.gstatic.com/firebasejs/10.12.2/'; // the same two lines as in nine.js
+const $ = (i) => document.getElementById(i), say = (t, bad) => { $('msg').textContent = t; $('msg').className = bad ? 'err' : ''; };
+let fb = null, user = null;
+const ready = (async () => {
+  const [app, auth, fs] = await Promise.all(['firebase-app.js', 'firebase-auth.js', 'firebase-firestore.js'].map((f) => import(FIREBASE_SDK9 + f)));
+  const a = app.initializeApp(FIREBASE_CONFIG9, 'delete'); // its own name, so a game open in this browser stays signed in until the deletion
+  fb = { auth, au: auth.initializeAuth(a, { persistence: auth.inMemoryPersistence, popupRedirectResolver: auth.browserPopupRedirectResolver }), fs, db: fs.getFirestore(a) };
+})();
+ready.then(() => { $('in').disabled = false; }, () => say('Could not connect. Check your connection and reload this page.', true));
+$('in').disabled = true;
+const show = (signed) => { $('in').hidden = signed; $('yes').hidden = $('no').hidden = !signed; };
+$('in').onclick = async () => {
+  try {
+    const p = new fb.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+    const res = await fb.auth.signInWithPopup(fb.au, p); user = res.user;
+    if (fb.auth.getAdditionalUserInfo(res).isNewUser) { await fb.auth.deleteUser(user); user = null; say('There is no game account for that Google account.', true); return; }
+    say('Signed in as ' + user.email + '.'); show(true);
+  } catch (err) { say(err.code === 'auth/popup-closed-by-user' ? 'Sign-in was closed.' : 'Sign-in did not work. Try again.', true); }
+};
+$('no').onclick = async () => { await fb.auth.signOut(fb.au); user = null; show(false); say('Nothing was deleted.'); };
+$('yes').onclick = async () => {
+  $('yes').disabled = $('no').disabled = true; say('Deleting…');
+  let data = false;
+  try {
+    const { fs, db } = fb, uid = user.uid, refs = [];
+    for (let t = Date.UTC(2026, 11, 22); t < Date.now() + 2 * 864e5; t += 864e5) refs.push(fs.doc(db, 'daily', new Date(t).toISOString().slice(0, 10), 'times', uid));
+    while (refs.length > 400) { const b = fs.writeBatch(db); refs.splice(0, 400).forEach((x) => b.delete(x)); b.set(fs.doc(db, 'deleted', uid), { at: fs.serverTimestamp() }); await b.commit(); }
+    const b = fs.writeBatch(db); refs.forEach((x) => b.delete(x));
+    for (const c of ['scores', 'timelines', 'sessions', 'saves']) b.delete(fs.doc(db, c, uid));
+    b.set(fs.doc(db, 'deleted', uid), { at: fs.serverTimestamp() });
+    await b.commit(); data = true;
+    await fb.auth.deleteUser(user);
+    show(false); $('in').hidden = true; say('Your account was deleted.');
+  } catch (_) { say(data ? 'Your data was deleted, but the sign-in link was not. Write to Sudokrimental@gmail.com and we will remove it.' : 'That did not work, and your account was not deleted. Try again, or write to Sudokrimental@gmail.com.', true); }
+  $('yes').disabled = $('no').disabled = false;
+};
+</script></body></html>

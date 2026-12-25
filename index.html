@@ -922,6 +922,12 @@
   #ch-go9 { margin-top: .3rem; }
   .auto9 .auto-into9 { margin-top: .7rem; }
   #cloud9 { display: flex; flex-direction: column; gap: .4rem; padding: .7rem; border: 1.5px solid var(--border); border-radius: 10px; }
+  #set-privacy9 { display: grid; place-items: center; text-decoration: none; flex: none; }
+  #del-bg9 { position: fixed; inset: 0; z-index: 2960; background: rgba(0,0,0,.6); display: grid; place-items: center; padding: 1rem; } #del-bg9[hidden] { display: none; }
+  #del-card9 { width: min(92vw, 380px); max-height: 86dvh; overflow: auto; background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 12px; padding: 1.1rem 1rem; }
+  #del-card9 h3 { margin: 0 0 .5rem; font-size: 1.1rem; text-align: center; outline: 0; } #del-card9 p { margin: 0 0 .7rem; font-size: .86rem; color: var(--text-muted); } #del-card9 p.err { color: var(--error); }
+  #del-card9 ul { margin: 0 0 .8rem; padding-left: 1.1rem; font-size: .9rem; } #del-card9 li { margin: .25rem 0; }
+  #del-card9 button { display: block; width: 100%; min-height: 46px; margin-top: .5rem; border: 1.5px solid var(--border-strong); border-radius: 10px; background: none; color: var(--text); font: inherit; font-weight: 650; cursor: pointer; } #del-card9 button.go { background: var(--text); color: var(--bg); }
   #cloud9 p { margin: 0; font-size: .82rem; color: var(--text-muted); overflow-wrap: anywhere; }
   #cloud-row9 { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
   #cloud-row9:has(button:not([hidden])) { display: grid; }
@@ -1484,6 +1490,10 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1598,6 +1608,8 @@
         <button class="set-btn" id="set-calm" type="button"></button>
         <div id="cloud9"><b>Cloud save</b><p id="cloud-status9"></p><p id="cloud-note9" hidden></p><button class="set-btn" id="cloud-in9" type="button">Sign in with Google</button><div id="cloud-row9"><button class="set-btn" id="cloud-sync9" type="button" hidden>Sync now</button><button class="set-btn" id="cloud-out9" type="button" hidden>Sign out</button></div></div>
         <button class="set-btn" id="set-reset" type="button">Erase everything</button>
+        <button class="set-btn" id="set-delete9" type="button">Delete my data</button>
+        <a class="set-btn" id="set-privacy9" href="https://spaghoooooter.github.io/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
         <div id="credits9"></div>
         <p id="version9"></p>
         <div id="problem9" hidden><b>Last problem</b><pre id="problem-text9"></pre><div><button type="button" id="problem-copy9">Copy</button><button type="button" id="problem-clear9">Clear</button></div></div>
@@ -5310,7 +5322,7 @@
   const lbTimes9 = () => { const out = {}, cb = G9.challengeBest || {}; CHALLENGES9.forEach((c) => { const t = cb[c.id]; if (t > 0) out['ch_' + c.id] = Math.round(t * 1000) / 1000; }); if (G9.counts.fours > 0 && !lbNoFours9) out.fours = G9.counts.fours; return out; }; // the best times the game already keeps; the upload merges, so a time stays up even after a Compile clears it here
   async function submitBoard9(force) {
     const name = settings.lbName, boards = Math.floor(G9.allBoards), boards2 = Math.floor(G9.rankBoards), times = lbTimes9(), tkey = JSON.stringify(times);
-    if (!name || navigator.onLine === false || Date.now() - lbSent9.at < 61000) return false;
+    if (!name || savingOff || navigator.onLine === false || Date.now() - lbSent9.at < 61000) return false;
     if (!force && (Date.now() - lbSent9.at < LB_EVERY9 || (boards2 <= lbSent9.boards && name === lbSent9.name && tkey === lbSent9.times))) return false;
     lbSent9.at = Date.now();
     try {
@@ -5525,7 +5537,7 @@
     if (settings.cloud) { cloud9.at = 0; syncCloud9(false); }
   }
   async function sdSend9() { // the finish: Firebase stamps it, then the exact time goes up. Tried again until it lands
-    const s = G9.sudoku; if (!LIVE9 || !s.end || !s.ranked || s.ms || sdBusy9 || !lockHeld9() || navigator.onLine === false || Date.now() - sdTry9 < 20000) return;
+    const s = G9.sudoku; if (!LIVE9 || savingOff || !s.end || !s.ranked || s.ms || sdBusy9 || !lockHeld9() || navigator.onLine === false || Date.now() - sdTry9 < 20000) return;
     sdBusy9 = true; sdTry9 = Date.now(); const day = s.day;
     try {
       const { fs, db } = await firebase9(), ref = sdDoc9(fs, db, day);
@@ -5605,7 +5617,7 @@
   const TL_EVERY9 = 5 * 60 * 1000, tlSent9 = { at: 0, n: -1, all: 0 };
   async function submitTimeline9() {
     const n = Object.keys(G9.marks).length;
-    if (!LIVE9 || mode !== 'nine' || !settings.lbName || !lockHeld9() || navigator.onLine === false || Date.now() - tlSent9.at < TL_EVERY9) return;
+    if (!LIVE9 || savingOff || mode !== 'nine' || !settings.lbName || !lockHeld9() || navigator.onLine === false || Date.now() - tlSent9.at < TL_EVERY9) return;
     if (n === tlSent9.n && G9.clock.all - tlSent9.all < 3600) return; // a new milestone, or an hour more on the clock
     tlSent9.at = Date.now();
     try {
@@ -5674,6 +5686,7 @@
     el.querySelector('#lock-h9').textContent = txt[0]; el.querySelector('#lock-p9').textContent = txt[1];
     el.querySelector('#lock-take9').hidden = st !== 'elsewhere'; el.querySelector('#lock-retry9').hidden = st !== 'offline';
   }
+  const UID_KEY9 = 'sudokrimental_uid', lastUid9 = () => { try { return localStorage.getItem(UID_KEY9); } catch (_) { return null; } }; // the account this device last played on; not in the save, so a save code never carries it
   async function lockCheck9(take) {
     if (!settings.cloud) { lock9.state = 'off'; drawLock9(); return; }
     if (lock9.busy) return; lock9.busy = true;
@@ -5681,9 +5694,11 @@
     try {
       if (navigator.onLine === false) throw new Error('offline');
       await firebase9();
-      if (!googleUser9()) { lock9.state = 'off'; return; } // signed out elsewhere: plays as before
+      if (!googleUser9()) { if (await deletedElsewhere9(lastUid9())) return; lock9.state = 'off'; return; } // signed out elsewhere: plays as before
+      try { localStorage.setItem(UID_KEY9, fb9.uid); } catch (_) {}
       const { fs, db } = fb9, ref = fs.doc(db, 'sessions', fb9.uid), snap = await fs.getDoc(ref), d = snap.exists() ? snap.data() : null;
       const age = d && d.at && d.at.toMillis ? Date.now() - d.at.toMillis() : Infinity, other = d && d.device !== DEVICE9 && age < LOCK_STALE9;
+      if (!d && await deletedElsewhere9(fb9.uid)) return;
       if (other && !take) { lock9.state = 'elsewhere'; return; }
       await fs.setDoc(ref, other ? { device: DEVICE9, at: fs.serverTimestamp(), handoff: d.device } : { device: DEVICE9, at: fs.serverTimestamp() });
       if (other) { // wait for the other device to upload, then take its save
@@ -5696,10 +5711,11 @@
     finally { lock9.busy = false; drawLock9(); }
   }
   async function lockBeat9() { // every 15 s while playing
-    if (!settings.cloud || lock9.state !== 'mine' || lock9.busy || !fb9 || !googleUser9()) return; // keeps checking in while the tab is in the background
+    if (savingOff || !settings.cloud || lock9.state !== 'mine' || lock9.busy || !fb9 || !googleUser9()) return; // keeps checking in while the tab is in the background
     lock9.busy = true;
     try {
       const { fs, db } = fb9, ref = fs.doc(db, 'sessions', fb9.uid), snap = await fs.getDoc(ref), d = snap.exists() ? snap.data() : null;
+      if (!d && await deletedElsewhere9(fb9.uid)) return;
       if (d && d.device !== DEVICE9) { // another device took over: hand over the newest save, then stop
         saveGame();
         if (d.handoff === DEVICE9 && d.saved !== DEVICE9 && d.at && d.at.toMillis && Date.now() - d.at.toMillis() < LOCK_STALE9) { // not hours later, when a sleeping phone wakes: the other one is ahead by then
@@ -5711,7 +5727,7 @@
         lock9.state = 'elsewhere';
       } else await fs.setDoc(ref, { device: DEVICE9, at: fs.serverTimestamp() });
     } catch (_) {} // a missed check-in is fine; 3 min of silence frees the lock (background tabs check in about once a minute)
-    lock9.busy = false; drawLock9();
+    finally { lock9.busy = false; drawLock9(); }
   }
   setInterval(lockBeat9, LOCK_BEAT9);
   document.addEventListener('visibilitychange', () => { if (document.hidden && settings.cloud && lock9.state === 'mine') syncCloud9(false); /* going to the background: upload now so the next device gets the newest */ if (!document.hidden && settings.cloud && lock9.state === 'mine') lockBeat9(); }); // back from the background: a quiet check-in; the game keeps running
@@ -5727,6 +5743,7 @@
         if (err.code !== 'auth/credential-already-in-use') throw err;
         await auth.signInWithCredential(au, auth.GoogleAuthProvider.credentialFromError(err)); // another device linked this account first
       }
+      try { const { fs, db } = fb9; await fs.deleteDoc(fs.doc(db, 'deleted', fb9.uid)); } catch (_) {} // signing in again after a deletion that could not finish: a new start
       settings.cloud = true; saveGame();
       lock9.state = 'checking'; await lockCheck9(true);
     } catch (err) {
@@ -5742,7 +5759,7 @@
   }
   // Pulls the cloud save if it is further along, otherwise pushes this one.
   async function syncCloud9(announce, pull) { // pull: at launch or a hand-over, take the cloud copy if it is newer; otherwise just upload
-    if (cloud9.busy || !googleUser9() || navigator.onLine === false) return false;
+    if (cloud9.busy || savingOff || !googleUser9() || navigator.onLine === false) return false;
     let ok = false; cloud9.busy = true; refreshCloud9();
     try {
       const { fs, db } = fb9, ref = fs.doc(db, 'saves', fb9.uid), snap = await fs.getDoc(ref), data = snap.exists() ? snap.data() : null;
@@ -5782,6 +5799,7 @@
     const user = googleUser9();
     setText($('cloud-status9'), cloud9.busy ? 'Syncing\u2026' : user ? 'Signed in as ' + (user.email || user.displayName || 'Google account') + (cloud9.at ? ' \u00b7 synced ' + fmtTime9((Date.now() - cloud9.at) / 1000) + ' ago' : '') : settings.cloud ? 'Connecting\u2026' : 'Sign in with Google on each device to share one save.');
     setText($('cloud-note9'), cloud9.note); $('cloud-note9').hidden = !cloud9.note;
+    setText($('set-delete9'), deleteName9());
     $('cloud-in9').hidden = !!user; $('cloud-out9').hidden = !user; $('cloud-sync9').hidden = !user;
   }
   $('cloud-in9').addEventListener('click', signInGoogle9);
@@ -5895,7 +5913,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 123; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 124; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -5994,7 +6012,7 @@
 
   // ---------------- settings ----------------
   function openSettings() {
-    $('set-reset').textContent = 'Erase everything';
+    $('set-reset').textContent = 'Erase everything'; setText($('set-delete9'), deleteName9());
     refreshCloud9();
     if (settings.cloud && !fb9) firebase9().then(refreshCloud9, () => { cloud9.note = 'Offline: connect to sync.'; refreshCloud9(); });
     refreshSettings();
@@ -6049,6 +6067,82 @@
     location.reload();
   });
   setTimeout(eraseCloudLater9, 2000);
+
+  // =====================================================================
+  //  DELETE ACCOUNT (or Delete my data, not signed in): everything online goes in one all-or-nothing write, then the sign-in
+  //  account, then this device. Unlike Erase everything it needs a connection, so it never says done before it is.
+  //  deleted/{uid} stays behind, holding only the time: another device signed in to the account finds it and wipes itself.
+  //  The web page delete.html does the same for players without the game. Rules: firestore.rules (the full set published in Firebase).
+  // =====================================================================
+  const DAILY_FIRST9 = Date.UTC(2026, 11, 22); // the day before the first daily Sudoku
+  const deleteName9 = () => (googleUser9() || settings.cloud ? 'Delete account' : 'Delete my data');
+  const gone9 = async (uid) => { if (!uid) return false; const { fs, db } = fb9; try { return (await fs.getDoc(fs.doc(db, 'deleted', uid))).exists(); } catch (_) { return false; } }; // rules not updated yet: never wipes
+  async function deletedElsewhere9(uid) { // the account was deleted on another device: this copy goes too
+    if (!await gone9(uid)) return false;
+    savingOff = true; clearDevice9();
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ version: GAME_VERSION9, epoch: SAVE_EPOCH9, at: Date.now(), settings: { introSeen: true, calm: settings.calm }, nine: null })); } catch (_) {}
+    try { await fb9.auth.signOut(fb9.au); } catch (_) {}
+    toast('Your account was deleted on another device.', 3000);
+    setTimeout(() => location.reload(), 1200);
+    return true;
+  }
+  function clearDevice9() { try { Object.keys(localStorage).filter((k) => k.startsWith('sudokrimental')).forEach((k) => localStorage.removeItem(k)); } catch (_) {} }
+  async function deleteOnline9() {
+    const { fs, db } = fb9, uid = fb9.uid, refs = [];
+    for (let t = DAILY_FIRST9; t < Date.now() + 2 * 864e5; t += 864e5) refs.push(fs.doc(db, 'daily', new Date(t).toISOString().slice(0, 10), 'times', uid));
+    while (refs.length > 400) { const b = fs.writeBatch(db); refs.splice(0, 400).forEach((x) => b.delete(x)); b.set(fs.doc(db, 'deleted', uid), { at: fs.serverTimestamp() }); await b.commit(); } // a batch holds 500; the rules let a daily time go only in a write that also leaves the mark
+    const b = fs.writeBatch(db); refs.forEach((x) => b.delete(x));
+    for (const c of ['scores', 'timelines', 'sessions', 'saves']) b.delete(fs.doc(db, c, uid));
+    b.set(fs.doc(db, 'deleted', uid), { at: fs.serverTimestamp() });
+    await b.commit();
+  }
+  let delBg9 = null, delBusy9 = false;
+  function delCard9(html, acts) {
+    if (!delBg9) { delBg9 = document.createElement('div'); delBg9.id = 'del-bg9'; delBg9.innerHTML = '<div id="del-card9" role="dialog" aria-modal="true" aria-labelledby="del-h9"></div>'; document.body.append(delBg9); }
+    delBg9.firstChild.innerHTML = html; delBg9.hidden = false;
+    Object.entries(acts).forEach(([id, f]) => $(id).addEventListener('click', f));
+    const h = $('del-h9'); h.tabIndex = -1; h.focus();
+  }
+  const delClose9 = () => { delBg9.hidden = true; $('set-delete9').focus(); };
+  function delAsk9() {
+    const user = !!googleUser9(); let armed = false;
+    delCard9('<h3 id="del-h9">' + deleteName9() + '?</h3><p>This removes, for good:</p><ul><li>Your progress' + (user ? ' and cloud save' : ' on this device') + '</li><li>Your leaderboard name, boards and challenge times</li><li>Your daily Sudoku times and timeline</li>'
+      + (user ? '<li>The link between the game and your Google account</li>' : '') + '</ul><p>' + (user ? 'Your Google account itself is not affected. Other devices signed in to this account are erased when they next connect.' : 'You are not signed in, so progress on your other devices is separate and stays there.')
+      + '</p><button type="button" class="go" id="del-yes9">' + (user ? 'Confirm with Google' : deleteName9()) + '</button><button type="button" id="del-no9">Keep playing</button>', { 'del-no9': delClose9, 'del-yes9': () => {
+      if (navigator.onLine === false) return delFail9(true);
+      if (!user && !armed) { armed = true; $('del-yes9').textContent = 'Tap again to delete'; return; }
+      delRun9(user);
+    } });
+  }
+  function delFail9(offline) {
+    delCard9('<h3 id="del-h9">' + (offline ? 'No connection' : 'That didn\u2019t work') + '</h3><p class="err">Your progress and account were not deleted.</p><p>' + (offline ? 'Deleting needs the internet, because part of your data is stored online. Connect and try again.' : 'Try again in a moment. If it keeps failing, write to Sudokrimental@gmail.com.')
+      + '</p><button type="button" class="go" id="del-again9">Try again</button><button type="button" id="del-no9">Keep playing</button>', { 'del-no9': delClose9, 'del-again9': delAsk9 });
+  }
+  async function delRun9(user) {
+    if (delBusy9) return; delBusy9 = true;
+    try {
+      if (user) { // Google asks again, so only the owner can delete; first, because the browser only lets a tap open a window
+        const { auth, au } = fb9, provider = new auth.GoogleAuthProvider(); provider.setCustomParameters({ login_hint: au.currentUser.email || '' });
+        try { await auth.reauthenticateWithPopup(au.currentUser, provider); }
+        catch (err) { delBusy9 = false; if (/popup-closed|cancelled-popup/.test((err && err.code) || '')) return delAsk9(); if (err && err.code === 'auth/user-mismatch') { delAsk9(); toast('That was a different Google account.', 3500); return; } return delFail9(err && err.code === 'auth/network-request-failed'); }
+      }
+      delCard9('<h3 id="del-h9">Deleting\u2026</h3><p>Keep the game open for a moment.</p>', {});
+      saveGame(); savingOff = true; // nothing is saved or uploaded from here on
+      await firebase9();
+      for (let i = 0; i < 40 && (lock9.busy || cloud9.busy || sdBusy9); i++) await new Promise((ok) => setTimeout(ok, 250)); // an upload already on its way would come back
+      await Promise.race([deleteOnline9(), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 30000))]);
+    } catch (err) {
+      delBusy9 = false;
+      if (err && err.message === 'slow') return delCard9('<h3 id="del-h9">No answer yet</h3><p class="err">The deletion could not be confirmed.</p><p>Reload the game. If your progress is still here, nothing was deleted and you can try again.</p><button type="button" class="go" id="del-fresh9">Reload</button>', { 'del-fresh9': () => location.reload() }); // reloading drops a write still waiting to go out
+      savingOff = false; return delFail9(navigator.onLine === false);
+    }
+    let left = false;
+    try { await fb9.auth.deleteUser(fb9.au.currentUser); } catch (_) { left = user; await fb9.auth.signOut(fb9.au).catch(() => {}); } // a guest's account is only a random ID
+    clearDevice9();
+    delCard9('<h3 id="del-h9">' + (user ? 'Account deleted' : 'Data deleted') + '</h3><p>Your progress, scores and ' + (user && !left ? 'account' : 'times') + ' are gone. If you play again, you start as a new player.</p>'
+      + (left ? '<p class="err">The sign-in link could not be removed. Write to Sudokrimental@gmail.com and we will remove it.</p>' : '') + '<button type="button" class="go" id="del-fresh9">Start over</button>', { 'del-fresh9': () => location.reload() });
+  }
+  $('set-delete9').addEventListener('click', () => { if (settings.cloud && !fb9) firebase9().then(delAsk9, () => delFail9(true)); else delAsk9(); });
 
   // =====================================================================
   //  DEV PANEL
@@ -6867,6 +6961,7 @@
   //  PERKS: the little icons above the Retune button. daily Sudoku, News, Attendance, Boosts and Rewards.
   // =====================================================================
   const NEWS9 = [
+    [124, 'Account deletion', ['Settings can now delete your account, or your data if you play without signing in', 'Settings also links to the new privacy policy']],
     [123, 'Rewards', ['The Rewards button is open: four claims a day, free during the beta', 'Each claim is one hour of Double Shift (twice the speed) or 50 Merits', 'Double Shift time adds up, runs while you are away, and waits during a challenge']],
     [122, 'Daily Sudoku', ['A new Sudoku every day at midnight Central time, the same board for everyone: easy on Monday, hard on Sunday', 'Solve it for 50 Merits and a place on the new Daily leaderboard. The button is beside News', 'Total Boards starts again from zero for everyone, now that numbers are smaller', 'Your progress and lifetime boards are unchanged, and so are the 4\u00d74 and Challenges leaderboards']],
     [121, 'Auto Rewrite', ['Auto Rewrite works as soon as you buy it, before the Grid is broken', 'Breaking the Grid still takes all nine challenges', 'All nine challenges are listed from the start, with what each one needs', 'Retune Power adds 1% a level instead of 4.6%, so numbers no longer run away once the Grid is broken', 'Rewrite tree: Auto Rewrite costs 300 Rw, and every permission in rows 15 to 21 has a new price', 'Slow Clock and Blind Spot are easier, to match', 'Saves past the Grid, or with more Builds than Compiles, were moved to the new scale; permissions, challenges and everything collected stay']],
