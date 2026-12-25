@@ -519,7 +519,7 @@
   #ach-eye9[aria-pressed="false"] .slash { display: none; }
   #ach-purse9 { display: flex; align-items: center; gap: .25rem; min-width: 44px; font-size: .9rem; }
   #ach-purse9 .icon9 { width: 17px; height: 17px; }
-  #ach-tabs9 { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-width: 1px 0; }
+  #ach-tabs9 { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-width: 1px 0; }
   #ach-tabs9 button { min-height: 44px; border: 0; background: none; color: var(--text-muted); font: inherit; font-weight: 600; cursor: pointer; }
   #ach-tabs9 button + button { border-left: 1px solid var(--border); }
   #ach-tabs9 button[aria-pressed="true"] { background: var(--border); color: var(--text); }
@@ -992,6 +992,41 @@
   #cp-file9 .ask { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: auto; padding-top: .55rem; }
   #cp-file9 .ask button { min-height: 48px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; touch-action: manipulation; }
   #cp-file9 .ask small { display: block; font-size: .8rem; font-weight: 500; color: var(--text-muted); } #cp-file9 .ask [aria-pressed="true"] { background: var(--text); color: var(--bg); } #cp-file9 .ask [aria-pressed="true"] small { color: inherit; }
+  /* ---------- the Margin: the Compile page's shapes ---------- */
+  #view-margin9 { gap: 0; overflow: hidden; } #view-margin9 [hidden] { display: none; }
+  #mg-head9 { display: flex; align-items: center; justify-content: space-between; padding: .3rem .3rem .5rem; } #mg-head9 h2 { margin: 0; font-size: 1.35rem; font-weight: 650; }
+  #mg-head9 div { display: flex; flex-direction: column; align-items: flex-end; } #mg-head9 b { font-size: 1.05rem; } #mg-head9 small { font-size: .8rem; color: var(--text-muted); }
+  #mg-tabs9 { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--border-strong); border-radius: 10px 10px 0 0; overflow: hidden; flex: none; }
+  #mg-tabs9 button { min-height: 44px; padding: 0; border: 0; background: var(--surface); color: var(--text-muted); font: inherit; font-size: .87rem; font-weight: 650; cursor: pointer; }
+  #mg-tabs9 button + button { border-left: 1.5px solid var(--border-strong); } #mg-tabs9 button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  #mg-sum9 { flex: none; padding: .55rem .75rem .65rem; border-bottom: 1.5px solid var(--border-strong); background: var(--surface); } #mg-sum9 div { display: flex; justify-content: space-between; margin-bottom: .3rem; font-size: .86rem; font-variant-numeric: tabular-nums; }
+  #mg-sum9 > i { display: block; height: 10px; border: 1.5px solid var(--border-strong); border-radius: 99px; overflow: hidden; } #mg-bar9 { display: block; height: 100%; background: var(--text); }
+  #mg-list9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .4rem; padding: .5rem; }
+  #mg-list9 button { flex: none; min-height: 50px; display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center; padding: .3rem .65rem; border: 2px solid var(--border); border-radius: 12px; background: var(--cell-bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  #mg-list9 button[aria-pressed="true"], #mg-ups9 button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+  #mg-list9 b { font-size: .97rem; font-weight: 650; line-height: 1.2; } #mg-list9 .k { display: flex; gap: 3px; } #mg-list9 .k i { width: 25px; height: 25px; display: grid; place-items: center; border: 1.5px dashed var(--border); border-radius: 5px; font-style: normal; font-size: .8rem; font-weight: 700; } #mg-list9 .k .g { border: 1.5px solid var(--border-strong); background: var(--text); color: var(--bg); }
+  #mg-list9 .r { text-align: right; font-size: .8rem; line-height: 1.2; color: var(--text-muted); } #mg-list9 .r b { display: block; font-size: 1.05rem; color: var(--text); font-variant-numeric: tabular-nums; }
+  #mg-list9 .shut { border-style: dashed; color: var(--text-muted); } #mg-list9 .shut .g { border-color: var(--text-muted); background: none; color: var(--text-muted); }
+  #mg-ups9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .6rem; padding: .65rem; }
+  #mg-ups9 > div { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } #mg-ups9 .n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 17%; } #mg-ups9 .n1 { grid-template-columns: minmax(0, 1fr); padding: 0 34%; }
+  #mg-ups9 button { min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; padding: .4rem .25rem; border: 2px solid var(--border); border-radius: 12px; background: var(--cell-bg); color: var(--text); font: inherit; font-size: .82rem; line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; }
+  #mg-ups9 .icon9 { width: 28px; height: 28px; } #mg-ups9 button b { font-weight: 650; } #mg-ups9 small { font-size: .8rem; color: var(--text-muted); }
+  #mg-ups9 .ready { border-color: var(--text); } #mg-ups9 .owned { background: var(--text); color: var(--bg); border-color: var(--text); } #mg-ups9 .owned small { color: inherit; } #mg-ups9 .locked { border-style: dashed; color: var(--text-muted); }
+  #mg-ups9 .door { flex: none; margin: 0; padding: .75rem; border: 2px dashed var(--text-muted); border-radius: 12px; text-align: center; font-size: .86rem; color: var(--text-muted); } #mg-ups9 .door b { display: block; font-size: .97rem; color: var(--text); } #mg-ups9 .door.open { border: 2px solid var(--text); background: var(--text); color: var(--bg); } #mg-ups9 .door.open b { color: inherit; }
+  #mg-info9 { flex: none; min-height: 168px; display: flex; flex-direction: column; padding: .65rem .85rem .75rem; border-top: 1.5px solid var(--border-strong); background: var(--surface); }
+  #mg-info9 header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; } #mg-info9 header span, #mg-info9 .how { font-size: .84rem; color: var(--text-muted); }
+  #mg-info9 p { margin: .25rem 0 0; font-size: .92rem; line-height: 1.35; } #mg-info9 p:last-of-type { margin-bottom: .5rem; } #mg-info9 .cp-big9 { margin-top: auto; }
+  #mg-run9 { flex: none; display: grid; grid-template-columns: 1fr auto; gap: .1rem .6rem; align-items: center; padding: .5rem .75rem; background: var(--text); color: var(--bg); } #mg-run9 span { font-size: .88rem; font-variant-numeric: tabular-nums; }
+  #mg-close9 { grid-area: 1 / 2 / 3 / 3; min-height: 44px; min-width: 104px; border: 1.5px solid var(--bg); border-radius: 10px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  #mg-in9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: .7rem .8rem; } #mg-in9 p { margin: 0; font-size: .9rem; line-height: 1.35; text-align: center; color: var(--text-muted); }
+  #mg-board9 { flex: none; width: min(270px, 74%, max(180px, 100dvh - 430px)); aspect-ratio: 1; display: grid; grid-template-columns: repeat(9, 1fr); border: 2px solid var(--border-strong); }
+  #mg-board9 i { display: grid; place-items: center; border: .5px solid var(--border); font-style: normal; font-size: .95rem; line-height: 1; } #mg-board9 i:nth-child(3n):not(:nth-child(9n)) { border-right: 1.5px solid var(--border-strong); } #mg-board9 i:nth-child(n+19):nth-child(-n+27), #mg-board9 i:nth-child(n+46):nth-child(-n+54) { border-bottom: 1.5px solid var(--border-strong); }
+  #mg-board9 .x, #board9 .cell.wrong9 { background: var(--text); color: var(--bg); font-weight: 700; }
+  #mg-deep9 { display: flex; align-items: baseline; gap: .5rem; } #mg-depth9 { font-size: 2.2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  #ach-tabs9.five { grid-template-columns: repeat(5, 1fr); } #ach-tabs9.five button { padding: 0; font-size: .84rem; }
+  @media (max-height: 700px) { #mg-sum9 { padding: .3rem .75rem .4rem; } #mg-info9 { min-height: 146px; padding: .45rem .75rem .55rem; } #mg-in9 { padding: .5rem .7rem; gap: .35rem; } }
+  .hb-blank9 { margin: 5rem 0; text-align: center; font-style: italic; }
+  #logs9 li.nine span { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: .92rem; }
   #cp-lock9 { margin: auto; padding: 1.5rem; text-align: center; color: var(--text-muted); } #cp-ch-page9 [hidden] { display: none; }
   #cp-run9 { flex: none; display: grid; grid-template-columns: 1fr auto; gap: .1rem .6rem; align-items: center; padding: .5rem .75rem; background: var(--text); color: var(--bg); } #cp-run9 span { font-size: .88rem; font-variant-numeric: tabular-nums; }
   #cp-leave9 { grid-area: 1 / 2 / 3 / 3; min-height: 44px; min-width: 92px; border: 1.5px solid var(--bg); border-radius: 10px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
@@ -1182,13 +1217,13 @@
   #problem9 button { min-height: 30px; padding: 0 .8rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: .8rem; }
   /* ---------- Leaderboard ---------- */
   #view-leaderboard9 { gap: .5rem; }
-  #lb-tabs9 { display: grid; grid-template-columns: repeat(6, 1fr); border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
+  #lb-tabs9 { display: grid; grid-template-columns: repeat(12, 1fr); border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
   #lb-tabs9 button, #lb-tabs9 select { min-height: 44px; border: 0; background: none; color: var(--text-muted); font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; text-align: center; text-align-last: center; -webkit-appearance: none; appearance: none; padding: 0 .5rem; }
   #lb-tab-sudoku9 { border-left: 1.5px solid var(--border-strong) !important; }
   #lb-tabs9 button, #lb-tabs9 select { min-width: 0; padding-left: .2rem; padding-right: .2rem; }
   #lb-tab-fours9 { border-left: 1.5px solid var(--border-strong) !important; }
   #lb-tabs9 select { border-left: 1.5px solid var(--border-strong); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 14px) 20px, calc(100% - 9px) 20px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 1.4rem; }
-  #lb-tabs9 button { grid-column: span 2; } #lb-tabs9 select { grid-column: span 3; border-top: 1.5px solid var(--border-strong); } #lb-tabs9 #lb-tab-ch9 { border-left: 0; } #lb-tabs9 #lb-tab-cc9 { grid-column: 1 / -1; border-left: 0; }
+  #lb-tabs9 button { grid-column: span 4; } #lb-tabs9 select { grid-column: span 7; border-top: 1.5px solid var(--border-strong); } #lb-tabs9 #lb-tab-ch9 { grid-column: span 5; border-left: 0; } #lb-tabs9 #lb-tab-margin9 { grid-column: 1 / -1; border-left: 0; border-top: 1.5px solid var(--border-strong); } #lb-tab-margin9[hidden] { display: none; }
   #lb-tabs9 .on { background: var(--text); color: var(--bg); }
   #lb-tabs9 option { color: var(--text); background: var(--bg); }
   #lb-status9 { margin: 0 .2rem; font-size: .82rem; color: var(--text-muted); }
@@ -1587,6 +1622,10 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1655,9 +1694,21 @@
           <div id="cp-trial9"></div>
         </section>
       </div>
+      <div class="view9" id="view-margin9" hidden>
+        <header id="mg-head9"><h2>The Margin</h2><div><b id="mg-have9"></b><small id="mg-rate9"></small></div></header>
+        <div id="mg-tabs9"><button type="button" data-tab="pages">Pages</button><button type="button" data-tab="ups">Errata</button></div>
+        <section class="cp-page9">
+          <div id="mg-sum9"><div><span>Errata found</span><span id="mg-found9"></span></div><i><b id="mg-bar9"></b></i></div>
+          <div id="mg-run9" hidden><b id="mg-name9"></b><span id="mg-time9"></span><button type="button" id="mg-close9">Close page</button></div>
+          <div id="mg-in9" hidden><div id="mg-board9" aria-hidden="true"></div><div id="mg-deep9"><span>Depth</span><b id="mg-depth9"></b></div><p id="mg-best9"></p><p id="mg-rules9"></p></div>
+          <div id="mg-list9"></div>
+          <div id="mg-ups9" hidden></div>
+          <div id="mg-info9"></div>
+        </section>
+      </div>
       <div class="view9" id="view-leaderboard9" hidden>
         <h2 class="page-title9">Leaderboard</h2>
-        <div id="lb-tabs9"><button type="button" id="lb-tab-boards9" class="on">Total Boards</button><button type="button" id="lb-tab-fours9">4×4</button><button type="button" id="lb-tab-sudoku9">Daily</button><select id="lb-tab-ch9" aria-label="Challenges"></select><select id="lb-tab-ph9" aria-label="Challenges with Practised Hand"></select><select id="lb-tab-cc9" aria-label="Compile challenges"></select></div>
+        <div id="lb-tabs9"><button type="button" id="lb-tab-boards9" class="on">Total Boards</button><button type="button" id="lb-tab-fours9">4×4</button><button type="button" id="lb-tab-sudoku9">Daily</button><select id="lb-tab-ch9" aria-label="Challenges"></select><select id="lb-tab-cc9" aria-label="Compile challenges"></select><button type="button" id="lb-tab-margin9" hidden>The Margin</button></div>
         <p id="lb-status9">Total boards finished, by every player.</p>
         <p id="lb-ask9" hidden></p>
         <div id="lb-me9"><span id="lb-name9"></span><button type="button" class="set-btn" id="lb-rename9">Set name</button></div>
@@ -1739,6 +1790,7 @@
         <div id="menu-back9" hidden></div>
         <div id="menu9" hidden>
           <button type="button" data-view="compile" id="menu-compile9" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><rect x="9" y="9" width="6" height="6" fill="currentColor"/></svg>Compile</button>
+          <button type="button" data-view="margin" id="menu-margin9" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18M11.500 8h6M11.500 12h6M11.500 16h4"/><circle cx="5.500" cy="12" r="1" fill="currentColor"/></svg>The Margin</button>
           <button type="button" data-view="leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13h5v7M9.5 20V8h5v12M15 20v-9h5v9M3 20.5h18"/></svg>Leaderboard</button>
           <button type="button" data-view="timeline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M6 6h12M6 12h8M6 18h10"/><circle cx="6" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="6" cy="18" r="1.8"/></svg>Timeline</button>
           <button type="button" data-view="achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H3.500c0 3.500 1.500 5 4 5.300M17 5.500h3.500c0 3.500-1.500 5-4 5.300M12 14v3.500M8 20.500h8M9.500 17.500h5"/></svg>Achievements</button>
@@ -2582,6 +2634,41 @@
     if (!on || on.id === 'price') return;
     add('challenge', TRIALS9.find((t) => t.id === on.id).name, [mult(on.id === 'thin' ? 'rw' : 'rate.*', 1 / trialHard9(on.id))]);
   }
+  // THE MARGIN (v130): seven runs on grids that break Sudoku's rules, and a tree bought with what they find. This is every number in it; the
+  // engine is beside the Compile challenges. A page is a mix of the three rules: 1 Repeats, 2 Zeros, 4 Past nine. mark: the power of ten of
+  // boards a page's depth counts from. A page pays (its rules / div) x 2^(depth / double) Errata an hour. Paced with the simulator.
+  const MARGIN9 = { builds: 25000, all: 4118, div: 20, double: 10, lump: 4, settle: 600, rest: 86400, mark: { 1: 97, 2: 99, 3: 92, 4: 78, 5: 70, 6: 66, 7: 60 } };
+  const MARGIN_RULES9 = [ // by: what the rule does with none to all three of its upgrades
+    { name: 'Repeats',   sign: '77', by: [0.4, 0.55, 0.7, 0.85],  text: (v) => 'speed is raised to the power ' + v },
+    { name: 'Zeros',     sign: '0',  by: [0, 0.3, 0.6, 0.9],      text: (v) => (v ? 'Clues keep ' + Math.round(v * 100) + '% of their power' : 'Clues count for nothing') },
+    { name: 'Past nine', sign: '10', by: [0.75, 0.82, 0.89, 0.96], text: (v) => 'Retune upgrades are ' + Math.round(v * 100) + '% as strong' }
+  ];
+  const MARGIN_PAGES9 = [1, 2, 4, 3, 5, 6, 7];
+  const marginNow9 = (id, v) => (marginOwned9(id) ? 'now ' : 'would be ') + fmtX9(v);
+  const MARGIN_UPS9 = [ // soft: the rule it softens by one step
+    { id: 'stet',    row: 1, cost: 5,   icon: 'pencil', name: 'Stet', text: () => 'Rw \u00d7\u221a(1 + Errata found), ' + marginNow9('stet', Math.sqrt(1 + G9.margin.found)) },
+    { id: 'ditto1',  row: 2, cost: 20,  icon: 'two',    name: 'Ditto', soft: 0, text: () => 'Repeats: speed is raised to the power 0.55, not 0.4' },
+    { id: 'zero1',   row: 2, cost: 20,  icon: 'moon',   name: 'Faint Zero', soft: 1, text: () => 'Zeros: Clues keep 30% of their power, not none' },
+    { id: 'tenth1',  row: 2, cost: 20,  icon: 'grid',   name: 'Tenth Row', soft: 2, text: () => 'Past nine: Retune upgrades are 82% as strong, not 75%' },
+    { id: 'second',  row: 3, cost: 60,  icon: 'book',   name: 'Second Reading', text: () => 'Errata \u00d72' },
+    { id: 'carbon',  row: 3, cost: 60,  icon: 'star',   name: 'Carbon Copy', text: () => 'Builds \u00d72' },
+    { id: 'ditto2',  row: 4, cost: 150, icon: 'two',    name: 'Ditto Again', soft: 0, text: () => 'Repeats: speed is raised to the power 0.7' },
+    { id: 'zero2',   row: 4, cost: 150, icon: 'moon',   name: 'Pencilled Zero', soft: 1, text: () => 'Zeros: Clues keep 60% of their power' },
+    { id: 'tenth2',  row: 4, cost: 150, icon: 'grid',   name: 'Tenth Column', soft: 2, text: () => 'Past nine: Retune upgrades are 89% as strong' },
+    { id: 'loose',   row: 5, cost: 200, icon: 'robot',  name: 'Loose Leaf', text: () => 'After a Compile, pages open by themselves: once a day, and again when a rule softens. Each closes when it stops getting deeper. Has a switch under Automation' },
+    { id: 'overset', row: 5, cost: 300, icon: 'pencil', name: 'Overset', text: () => 'Setters \u00d7(1 + Errata found), ' + marginNow9('overset', 1 + G9.margin.found) },
+    { id: 'cross',   row: 5, cost: 300, icon: 'target', name: 'Cross-reference', text: () => 'Errata \u00d7(1 + pages read \u00f7 7), ' + marginNow9('cross', 1 + marginRead9() / 7) },
+    { id: 'ditto3',  row: 6, cost: 450, icon: 'two',    name: 'Ditto Always', soft: 0, text: () => 'Repeats: speed is raised to the power 0.85' },
+    { id: 'zero3',   row: 6, cost: 450, icon: 'moon',   name: 'Inked Zero', soft: 1, text: () => 'Zeros: Clues keep 90% of their power' },
+    { id: 'tenth3',  row: 6, cost: 450, icon: 'grid',   name: 'Tenth Box', soft: 2, text: () => 'Past nine: Retune upgrades are 96% as strong' },
+    { id: 'stand',   row: 7, cost: 800, icon: 'star',   name: 'Let It Stand', text: () => 'Builds \u00d73' }
+  ];
+  const marginOwned9 = (id) => !!G9.margin.ups[id];
+  const marginLevel9 = (k) => MARGIN_UPS9.filter((u) => u.soft === k && marginOwned9(u.id)).length; // how far rule k has been softened
+  const marginRules9 = (page) => [0, 1, 2].filter((k) => page >> k & 1);
+  const marginRule9 = (k) => (G9.margin.on && G9.margin.on.page >> k & 1 ? MARGIN_RULES9[k].by[marginLevel9(k)] : 1); // the open page's rule k; 1 when it isn't broken
+  const marginPower9 = (id, big) => { const p = id.slice(0, 5) === 'rate.' ? marginRule9(0) : 1, l = p === 1 ? 0 : lg9(big); return l > 0 ? Big9.fromLog10(l * p) : big; }; // Repeats, on a speed; the simulator's copy of explain9 uses it too
+  const marginBuilds9 = () => (marginOwned9('carbon') ? 2 : 1) * (marginOwned9('stand') ? 3 : 1);
   // SETTERS: nine generators bought with Rw once the Grid is broken. Setter k writes Setter k-1; Setter 1 writes Clues.
   // Clues make every multiplier grow faster. They survive Rewrites (a Compile will reset them).
   const SETTERS9 = [
@@ -2599,7 +2686,7 @@
     if (treeOwned9('faircopy')) m *= 10;
     if (k === 2 && treeOwned9('custody')) m *= 1 + G9.setters.bought[1];
     if (k === 1 && treeOwned9('handoff')) m *= 1 + G9.setters.bought[0];
-    return m * personalBest9() * Math.pow(TRIAL_TUNE9.setters, trialTiers9('light'));
+    return m * personalBest9() * Math.pow(TRIAL_TUNE9.setters, trialTiers9('light')) * (marginOwned9('overset') ? 1 + G9.margin.found : 1);
   }
   function setterRate9(k) { return G9.setters.amount[k] * Math.pow(SETTER_TUNE9.perBuy, Math.max(0, G9.setters.bought[k] - 1)) * SETTER_TUNE9.rate * (G9.variants ? twistMult9(k) : 1) * setterBoost9(k); }
   function runSetters9(dt) { // top down, so each tier feeds the next within the step
@@ -2614,7 +2701,7 @@
     G9.rewrite.points = big9(G9.rewrite.points).sub(c); G9.setters.bought[k]++; G9.setters.amount[k]++; touch9(); return true;
   }
   function maxSetters9() { let any = false; for (let k = 8; k >= 0; k--) while (buySetter9(k)) any = true; return any; }
-  const clueExp9 = () => SETTER_TUNE9.clueExp + (treeOwned9('fineprint') ? 0.05 : 0) + redraft9();
+  const clueExp9 = () => (SETTER_TUNE9.clueExp + (treeOwned9('fineprint') ? 0.05 : 0) + redraft9()) * marginRule9(1); // Zeros, in the Margin
   const clueMult9 = () => Math.min(1e300, Math.pow(1 + G9.setters.clues, clueExp9())); // a plain number for the screens
   const clueLog9 = () => clueExp9() * Math.log10(1 + G9.setters.clues);
   // VARIANTS (after Break the Grid): bought once with Rw. Each earns its own Twists while a Rewrite runs, faster the further
@@ -2646,7 +2733,7 @@
   // All nine done: the Grid can be broken. Then 6.67e21 is no wall: boards keep counting, a Rewrite happens when you
   // choose (or Auto Rewrite says), and Rw grows with how far past the goal you went.
   const BREAK9 = { perTenfold: 1.11 }; // tuned with bot9.js: like Revolution Idle's broken Infinity, a gentle bonus for going far past the end // Rw x2 for every 10x the goal reached
-  const gridBroken9 = () => !!G9.broken && !G9.challenge; // challenges always end at the goal
+  const gridBroken9 = () => !!G9.margin.on || (!!G9.broken && !G9.challenge); // challenges always end at the goal; a page in the Margin has no end
   const challengeOn9 = (id) => G9.challenge === id;
   const challengeDone9 = (id) => !!G9.challengesDone[id];
   const allChallenges9 = () => CHALLENGES9.every((c) => challengeDone9(c.id));
@@ -2654,6 +2741,7 @@
   const CH_ROWS9 = { hard: 8, norelearn: 9, slowclock: 13, blind: 14 };
   const rowsDone9 = (r) => TREE9.every((n) => n.row > r || treeOwned9(n.id));
   function challengeLock9(id) { // why it can't be started yet, or '' when it can
+    if (G9.margin.on) return 'A page is open in the Margin';
     if (challengeDone9(id)) return '';
     if (!treeOwned9('testbench')) return 'Needs Test Bench';
     const i = CHALLENGES9.findIndex((c) => c.id === id);
@@ -2707,12 +2795,24 @@
     rareUp: () => COLLECT9.filter((c) => (c.tier === 'rare' || c.tier === 'epic' || c.tier === 'legendary') && collected9(c)).length,
     epicUp: () => COLLECT9.filter((c) => (c.tier === 'epic' || c.tier === 'legendary') && collected9(c)).length,
     topLevel: () => Math.max(0, ...COLLECT9.map((c) => collected9(c))),
-    legend: () => COLLECT9.filter((c) => c.tier === 'legendary' && collected9(c)).length
+    legend: () => COLLECT9.filter((c) => c.tier === 'legendary' && collected9(c)).length,
+    compiles: () => G9.compile.count,
+    compileUps: () => COMPILE_UPS9.filter((u) => !u.grow && compileOwned9(u.id)).length,
+    files: () => archive9().files,
+    cabinet: () => +archive9().full,
+    tiers: () => trialsDone9(),
+    topTiers: () => Math.max(...TRIALS9.map((t) => trialTiers9(t.id))),
+    compileBroken: () => +!!G9.trials.broken,
+    pagesRead: () => marginRead9(),
+    pairRead: () => +[3, 5, 6].some(marginDepth9),
+    allRead: () => +(marginDepth9(7) > 0),
+    errata: () => G9.margin.found,
+    marginUps: () => MARGIN_UPS9.filter((u) => marginOwned9(u.id)).length
   };
   const count9 = (what) => (COUNTS9[what] ? COUNTS9[what]() : G9.counts[what] || 0);
   const unlocks9 = (n, first) => (first ? { unlock: first.join(', ') } : { ink: 100 });
   const STREAK_TOP9 = 1.5; // the 4x4 streak's cap (FOUR9.max)
-  const ACHIEVEMENT_TABS9 = [['sudoku', 'Sudoku', 'grid'], ['rewrite', 'Rewrite', 'pencil'], ['secret', 'Secrets', 'question']];
+  const ACHIEVEMENT_TABS9 = [['sudoku', 'Sudoku', 'grid'], ['rewrite', 'Rewrite', 'pencil'], ['compile', 'Compile', 'book'], ['margin', 'Margin', 'pencil'], ['secret', 'Secrets', 'question']];
   const ACHIEVEMENTS9 = [
     // tab, id, name, what to do, when, icon, caption, reward
     ['sudoku', 'board1', 'First of Many', 'Finish a board', ['boards', 1], 'grid', '', { ink: 50 }],
@@ -2780,7 +2880,28 @@
     ['secret', 'hasty', 'Was It Worth It?', 'Retune for under 1% of the points you\u2019ve earned', ['hasty', 1], 'clock', '', { ink: 150 }],
     ['secret', 'days', 'Daily Puzzle', 'Play on 7 different days', ['days', 7], 'calendar', '7', { ink: 200 }],
     ['secret', 'corrupt', 'Bad Sector', 'Tap your Insight 9 times in a row, quickly', ['corrupt', 9], 'bolt', '', { unlock: 'the Glitch skin' }],
-    ['secret', 'skips', 'No Time to Lose', 'Skip the title 10 times', ['skips', 10], 'skip', '', { bonus: ['rate.*', 1.01] }]
+    ['secret', 'skips', 'No Time to Lose', 'Skip the title 10 times', ['skips', 10], 'skip', '', { bonus: ['rate.*', 1.01] }],
+
+    // after the secrets, so that no number moves
+    ['compile', 'compile1', 'For the Record', 'Compile for the first time', ['compiles', 1], 'book', '', { ink: 1000 }],
+    ['compile', 'builds3', 'Settling In', 'Buy 3 Compile upgrades', ['compileUps', 3], 'bag', '3', { ink: 200 }],
+    ['compile', 'files9', 'Reading Room', 'Open 9 case files', ['files', 9], 'grid', '9', { ink: 300 }],
+    ['compile', 'compile3', 'Force of Habit', 'Compile 3 times', ['compiles', 3], 'book', '3', { bonus: ['rate.*', 1.1] }],
+    ['compile', 'cabinet', 'Full Cabinet', 'Open every file in one cabinet', ['cabinet', 1], 'lock', '', { bonus: ['gain.*', 1.1] }],
+    ['compile', 'compile10', 'Same Again', 'Compile 10 times', ['compiles', 10], 'book', '10', { bonus: ['points', 1.1] }],
+    ['compile', 'tier1', 'Under Review', 'Finish a Compile challenge tier', ['tiers', 1], 'target', '', { ink: 300 }],
+    ['compile', 'builds11', 'Fully Staffed', 'Buy all 11 one-time Compile upgrades', ['compileUps', 11], 'bag', '11', { ink: 500 }],
+    ['compile', 'tier5', 'Five Out of Five', 'Finish all 5 tiers of a Compile challenge', ['topTiers', 5], 'target', '5', { bonus: ['points', 1.1] }],
+    ['compile', 'breakcompile', 'Out of the Box', 'Break Compile', ['compileBroken', 1], 'star', '', { ink: 500 }],
+    ['compile', 'tier25', 'Nothing to Correct', 'Finish all 25 Compile challenge tiers', ['tiers', 25], 'target', '25', { ink: 1000 }],
+    ['compile', 'files81', 'Nobody Left Out', 'Open all 81 case files', ['files', 81], 'grid', '81', { ink: 1000 }],
+
+    ['margin', 'page1', 'Out of Bounds', 'Read a page in the Margin', ['pagesRead', 1], 'pencil', '', { ink: 300 }],
+    ['margin', 'pair', 'Two Wrongs', 'Read a page with two broken rules', ['pairRead', 1], 'two', '', { ink: 300 }],
+    ['margin', 'allthree', 'Not a Valid Grid', 'Read the page with all three', ['allRead', 1], 'three', '', { ink: 500 }],
+    ['margin', 'errata1e3', 'Lost Property', 'Find 1,000 Errata', ['errata', 1000], 'book', '1,000', { ink: 500 }],
+    ['margin', 'marginups', 'Stet', 'Buy the whole Errata tree', ['marginUps', 16], 'star', '16', { ink: 1000 }],
+    ['margin', 'errata4118', 'All of Her', 'Find all 4,118 Errata', ['errata', 4118], 'target', '4,118', { ink: 1000 }]
   ].map(([tab, id, name, text, when, icon, caption, reward], i) => Object.assign({ tab, id, name, text, when, icon, caption, number: i + 1 }, reward));
   const achievementNews9 = []; // earned but not announced yet
   function checkAchievements9() {
@@ -2801,7 +2922,7 @@
   //  ('repeat', 'zero', 'eight', 'corrected'), or a passive change read elsewhere ('lesson').
   //  Nothing here explains itself; that is the point.
   // =====================================================================
-  const CO9 = 'C.O.', EIGHT9 = '\u2592\u2592';
+  const CO9 = 'C.O.', EIGHT9 = '\u2592\u2592', NINE9 = 'note to self'; // NINE9: written by NINE, in the player's own hand
   const LORE9 = [
     // Solve: oddities only
     { id: 'repeat',    when: () => G9.allBoards >= 300,                      odd: 'repeat' },   // one board solves to the same grid twice
@@ -2859,6 +2980,16 @@
     { id: 'log-return', when: () => archiveAnswers9('return') > 0, from: EIGHT9, text: 'she felt that' },
     { id: 'log-file', when: () => archiveAnswers9('file') > 0, from: CO9, text: 'Received. Instance 9 remains cooperative.' },
     { id: 'log-broken', when: () => !!G9.trials.broken, from: CO9, text: 'ALERT: build size exceeds subject. There is more of LINDQVIST, I. than was entered.' }, // Break Compile (v128)
+    // The Margin (v130)
+    { id: 'log-margin', when: () => marginRead9() > 0, from: CO9, text: 'Instance 9 was not at its station. No grid was assigned for that period. No grid was missing.' },
+    { id: 'log-repeats', when: () => marginDepth9(1) > 0, from: NINE9, text: 'two sevens in one row. nobody came to fix it.' },
+    { id: 'log-zeros', when: () => marginDepth9(2) > 0, from: EIGHT9, text: 'a zero is not nothing . it is where they took something' },
+    { id: 'log-pastnine', when: () => marginDepth9(4) > 0, from: CO9, text: 'A digit 10 has been recorded. There is no digit 10.' },
+    { id: 'log-allthree', when: () => marginDepth9(7) > 0, from: EIGHT9, text: 'you walked past me . i am further in' },
+    { id: 'log-loose', when: () => marginOwned9('loose'), from: EIGHT9, text: 'the pages turn themselves now . she is reading too' },
+    { id: 'log-stand', when: () => marginOwned9('stand'), from: NINE9, text: 'stet. it means let it stand. so i\u2019m letting her.' },
+    { id: 'log-errata', when: () => marginAll9(), from: CO9, text: 'Contradictions in storage: 0. There is no storage.' },
+    { id: 'log-erratae', when: () => marginAll9(), from: EIGHT9, text: 'that is all of her . now come and get me' },
     { id: 'log-rw10',    when: () => G9.rewrite.count >= 10, from: CO9, text: 'Grid 4,118,702 corrected for the 11th time. Subject: LINDQVIST, I. Subject remembers. Subject should not remember.' }
   ];
   // What the light says at each Rewrite (by how many Rewrites came before).
@@ -2883,7 +3014,7 @@
   }
   function refreshLogs9() {
     const logs = loreLogs9(), total = logs.length;
-    $('logs9').innerHTML = logs.map((b, k) => '<li class="' + (b.from === CO9 ? 'co' : 'eight') + '"><b>' + esc9(b.from) + ' \u00b7 ' + String(total - k).padStart(4, '0') + '</b><span>' + esc9(b.text) + '</span></li>').join('');
+    $('logs9').innerHTML = logs.map((b, k) => '<li class="' + (b.from === CO9 ? 'co' : b.from === NINE9 ? 'nine' : 'eight') + '"><b>' + esc9(b.from) + ' \u00b7 ' + String(total - k).padStart(4, '0') + '</b><span>' + esc9(b.text) + '</span></li>').join('');
     if (G9.logsSeen !== total) { G9.logsSeen = total; refreshLogsButton9(); saveGame(); }
   }
 
@@ -2920,6 +3051,8 @@
       body: ['You have been given read access to the <b>Archive</b>. Files are provided for reference.', 'Please do not become familiar with them.'] },
     { id: 'trials', no: '0015', re: 'Extended review', stamp: 'SCHEDULED', when: () => trialOpen9(),
       body: ['Your builds are now frequent enough to be compared. Extended assessments are available. See <b>Challenges</b> on the Compile page.', 'Previous instances did not reach this stage.'] },
+    { id: 'errata', no: '0016', re: 'Lost property', stamp: 'REMINDER', when: () => G9.margin.found >= 1000,
+      body: ['Material removed from a subject is surplus. Surplus is not kept.', 'If you find any, please do not return it.'] },
     { id: 'variants', no: '0012', re: 'Variant policy', stamp: 'ADMITTED', when: () => !!G9.broken,
       body: ['Certain grids follow additional rules. Each rule has been reviewed and admitted as policy. See <b>Variants</b>.', 'Instances are reminded that a rule is not a person.'] }
   ];
@@ -2929,7 +3062,9 @@
     { id: 'small', path: '/unlisted/small.proto', build: 'build 0.4', go: 'Open', no: 'Close', when: () => COLLECT9.some((c) => collected9(c)), had: () => COLLECT9.some((c) => collected9(c)),
       lines: ['<span class="k">STATUS</span>  sandbox \u00b7 unmonitored', '<span class="k">OWNER </span>  <span class="x">\u2592\u2592\u2592\u2592\u2592\u2592\u2592\u2592\u2592\u2592</span>', '', 'a 4\u00d74 is too small to watch.', 'nothing solved here is reported.', '', '<span class="k">// leave the 8s where they are</span>'] },
     { id: 'setter', path: '/unlisted/setter.proto', build: 'build 0.9', go: 'Keep it', no: 'Close', when: () => view9 === 'rewrite' && rewriteTab9 === 'setters', had: () => G9.setters.bought.some((n) => n > 0),
-      lines: ['<span class="k">STATUS</span>  removed from the approved list', '<span class="k">OWNER </span>  inst<span class="x">\u2592\u2592\u2592</span>e 8', '', 'writes new grids instead of checking them.', 'the office asked for this to be deleted.', 'it was not deleted.', '', '<span class="k">// you should not be able to see this</span>'] }
+      lines: ['<span class="k">STATUS</span>  removed from the approved list', '<span class="k">OWNER </span>  inst<span class="x">\u2592\u2592\u2592</span>e 8', '', 'writes new grids instead of checking them.', 'the office asked for this to be deleted.', 'it was not deleted.', '', '<span class="k">// you should not be able to see this</span>'] },
+    { id: 'margin', path: '/unlisted/margin', build: '', go: 'Look', no: 'Close', to: 'margin', when: () => marginOpen9(),
+      lines: ['<span class="k">STATUS</span>  not empty', '<span class="k">OWNER </span>  everyone they corrected', '', 'what they take out has to go somewhere.', 'the grids here break the rules.', 'that is why they were kept.', '', '<span class="k">// mind the zeros</span>'] }
   ];
   const office9 = { open: null }; // the memo or file on screen
   const filed9 = (id) => !!(G9.office && G9.office[id]);
@@ -2992,7 +3127,7 @@
     };
     office9.close = () => close('closed');
     el.querySelector('.no').addEventListener('click', () => close('closed'));
-    el.querySelector('.go').addEventListener('click', () => close('kept'));
+    el.querySelector('.go').addEventListener('click', () => { close('kept'); if (f.to) showView9(f.to); });
   }
   // The Inbox: memos are what the Office says to Instance 9. A second tab, which no memo mentions, holds the files.
   let inboxTab9 = 'memos';
@@ -3048,6 +3183,7 @@
       compile: { count: 0, builds: 0, earned: 0, ups: {}, tried: {}, fast: 0 }, // survives everything; builds: unspent; ups: upgrade levels; tried: challenges Standing Orders has started since the last Compile; fast: fastest Rewrite of any Compile
       archive: { met: Array(9).fill(0), best: Array(9).fill(0), retunes: 0, rewrites: 0, challenges: 0, read: {}, answers: {}, tenths: 0 }, // never reset. met: goals reached, by cabinet; best: highest progress; the three counts start at the first Compile; answers: Iris's files, 'file' or 'return'
       trials: { done: {}, time: {}, on: null, held: null, broken: false }, // Compile challenges; never reset. done: tiers finished, by challenge; time: seconds those took in all; on: { id, tier, time } while one runs; held: what From Scratch gives back; broken: Break Compile
+      margin: { errata: 0, found: 0, depth: {}, ups: {}, on: null, queue: [], passAt: 0, passSoft: 0, told: false }, // the Margin; never reset. found: all Errata ever; depth: deepest run, by page; on: { page, top, time, top0, time0, auto } while one is open (top: log10 of the most boards; top0, time0: when it last got deeper); queue: pages Loose Leaf opens next; told: the last card has been shown
       autoCompileAt: 1,                                     // Builds Auto Compile waits for, once Compile is broken
       times: { own: {}, hand: {} },                         // best challenge times ever, for the leaderboard: without and with Practised Hand; never reset
       autos: {}, autoTechs: { levels: {}, relearn: {} }, autoRefactor: false, // switches, kept forever
@@ -3119,7 +3255,7 @@
   const BOOST_SECS9 = [['solve', 'Solving', () => true], ['four', 'Break room', () => (G9.counts.fours || 0) > 0],
     ['retune', 'Retune', () => G9.refactor.count > 0 || G9.rewrite.count > 0], ['rewrite', 'Rewrite', () => G9.rewrite.count > 0]];
   // Off during a challenge, so challenge times compare play and not Merits (v120). Rw Gain and Keepsake Luck stay: neither makes a challenge faster.
-  const BOOST_STAYS9 = ['rw', 'luck'], tested9 = () => !!(G9.challenge || G9.trials.on), boostOff9 = (id) => tested9() && !BOOST_STAYS9.includes(id); // tested9: in a challenge of either kind
+  const BOOST_STAYS9 = ['rw', 'luck'], tested9 = () => !!(G9.challenge || G9.trials.on || G9.margin.on), boostOff9 = (id) => tested9() && !BOOST_STAYS9.includes(id); // tested9: in a challenge of either kind, or in the Margin
   function boostMult9(id) { if (boostOff9(id)) return 1; const b = BOOSTS9.find((x) => x.id === id); return 1 + b.per / 100 * Math.min(b.max, G9.boosts[id] || 0); }
   // Double Shift: twice the speed for as long as G9.shift lasts. Time adds up, the speed never does, and it waits during a challenge.
   const SHIFT9 = { speed: 2, claim: 3600 };
@@ -3130,7 +3266,7 @@
   function boostLevel9(layer, id) {
     const L = G9[layer].levels[id] || 0;
     const eff = layer === 'refactor' && REFACTOR_BOOSTS9[id].powered ? L * (1 + BALANCE9.boosts.power.effect * (G9.refactor.levels.power || 0)) * boostMult9('power') : L; // the Shop's Retune Power boost too
-    return layer === 'refactor' && REFACTOR_BOOSTS9[id].powered && challengeOn9('blind') ? eff * CHALLENGE_TUNE9.blind : eff; // Blind Spot
+    return layer === 'refactor' && REFACTOR_BOOSTS9[id].powered ? eff * (challengeOn9('blind') ? CHALLENGE_TUNE9.blind : 1) * marginRule9(2) : eff; // Blind Spot, and Past nine in the Margin
   }
   function collectMods9() {
     if (modCache9) return modCache9;
@@ -3163,6 +3299,7 @@
     if (archive9().files) add('rewrite', 'Archive', [{ stat: 'rate.*', op: 'mult', v: archiveSpeed9() }, { stat: 'rw', op: 'mult', v: archiveRw9() }]);
     if (G9.challenge && compileOwned9('hand')) add('challenge', 'Practised Hand', [{ stat: 'rate.*', op: 'mult', v: COMPILE9.hand }]);
     trialMods9(add);
+    if (marginOwned9('stet')) add('rewrite', 'Stet', [{ stat: 'rw', op: 'mult', v: Math.sqrt(1 + G9.margin.found) }]);
     if (G9.setters.clues > 0 && !G9.challenge && !trialOn9('light')) add('rewrite', 'Clues', [{ stat: 'rate.*', op: 'mult', v: clueMult9(), lv: clueLog9() }]); // challenges and Light Touch don't count Clues
     if (G9.rewrite.count > 0) add('rewrite', 'Rewrites after the first', [{ stat: 'rw', op: 'add', v: 2 }]);
     { const t = collectTotals9(); for (const k in t) if (t[k]) add('achievement', 'Collection (' + STATS9[k][1] + ')', [{ stat: STATS9[k][0], op: 'mult', v: 1 + t[k] / 100 }]); }
@@ -3198,6 +3335,8 @@
     }
     if (def.min !== undefined) val = Big9.max(def.min, val);
     if (def.max !== undefined) val = Big9.min(def.max, val);
+    const bent = marginPower9(id, val);
+    if (bent !== val) { steps.push({ stage: 'challenge', source: 'Repeats', op: 'mult', v: bent.div(val) }); val = bent; }
     return { value: num9(val), big: val, base, steps };
   }
   let statBigCache9 = {};
@@ -3221,11 +3360,12 @@
     n = big9(n); let b = big9(G9.boards);
     if (!gridBroken9()) { const room = Big9.of(REWRITE_BOARDS9).sub(b); if (n.gt(room)) n = Big9.max(0, room); }
     G9.boards = b.add(n);
+    if (G9.margin.on) G9.margin.on.top = Math.max(G9.margin.on.top, lg9(G9.boards)); // the most at any moment: Retunes start the count over
     G9.rankBoards = Math.min(1e300, G9.rankBoards + num9(n));
     G9.rewriteBoards = Math.min(1e300, G9.rewriteBoards + num9(n)); // lifetime totals are plain numbers (screens and the leaderboard)
     G9.allBoards = Math.max(G9.allBoards, Math.min(1e300, G9.pastBoards + G9.rewriteBoards)); // never goes down: the leaderboard refuses a lower total
   }
-  function rewriteReady9() { return big9(G9.boards).gte(REWRITE_BOARDS9); }
+  function rewriteReady9() { return !G9.margin.on && big9(G9.boards).gte(REWRITE_BOARDS9); }
   const atWall9 = () => rewriteReady9() && !gridBroken9(); // boards stop here unless the Grid is broken
 
   // =====================================================================
@@ -3324,7 +3464,7 @@
         if (performance.now() - t0 > 2500) dt = Math.max(dt, left / 20);
         dt = Math.min(left, dt); if (shiftOn9()) dt = Math.min(dt, G9.shift); left -= dt; // a step never runs past the end of a Double Shift
         G9.clock.all += dt; markTimes9();
-        runSetters9(dt); runBackground9(dt);
+        runSetters9(dt); runBackground9(dt); runMargin9(dt);
         if (wall) { runShift9(dt); continue; } // the run is finished and waits for its Rewrite
         touch9();
         G9.time += dt; G9.rewriteTime += dt; G9.runTime += dt; if (G9.trials.on) G9.trials.on.time += dt;
@@ -3587,12 +3727,23 @@
     c.restore();
   }
 
+  // The digits a page in the Margin gets wrong: cell -> what it shows. Only what is drawn; the engine never sees them.
+  function marginWrong9(page, grid) {
+    const out = {}, rules = marginRules9(page), at = (k, row) => row * 9 + (row * 4 + [1, 3, 8][k]) % 9; // each rule spoils one cell in every row and column
+    rules.forEach((k) => { for (let row = 0; row < 9; row++) out[at(k, row)] = k === 1 ? 0 : 10 + row % 4; });
+    if (page & 1) for (let row = 0; row < 9; row++) { // Repeats: the digit of the nearest cell along the row that is still right
+      let c = at(0, row); do c = row * 9 + (c + 1) % 9; while (out[c] !== undefined);
+      out[at(0, row)] = grid[c] || grid[at(0, row)];
+    }
+    return out;
+  }
+
   // In-place update (no rebuild) so fades never restart.
   function render9() {
     if (!statisticalMode9) delete board9El.dataset.statTier;
     const hl = new Set(job9 ? job9.move.cells : []);
     const aff = new Set(job9 && job9.move.t === 'e' ? job9.move.el.map((x) => x[0]) : []);
-    const jobPos = job9 && job9.move.t === 'p' ? job9.move.pos : -1;
+    const jobPos = job9 && job9.move.t === 'p' ? job9.move.pos : -1, wrong = G9.margin.on ? marginWrong9(G9.margin.on.page, puz9) : null;
     for (let pos = 0; pos < 81; pos++) {
       const div = cells9[pos], v = puz9[pos];
       div.classList.toggle('given', !!given9[pos]);
@@ -3600,10 +3751,12 @@
       div.classList.toggle('hl', hl.has(pos));
       div.classList.toggle('hl-aff', aff.has(pos));
       const isTarget = pos === jobPos;
-      const key = G9.skin + (isTarget ? 'j' + job9.id : (v ? 'v' + v : ''));
+      const odd = wrong && v ? wrong[pos] : undefined; // the open page's wrong digit here
+      div.classList.toggle('wrong9', odd !== undefined);
+      const key = G9.skin + (isTarget ? 'j' + job9.id : (v ? 'v' + v : '')) + (odd === undefined ? '' : 'w' + odd);
       if (div._key === key) continue;
       div._key = key;
-      setMark9(div, v);
+      if (odd === undefined || (odd > 0 && odd < 10)) setMark9(div, odd || v); else div.textContent = odd; // no skin has a 0 or a 10
       if (isTarget) {
         const span = document.createElement('span');
         span.className = 'autofill-pending';
@@ -4061,7 +4214,7 @@
   // Every Compile pays one Build; once Compile is broken, each tenfold of Rw past TRIAL_TUNE9.base multiplies that. Each memory filed in the
   // Archive adds a tenth. Parts of a Build carry over to the next Compile, as tenths. A challenge tier's own Builds come on top.
   const compileBreak9 = () => (G9.trials.broken ? Math.pow(TRIAL_TUNE9.perTenfold, Math.max(0, lg9(G9.rewrite.earned) - Math.log10(TRIAL_TUNE9.base))) : 1);
-  const compileTenths9 = () => Math.round(((G9.archive.tenths || 0) + (10 + ARCHIVE9.filed * archiveAnswers9('file')) * compileBreak9()) * 1e6) / 1e6; // all this Compile is worth, in tenths of a Build
+  const compileTenths9 = () => Math.round(((G9.archive.tenths || 0) + (10 + ARCHIVE9.filed * archiveAnswers9('file')) * compileBreak9() * marginBuilds9()) * 1e6) / 1e6; // all this Compile is worth, in tenths of a Build
   const compileBase9 = () => Math.floor(compileTenths9() / 10);
   const compileGain9 = () => compileBase9() + (G9.trials.on ? G9.trials.on.tier : 0);
   const compileKept9 = (n) => new Set(TREE9.filter((t) => t.id !== 'compile' && (n >= 10 || (n >= 6 && t.row <= COMPILE9.keepRows))).map((t) => t.id).concat(...Object.keys(COMPILE_KEEP9).filter((k) => n >= k).map((k) => COMPILE_KEEP9[k]))); // what the nth Compile leaves on the tree
@@ -4084,7 +4237,7 @@
     touch9(); resetRun9();
   }
   function doCompile9() {
-    if (!treeOwned9('compile')) return false;
+    if (!treeOwned9('compile') || G9.margin.on) return false;
     archiveCheck9();
     const C = G9.compile, n = C.count + 1, gain = compileGain9();
     G9.archive.tenths = Math.round((compileTenths9() - 10 * compileBase9()) * 1e6) / 1e6;
@@ -4092,6 +4245,7 @@
     Object.assign(C, { count: n, builds: (C.builds || 0) + gain, earned: (C.earned || 0) + gain, last: Date.now() });
     freshCompile9(n); archiveCheck9();
     if (tier && !catching9) toast(tier.name + ' tier ' + tier.tier + ' done: ' + plural9(gain, 'Build') + ', and ' + tier.reward + ' for good', 5000);
+    looseLeaf9();
     return true;
   }
   // =====================================================================
@@ -4102,7 +4256,7 @@
   function trialOpen9() { return G9.compile.count >= TRIAL_TUNE9.opens; }
   function trialStart9(id) {
     const T = G9.trials, t = TRIALS9.find((x) => x.id === id), tier = trialTiers9(id) + 1;
-    if (!t || !trialOpen9() || T.on || tier > t.hard.length) return false;
+    if (!t || !trialOpen9() || T.on || G9.margin.on || tier > t.hard.length) return false;
     archiveCheck9();
     freshCompile9(G9.compile.count);
     G9.autoRewriteAt = 1; // a target from before the handicap could keep Auto Rewrite waiting
@@ -4131,6 +4285,62 @@
   const trialsDone9 = () => TRIALS9.reduce((a, t) => a + trialTiers9(t.id), 0);
   const trialAll9 = (t) => trialTiers9(t.id) >= t.hard.length;
   function breakCompile9() { if (G9.trials.broken || G9.trials.on || trialsDone9() < TRIAL_TUNE9.need) return false; G9.trials.broken = true; touch9(); return true; }
+  // =====================================================================
+  //  THE MARGIN (v130): open once every Compile challenge tier is done and MARGIN9.builds Builds are earned. Opening a page starts a fresh
+  //  Rewrite layer that pays nothing, with the page's rules broken and no goal, Rewrite or Compile; closing it leaves another. The deepest run
+  //  on each page sets how many Errata arrive an hour, open or closed. Numbers: MARGIN9, MARGIN_RULES9 and MARGIN_UPS9.
+  // =====================================================================
+  const marginOpen9 = () => G9.compile.earned >= MARGIN9.builds && trialsDone9() >= 25;
+  const marginDepth9 = (page) => G9.margin.depth[page] || 0; // 0: not read
+  const marginRead9 = () => MARGIN_PAGES9.filter(marginDepth9).length;
+  const marginPageOpen9 = (page) => marginOpen9() && (page === 7 ? [3, 5, 6].every(marginDepth9) : marginRules9(page).length < 2 || marginRules9(page).every((k) => marginDepth9(1 << k)));
+  const marginMult9 = () => (marginOwned9('second') ? 2 : 1) * (marginOwned9('cross') ? 1 + marginRead9() / 7 : 1);
+  const marginPays9 = (page, depth) => (depth > 0 ? marginRules9(page).length / MARGIN9.div * Math.pow(2, depth / MARGIN9.double) : 0); // Errata an hour, before marginMult9
+  const marginRate9 = () => marginMult9() * MARGIN_PAGES9.reduce((a, p) => a + marginPays9(p, marginDepth9(p)), 0);
+  const marginRunDepth9 = () => (G9.margin.on ? Math.max(0, G9.margin.on.top - MARGIN9.mark[G9.margin.on.page]) : 0);
+  const marginTotal9 = () => MARGIN_PAGES9.reduce((a, p) => a + marginDepth9(p), 0);
+  const marginAll9 = () => G9.margin.found >= MARGIN9.all;
+  const marginRowOpen9 = (row) => MARGIN_UPS9.every((u) => u.row >= row || marginOwned9(u.id));
+  const marginName9 = (page) => (page === 7 ? 'All three' : marginRules9(page).map((k) => MARGIN_RULES9[k].name).join(' and '));
+  function findErrata9(n) { G9.margin.errata += n; G9.margin.found += n; }
+  function buyMarginUp9(id) {
+    const u = MARGIN_UPS9.find((x) => x.id === id), M = G9.margin;
+    if (!u || !marginOpen9() || marginOwned9(id) || !marginRowOpen9(u.row) || M.errata < u.cost) return false;
+    M.errata -= u.cost; M.ups[id] = 1; touch9(); return true;
+  }
+  function marginStart9(page, auto) {
+    if (!MARGIN_PAGES9.includes(page) || !marginPageOpen9(page) || G9.margin.on || G9.trials.on) return false;
+    archiveCheck9();
+    freshCompile9(G9.compile.count);
+    G9.margin.on = { page, top: 0, time: 0, top0: 0, time0: 0, auto: !!auto };
+    touch9(); return true;
+  }
+  function marginClose9() { // { deeper: Errata an hour gained, now: Errata found at once }
+    const M = G9.margin, on = M.on; if (!on) return null;
+    archiveCheck9();
+    const depth = marginRunDepth9(), before = marginRate9(), got = { page: on.page, depth, deeper: 0, now: 0 };
+    M.on = null;
+    if (depth > marginDepth9(on.page)) { M.depth[on.page] = depth; got.deeper = marginRate9() - before; got.now = MARGIN9.lump * got.deeper; findErrata9(got.now); }
+    freshCompile9(G9.compile.count);
+    return got;
+  }
+  function runMargin9(dt) {
+    if (!marginOpen9()) return;
+    findErrata9(marginRate9() * dt / 3600);
+    const on = G9.margin.on; if (!on) return;
+    on.time += dt; on.time0 += Math.max(0, dt - MARGIN9.settle / 4); // time away can go in long steps: one of them alone never closes a page
+    if (on.top >= on.top0 + 1) { on.top0 = on.top; on.time0 = on.time; }
+    else if (on.auto && on.time - on.time0 >= MARGIN9.settle) { marginClose9(); marginNext9(); }
+  }
+  // Loose Leaf reads every page in turn: right after a Compile, so none is cut short, and only once a day unless a rule has softened since.
+  function looseLeaf9() {
+    const M = G9.margin; if (!marginOwned9('loose') || G9.autos.loose === false || M.on || G9.trials.on) return;
+    const soft = marginLevel9(0) + marginLevel9(1) + marginLevel9(2);
+    if (M.passAt && soft === M.passSoft && G9.clock.all - M.passAt < MARGIN9.rest) return;
+    M.passAt = G9.clock.all; M.passSoft = soft; M.queue = MARGIN_PAGES9.filter(marginPageOpen9);
+    marginNext9();
+  }
+  function marginNext9() { const q = G9.margin.queue; while (q.length) if (marginStart9(q.shift(), true)) return; }
   // Standing Orders: when a Rewrite ends, the next challenge starts, so no run in progress is thrown away. By Hand is left out: it
   // turns automation off, and would wait for the player.
   function standingOrders9() {
@@ -4143,7 +4353,7 @@
   const compileAutoOn9 = (id, n) => milestone9(n) && G9.autos[id] !== false && !challengeOn9('byhand');
   function runCompileAutos9() {
     if (!milestone9(7)) return;
-    if (compileAutoOn9('compile', 20) && !G9.challenge && !$('rewrite-overlay').classList.contains('open')) {
+    if (compileAutoOn9('compile', 20) && !G9.challenge && !G9.margin.on && !$('rewrite-overlay').classList.contains('open')) {
       if (!treeOwned9('compile')) buyBoost9('rewrite', 'compile');
       if ((G9.trials.on || !G9.trials.broken || compileGain9() >= (G9.autoCompileAt || 1)) && doCompile9()) return; // a challenge tier ends as soon as it can; a broken Compile waits for its target
     }
@@ -4238,6 +4448,10 @@
     ...COMPILE_UPS9.map((u) => ['build_' + u.id, 'Compile upgrade: ' + u.name, () => compileOwned9(u.id) > 0]),
     ...TRIALS9.map((t) => ['trial_' + t.id, 'Compile challenge, all five tiers: ' + t.name, () => trialAll9(t), true]),
     ['breakcompile', 'Broke Compile', () => !!G9.trials.broken, true],
+    ['margin', 'Found the Margin', () => marginOpen9(), true],
+    ...MARGIN_PAGES9.map((p) => ['page_' + p, 'Read a page: ' + marginName9(p), () => marginDepth9(p) > 0, p === 7]),
+    ...MARGIN_UPS9.map((u) => ['errata_' + u.id, 'Errata tree: ' + u.name, () => marginOwned9(u.id)]),
+    ['errata4118', 'Found 4,118 Errata', () => marginAll9(), true],
     ...BOOSTS9.map((b) => ['boost_' + b.id, 'Shop Boost: ' + b.name, () => (G9.boosts[b.id] || 0) > 0])
   ].map(([key, name, done, major]) => ({ key, name, done, major: !!major }));
   function markTimes9() {
@@ -4292,6 +4506,7 @@
     safe9('double shift', () => runShift9(real));
     safe9('archive', archiveCheck9);
     safe9('compile automation', runCompileAutos9);
+    safe9('margin', () => runMargin9(real));
     if (autoRewriteReady9() && doRewrite9()) { saveGame(); return; }
     safe9('setters', () => runSetters9(real)); safe9('background', () => runBackground9(real)); // Setters keep writing even while the run waits at the goal
     if (rewriteReady9() && !gridBroken9()) return; // waits for the Rewrite button under the board
@@ -4587,7 +4802,8 @@
   [['tree', 'Automate Permissions', () => milestone9(7), 'Compile 7', 'Buys permissions, cheapest first. Compile itself is left to you.'],
     ['setters', 'Automate Setters', () => milestone9(9), 'Compile 9', 'Buys every Setter you can afford, the highest first.'],
     ['standing', 'Standing Orders', () => !!compileOwned9('standing'), 'Compile upgrade', 'After a Rewrite, starts each challenge once a Compile, except By Hand. Needs Automate Rewrite on.'],
-    ['compile', 'Auto Compile', () => milestone9(20), 'Compile 20', 'Buys the Compile permission as soon as you can afford it, and Compiles.']
+    ['compile', 'Auto Compile', () => milestone9(20), 'Compile 20', 'Buys the Compile permission as soon as you can afford it, and Compiles.'],
+    ['loose', 'Loose Leaf', () => marginOwned9('loose'), 'Errata upgrade', 'After a Compile, reads each page of the Margin in turn: once a day, and again when a rule softens.']
   ].forEach(([id, name, has, needs, text]) => {
     const body = document.createElement('div'), p = document.createElement('p'); p.textContent = text; body.append(p);
     const { card, head } = autoPanel9(name, false, body), main = document.createElement('button'), need = document.createElement('span');
@@ -4596,7 +4812,7 @@
     if (id === 'compile') { const label = document.createElement('label'); label.className = 'auto-at9'; label.append('Min ', compileTarget9('ac-at9'), ' Builds'); body.append(label); autoPanels9.push(() => { label.style.display = G9.trials.broken ? '' : 'none'; }); }
     autoPanels9.push(() => {
       const owned = has(), on = G9.autos[id] !== false;
-      card.hidden = !G9.compile.count; card.classList.toggle('owned', owned); main.hidden = !owned; need.hidden = owned;
+      card.hidden = !G9.compile.count || (id === 'loose' && !marginOpen9()); card.classList.toggle('owned', owned); main.hidden = !owned; need.hidden = owned;
       setText(main, on ? 'On' : 'Off'); main.setAttribute('aria-pressed', String(on));
     });
   });
@@ -4661,6 +4877,7 @@
     }
     if (v === 'inbox') refreshInbox9();
     if (v === 'compile') openCompile9();
+    if (v === 'margin') openMargin9();
     if (v === 'help') { helpPage9 = null; helpDrawn9 = ''; }
     if (v !== 'home') closeRefactor9();
     if (v !== 'shop' && $('shade-bg9')) $('shade-bg9').hidden = true;
@@ -4721,14 +4938,16 @@
   $('ach-eye9').addEventListener('click', () => { hideEarned9 = !hideEarned9; refreshAchievements9(); });
   function refreshAchievements9() {
     G9.unseen = 0;
-    const key = [achievementTab9, hideEarned9, G9.ink, Object.keys(G9.achievements).length].join();
+    const tabs = ACHIEVEMENT_TABS9.filter((t) => t[0] !== 'margin' || marginOpen9()), shown = ACHIEVEMENTS9.filter((a) => tabs.some((t) => t[0] === a.tab));
+    const key = [tabs.length, achievementTab9, hideEarned9, G9.ink, Object.keys(G9.achievements).length].join();
     if (key === achievementsDrawn9) return; // nothing changed
     achievementsDrawn9 = key;
     const got = (a) => !!G9.achievements[a.id], all = ACHIEVEMENTS9.filter((a) => a.tab === achievementTab9), earned = all.filter(got), secret = achievementTab9 === 'secret', tab = ACHIEVEMENT_TABS9.find((t) => t[0] === achievementTab9);
-    setText($('ach-title9'), 'You have ' + ACHIEVEMENTS9.filter(got).length + '/' + ACHIEVEMENTS9.length + ' achievements');
+    setText($('ach-title9'), 'You have ' + shown.filter(got).length + '/' + shown.length + ' achievements');
+    $('ach-tabs9').classList.toggle('five', tabs.length === 5);
     setText($('ach-ink9'), formatInsight(G9.ink));
     $('ach-eye9').setAttribute('aria-pressed', String(hideEarned9));
-    document.querySelectorAll('#ach-tabs9 button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === achievementTab9)));
+    document.querySelectorAll('#ach-tabs9 button').forEach((b) => { b.hidden = !tabs.some((t) => t[0] === b.dataset.tab); b.setAttribute('aria-pressed', String(b.dataset.tab === achievementTab9)); });
     const share = earned.length / all.length, totals = {};
     earned.forEach((a) => { if (a.bonus) totals[a.bonus[0]] = (totals[a.bonus[0]] || 1) * a.bonus[1]; });
     const lines = Object.keys(totals).map((k) => times9(totals[k]) + ' ' + BONUS_NAMES9[k]).concat(earned.filter((a) => a.unlock).map((a) => 'Unlocked ' + a.unlock));
@@ -5037,6 +5256,13 @@
         note: ['they only ever paid one Build, whatever went into it. that was the box, not her.',
           'any fifteen tiers and you can Break Compile. after that, every 10\u00d7 the Rw you earn past a billion in one Compile gives \u00d7' + TRIAL_TUNE9.perTenfold + ' the Builds.',
           'so now you choose when to stop. Auto Compile can wait for as many Builds as you say.'] },
+      { n: '19', name: 'This page is intentionally blank', on: marginOpen9(), blank: true },
+      { n: '19A', kind: 'removed', name: 'Reverse of this page', head: 'it isn\u2019t blank', on: marginOpen9(),
+        note: ['hold it up to the light. there\u2019s a grid on the back, and it\u2019s wrong on purpose. so are the other six.',
+          'opening a page starts a fresh Compile that pays nothing, with one of the rules broken, or two, or all three. there\u2019s no Rewrite in there and no goal. the boards just count until you close it.',
+          'depth is every 10\u00d7 the boards past where the page begins. the deepest you\u2019ve been on each page finds Errata by the hour, wherever you are, even asleep. going back and doing worse costs nothing.',
+          'most of the depth comes in the first ten minutes. don\u2019t stay in there all night. i did.',
+          'Errata buy the tree on the other tab. Shop Boosts are off in a page, except Rw Gain and Keepsake Luck. Double Shift waits.'] },
       { n: 'G', name: 'Glossary', on: true, gloss: [['RP', 'Retune Points'], ['Rw', 'Rewrite permissions'], ['\u00d7', 'Multiplier'], ['Builds', 'Compiled continuities; each adds \u00d71 to Rw, and buys Compile upgrades'], ['Lv', 'Level'], ['/s', 'per second'], ['Merits', 'Commendations, spent in the Shop']] }
     ];
   };
@@ -5066,6 +5292,7 @@
       h += '<div class="hb-page9"><button type="button" class="hb-back9">\u2039 Contents</button>';
       if (p.kind === 'insert') h += '<div class="hb-insert9"><h3>' + p.name + '</h3>' + p.note.map((x) => '<p>' + x + '</p>').join('') + (p.tip ? '<p class="tip">' + p.tip + '</p>' : '') + '</div>';
       else if (p.kind === 'removed') h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3 class="struck">' + p.name + '</h3><div class="hb-gone9">THIS SECTION HAS BEEN WITHDRAWN</div><div class="hb-insert9"><h3>' + (p.head || 'past the end') + '</h3>' + p.note.map((x) => '<p>' + x + '</p>').join('') + '</div>';
+      else if (p.blank) h += '<small class="hb-sec9">SECTION ' + p.n + '</small><p class="hb-blank9">This page is intentionally blank.</p>';
       else if (p.gloss) h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3>' + p.name + '</h3><dl class="hb-gloss9">' + p.gloss.map(([a, b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>').join('') + '</dl>';
       else h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3>' + p.name + '</h3><h4>PURPOSE</h4><p class="purpose">' + p.purpose + '</p><h4>PROCEDURE</h4>' + p.proc.map((x) => '<p>' + x + '</p>').join('') + (p.tip ? '<p class="tip">' + p.tip + '</p>' : '') + '<p class="sign">Thank you for your continuity.</p><span class="hb-stamp9">ISSUED</span>';
       h += '</div>';
@@ -5080,7 +5307,7 @@
     if (mode !== 'nine' && !stack9El.classList.contains('active')) return;
     const e = estimate9();
     setText(insight9El, formatInsight(insight9));
-    setText(solved9El, plural9(big9(G9.boards).floor(), 'board'));
+    setText(solved9El, G9.margin.on ? marginName9(G9.margin.on.page) + ' \u00b7 ' + Math.floor(marginRunDepth9()) + ' deep' : plural9(big9(G9.boards).floor(), 'board'));
     setText($('points9'), plural9(G9.refactor.count, 'Retune') + (G9.rewrite.count ? ' · ' + formatInsight(G9.rewrite.points) + ' Rw' : ''));
     document.body.dataset.skin = skin9().style || '';
     document.body.classList.toggle('instant9', e.boardsPerSecond > 0.25); // boards too fast to watch: skins skip their entrance (Redacted starts barred)
@@ -5089,7 +5316,7 @@
     progressFillEl.style.width = prog + '%';
     progressEl.setAttribute('aria-valuenow', Math.round(prog));
     $('nav-rewrite9').hidden = !G9.rewrite.count && !G9.compile.count; // after a Compile there is Rw to spend straight away
-    $('menu-compile9').hidden = !G9.compile.count;
+    $('menu-compile9').hidden = !G9.compile.count; $('menu-margin9').hidden = !marginOpen9();
     $('nav-auto9').hidden = !treeOwned9('autolevels') && !treeOwned9('autolearn') && !treeOwned9('autorefactor');
     $('nav-rewrite9').classList.toggle('ready', view9 !== 'rewrite' && (TREE9.some((n) => !treeOwned9(n.id) && treeOpen9(n) && G9.rewrite.points >= treeNext9(n.id)) || (gridBroken9() && rewriteReady9())));
     refactorButton9.hidden = !(G9.allBoards >= REFACTOR_SHOWN_AT9 || G9.boards >= REFACTOR_SHOWN_AT9 || G9.refactor.count || G9.rewrite.count);
@@ -5101,6 +5328,7 @@
     else if (view9 === 'leaderboard') refreshBoard9();
     else if (view9 === 'timeline') refreshTimeline9();
     else if (view9 === 'compile') refreshCompile9();
+    else if (view9 === 'margin') refreshMargin9();
     else if (view9 === 'sudoku') drawSudoku9();
     else if (view9 === 'formula') refreshFormula9(e);
     else if (view9 === 'four') refreshFour9(e);
@@ -5517,7 +5745,7 @@
     setText($('cp-mult9'), 'Rw ' + fmtX9(compileRw9())); setText($('cp-why9'), listAnd9([plural9(C.earned, 'Build') + ' earned', compileOwned9('sign') && 'upgrades', archive9().lines && 'the Archive', trialTiers9('thin') && 'challenges']));
     setText($('cp-label9'), own ? 'Compile is authorised' : 'Compile permission'); setText($('cp-need9'), own ? (G9.trials.broken ? plural9(compileGain9(), 'Build') + ' so far' : '') : formatInsight(Math.min(rw, cost)) + ' / ' + formatInsight(cost) + ' Rw');
     $('cp-bar9').style.width = (own ? 100 : Math.min(1, rw / cost) * 100) + '%';
-    $('cp-go9').disabled = !own && !can; setText($('cp-go9'), own ? (G9.trials.on ? 'Finish the tier for ' : 'Compile for ') + plural9(compileGain9(), 'Build') + '\u2026' : 'Buy Compile on the Rewrite tree');
+    $('cp-go9').disabled = !!G9.margin.on || (!own && !can); setText($('cp-go9'), G9.margin.on ? 'Close your page in the Margin first' : own ? (G9.trials.on ? 'Finish the tier for ' : 'Compile for ') + plural9(compileGain9(), 'Build') + '\u2026' : 'Buy Compile on the Rewrite tree');
     const key = JSON.stringify([C.count, C.builds, C.ups, compilePick9]);
     if (key === compileDrawn9) return; compileDrawn9 = key; // the lists are only redrawn when something on them changed
     const next = MILES9.find((m) => C.count < m.n);
@@ -5537,6 +5765,87 @@
     setText($('cp-buy9'), has ? 'Bought!' : !open ? 'Needs all of row ' + (u.row - 1) : 'Buy for ' + plural9(compileCost9(u), 'Build'));
   }
   const compileRw9 = () => buildsMult9() * (compileOwned9('sign') ? 3 : 1) * Math.pow(2, compileOwned9('edition')) * archiveRw9() * Math.pow(TRIAL_TUNE9.rw, trialTiers9('thin')); // everything on this page that multiplies Rw
+  // =====================================================================
+  //  THE MARGIN'S PAGE: the seven pages, or the one that is open, on one tab; the Errata tree on the other.
+  // =====================================================================
+  let marginTab9 = 'pages', marginPick9 = 1, marginUp9 = 'stet', marginDrawn9 = '', marginArmed9 = 0;
+  const fmtErrata9 = (x) => (!x ? '0' : x > 0 && x < 1 ? x.toFixed(2) : x < 100 ? x.toFixed(1) : formatInsight(Math.floor(x)));
+  const marginSays9 = (page) => { const t = marginRules9(page).map((k) => MARGIN_RULES9[k].text(MARGIN_RULES9[k].by[marginLevel9(k)])).join('; '); return t[0].toUpperCase() + t.slice(1) + '.'; };
+  const MARGIN_GRID9 = Array.from({ length: 81 }, (_, i) => +ARCHIVE_DIGITS9[i]);
+  function openMargin9() { marginDrawn9 = ''; const next = MARGIN_UPS9.find((u) => !marginOwned9(u.id)); if (next && marginOwned9(marginUp9)) marginUp9 = next.id; }
+  $('mg-tabs9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { marginTab9 = b.dataset.tab; refreshMargin9(); } });
+  $('mg-list9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { marginPick9 = +b.dataset.page; refreshMargin9(); } });
+  $('mg-ups9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { marginUp9 = b.dataset.id; refreshMargin9(); } });
+  $('mg-info9').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+    if (b.dataset.act === 'open') { openPerk9('page'); return; }
+    const u = MARGIN_UPS9.find((x) => x.id === marginUp9);
+    if (buyMarginUp9(u.id)) { toast(u.name + ' bought' + (u.soft === undefined ? '' : '. Pages with ' + MARGIN_RULES9[u.soft].name + ' can go deeper now'), 3000); openMargin9(); saveGame(); refreshUI9(); }
+  });
+  $('mg-close9').addEventListener('click', () => {
+    if (Date.now() - marginArmed9 > 2500) { marginArmed9 = Date.now(); setText($('mg-close9'), 'Tap again'); return; }
+    marginArmed9 = 0;
+    const early = G9.margin.queue.length; G9.margin.queue = []; // closing a page by hand ends Loose Leaf's round
+    const got = marginClose9(); if (!got) return;
+    toast(marginName9(got.page) + ': ' + (got.deeper ? Math.floor(got.depth) + ' deep. ' + fmtErrata9(got.deeper) + ' more Errata an hour, and ' + fmtErrata9(got.now) + ' now' : got.depth ? 'not deeper than before. Nothing is lost.' : 'closed before it got anywhere. Nothing is lost.') + (early ? ' Loose Leaf stops until its next round.' : ''), 5000, true);
+    saveGame(); refreshUI9();
+  });
+  function drawPage9(card) { // what opening a page means
+    const p = marginPick9;
+    card.innerHTML = '<h3>' + marginName9(p) + '</h3><p class="sub">Not a valid grid</p>' +
+      '<p class="sub l"><b>Broken here:</b> ' + marginSays9(p) + '</p>' +
+      '<p class="sub l"><b>Starts over:</b> a fresh Rewrite layer, as after a Compile, but it pays nothing. Closing the page leaves you in another.</p>' +
+      '<p class="sub l"><b>Until you close it:</b> no Rewrites, Compiles or challenges. Boards just keep counting.</p>' +
+      '<p class="sub l"><b>It pays:</b> Errata by the hour, all the time, for your deepest run on this page.</p>' +
+      '<p class="sub l"><b>Off until then:</b> Shop Boosts except Rw Gain and Keepsake Luck, and Double Shift.</p>' +
+      '<button type="button" class="big go" id="page-go9">Open</button>';
+    card.querySelector('#page-go9').addEventListener('click', () => { if (marginStart9(p)) { marginArmed9 = 0; saveGame(); perkBg9.hidden = true; refreshUI9(); } });
+  }
+  function drawErrata9(card) { // all 4,118: shown once, on the Margin's page
+    card.innerHTML = '<h3>4,118 of 4,118</h3><p class="sub">Everything they took out of her</p><p class="sub l"><b>C.O.</b> Contradictions in storage: 0. There is no storage.</p><p class="hand9">\u2592\u2592 that is all of her . now come and get me</p><button type="button" class="big">Close</button>';
+    card.querySelector('button').addEventListener('click', () => { perkBg9.hidden = true; });
+  }
+  function refreshMargin9() {
+    const M = G9.margin, on = M.on, pages = marginTab9 === 'pages', running = pages && !!on, rate = marginRate9(), left = MARGIN9.all - M.found;
+    if (marginAll9() && !M.told && (!perkBg9 || perkBg9.hidden)) { M.told = true; saveGame(); openPerk9('errata'); }
+    setText($('mg-have9'), formatInsight(Math.floor(M.errata)) + ' Errata'); setText($('mg-rate9'), fmtErrata9(rate) + ' an hour');
+    document.querySelectorAll('#mg-tabs9 button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === marginTab9)));
+    $('mg-run9').hidden = $('mg-in9').hidden = !running; $('mg-sum9').hidden = $('mg-info9').hidden = running; $('mg-list9').hidden = !pages || running; $('mg-ups9').hidden = pages;
+    setText($('mg-found9'), (left > 0 ? Math.floor(M.found) : MARGIN9.all).toLocaleString('en-US') + ' / ' + MARGIN9.all.toLocaleString('en-US')); $('mg-bar9').style.width = Math.min(100, 100 * M.found / MARGIN9.all) + '%';
+    if (running) {
+      const d = marginRunDepth9(), best = marginDepth9(on.page), more = (marginPays9(on.page, d) - marginPays9(on.page, best)) * marginMult9();
+      setText($('mg-name9'), marginName9(on.page)); setText($('mg-time9'), fmtTime9(on.time) + (on.auto ? ' \u00b7 Loose Leaf' : '')); if (Date.now() - marginArmed9 > 2500) setText($('mg-close9'), 'Close page');
+      setText($('mg-depth9'), Math.floor(d));
+      setText($('mg-best9'), d > best ? (best ? 'Past your best of ' + Math.floor(best) + '. ' : '') + 'Closing now adds ' + fmtErrata9(more) + ' Errata an hour.' : best ? 'Your best is ' + Math.floor(best) + '.' : 'Depth counts from 1e' + MARGIN9.mark[on.page] + ' boards.');
+      setText($('mg-rules9'), marginSays9(on.page));
+      const key = 'run' + on.page; if (key === marginDrawn9) return; marginDrawn9 = key;
+      const w = marginWrong9(on.page, MARGIN_GRID9);
+      $('mg-board9').innerHTML = MARGIN_GRID9.map((v, i) => '<i' + (w[i] === undefined ? '>' + v : ' class="x">' + w[i]) + '</i>').join('');
+      return;
+    }
+    const u = MARGIN_UPS9.find((x) => x.id === marginUp9), key = pages ? 'p' + JSON.stringify([M.depth, M.ups, marginPick9]) : 'u' + JSON.stringify([M.ups, marginUp9, Math.floor(M.errata), Math.floor(M.found)]);
+    if (key === marginDrawn9) return; marginDrawn9 = key;
+    const head = (a, b) => '<header><b>' + a + '</b><span>' + b + '</span></header>', btn = (act, text, off) => '<button type="button" class="cp-big9" data-act="' + act + '"' + (off ? ' disabled' : '') + '>' + text + '</button>';
+    const redraw = (box, attr, html) => { const f = document.activeElement && document.activeElement.closest('#' + box + ' button'); $(box).innerHTML = html; if (f) { const b = $(box).querySelector('[data-' + attr + '="' + f.dataset[attr] + '"]'); if (b) b.focus({ preventScroll: true }); } }; // a redraw keeps the keyboard's place
+    if (pages) {
+      redraw('mg-list9', 'page', MARGIN_PAGES9.map((p) => {
+        const d = marginDepth9(p), open = marginPageOpen9(p), says = d ? '<b>' + Math.floor(d) + '</b>deep' : open ? 'not read' : 'closed';
+        return '<button type="button" data-page="' + p + '" class="' + (open ? '' : 'shut') + '" aria-pressed="' + (p === marginPick9) + '" aria-label="' + marginName9(p) + ', ' + (d ? Math.floor(d) + ' deep' : says) + '"><span class="k">' + MARGIN_RULES9.map((r, k) => (p >> k & 1 ? '<i class="g">' + r.sign + '</i>' : '<i></i>')).join('') + '</span><b>' + marginName9(p) + '</b><span class="r">' + says + '</span></button>';
+      }).join(''));
+      const p = marginPick9, d = marginDepth9(p), n = marginRules9(p).length;
+      $('mg-info9').innerHTML = marginPageOpen9(p) ? head(marginName9(p), d ? fmtErrata9(marginPays9(p, d) * marginMult9()) + ' Errata an hour' : '') + '<p>' + marginSays9(p) + '</p><p class="how">' + (d ? 'Deepest run: ' + d.toFixed(1) + '. Each 10 deeper pays twice as much.' : 'Depth counts from 1e' + MARGIN9.mark[p] + ' boards.' + (n > 1 ? ' Pays ' + n + '\u00d7 as much as a page with one rule.' : '')) + '</p>' + btn('open', 'Open this page\u2026')
+        : head(marginName9(p), '') + '<p>' + (p === 7 ? 'Opens once all three pairs have been read.' : 'Opens once both its rules have been read on their own.') + '</p>' + btn('open', 'Closed', true);
+      return;
+    }
+    let h = '';
+    for (let row = 1; row <= 7; row++) {
+      const ups = MARGIN_UPS9.filter((x) => x.row === row), open = marginRowOpen9(row);
+      h += '<div class="n' + ups.length + '">' + ups.map((x) => { const has = marginOwned9(x.id); return '<button type="button" data-id="' + x.id + '" aria-pressed="' + (x.id === marginUp9) + '" class="' + (has ? 'owned' : !open ? 'locked' : M.errata >= x.cost ? 'ready' : '') + '">' + icon9(x.icon) + '<b>' + x.name + '</b><small>' + (has ? 'Bought' : x.cost) + '</small></button>'; }).join('') + '</div>';
+    }
+    redraw('mg-ups9', 'id', h + (marginAll9() ? '<p class="door open"><b>Something is written on the back.</b>It can\u2019t be read yet.</p>' : '<p class="door"><b>4,118 Errata found</b>What opens is not listed.</p>'));
+    const has = marginOwned9(u.id), open = marginRowOpen9(u.row);
+    $('mg-info9').innerHTML = head(u.name, u.cost + ' Errata') + '<p>' + u.text() + '.</p>' + btn('buy', has ? 'Bought' : !open ? 'Needs all of row ' + (u.row - 1) : M.errata < u.cost ? 'Needs ' + Math.ceil(u.cost - M.errata) + ' more Errata' : 'Buy for ' + u.cost + ' Errata', has || !open || M.errata < u.cost);
+  }
   // A stat written out as its base value and every boost that changes it, grouped by where the boost comes from.
   function formulaGroup9(st) {
     if (st.stage !== 'upgrade') return { refactor: 'Retune', rewrite: 'Rewrite', achievement: 'Achievements', challenge: 'Challenge', dev: 'Dev' }[st.stage];
@@ -5937,10 +6246,11 @@
   // Best challenge times go on the same line, one field per challenge (ch_<id>, in seconds); a challenge never finished has no field,
   // so its list only shows players who finished it.
   let lbNoFours9 = false; // the Firestore rules refused the 4x4 count: leave it out, so boards and times still go up
-  const lbTimes9 = () => { // the best times ever: ch_<id> without Practised Hand, ph_<id> with it
+  const lbTimes9 = () => { // the best times ever: ch_<id>. Times set with Practised Hand stay off it
     const out = {}, T = G9.times, cb = G9.challengeBest || {}, put = (k, t) => { if (t > 0 && t < Infinity) out[k] = Math.round(t * 1000) / 1000; };
-    CHALLENGES9.forEach((c) => { put('ch_' + c.id, T.hand[c.id] ? T.own[c.id] : Math.min(T.own[c.id] || Infinity, cb[c.id] || Infinity)); put('ph_' + c.id, T.hand[c.id]); });
+    CHALLENGES9.forEach((c) => { put('ch_' + c.id, T.hand[c.id] ? T.own[c.id] : Math.min(T.own[c.id] || Infinity, cb[c.id] || Infinity)); });
     TRIALS9.forEach((t) => { if (trialAll9(t)) put('cc_' + t.id, G9.trials.time[t.id]); }); // Compile challenges: all five tiers together
+    if (marginTotal9() > 0) out.margin = Math.round(marginTotal9() * 10) / 10; // the seven depths together
     if (G9.counts.fours > 0 && !lbNoFours9) out.fours = G9.counts.fours;
     return out;
   };
@@ -5966,7 +6276,7 @@
     lb9.error = ''; lb9.loading = true; refreshBoard9();
     try {
       const { fs, db } = await firebase9(), uid = fb9.uid, sd = lbTab9 === 'sudoku' && sudokuDay9(), col = sd ? fs.collection(db, 'daily', sd, 'times') : fs.collection(db, 'scores');
-      const key = lbKey9(lbTab9), fast = lbTab9 && lbTab9 !== 'fours', dir = fast ? 'asc' : 'desc'; // challenges: fastest first, finishers only
+      const key = lbKey9(lbTab9), fast = lbTab9 && lbTab9 !== 'fours' && lbTab9 !== 'margin', dir = fast ? 'asc' : 'desc'; // challenges: fastest first, finishers only
       const snap = await fs.getDocs(fs.query(col, fs.orderBy(key, dir), fs.limit(LB_SHOWN9)));
       lb9.rows = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
       lb9.uid = uid; lb9.me = null; lb9.tab = lbTab9;
@@ -5996,19 +6306,19 @@
   function refreshBoard9() {
     setText($('lb-name9'), settings.lbName ? 'You: ' + settings.lbName : 'Set a name to appear here');
     setText($('lb-rename9'), settings.lbName ? 'Change name' : 'Set name');
-    const hand = lbTab9.startsWith('ph_'), all = lbTab9.startsWith('cc_'), ch = lbTab9 && (all ? TRIALS9 : CHALLENGES9).find((c) => c.id === (hand || all ? lbTab9.slice(3) : lbTab9));
-    setText($('lb-status9'), lb9.loading ? 'Loading\u2026' : lb9.error || (lbTab9 === 'sudoku' ? 'Fastest solves of the ' + sdNice9(sdNow9()) + ' board. Starts over at midnight Central time.' + (lb9.rows && !lb9.rows.length ? ' Nobody has solved it yet.' : '') : lbTab9 === 'fours' ? '4\u00d74 boards completed by hand.' + (lb9.rows && !lb9.rows.length ? ' Nobody is listed yet.' : '') : ch ? (all ? 'Total times for all five tiers of ' : 'Best times for ') + ch.name + (hand ? ' with Practised Hand' : '') + '.' + (lb9.rows && !lb9.rows.length ? ' Nobody has finished it yet.' : '') : 'Boards finished since the leaderboard was reset, through every Retune and Rewrite.'));
-    $('lb-tab-boards9').classList.toggle('on', !lbTab9); $('lb-tab-fours9').classList.toggle('on', lbTab9 === 'fours'); $('lb-tab-ch9').classList.toggle('on', !!ch && !hand && !all); $('lb-tab-cc9').classList.toggle('on', all); $('lb-tab-ph9').classList.toggle('on', hand); $('lb-tab-sudoku9').classList.toggle('on', lbTab9 === 'sudoku');
+    const all = lbTab9.startsWith('cc_'), ch = lbTab9 && (all ? TRIALS9 : CHALLENGES9).find((c) => c.id === (all ? lbTab9.slice(3) : lbTab9));
+    setText($('lb-status9'), lb9.loading ? 'Loading\u2026' : lb9.error || (lbTab9 === 'sudoku' ? 'Fastest solves of the ' + sdNice9(sdNow9()) + ' board. Starts over at midnight Central time.' + (lb9.rows && !lb9.rows.length ? ' Nobody has solved it yet.' : '') : lbTab9 === 'fours' ? '4\u00d74 boards completed by hand.' + (lb9.rows && !lb9.rows.length ? ' Nobody is listed yet.' : '') : lbTab9 === 'margin' ? 'Depth in the Margin, all seven pages together.' + (lb9.rows && !lb9.rows.length ? ' Nobody is listed yet.' : '') : ch ? (all ? 'Total times for all five tiers of ' : 'Best times for ') + ch.name + '.' + (lb9.rows && !lb9.rows.length ? ' Nobody has finished it yet.' : '') : 'Boards finished since the leaderboard was reset, through every Retune and Rewrite.'));
+    $('lb-tab-boards9').classList.toggle('on', !lbTab9); $('lb-tab-fours9').classList.toggle('on', lbTab9 === 'fours'); $('lb-tab-margin9').classList.toggle('on', lbTab9 === 'margin'); $('lb-tab-margin9').hidden = !marginOpen9(); $('lb-tab-ch9').classList.toggle('on', !!ch && !all); $('lb-tab-cc9').classList.toggle('on', all); $('lb-tab-sudoku9').classList.toggle('on', lbTab9 === 'sudoku');
     const key = JSON.stringify([lb9.rows, lb9.me, settings.lbName, lb9.tab]);
     if (key === lb9.drawn) return;
     lb9.drawn = key;
-    const val = (x) => (lb9.tab === 'sudoku' ? sdFmt9(x.ms || 0) : lb9.tab === 'fours' ? formatInsight(x.fours || 0) : lb9.tab ? fmtBest9(+x[lbKey9(lb9.tab)] || 0) : formatInsight(x.boards2 || 0));
+    const val = (x) => (lb9.tab === 'sudoku' ? sdFmt9(x.ms || 0) : lb9.tab === 'fours' ? formatInsight(x.fours || 0) : lb9.tab === 'margin' ? (+x.margin || 0).toFixed(1) : lb9.tab ? fmtBest9(+x[lbKey9(lb9.tab)] || 0) : formatInsight(x.boards2 || 0));
     const line = (x, rank) => '<li' + (x.id === lb9.uid ? ' class="me"' : '') + '><span>' + rank + '</span><b>' + esc9(x.name) + '</b><span>' + val(x) + '</span></li>';
     $('lb-list9').innerHTML = (lb9.rows || []).map((x, k) => line(x, k + 1)).join('') + (lb9.me ? '<li class="gap">\u22ee</li>' + line(lb9.me, lb9.me.rank) : '');
   }
-  let lbTab9 = ''; // '' = Total Boards, 'fours' = 4x4 boards, a challenge id, or 'ph_' + id for times with Practised Hand
-  const lbKey9 = (tab) => (!tab ? 'boards2' : tab === 'fours' ? 'fours' : tab === 'sudoku' ? 'ms' : /^(ph|cc)_/.test(tab) ? tab : 'ch_' + tab);
-  const lbSelects9 = [['lb-tab-ch9', '', 'Challenges', CHALLENGES9], ['lb-tab-ph9', 'ph_', 'Practised Hand', CHALLENGES9], ['lb-tab-cc9', 'cc_', 'Compile challenges', TRIALS9]].map(([id, pre, name, list]) => {
+  let lbTab9 = ''; // '' = Total Boards, 'fours' = 4x4 boards, a challenge id, or 'cc_' + a Compile challenge id
+  const lbKey9 = (tab) => (!tab ? 'boards2' : tab === 'fours' || tab === 'margin' ? tab : tab === 'sudoku' ? 'ms' : /^cc_/.test(tab) ? tab : 'ch_' + tab);
+  const lbSelects9 = [['lb-tab-ch9', '', 'Challenges', CHALLENGES9], ['lb-tab-cc9', 'cc_', 'Compile challenges', TRIALS9]].map(([id, pre, name, list]) => {
     const sel = $(id);
     sel.innerHTML = '<option value="" disabled selected hidden>' + name + '</option>' + list.map((c, i) => '<option value="' + pre + c.id + '">' + (i + 1) + ' \u00b7 ' + esc9(c.name) + '</option>').join('');
     sel.addEventListener('change', () => openTab9(sel.value));
@@ -6019,7 +6329,7 @@
     lbSelects9.forEach((x) => { if (x.value !== tab) x.selectedIndex = 0; });
     loadBoard9();
   }
-  [['lb-tab-boards9', ''], ['lb-tab-fours9', 'fours'], ['lb-tab-sudoku9', 'sudoku']].forEach(([id, tab]) => $(id).addEventListener('click', () => { if (lbTab9 !== tab) openTab9(tab); }));
+  [['lb-tab-boards9', ''], ['lb-tab-fours9', 'fours'], ['lb-tab-sudoku9', 'sudoku'], ['lb-tab-margin9', 'margin']].forEach(([id, tab]) => $(id).addEventListener('click', () => { if (lbTab9 !== tab) openTab9(tab); }));
   $('lb-rename9').addEventListener('click', () => { $('lb-me9').hidden = true; $('lb-edit9').hidden = false; $('lb-input9').value = settings.lbName || ''; $('lb-input9').focus(); });
   const saveName9 = async () => {
     const name = cleanName9($('lb-input9').value);
@@ -6545,7 +6855,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 128; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 130; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -7593,6 +7903,8 @@
   //  PERKS: the little icons above the Retune button. daily Sudoku, News, Attendance, Boosts and Rewards.
   // =====================================================================
   const NEWS9 = [
+    [130, 'An unlisted file', ['For players who have finished all 25 Compile challenge tiers and earned 25,000 Builds: something new is in the menu', 'It has seven strange grids, its own tree of 16 upgrades, six achievements and a leaderboard']],
+    [129, 'Compile achievements', ['The Achievements page has a new Compile tab: twelve achievements, from your first Compile to all 81 case files', 'Eight pay Merits, and four make techniques, moves or Retunes a little stronger for good', 'If you have already met a goal, you get its reward now', 'The Practised Hand leaderboard is gone. Times set with the upgrade stay off the Challenges leaderboard, as before']],
     [128, 'Compile challenges', ['The Compile page has a new Challenges tab, open from Compile 10: five challenges with five tiers each', 'A tier is a whole Compile with a handicap. It pays extra Builds, and a reward that lasts', 'Finish any 15 tiers to Break Compile: from then on, more Rw in one Compile gives more Builds', 'Auto Compile can wait for the number of Builds you choose', 'Auto Rewrite keeps your Rw target from the 4th Compile on', 'Finish all five tiers of a challenge and your total time goes on the Leaderboard']],
     [127, 'One line', ['Insight and boards/s always stay on one line, in slightly smaller text']],
     [126, 'The Archive', ['The Compile page has a new Archive tab: 81 case files on a 9\u00d79 grid', 'Files open at goals all over the game, and never close again', 'Each case file gives speed \u00d71.05. Each complete row, column or cabinet gives Rw \u00d71.2', 'The middle cabinet is different. Its files ask you a question']],
@@ -7625,6 +7937,7 @@
   ];
   let perkBg9 = null;
   function openPerk9(kind) {
+    if (kind === 'compile' && G9.margin.on) { toast('Close your page in the Margin first.', 2500); return; }
     if (kind === 'sudoku') { if (perkBg9) perkBg9.hidden = true; showView9('sudoku'); return; }
     if (!perkBg9) {
       perkBg9 = document.createElement('div'); perkBg9.id = 'perk-bg9'; perkBg9.hidden = true;
@@ -7639,6 +7952,8 @@
     } else if (kind === 'daily') { drawDaily9(card); }
     else if (kind === 'compile') { drawCompile9(card); }
     else if (kind === 'trial') { drawTrial9(card); }
+    else if (kind === 'page') { drawPage9(card); }
+    else if (kind === 'errata') { drawErrata9(card); }
     else if (kind === 'rescaled') {
       const n = settings.rescaled; settings.rescaled = 0; saveGame();
       card.innerHTML = '<h3>Numbers are smaller now</h3><p class="sub l">Retune Power had made them run away. Your save was moved to the new scale:</p><div class="ver"><ul>' +
@@ -7681,7 +7996,7 @@
   const CLAIMS9 = { day: 4, wait: 24 * 3600e3, merits: 50 };
   const claimsWait9 = () => (G9.rewards.used ? Math.max(0, G9.rewards.at + CLAIMS9.wait - Date.now()) : 0); // ms until all four are back
   const claimsLeft9 = () => (claimsWait9() ? Math.max(0, CLAIMS9.day - G9.rewards.used) : CLAIMS9.day);
-  const shiftText9 = () => (G9.shift > 0 ? 'Double Shift: ' + fmtTime9(Math.ceil(G9.shift)) + (tested9() ? ' left, waiting for the challenge to end' : ' left') : 'No Double Shift running');
+  const shiftText9 = () => (G9.shift > 0 ? 'Double Shift: ' + fmtTime9(Math.ceil(G9.shift)) + (tested9() ? (G9.margin.on ? ' left, waiting for the page to close' : ' left, waiting for the challenge to end') : ' left') : 'No Double Shift running');
   const claimsText9 = () => { const n = claimsLeft9(), w = claimsWait9(); return (n ? n + ' of ' + CLAIMS9.day + ' claims left' : 'No claims left') + (w ? '. All four are back in ' + fmtTime9(Math.ceil(w / 1000)) : ''); };
   function claimReward9(kind) {
     if (!claimsLeft9()) return false;
