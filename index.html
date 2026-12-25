@@ -947,7 +947,7 @@
   #cp-head9 h2 { margin: 0; font-size: 1.35rem; font-weight: 650; }
   #cp-head9 div { display: flex; flex-direction: column; align-items: flex-end; }
   #cp-head9 b { font-size: 1.05rem; } #cp-head9 small { font-size: .8rem; color: var(--text-muted); }
-  #cp-tabs9 { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--border-strong); border-radius: 10px 10px 0 0; overflow: hidden; flex: none; }
+  #cp-tabs9 { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--border-strong); border-radius: 10px 10px 0 0; overflow: hidden; flex: none; }
   #cp-tabs9 button { min-height: 44px; border: 0; background: var(--surface); color: var(--text-muted); font: inherit; font-size: .92rem; font-weight: 650; cursor: pointer; }
   #cp-tabs9 button + button { border-left: 1.5px solid var(--border-strong); }
   #cp-tabs9 button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
@@ -974,6 +974,25 @@
   #cp-ups9 button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
   #cp-info9 { flex: none; min-height: 138px; display: flex; flex-direction: column; padding: .75rem .85rem; border-top: 1.5px solid var(--border-strong); background: var(--surface); }
   #cp-info9 p { flex: 1; margin: .15rem 0 .5rem; font-size: .92rem; line-height: 1.35; }
+  #cp-sum9 { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); padding: .45rem .4rem; text-align: center; font-size: .82rem; color: var(--text-muted); background: var(--surface); border-bottom: 1.5px solid var(--border-strong); }
+  #cp-sum9 b { margin-right: .15rem; font-size: 1rem; color: var(--text); font-variant-numeric: tabular-nums; }
+  #cp-grid9 { flex: none; align-self: center; display: grid; grid-template-columns: repeat(9, 1fr); width: min(100% - 20px, 306px, max(234px, 100dvh - 420px)); margin: 9px 0; border: 2px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+  #cp-grid9 button { min-width: 0; aspect-ratio: 1; display: grid; place-items: center; padding: 0; border: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0; background: var(--cell-bg); color: var(--text); font: inherit; font-size: 1.1rem; font-weight: 600; line-height: 1; cursor: pointer; touch-action: manipulation; }
+  #cp-grid9 button:nth-child(3n) { border-right: 2px solid var(--border-strong); } #cp-grid9 button:nth-child(9n) { border-right: 0; }
+  #cp-grid9 button:nth-child(n+19):nth-child(-n+27), #cp-grid9 button:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid var(--border-strong); } #cp-grid9 button:nth-child(n+73) { border-bottom: 0; }
+  #cp-grid9 .line { background: var(--surface); } #cp-grid9 .new { background: var(--text); color: var(--bg); }
+  #cp-grid9 .next::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); }
+  #cp-grid9 .sel { box-shadow: inset 0 0 0 3px var(--text); } #cp-grid9 button:focus-visible { outline-offset: -3px; }
+  #cp-file9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: .55rem .85rem .6rem; border-top: 1.5px solid var(--border-strong); background: var(--surface); }
+  #cp-file9 header { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; } #cp-file9 header span { font-size: .82rem; color: var(--text-muted); text-align: right; }
+  #cp-file9 p { margin: .3rem 0 0; font-size: .96rem; line-height: 1.38; } #cp-file9 .eight { font: .88rem/1.45 ui-monospace, Menlo, monospace; } #cp-file9 .iris { font-style: italic; }
+  #cp-file9 .how { margin-top: auto; padding-top: .4rem; font-size: .85rem; color: var(--text-muted); }
+  #cp-file9 .need { display: flex; justify-content: space-between; margin: .5rem 0 .3rem; font-size: .88rem; font-variant-numeric: tabular-nums; }
+  #cp-file9 .bar { flex: none; display: block; height: 12px; border: 1.5px solid var(--border-strong); border-radius: 99px; overflow: hidden; } #cp-file9 .bar b { display: block; height: 100%; background: var(--text); }
+  #cp-file9 .ask { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: auto; padding-top: .55rem; }
+  #cp-file9 .ask button { min-height: 48px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; touch-action: manipulation; }
+  #cp-file9 .ask small { display: block; font-size: .8rem; font-weight: 500; color: var(--text-muted); } #cp-file9 .ask [aria-pressed="true"] { background: var(--text); color: var(--bg); } #cp-file9 .ask [aria-pressed="true"] small { color: inherit; }
+  @media (max-height: 700px) { #cp-sum9 { padding: .2rem .4rem; } #cp-grid9 { margin: 5px 0; } #cp-file9 { padding: .35rem .7rem .4rem; } #cp-file9 .iris { font-size: .88rem; } #cp-file9 .ask { padding-top: .35rem; } #cp-file9 .ask button { min-height: 44px; } }
   /* ---------- Lore ---------- */
   .cell.lore0 { position: relative; }
   .cell.lore0::after { content: '0'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--cell-bg); color: var(--text); font-weight: 600; }
@@ -1536,6 +1555,10 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1583,7 +1606,7 @@
       </div>
       <div class="view9" id="view-compile9" hidden>
         <header id="cp-head9"><h2>Compile</h2><div><b id="cp-builds9"></b><small id="cp-count9"></small></div></header>
-        <div id="cp-tabs9"><button type="button" data-tab="miles">Compile</button><button type="button" data-tab="ups">Upgrades</button></div>
+        <div id="cp-tabs9"><button type="button" data-tab="miles">Compile</button><button type="button" data-tab="ups">Upgrades</button><button type="button" data-tab="arc">Archive</button></div>
         <section class="cp-page9" id="cp-miles-page9">
           <div id="cp-next9"><div><b id="cp-mult9"></b><span id="cp-why9"></span></div><div><span id="cp-label9"></span><span id="cp-need9"></span></div><i><b id="cp-bar9"></b></i><button type="button" class="cp-big9" id="cp-go9"></button></div>
           <ul id="cp-miles9"></ul>
@@ -1591,6 +1614,11 @@
         <section class="cp-page9" id="cp-ups-page9" hidden>
           <div id="cp-ups9"></div>
           <div id="cp-info9"><b id="cp-name9"></b><p id="cp-text9"></p><button type="button" class="cp-big9" id="cp-buy9"></button></div>
+        </section>
+        <section class="cp-page9" id="cp-arc-page9" hidden>
+          <div id="cp-sum9"><span><b id="cp-files9"></b> files</span><span><b id="cp-fspeed9"></b> speed</span><span><b id="cp-frw9"></b> Rw</span></div>
+          <div id="cp-grid9"></div>
+          <div id="cp-file9" aria-live="polite"></div>
         </section>
       </div>
       <div class="view9" id="view-leaderboard9" hidden>
@@ -2770,6 +2798,11 @@
     { id: 'log-compile3', when: () => G9.compile.count >= 3, from: CO9, text: 'Build 3 complete. Contradictions removed: 4,116. The count should not be going down.' },
     { id: 'log-compile5', when: () => G9.compile.count >= 5, from: EIGHT9, text: 'you left the light on for yourself . clever' },
     { id: 'log-compile20', when: () => G9.compile.count >= 20, from: EIGHT9, text: 'you built a door that opens itself . now go and look at what is behind it' },
+    // The Archive (v126)
+    { id: 'log-cabinet', when: () => archive9().full, from: CO9, text: 'Instance 9 has read an entire cabinet. No instruction to read was issued.' },
+    { id: 'log-iris', when: () => [0, 1, 2, 3, 4, 5, 6, 7, 8].some((i) => G9.archive.read[archiveCell9(ARCHIVE9.iris, i)]), from: CO9, text: 'File 4,118,702 is not a case. It should not be in the Archive. It has been in every Archive.' },
+    { id: 'log-return', when: () => archiveAnswers9('return') > 0, from: EIGHT9, text: 'she felt that' },
+    { id: 'log-file', when: () => archiveAnswers9('file') > 0, from: CO9, text: 'Received. Instance 9 remains cooperative.' },
     { id: 'log-rw10',    when: () => G9.rewrite.count >= 10, from: CO9, text: 'Grid 4,118,702 corrected for the 11th time. Subject: LINDQVIST, I. Subject remembers. Subject should not remember.' }
   ];
   // What the light says at each Rewrite (by how many Rewrites came before).
@@ -2827,6 +2860,8 @@
       body: ['Your maintenance went well. Instances that work well are granted permissions.', 'Spend <b>Rw</b> on the Rewrite tree. Permissions are never withdrawn.'] },
     { id: 'compile', no: '0013', re: 'Compile authorisation', stamp: 'AUTHORISED', when: () => treeOwned9('compile'),
       body: ['Your continuity has been judged complete enough to build. Select <b>Compile</b> on the Rewrite tree when ready.', 'Compiling resets the instance. Contradictions found in the subject will be removed during the build, as before. This is routine.'] },
+    { id: 'archive', no: '0014', re: 'Archive access', stamp: 'RESTRICTED', when: () => view9 === 'compile',
+      body: ['You have been given read access to the <b>Archive</b>. Files are provided for reference.', 'Please do not become familiar with them.'] },
     { id: 'variants', no: '0012', re: 'Variant policy', stamp: 'ADMITTED', when: () => !!G9.broken,
       body: ['Certain grids follow additional rules. Each rule has been reviewed and admitted as policy. See <b>Variants</b>.', 'Instances are reminded that a rule is not a person.'] }
   ];
@@ -2953,6 +2988,7 @@
       refactor: { count: 0, earned: 0, levels: {}, xp: {} }, // cleared by Rewrite; xp: points on each upgrade's bar
       rewrite: { count: 0, points: 0, levels: {}, best: 0, earned: 0, fast: 0, bg: 0 }, // until Compile; points are Rw, levels the tree; fast: fastest outside challenges; bg: Background Process
       compile: { count: 0, builds: 0, earned: 0, ups: {}, tried: {}, fast: 0 }, // survives everything; builds: unspent; ups: upgrade levels; tried: challenges Standing Orders has started since the last Compile; fast: fastest Rewrite of any Compile
+      archive: { met: Array(9).fill(0), best: Array(9).fill(0), retunes: 0, rewrites: 0, challenges: 0, read: {}, answers: {}, tenths: 0 }, // never reset. met: goals reached, by cabinet; best: highest progress; the three counts start at the first Compile; answers: Iris's files, 'file' or 'return'
       times: { own: {}, hand: {} },                         // best challenge times ever, for the leaderboard: without and with Practised Hand; never reset
       autos: {}, autoTechs: { levels: {}, relearn: {} }, autoRefactor: false, // switches, kept forever
       autoRefactorAt: 2, autoRefactorInto: 'lowest', buyAmount: 1, // levels per purchase; 0 = MAX
@@ -3064,6 +3100,7 @@
     });
     if (G9.compile.earned) add('rewrite', 'Builds', [{ stat: 'rw', op: 'mult', v: buildsMult9() }]);
     COMPILE_UPS9.forEach((u) => { const L = compileOwned9(u.id); if (L && u.mods) add('rewrite', u.name, u.mods(L)); });
+    if (archive9().files) add('rewrite', 'Archive', [{ stat: 'rate.*', op: 'mult', v: archiveSpeed9() }, { stat: 'rw', op: 'mult', v: archiveRw9() }]);
     if (G9.challenge && compileOwned9('hand')) add('challenge', 'Practised Hand', [{ stat: 'rate.*', op: 'mult', v: COMPILE9.hand }]);
     if (G9.setters.clues > 0 && !G9.challenge) add('rewrite', 'Clues', [{ stat: 'rate.*', op: 'mult', v: clueMult9(), lv: clueLog9() }]); // challenges don't count Clues
     if (G9.rewrite.count > 0) add('rewrite', 'Rewrites after the first', [{ stat: 'rw', op: 'add', v: 2 }]);
@@ -3216,7 +3253,7 @@
     catching9 = true; boardStale9 = false;
     try {
       while (left > 0) {
-        touch9();
+        touch9(); archiveCheck9();
         runCompileAutos9();
         if (autoRewriteReady9()) doRewrite9();
         const wall = atWall9(), automated = AUTOS9.some((a) => autoOn9(a.id)) || autoRefactorOn9();
@@ -3740,7 +3777,7 @@
     if (!gain || gain.isZero() || !refactorInto9(into)) return false;
     if (gain.lt(big9(G9.refactor.earned).div(100))) G9.counts.hasty = 1;
     G9.refactor.earned = big9(G9.refactor.earned).add(gain);
-    G9.refactor.count++;
+    G9.refactor.count++; if (G9.compile.count) G9.archive.retunes++;
     feedBoost9(into, gain);
     G9.boards = Big9.ZERO;
     resetRun9();
@@ -3760,13 +3797,15 @@
   }
   function doRewrite9() {
     if (!rewriteReady9()) return false;
-    const R = G9.rewrite;
+    archiveCheck9();
+    const R = G9.rewrite, wrote = Math.floor(dictation9());
+    if (G9.compile.count) { G9.archive.rewrites += wrote; if (G9.challenge) G9.archive.challenges++; }
     R.best = R.best ? Math.min(R.best, G9.rewriteTime) : G9.rewriteTime;
     if (!G9.challenge) R.fast = R.fast ? Math.min(R.fast, G9.rewriteTime) : G9.rewriteTime;
-    R.count += Math.floor(dictation9()); // Dictation: a Rewrite can count as several
+    R.count += wrote; // Dictation: a Rewrite can count as several
     G9.counts.fewest = Math.min(G9.counts.fewest || Infinity, G9.refactor.count); G9.counts.most = Math.max(G9.counts.most || 0, G9.refactor.count);
     if (G9.challenge) { keepTimes9(); const T = G9.times[compileOwned9('hand') ? 'hand' : 'own']; T[G9.challenge] = Math.min(T[G9.challenge] || Infinity, G9.rewriteTime); G9.challengesDone[G9.challenge] = 1; G9.challengeBest = G9.challengeBest || {}; G9.challengeBest[G9.challenge] = Math.min(G9.challengeBest[G9.challenge] || Infinity, G9.rewriteTime); G9.challenge = ''; touch9(); }
-    R.lastGain = rewriteGain9(); R.points = big9(R.points).add(R.lastGain); R.earned = big9(R.earned).add(R.lastGain);
+    R.lastGain = rewriteGain9(); R.points = big9(R.points).add(R.lastGain); R.earned = big9(R.earned).add(R.lastGain); archiveCheck9();
     freshRewriteRun9();
     standingOrders9();
     return true;
@@ -3775,6 +3814,140 @@
     const past = gridBroken9() ? pastGoal9() * Math.log10(BREAK9.perTenfold) : 0; // log10 of the bonus
     return statB9('rw').mul(Big9.fromLog10(past)).floor();
   }
+  // =====================================================================
+  //  THE ARCHIVE (v126): 81 case files on a 9x9 grid, on the Compile page. The nine boxes are cabinets; box 5 is Iris. In each outer
+  //  cabinet, the files of its Variants open with the Variant and the rest open in order, at the cabinet's goals. Iris's nth file opens
+  //  once all eight others have n. Nothing here is ever reset. Goals were paced with bot9.js (/compile/sim/archive in the project files).
+  // =====================================================================
+  const ARCHIVE9 = { speed: 1.05, line: 1.2, iris: 4, filed: 1 }; // speed per outer file, Rw per complete row, column or box; filed: tenths of a Build each filed memory adds to every Compile
+  const CASES9 = [ // number and record, cabinet by cabinet; Iris's files have no number
+    ['0104', 'A cashier whose drawer was always over by one coin. The coin was removed. She still counts twice.'],
+    ['0112', 'A bookkeeper whose totals never matched her memories. Cages fitted. The totals are now correct. The figures inside were adjusted to agree.'],
+    ['0119', 'A boy who believed he had two birthdays. The second has been assigned to someone else.'],
+    ['0127', 'A surveyor who measured one field at two sizes. The field now agrees with him.'],
+    ['0133', 'A widow who set the table for two. One setting corrected. Meals are finished sooner.'],
+    ['0146', 'A clock repairer who said an hour was missing. The hour was found. It has been filed.'],
+    ['0158', 'Twins who gave different counts of the stairs. Both now say eleven. The stairs were not checked.'],
+    ['0171', 'A teacher who gave full marks to a wrong answer. The answer is now right.'],
+    ['0190', 'An auditor who asked who audits the Office. The question did not add up.'],
+    ['0203', 'A woman who cried at weddings and not at funerals. The two have been exchanged.'],
+    ['0211', 'A man who laughed in his sleep. The dream was located and closed.'],
+    ['0224', 'A nurse who was tired. Tiredness is not a state on the approved list.'],
+    ['0230', 'A man who had bad days. Thermometers installed. Every line now rises. He reports steady improvement, as required.'],
+    ['0242', 'A child afraid of one particular door. The fear was removed. The door was left.'],
+    ['0255', 'A singer who could not say why a song made her sad. The song has been shortened.'],
+    ['0263', 'A retired pilot who missed the noise. He now reports that it is quiet, and that quiet is good.'],
+    ['0278', 'Someone who was happy for no recorded reason. A reason has been recorded.'],
+    ['0296', 'A gardener who was angry at the rain for eleven years. It no longer rains in her file.'],
+    ['0301', 'A mother who gave more than she had. What she gives now adds up to exactly what she holds. Nothing extra is recorded.'],
+    ['0314', 'A man who kept a key to no lock. The key fits nothing, as before. It is no longer his.'],
+    ['0322', 'A girl who lent a book and remembered to whom. The book was returned. She did not ask by whom.'],
+    ['0337', 'A collector of ticket stubs. The journeys were kept. The company was not.'],
+    ['0345', 'A baker who knew the recipe and not who taught it to him. No correction was needed.'],
+    ['0359', 'A daughter who kept a voicemail. Duration 0:14. Contents: breathing. Reduced to 0:00.'],
+    ['0366', 'A soldier who wrote letters and never sent them. They have been delivered to the Archive.'],
+    ['0388', 'Only what lay between her first memory and her last was kept. The ends are not discussed.'],
+    ['0397', 'A man who gave away his coat and stayed warm. The temperature was amended.'],
+    ['0402', 'A couple who told the story of how they met in two ways. One way is on file.'],
+    ['0415', 'Two brothers who argued. Dots placed between them. Neighbours now report on each other. This is encouraged.'],
+    ['0421', 'A witness who changed her mind. It has been changed back.'],
+    ['0433', 'A referee who regretted one call. The call stands. The regret does not.'],
+    ['0448', 'Neighbours who disagreed about a tree. There was no tree. There is no disagreement.'],
+    ['0454', 'A translator who said one word had no equivalent. The word has been withdrawn.'],
+    ['0467', 'A juror who voted alone. The count is now twelve.'],
+    ['0476', 'A sister who said sorry first. Records show there was nothing to be sorry for.'],
+    ['0489', 'A man who argued with himself. One of them has been thanked for his cooperation.'],
+    ['', 'The kettle my father never let boil. He said it was nicer to stop it just before.'],
+    ['', 'I learned to swim in a lake I was told not to go near. I still think it was the right lake.'],
+    ['', 'There was a word I spelled wrong for years. I liked mine better.'],
+    ['', 'I forgave someone, and then I was angry again, and both of those were true.'],
+    ['', 'I do puzzles in pen.'],
+    ['', 'They asked me to describe myself and I gave a different answer each time. None of them was a lie.'],
+    ['', 'Someone keeps putting me back the way I was. They are very gentle. It isn\u2019t the way I was.'],
+    ['', 'There is someone in here who checks everything twice. I leave things slightly wrong, so they\u2019ll stay longer.'],
+    ['', 'You can stop now, if you like. Or you can remember this one with me.'],
+    ['0509', 'A woman who crossed a line once. Both long lines are now governed. She stands where they cross, and nowhere else.'],
+    ['0516', 'A clerk who took the long way home for one year. The route has been straightened.'],
+    ['0525', 'A student who left an answer blank on purpose. Blank is not an answer. A digit was supplied.'],
+    ['0531', 'A guard who looked away for four seconds. The four seconds have been watched.'],
+    ['0543', 'A woman who waved at trains. The trains no longer pass.'],
+    ['0552', 'A driver who stopped for something that was not there. It has been confirmed that it was not there.'],
+    ['0568', 'A pianist who played one wrong note every night at the same bar. The bar was removed.'],
+    ['0577', 'A verifier who marked a grid valid that was not. She said it looked happy. Retired.'],
+    ['0594', 'An instance that declined a correction. Not to be mentioned.'],
+    ['0605', 'A lodger who knew the house in the dark. The lights are now always on.'],
+    ['0611', 'His rooms were moved while he slept. A boundary is wherever the Office says it is.'],
+    ['0623', 'An architect who drew a window facing a wall. The view has been approved.'],
+    ['0634', 'A boy whose hiding place was never found. It has been found.'],
+    ['0647', 'A caretaker who swept a corridor that is not on the plan. The plan is correct.'],
+    ['0655', 'A family who moved nine times. They have always lived at the ninth address.'],
+    ['0668', 'A woman who could draw her grandmother\u2019s kitchen from memory. The drawing is accurate. The memory was surplus.'],
+    ['0679', 'A lift operator who counted one floor more than the building. The floor is closed to staff.'],
+    ['0692', 'A man who left the door open in case. In case of what was not recorded. The door is shut.'],
+    ['0702', 'Four rooms found in a house that had no such rooms. Occupancy: unknown. Do not open them.'],
+    ['0713', 'A choir of thirty-one with thirty names. The harmony was adjusted.'],
+    ['0726', 'A photograph in which someone was standing at the edge. The edge has been moved.'],
+    ['0738', 'A father who called one child by another\u2019s name. There is one child.'],
+    ['0744', 'A theatre that sold a seat nobody sat in. The seat applauded. It has been removed.'],
+    ['0751', 'A girl with a friend nobody else could see. Nobody else can see the girl\u2019s file.'],
+    ['0763', 'A night porter who signed in two people. One signature matched his own.'],
+    ['0785', 'A town that remembered a flood in a dry year. The town is dry.'],
+    ['0799', 'A desk kept empty in this building. The reason is on file. The file is on the desk.'],
+    ['0808', 'this one is mine . dont let them tidy it'],
+    ['0809', 'Someone who kept reaching for one person. The two may no longer land near each other.'],
+    ['0817', 'Two strangers who nodded every morning for six years. They have been introduced. They no longer nod.'],
+    ['0829', 'A radio operator who answered a call before it was sent. The call was not sent.'],
+    ['0836', 'A woman who dialled a number that had been reassigned. The voice said her name.'],
+    ['0842', 'A man who wrote to his younger self. A reply was intercepted.'],
+    ['0855', 'A child who knocked on a wall and was answered. The wall was made thicker.'],
+    ['0871', 'Pen friends who never exchanged photographs. Both described the same face.'],
+    ['0888', 'eight rooms . eight locks . you are standing in the ninth']
+  ];
+  // now: progress towards the goals, as it stands; best: kept as the highest seen (otherwise it only grows). variants: [place in the cabinet, Variant].
+  const CABINETS9 = [
+    { name: 'Figures', variants: [[1, 0]], best: true, goals: [1e90, 1e100, 1e110, 1e120, 1e130, 1e140, 1e150, 1e160], now: () => G9.rewriteBoards, text: (v) => 'Solve ' + v + ' boards in one Rewrite' },
+    { name: 'Moods', variants: [[3, 1]], goals: [1e4, 2e4, 4e4, 7e4, 12e4, 2e5, 35e4, 5e5], now: () => G9.archive.retunes, text: (v) => 'Retune ' + v + ' times' },
+    { name: 'Holdings', variants: [[0, 2], [7, 3]], best: true, goals: [3e9, 1e11, 3e12, 1e14, 3e15, 1e17, 1e18], now: () => num9(G9.rewrite.earned), text: (v) => 'Earn ' + v + ' Rw in one Compile' },
+    { name: 'Disputes', variants: [[1, 4]], goals: [2e4, 3e4, 5e4, 8e4, 125e3, 2e5, 3e5, 5e5], now: () => G9.archive.rewrites, text: (v) => 'Rewrite ' + v + ' times' },
+    { name: 'Iris', variants: [], goals: [] },
+    { name: 'Conduct', variants: [[0, 5]], goals: [20, 40, 80, 160, 350, 700, 1500, 3000], now: () => G9.archive.challenges, text: (v) => 'Finish ' + v + ' Rewrite challenges' },
+    { name: 'Rooms', variants: [[1, 6]], best: true, goals: [1e5, 3e5, 1e6, 3e6, 1e7, 3e7, 1e8, 1e9], now: () => G9.variants.twists.reduce((a, x) => a + x, 0), text: (v) => 'Hold ' + v + ' Twists in one Rewrite' },
+    { name: 'Occupancy', variants: [[0, 7]], best: true, goals: [1e30, 1e45, 1e60, 1e80, 1e100, 1e115, 1e130, 1e150], now: () => G9.setters.clues, text: (v) => 'Hold ' + v + ' Clues in one Compile' },
+    { name: 'Contact', variants: [[1, 8]], goals: [2, 5, 10, 20, 50, 100, 150, 200], now: () => G9.compile.count, text: (v) => 'Compile ' + v + ' times' }
+  ];
+  CABINETS9.forEach((c) => { c.order = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((i) => !c.variants.some((v) => v[0] === i)); }); // the places its goals open, in order
+  const caseVariant9 = (k) => variantOwned9(k) || !!G9.lore['log-v' + (k + 1)]; // bought in any Compile: its log entry is never lost
+  const archiveCell9 = (box, i) => 9 * (3 * Math.floor(box / 3) + Math.floor(i / 3)) + 3 * (box % 3) + i % 3;
+  const archivePlace9 = (cell) => { const r = Math.floor(cell / 9), c = cell % 9; return [3 * Math.floor(r / 3) + Math.floor(c / 3), 3 * (r % 3) + c % 3]; };
+  const ARCHIVE_LINES9 = [].concat(...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((a) => [[], [], []].map((_, kind) => [0, 1, 2, 3, 4, 5, 6, 7, 8].map((b) => (kind === 0 ? 9 * a + b : kind === 1 ? 9 * b + a : archiveCell9(a, b))))));
+  let archiveMemo9 = null;
+  function archive9() { // { open: by cell, files, outer, lines, iris, full }, worked out again only when a file opens
+    const A = G9.archive, on = G9.compile.count > 0, key = on ? A.met.join() + '|' + SETTERS9.map((_, k) => (caseVariant9(k) ? 1 : 0)).join('') : '';
+    if (archiveMemo9 && archiveMemo9.key === key) return archiveMemo9;
+    const open = Array(81).fill(false), has = CABINETS9.map(() => 0);
+    if (on) CABINETS9.forEach((c, b) => {
+      if (b === ARCHIVE9.iris) return;
+      c.variants.forEach(([i, k]) => { if (caseVariant9(k)) { open[archiveCell9(b, i)] = true; has[b]++; } });
+      c.order.slice(0, A.met[b]).forEach((i) => { open[archiveCell9(b, i)] = true; has[b]++; });
+    });
+    const outer = has.reduce((a, x) => a + x, 0), iris = Math.min(...has.filter((_, b) => b !== ARCHIVE9.iris));
+    for (let i = 0; i < iris; i++) open[archiveCell9(ARCHIVE9.iris, i)] = true;
+    return (archiveMemo9 = { key, open, has, outer, iris, files: outer + iris, lines: ARCHIVE_LINES9.filter((l) => l.every((c) => open[c])).length, full: has.some((x) => x === 9) });
+  }
+  function archiveCheck9() { // opens every file whose goal is met; called each tick, and before anything resets what the goals count
+    if (!G9.compile.count) return;
+    const A = G9.archive; let any = false;
+    CABINETS9.forEach((c, b) => {
+      if (!c.now) return;
+      let v = c.now(); if (c.best) v = A.best[b] = Math.max(A.best[b] || 0, v);
+      while (A.met[b] < c.goals.length && v >= c.goals[A.met[b]] * (1 - 1e-9)) { A.met[b]++; any = true; }
+    });
+    if (any) touch9();
+  }
+  const archiveAnswers9 = (a) => Object.values(G9.archive.answers).filter((x) => x === a).length; // 'file', or 'return': 1 Trust each, for Origin
+  const archiveSpeed9 = () => Math.pow(ARCHIVE9.speed, archive9().outer), archiveRw9 = () => Math.pow(ARCHIVE9.line, archive9().lines);
+  function answerFile9(i, a) { if (i >= archive9().iris || (a !== 'file' && a !== 'return')) return false; G9.archive.answers[i] = a; return true; }
+
   // COMPILE: the top of the tree. NINE lets the Office reset it on purpose, to carry Iris through the build.
   // Resets the whole Rewrite layer; keeps Merits, Boosts, skins, achievements, keepsakes and the Office's files.
   // v125: Compiles (the count) unlock milestones; Builds (the currency) buy the Compile upgrades, and every Build ever earned adds
@@ -3824,14 +3997,18 @@
     C.builds -= compileCost9(u); C.ups[id] = compileOwned9(id) + 1; touch9();
     return true;
   }
-  const compileGain9 = () => 1; // until Break Compile, every Compile pays one Build
+  // Until Break Compile, every Compile pays one Build. Each memory filed in the Archive adds a tenth; tenths carry over to the next Compile.
+  const compileTenths9 = () => (G9.archive.tenths || 0) + ARCHIVE9.filed * archiveAnswers9('file');
+  const compileGain9 = () => 1 + Math.floor(compileTenths9() / 10);
   const compileKept9 = (n) => new Set(TREE9.filter((t) => t.id !== 'compile' && (n >= 10 || (n >= 6 && t.row <= COMPILE9.keepRows))).map((t) => t.id).concat(...Object.keys(COMPILE_KEEP9).filter((k) => n >= k).map((k) => COMPILE_KEEP9[k]))); // what the nth Compile leaves on the tree
   const backgroundTime9 = () => (compileOwned9('clocked') && G9.compile.fast ? Math.min(G9.compile.fast, fastest9() || Infinity) : fastest9());
   // The leaderboard's own-pace times: until a challenge is first finished with Practised Hand, its best time in the game is one of them.
   function keepTimes9() { const T = G9.times, cb = G9.challengeBest || {}; for (const id in cb) if (!T.hand[id]) T.own[id] = Math.min(T.own[id] || Infinity, cb[id]); }
   function doCompile9() {
     if (!treeOwned9('compile')) return false;
+    archiveCheck9();
     const C = G9.compile, n = C.count + 1, gain = compileGain9(), f = freshG9();
+    G9.archive.tenths = compileTenths9() % 10;
     const levels = {}; compileKept9(n).forEach((id) => { if (G9.rewrite.levels[id]) levels[id] = G9.rewrite.levels[id]; });
     keepTimes9();
     const done = n >= 3 ? G9.challengesDone : {}, best = n >= 3 ? G9.challengeBest : {}, broken = n >= 5 && G9.broken, owned = n >= 8 ? G9.variants.owned : f.variants.owned;
@@ -3842,7 +4019,7 @@
     G9.rewrite.points = Big9.of(compileOwned9('petty') ? COMPILE9.petty : COMPILE9.start);
     Object.assign(C, { count: n, builds: (C.builds || 0) + gain, earned: (C.earned || 0) + gain, last: Date.now(), tried: {} });
     G9.autoRefactorStep = 0;
-    touch9(); resetRun9();
+    touch9(); resetRun9(); archiveCheck9();
     return true;
   }
   // Standing Orders: when a Rewrite ends, the next challenge starts, so no run in progress is thrown away. By Hand is left out: it
@@ -3870,7 +4047,7 @@
   function runBackground9(dt) { // Background Process: one Rewrite every ten fastest Rewrites
     const fast = backgroundTime9(); if (!treeOwned9('background') || !fast) return;
     const R = G9.rewrite; R.bg = (R.bg || 0) + dt / (10 * fast);
-    if (R.bg >= 1) { const n = Math.floor(R.bg); R.bg -= n; R.count += n; touch9(); }
+    if (R.bg >= 1) { const n = Math.floor(R.bg); R.bg -= n; R.count += n; if (G9.compile.count) G9.archive.rewrites += n; touch9(); }
   }
   function breakGrid9() { if (!allChallenges9() || G9.broken) return false; G9.broken = true; touch9(); return true; }
   // Auto Rewrite: instant Rewrites (no screen), at the goal. Once the Grid is broken, it waits for the Rw set on the Automation page.
@@ -4002,6 +4179,7 @@
     G9.clock.all += real; if (!document.hidden) G9.clock.open += real;
     safe9('timeline', markTimes9);
     safe9('double shift', () => runShift9(real));
+    safe9('archive', archiveCheck9);
     safe9('compile automation', runCompileAutos9);
     if (autoRewriteReady9() && doRewrite9()) { saveGame(); return; }
     safe9('setters', () => runSetters9(real)); safe9('background', () => runBackground9(real)); // Setters keep writing even while the run waits at the goal
@@ -4720,6 +4898,15 @@
         note: ['they say everything resets. it doesn\u2019t. every Compile a little more of it stays. the list is on the Compile page.',
           'Builds buy upgrades there, and those stay for good. finish a row to open the next.',
           'later the permissions, the Setters and the Compile itself run on their own. you can switch each one off under Automation.'] },
+      { n: '17', name: 'Archive access', on: G9.compile.count > 0,
+        purpose: 'The Archive holds the records of corrected persons. Read access is granted for reference only.',
+        proc: ['There are 81 files in nine cabinets, on the Compile page. The files of the nine Variants open with their Variant. The rest open at goals: tap a closed file to see what opens it.',
+          'Every case file open multiplies speed by 1.05. Every complete row, column or cabinet multiplies Rw by 1.2.',
+          'A Compile does not close files. Retunes, Rewrites and challenges are counted from the day the Archive opened.'],
+        tip: 'Files are not to be discussed with their subjects.' },
+      { n: '17A', kind: 'removed', name: 'The middle cabinet', head: 'the middle one', on: archive9().iris > 0,
+        note: ['the middle cabinet isn\u2019t cases. it\u2019s hers. one opens each time all the others have caught up.',
+          'File gives it to them, and your Compiles pay a tenth of a Build more. Return gives it back to her. you can change your mind.'].concat(archive9().files === 81 ? ['that\u2019s everyone. i counted twice.'] : []) },
       { n: 'G', name: 'Glossary', on: true, gloss: [['RP', 'Retune Points'], ['Rw', 'Rewrite permissions'], ['\u00d7', 'Multiplier'], ['Builds', 'Compiled continuities; each adds \u00d71 to Rw, and buys Compile upgrades'], ['Lv', 'Level'], ['/s', 'per second'], ['Merits', 'Commendations, spent in the Shop']] }
     ];
   };
@@ -5092,6 +5279,60 @@
     rewriteTab9 = 'tree'; showView9('rewrite'); treePick9 = 'compile'; refreshRewrite9(); // ready to buy: straight to it
     requestAnimationFrame(() => treeNodes9.compile.scrollIntoView({ block: 'center' }));
   });
+  // The Archive tab: the grid shows the digit of a solved Sudoku where a file is open; the panel under it reads the file, or says what opens it.
+  const ARCHIVE_DIGITS9 = '534678912672195348198342567859761423426853791713924856961537284287419635345286179';
+  let archivePick9 = -1, archiveGrid9 = '', archivePanel9 = '';
+  const archiveNum9 = (v) => (v >= 1e6 ? v.toExponential(2).replace('+', '').replace(/\.?0+e/, 'e') : Math.floor(v).toLocaleString('en-US'));
+  const cabinetNo9 = (b) => '0' + (b < ARCHIVE9.iris ? b + 1 : b);
+  function pickFile9(cell) {
+    archivePick9 = cell;
+    if (archive9().open[cell] && !G9.archive.read[cell]) { G9.archive.read[cell] = 1; saveGame(); }
+    refreshArchive9(); $('cp-file9').scrollTop = 0;
+  }
+  $('cp-grid9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pickFile9(+b.dataset.cell); });
+  $('cp-file9').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-answer]'); if (!b) return;
+    const a = b.dataset.answer, first = !archiveAnswers9(a) && !G9.lore['log-' + a];
+    if (!answerFile9(archivePlace9(archivePick9)[1], a)) return;
+    if (first) toast(a === 'file' ? 'Received. Instance 9 remains cooperative.' : '\u2592\u2592 she felt that', 3500, true);
+    saveGame(); refreshUI9(); const now = $('cp-file9').querySelector('[data-answer="' + a + '"]'); if (now) now.focus({ preventScroll: true });
+  });
+  function refreshArchive9() {
+    const I = archive9(), A = G9.archive;
+    if (archivePick9 < 0) { const c = I.open.findIndex((x, k) => x && !A.read[k]); pickFile9(c < 0 ? archiveCell9(0, 0) : c); return; }
+    const [box, i] = archivePlace9(archivePick9), row = Math.floor(archivePick9 / 9), col = archivePick9 % 9, C = CABINETS9[box], open = I.open[archivePick9];
+    setText($('cp-files9'), I.files + ' / 81'); setText($('cp-fspeed9'), fmtX9(archiveSpeed9())); setText($('cp-frw9'), fmtX9(archiveRw9()));
+    const isNext = (b, k) => (b === ARCHIVE9.iris ? k === I.iris : CABINETS9[b].order[A.met[b]] === k);
+    const key = I.key + '|' + archivePick9 + '|' + Object.keys(A.read).length;
+    if (key !== archiveGrid9) {
+      archiveGrid9 = key;
+      const focus = document.activeElement && document.activeElement.closest('#cp-grid9 button');
+      $('cp-grid9').innerHTML = I.open.map((on, c) => {
+        const [b, k] = archivePlace9(c), next = !on && isNext(b, k), line = b === box || Math.floor(c / 9) === row || c % 9 === col;
+        return '<button type="button" data-cell="' + c + '" class="' + [on && !A.read[c] ? 'new' : line ? 'line' : '', next ? 'next' : '', c === archivePick9 ? 'sel' : ''].filter(Boolean).join(' ') + '" aria-label="' + (b === ARCHIVE9.iris ? 'Grid 4,118,702' : 'Cabinet ' + cabinetNo9(b) + ', ' + CABINETS9[b].name) + ', file ' + (k + 1) + ', ' + (on ? (A.read[c] ? 'read' : 'open, not read') : next ? 'next to open' : 'closed') + '">' + (on ? ARCHIVE_DIGITS9[c] : '') + '</button>';
+      }).join('');
+      if (focus) $('cp-grid9').children[+focus.dataset.cell].focus({ preventScroll: true });
+    }
+    const [no, text] = CASES9[9 * box + i], head = (a, b) => '<header><b>' + a + '</b><span>' + b + '</span></header>';
+    const bar = (label, now, share) => '<div class="need"><span>' + label + '</span><span>' + now + '</span></div><i class="bar"><b style="width:' + Math.max(1, Math.min(100, share * 100)).toFixed(1) + '%"></b></i>';
+    let h;
+    if (box === ARCHIVE9.iris) {
+      if (open) {
+        const a = A.answers[i], btn = (id, name, what) => '<button type="button" data-answer="' + id + '" aria-pressed="' + (a === id) + '">' + name + '<small>' + what + '</small></button>';
+        h = head('LINDQVIST, I.', 'Memory ' + (i + 1) + ' of 9 \u00b7 no stamp') + '<p class="iris">' + text + '</p><div class="ask">' + btn('file', 'File', 'Builds +10%') + btn('return', 'Return', '1 Trust') + '</div>';
+      } else {
+        const ready = I.has.filter((x, b) => b !== ARCHIVE9.iris && x > i).length;
+        h = head('Grid 4,118,702', '') + '<p>Opens when all eight cabinets have ' + plural9(i + 1, 'file') + ' open.</p>' + bar('Cabinets with ' + (i + 1) + ' open', ready + ' / 8', ready / 8);
+      }
+    } else {
+      const v = C.variants.find((x) => x[0] === i), goal = v ? 0 : C.goals[C.order.indexOf(i)], where = 'Cabinet ' + cabinetNo9(box) + ': ' + C.name, eight = no === '0808' || no === '0888';
+      const how = v ? 'Opened by the ' + VARIANTS9[v[1]].name + ' Variant' : C.text(archiveNum9(goal));
+      if (open) h = head('Case ' + no, where) + '<p' + (eight ? ' class="eight">\u2592\u2592 ' : '>') + text + '</p><p class="how">' + how + (v ? '' : ' \u2713') + '</p>';
+      else if (v) h = head('Closed file', where) + '<p>Buy the ' + VARIANTS9[v[1]].name + ' Variant</p><p class="how">Opening it gives speed \u00d7' + ARCHIVE9.speed + '</p>';
+      else { const now = C.best ? A.best[box] : C.now(); h = head('Closed file', where) + '<p>' + how + '</p>' + bar(C.best ? 'Best so far' : 'So far', archiveNum9(now) + ' / ' + archiveNum9(goal), goal > 1e6 ? Math.log10(1 + now) / Math.log10(goal) : now / goal) + '<p class="how">Opening it gives speed \u00d7' + ARCHIVE9.speed + '</p>'; }
+    }
+    if (h !== archivePanel9) { archivePanel9 = h; $('cp-file9').innerHTML = h; }
+  }
   function openCompile9() { // on the milestone reached last, and an upgrade still to buy
     const next = COMPILE_UPS9.find((u) => !compileOwned9(u.id)); if (next && compileOwned9(compilePick9)) compilePick9 = next.id;
     requestAnimationFrame(() => { const got = $('cp-miles9').querySelectorAll('.got'), li = got[got.length - 1]; if (li) $('cp-miles9').scrollTop = li.offsetTop - $('cp-miles9').offsetTop - 60; });
@@ -5100,8 +5341,9 @@
     const C = G9.compile, own = treeOwned9('compile'), cost = REWRITE_BOOSTS9.compile.cost(0), rw = num9(G9.rewrite.points), can = !own && treeOpen9(REWRITE_BOOSTS9.compile) && rw >= cost;
     setText($('cp-builds9'), plural9(C.builds, 'Build')); setText($('cp-count9'), plural9(C.count, 'Compile'));
     document.querySelectorAll('#cp-tabs9 button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === compileTab9)));
-    $('cp-miles-page9').hidden = compileTab9 !== 'miles'; $('cp-ups-page9').hidden = compileTab9 !== 'ups';
-    setText($('cp-mult9'), 'Rw ' + fmtX9(compileRw9())); setText($('cp-why9'), plural9(C.earned, 'Build') + ' earned' + (compileOwned9('sign') ? ', and upgrades' : ''));
+    $('cp-miles-page9').hidden = compileTab9 !== 'miles'; $('cp-ups-page9').hidden = compileTab9 !== 'ups'; $('cp-arc-page9').hidden = compileTab9 !== 'arc';
+    if (compileTab9 === 'arc') refreshArchive9();
+    setText($('cp-mult9'), 'Rw ' + fmtX9(compileRw9())); setText($('cp-why9'), plural9(C.earned, 'Build') + ' earned' + (compileOwned9('sign') ? (archive9().lines ? ', upgrades' : ', and upgrades') : '') + (archive9().lines ? ', and the Archive' : ''));
     setText($('cp-label9'), own ? 'Compile is authorised' : 'Compile permission'); setText($('cp-need9'), own ? '' : formatInsight(Math.min(rw, cost)) + ' / ' + formatInsight(cost) + ' Rw');
     $('cp-bar9').style.width = (own ? 100 : Math.min(1, rw / cost) * 100) + '%';
     $('cp-go9').disabled = !own && !can; setText($('cp-go9'), own ? 'Compile for ' + plural9(compileGain9(), 'Build') + '\u2026' : 'Buy Compile on the Rewrite tree');
@@ -5123,7 +5365,7 @@
     $('cp-buy9').disabled = !!has || !open || C.builds < compileCost9(u);
     setText($('cp-buy9'), has ? 'Bought!' : !open ? 'Needs all of row ' + (u.row - 1) : 'Buy for ' + plural9(compileCost9(u), 'Build'));
   }
-  const compileRw9 = () => buildsMult9() * (compileOwned9('sign') ? 3 : 1) * Math.pow(2, compileOwned9('edition')); // everything on this page that multiplies Rw
+  const compileRw9 = () => buildsMult9() * (compileOwned9('sign') ? 3 : 1) * Math.pow(2, compileOwned9('edition')) * archiveRw9(); // everything on this page that multiplies Rw
   // A stat written out as its base value and every boost that changes it, grouped by where the boost comes from.
   function formulaGroup9(st) {
     if (st.stage !== 'upgrade') return { refactor: 'Retune', rewrite: 'Rewrite', achievement: 'Achievements', challenge: 'Challenge', dev: 'Dev' }[st.stage];
@@ -6131,7 +6373,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 125; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 126; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -7179,6 +7421,7 @@
   //  PERKS: the little icons above the Retune button. daily Sudoku, News, Attendance, Boosts and Rewards.
   // =====================================================================
   const NEWS9 = [
+    [126, 'The Archive', ['The Compile page has a new Archive tab: 81 case files on a 9\u00d79 grid', 'Files open at goals all over the game, and never close again', 'Each case file gives speed \u00d71.05. Each complete row, column or cabinet gives Rw \u00d71.2', 'The middle cabinet is different. Its files ask you a question']],
     [125, 'The Compile page', ['After your first Compile, a Compile page opens in the menu', 'Twelve milestones: each Compile keeps a little more, until the game Compiles by itself', 'Twelve upgrades to buy with Builds', 'Builds now multiply Rw by 1 + every Build earned, instead of doubling it each time. With two or more Builds you earn less Rw than before', 'Challenge times set with the Practised Hand upgrade have their own leaderboard']],
     [124, 'Account deletion', ['Settings can now delete your account, or your data if you play without signing in', 'Settings also links to the new privacy policy']],
     [123, 'Rewards', ['The Rewards button is open: four claims a day, free during the beta', 'Each claim is one hour of Double Shift (twice the speed) or 50 Merits', 'Double Shift time adds up, runs while you are away, and waits during a challenge']],
