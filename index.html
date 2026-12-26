@@ -500,7 +500,7 @@
   #rw-home9 { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 5; height: 28px; padding: 0 1rem; border: 1.5px solid var(--text); border-radius: 8px; background: var(--text); color: var(--bg); font: inherit; font-size: .82rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
   #rw-home9[hidden] { display: none; }
   #nav9 [data-view="home"] { position: relative; }
-  #nav9 [data-view="home"].ready::after, #nav-rewrite9.ready::after, #nav-menu9.ready::after { content: ''; position: absolute; left: calc(50% + 14px); top: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--text); }
+  #nav9 [data-view="home"].ready::after, #nav-rewrite9.ready::after, #nav-origin9.ready::after, #nav-menu9.ready::after { content: ''; position: absolute; left: calc(50% + 14px); top: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--text); }
   #menu-back9 { position: fixed; inset: 0 0 calc(62px + env(safe-area-inset-bottom, 0px)); }
   #menu9 { position: absolute; right: 0; bottom: 100%; width: min(62%, 260px); background: var(--surface); border: 1px solid var(--border); border-right: 0; border-radius: 12px 0 0 0; overflow: hidden; box-shadow: 0 -6px 24px #0006; }
   #menu9 button { display: flex; align-items: center; gap: .9rem; width: 100%; min-height: 60px; padding: 0 1.1rem; border: 0; background: none; color: var(--text); font: inherit; font-size: 1.1rem; font-weight: 600; text-align: left; cursor: pointer; }
@@ -969,7 +969,7 @@
   .cp-big9:not(:disabled) { background: var(--text); color: var(--bg); border-color: var(--text); cursor: pointer; }
   #cp-next9 { flex: none; padding: .85rem; border-bottom: 1.5px solid var(--border-strong); background: var(--surface); }
   #cp-next9 > div { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .3rem; font-size: .88rem; font-variant-numeric: tabular-nums; }
-  #cp-next9 > div:first-child { margin-bottom: .7rem; } #cp-mult9 { font-size: 1.6rem; line-height: 1; } #cp-why9 { color: var(--text-muted); }
+  #cp-next9 > div:first-child { margin-bottom: .7rem; gap: .7rem; } #cp-mult9 { font-size: 1.6rem; line-height: 1; white-space: nowrap; } #cp-why9 { color: var(--text-muted); text-align: right; }
   #cp-next9 i { display: block; height: 12px; margin-bottom: .75rem; border: 1.5px solid var(--border-strong); border-radius: 99px; overflow: hidden; } #cp-bar9 { display: block; height: 100%; background: var(--text); }
   #cp-miles9 { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
   #cp-miles9 li { display: grid; grid-template-columns: 44px 1fr; gap: .6rem; padding: .6rem .75rem; border-bottom: 1px solid var(--border); }
@@ -1005,29 +1005,29 @@
   #cp-file9 .ask button { min-height: 48px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; touch-action: manipulation; }
   #cp-file9 .ask small { display: block; font-size: .8rem; font-weight: 500; color: var(--text-muted); } #cp-file9 .ask [aria-pressed="true"] { background: var(--text); color: var(--bg); } #cp-file9 .ask [aria-pressed="true"] small { color: inherit; }
   /* ---------- the Margin: the Compile page's shapes ---------- */
-  :is(#view-margin9, #view-recall9) { gap: 0; overflow: hidden; } :is(#view-margin9, #view-recall9) [hidden] { display: none; }
-  :is(#mg-head9, #rc-head9) { display: flex; align-items: center; justify-content: space-between; padding: .3rem .3rem .5rem; } :is(#mg-head9, #rc-head9) h2 { margin: 0; font-size: 1.35rem; font-weight: 650; }
-  :is(#mg-head9, #rc-head9) div { display: flex; flex-direction: column; align-items: flex-end; } :is(#mg-head9, #rc-head9) b { font-size: 1.05rem; } :is(#mg-head9, #rc-head9) small { font-size: .8rem; color: var(--text-muted); }
-  :is(#mg-tabs9, #rc-tabs9) { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--border-strong); border-radius: 10px 10px 0 0; overflow: hidden; flex: none; }
-  :is(#mg-tabs9, #rc-tabs9) button { min-height: 44px; padding: 0; border: 0; background: var(--surface); color: var(--text-muted); font: inherit; font-size: .87rem; font-weight: 650; cursor: pointer; }
-  :is(#mg-tabs9, #rc-tabs9) button + button { border-left: 1.5px solid var(--border-strong); } :is(#mg-tabs9, #rc-tabs9) button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
-  :is(#mg-sum9, #rc-sum9) { flex: none; padding: .55rem .75rem .65rem; border-bottom: 1.5px solid var(--border-strong); background: var(--surface); } :is(#mg-sum9, #rc-sum9) div { display: flex; justify-content: space-between; margin-bottom: .3rem; font-size: .86rem; font-variant-numeric: tabular-nums; }
-  :is(#mg-sum9, #rc-sum9) > i { display: block; height: 10px; border: 1.5px solid var(--border-strong); border-radius: 99px; overflow: hidden; } :is(#mg-bar9, #rc-bar9) { display: block; height: 100%; background: var(--text); }
+  :is(#view-margin9, #view-recall9, #view-origin9) { gap: 0; overflow: hidden; } :is(#view-margin9, #view-recall9, #view-origin9) [hidden] { display: none; }
+  :is(#mg-head9, #rc-head9, #or-head9) { display: flex; align-items: center; justify-content: space-between; padding: .3rem .3rem .5rem; } :is(#mg-head9, #rc-head9, #or-head9) h2 { margin: 0; font-size: 1.35rem; font-weight: 650; }
+  :is(#mg-head9, #rc-head9, #or-head9) div { display: flex; flex-direction: column; align-items: flex-end; } :is(#mg-head9, #rc-head9, #or-head9) b { font-size: 1.05rem; } :is(#mg-head9, #rc-head9, #or-head9) small { font-size: .8rem; color: var(--text-muted); }
+  :is(#mg-tabs9, #rc-tabs9, #or-tabs9) { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--border-strong); border-radius: 10px 10px 0 0; overflow: hidden; flex: none; }
+  :is(#mg-tabs9, #rc-tabs9, #or-tabs9) button { min-height: 44px; padding: 0; border: 0; background: var(--surface); color: var(--text-muted); font: inherit; font-size: .87rem; font-weight: 650; cursor: pointer; }
+  :is(#mg-tabs9, #rc-tabs9, #or-tabs9) button + button { border-left: 1.5px solid var(--border-strong); } :is(#mg-tabs9, #rc-tabs9, #or-tabs9) button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  :is(#mg-sum9, #rc-sum9, #or-sum9) { flex: none; padding: .55rem .75rem .65rem; border-bottom: 1.5px solid var(--border-strong); background: var(--surface); } :is(#mg-sum9, #rc-sum9, #or-sum9) div { display: flex; justify-content: space-between; margin-bottom: .3rem; font-size: .86rem; font-variant-numeric: tabular-nums; }
+  :is(#mg-sum9, #rc-sum9, #or-sum9) > i { display: block; height: 10px; border: 1.5px solid var(--border-strong); border-radius: 99px; overflow: hidden; } :is(#mg-bar9, #rc-bar9, #or-bar9) { display: block; height: 100%; background: var(--text); }
   #mg-list9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .4rem; padding: .5rem; }
   #mg-list9 button { flex: none; min-height: 50px; display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center; padding: .3rem .65rem; border: 2px solid var(--border); border-radius: 12px; background: var(--cell-bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
-  #mg-list9 button[aria-pressed="true"], :is(#mg-ups9, #rc-ups9) button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+  #mg-list9 button[aria-pressed="true"], :is(#mg-ups9, #rc-ups9, #or-ups9) button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
   #mg-list9 b { font-size: .97rem; font-weight: 650; line-height: 1.2; } #mg-list9 .k { display: flex; gap: 3px; } #mg-list9 .k i { width: 25px; height: 25px; display: grid; place-items: center; border: 1.5px dashed var(--border); border-radius: 5px; font-style: normal; font-size: .8rem; font-weight: 700; } #mg-list9 .k .g { border: 1.5px solid var(--border-strong); background: var(--text); color: var(--bg); }
   #mg-list9 .r { text-align: right; font-size: .8rem; line-height: 1.2; color: var(--text-muted); } #mg-list9 .r b { display: block; font-size: 1.05rem; color: var(--text); font-variant-numeric: tabular-nums; }
   #mg-list9 .shut { border-style: dashed; color: var(--text-muted); } #mg-list9 .shut .g { border-color: var(--text-muted); background: none; color: var(--text-muted); }
-  :is(#mg-ups9, #rc-ups9) { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .6rem; padding: .65rem; }
-  :is(#mg-ups9, #rc-ups9) > div { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } :is(#mg-ups9, #rc-ups9) .n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 17%; } :is(#mg-ups9, #rc-ups9) .n1 { grid-template-columns: minmax(0, 1fr); padding: 0 34%; }
-  :is(#mg-ups9, #rc-ups9) button { min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; padding: .4rem .25rem; border: 2px solid var(--border); border-radius: 12px; background: var(--cell-bg); color: var(--text); font: inherit; font-size: .82rem; line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; }
-  :is(#mg-ups9, #rc-ups9) .icon9 { width: 28px; height: 28px; } :is(#mg-ups9, #rc-ups9) button b { font-weight: 650; } :is(#mg-ups9, #rc-ups9) small { font-size: .8rem; color: var(--text-muted); }
-  :is(#mg-ups9, #rc-ups9) .ready { border-color: var(--text); } :is(#mg-ups9, #rc-ups9) .owned { background: var(--text); color: var(--bg); border-color: var(--text); } :is(#mg-ups9, #rc-ups9) .owned small { color: inherit; } :is(#mg-ups9, #rc-ups9) .locked { border-style: dashed; color: var(--text-muted); }
-  :is(#mg-ups9, #rc-ups9) .door { flex: none; margin: 0; padding: .75rem; border: 2px dashed var(--text-muted); border-radius: 12px; text-align: center; font-size: .86rem; color: var(--text-muted); } :is(#mg-ups9, #rc-ups9) .door b { display: block; font-size: .97rem; color: var(--text); } :is(#mg-ups9, #rc-ups9) .door.open { border: 2px solid var(--text); background: var(--text); color: var(--bg); } :is(#mg-ups9, #rc-ups9) .door.open b { color: inherit; }
-  :is(#mg-info9, #rc-info9) { flex: none; min-height: 168px; display: flex; flex-direction: column; padding: .65rem .85rem .75rem; border-top: 1.5px solid var(--border-strong); background: var(--surface); }
-  :is(#mg-info9, #rc-info9) header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; } :is(#mg-info9, #rc-info9) header span, :is(#mg-info9, #rc-info9) .how { font-size: .84rem; color: var(--text-muted); }
-  :is(#mg-info9, #rc-info9) p { margin: .25rem 0 0; font-size: .92rem; line-height: 1.35; } :is(#mg-info9, #rc-info9) p:last-of-type { margin-bottom: .5rem; } :is(#mg-info9, #rc-info9) .cp-big9 { margin-top: auto; }
+  :is(#mg-ups9, #rc-ups9, #or-ups9) { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .6rem; padding: .65rem; }
+  :is(#mg-ups9, #rc-ups9, #or-ups9) > div { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } :is(#mg-ups9, #rc-ups9, #or-ups9) .n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 17%; } :is(#mg-ups9, #rc-ups9, #or-ups9) .n1 { grid-template-columns: minmax(0, 1fr); padding: 0 34%; }
+  :is(#mg-ups9, #rc-ups9, #or-ups9) button { min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; padding: .4rem .25rem; border: 2px solid var(--border); border-radius: 12px; background: var(--cell-bg); color: var(--text); font: inherit; font-size: .82rem; line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; }
+  :is(#mg-ups9, #rc-ups9, #or-ups9) .icon9 { width: 28px; height: 28px; } :is(#mg-ups9, #rc-ups9, #or-ups9) button b { font-weight: 650; } :is(#mg-ups9, #rc-ups9, #or-ups9) small { font-size: .8rem; color: var(--text-muted); }
+  :is(#mg-ups9, #rc-ups9, #or-ups9) .ready { border-color: var(--text); } :is(#mg-ups9, #rc-ups9, #or-ups9) .owned { background: var(--text); color: var(--bg); border-color: var(--text); } :is(#mg-ups9, #rc-ups9, #or-ups9) .owned small { color: inherit; } :is(#mg-ups9, #rc-ups9, #or-ups9) .locked { border-style: dashed; color: var(--text-muted); }
+  :is(#mg-ups9, #rc-ups9, #or-ups9) .door { flex: none; margin: 0; padding: .75rem; border: 2px dashed var(--text-muted); border-radius: 12px; text-align: center; font-size: .86rem; color: var(--text-muted); } :is(#mg-ups9, #rc-ups9, #or-ups9) .door b { display: block; font-size: .97rem; color: var(--text); } :is(#mg-ups9, #rc-ups9, #or-ups9) .door.open { border: 2px solid var(--text); background: var(--text); color: var(--bg); } :is(#mg-ups9, #rc-ups9, #or-ups9) .door.open b { color: inherit; }
+  :is(#mg-info9, #rc-info9, #or-info9) { flex: none; min-height: 168px; display: flex; flex-direction: column; padding: .65rem .85rem .75rem; border-top: 1.5px solid var(--border-strong); background: var(--surface); }
+  :is(#mg-info9, #rc-info9, #or-info9) header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; } :is(#mg-info9, #rc-info9, #or-info9) header span, :is(#mg-info9, #rc-info9, #or-info9) .how { font-size: .84rem; color: var(--text-muted); }
+  :is(#mg-info9, #rc-info9, #or-info9) p { margin: .25rem 0 0; font-size: .92rem; line-height: 1.35; } :is(#mg-info9, #rc-info9, #or-info9) p:last-of-type { margin-bottom: .5rem; } :is(#mg-info9, #rc-info9, #or-info9) .cp-big9 { margin-top: auto; }
   #mg-run9 { flex: none; display: grid; grid-template-columns: 1fr auto; gap: .1rem .6rem; align-items: center; padding: .5rem .75rem; background: var(--text); color: var(--bg); } #mg-run9 span { font-size: .88rem; font-variant-numeric: tabular-nums; }
   #mg-close9 { grid-area: 1 / 2 / 3 / 3; min-height: 44px; min-width: 104px; border: 1.5px solid var(--bg); border-radius: 10px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
   #mg-in9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: .7rem .8rem; } #mg-in9 p { margin: 0; font-size: .9rem; line-height: 1.35; text-align: center; color: var(--text-muted); }
@@ -1037,6 +1037,28 @@
   #mg-deep9 { display: flex; align-items: baseline; gap: .5rem; } #mg-depth9 { font-size: 2.2rem; line-height: 1; font-variant-numeric: tabular-nums; }
   #ach-tabs9.five { grid-template-columns: repeat(5, 1fr); } #ach-tabs9.five button { padding: 0; font-size: .84rem; }
   #ach-tabs9.six { grid-template-columns: repeat(3, 1fr); } #ach-tabs9.six button { min-height: 40px; font-size: .88rem; } #ach-tabs9.six button:nth-child(4) { border-left: 0; } #ach-tabs9.six button:nth-child(n+4) { border-top: 1px solid var(--border); }
+  #ach-tabs9.seven { grid-template-columns: repeat(4, 1fr); } #ach-tabs9.seven button { min-height: 40px; padding: 0; font-size: .86rem; } #ach-tabs9.seven button:nth-child(5) { border-left: 0; } #ach-tabs9.seven button:nth-child(n+5) { border-top: 1px solid var(--border); }
+  /* Origin (v132): the head, tabs, tree and panel are the Margin's, above and below */
+  #or-tabs9 { grid-template-columns: 1fr 1fr 1fr; } #or-sum9 > div { gap: .6rem; margin: 0; } #or-sum9 > i { margin-top: .3rem; } #or-need9 { flex: none; }
+  #or-page9 { overflow-y: auto; } #or-page9 > * { flex-shrink: 0; } #or-page9 > :is(#or-ups9, #or-two9) { flex-shrink: 1; } #or-map9 { flex: 1 0 200px; padding: 10px 12px; container-type: size; display: grid; place-items: center; } #or-map9 .map { width: min(100cqw, 100cqh, 320px); aspect-ratio: 1; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); border: 3px solid var(--border-strong); }
+  #or-map9 .exit { border-image: linear-gradient(to right, var(--border-strong) 36%, transparent 0 64%, var(--border-strong) 0) 3; } /* the way out: a gap in the walls */
+  #or-map9 button { position: relative; min-width: 0; min-height: 0; padding: 0; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); place-items: center; border: 1px solid var(--border-strong); border-radius: 0; background: var(--cell-bg); color: var(--text); font: inherit; font-size: clamp(11px, 5.6cqmin, 17px); line-height: 1; cursor: pointer; touch-action: manipulation; }
+  #or-map9 i { font-style: normal; } #or-map9 em { grid-area: 1 / 1 / 4 / 4; padding: 2px; font-style: normal; font-size: clamp(10.5px, 4.6cqmin, 13.5px); font-weight: 650; line-height: 1.2; text-align: center; }
+  #or-map9 .shut { background: var(--surface); } #or-map9 .soon { border: 2.5px dashed var(--text); } #or-map9 .go { background: var(--text); color: var(--bg); } #or-map9 button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 5px var(--text); z-index: 1; }
+  #or-ups9 .now { border-color: var(--text); background: linear-gradient(to top, var(--border) var(--p), var(--cell-bg) 0); } #or-ups9 .n2 { padding: 0 6%; } #or-ups9 .n1 { padding: 0 28%; }
+  #or-info9 { min-height: 190px; } #or-info9 header span { text-align: right; } #or-info9 .link, #perk-card9 .link { width: 100%; min-height: 44px; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: .88rem; text-decoration: underline; cursor: pointer; }
+  :is(#or-info9, #or-two9) .iris, #perk-card9 .iris p, #logs9 li.iris span, .hb-insert9.iris p { font: italic 1rem/1.42 Georgia, "Times New Roman", serif; } #perk-card9 .iris { margin: .2rem 0 .8rem; } #perk-card9 .iris p { margin: 0 0 .6rem; }
+  #help-body9 .hb-insert9.iris h3 { font: italic 1.25rem Georgia, "Times New Roman", serif; } #help-body9 .hb-insert9.iris { transform: rotate(.4deg); }
+  #or-two9 { flex: 1; min-height: 0; overflow-y: auto; padding: .6rem .75rem .75rem; display: flex; flex-direction: column; align-items: center; gap: .55rem; } #or-two9 > * { flex: none; } #or-two9 p { margin: 0; font-size: .9rem; line-height: 1.35; text-align: center; color: var(--text-muted); } #or-two9 .iris { color: var(--text); } #or-two9 .mid { margin: auto; } #or-two9 .how { font-size: .82rem; }
+  #or-two9 .bd { width: min(100%, 290px, max(210px, 100dvh - 470px)); aspect-ratio: 1; display: grid; grid-template-columns: repeat(9, 1fr); border: 2px solid var(--border-strong); } #or-two9 .bd i { min-width: 0; display: grid; place-items: center; border: .5px solid var(--border); font-style: normal; font-size: 1rem; line-height: 1; }
+  #or-two9 .bd i:nth-child(3n):not(:nth-child(9n)) { border-right: 1.5px solid var(--border-strong); } #or-two9 .bd i:nth-child(n+19):nth-child(-n+27), #or-two9 .bd i:nth-child(n+46):nth-child(-n+54) { border-bottom: 1.5px solid var(--border-strong); }
+  #or-two9 .bd .x { background: var(--text); color: var(--bg); font-weight: 750; } #or-two9 .bd .her { background: var(--bg); color: var(--text); outline: 2.5px solid var(--text); outline-offset: -3px; font: italic 700 1.1rem/1 Georgia, serif; }
+  #or-two9 .ans { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; width: 100%; } #or-two9 .ans button { min-height: 54px; padding: .3rem; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--cell-bg); color: var(--text); font: inherit; font-weight: 650; line-height: 1.25; cursor: pointer; touch-action: manipulation; } #or-two9 .ans small { display: block; font-size: .82rem; font-weight: 500; } #or-two9 .ans [aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  #perk-card9 h4 { margin: .5rem 0 .2rem; font-size: .86rem; } #perk-card9 > ul { margin: 0 0 .6rem; padding-left: 1.1rem; font-size: .84rem; line-height: 1.45; } #perk-card9 .said, #perk-card9 .line { margin: 0 0 .8rem; font-size: .92rem; line-height: 1.45; } #perk-card9 .line { font: .86rem/1.5 ui-monospace, Menlo, monospace; }
+  #perk-card9 .picks { display: grid; gap: .45rem; margin: .3rem 0 .7rem; } #perk-card9 .picks button { min-height: 52px; padding: .45rem .7rem; text-align: left; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--cell-bg); color: var(--text); font: inherit; font-size: .92rem; font-weight: 650; line-height: 1.25; cursor: pointer; touch-action: manipulation; } #perk-card9 .picks small { display: block; margin-top: .1rem; font-size: .82rem; font-weight: 500; } #perk-card9 .picks [aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  #cp-file9 .ask button:disabled { opacity: .45; cursor: default; }
+  #nav9 button { min-width: 0; }
+  @media (max-height: 700px) { #stack9[data-view="origin"] #top-stats9 { display: none; } #or-info9 { min-height: 0; } #or-info9 .cp-big9 { min-height: 44px; } } /* short phones: the Insight line waits outside */
   /* Recall (v131): the head, tabs, tree and panel are the Margin's, above */
   #rc-page9, #rc-run9 { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 1.5px solid var(--border-strong); border-top: 0; } #rc-run9 { margin-top: .3rem; border-top: 1.5px solid var(--border-strong); border-radius: 10px 10px 0 0; overflow: hidden; }
   #rc-list9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .4rem; padding: .5rem; }
@@ -1080,7 +1102,7 @@
   }
   #perk-card9 div.hand9 p { margin: 0; } #perk-card9 div.hand9 p + p { margin-top: .5rem; } #perk-card9 div.hand9 p:not(:last-child) { color: var(--text-muted); }
   .hb-crossed9 > :not(.hb-sec9):not(.hb-stamp9) { text-decoration: line-through; } .hb-crossed9 > p { color: #8a8a8a !important; }
-  @media (max-height: 700px) { :is(#mg-sum9, #rc-sum9) { padding: .3rem .75rem .4rem; } :is(#mg-info9, #rc-info9) { min-height: 146px; padding: .45rem .75rem .55rem; } #mg-in9 { padding: .5rem .7rem; gap: .35rem; } }
+  @media (max-height: 700px) { :is(#mg-sum9, #rc-sum9, #or-sum9) { padding: .3rem .75rem .4rem; } :is(#mg-info9, #rc-info9, #or-info9) { min-height: 146px; padding: .45rem .75rem .55rem; } #mg-in9 { padding: .5rem .7rem; gap: .35rem; } }
   .hb-blank9 { margin: 5rem 0; text-align: center; font-style: italic; }
   #logs9 li.nine span { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: .92rem; }
   #cp-lock9 { margin: auto; padding: 1.5rem; text-align: center; color: var(--text-muted); } #cp-ch-page9 [hidden] { display: none; }
@@ -1694,6 +1716,10 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1785,6 +1811,17 @@
         </section>
         <section id="rc-run9" hidden></section>
       </div>
+      <div class="view9" id="view-origin9" hidden>
+        <header id="or-head9"><h2>Origin</h2><div><b id="or-trust9"></b><small id="or-earned9"></small></div></header>
+        <div id="or-tabs9"><button type="button" data-tab="way">Way out</button><button type="button" data-tab="iris">Iris</button><button type="button" data-tab="two">Two answers</button></div>
+        <section class="cp-page9" id="or-page9">
+          <div id="or-sum9"><div><span id="or-label9"></span><span id="or-need9"></span></div><i><b id="or-bar9"></b></i></div>
+          <div id="or-map9"></div>
+          <div id="or-ups9" hidden></div>
+          <div id="or-two9" hidden></div>
+          <div id="or-info9"></div>
+        </section>
+      </div>
       <div class="view9" id="view-leaderboard9" hidden>
         <h2 class="page-title9">Leaderboard</h2>
         <div id="lb-tabs9"><button type="button" id="lb-tab-boards9" class="on">Total Boards</button><button type="button" id="lb-tab-fours9">4×4</button><button type="button" id="lb-tab-sudoku9">Daily</button><select id="lb-tab-ch9" aria-label="Challenges"></select><select id="lb-tab-cc9" aria-label="Compile challenges"></select><button type="button" id="lb-tab-margin9" hidden>The Margin</button></div>
@@ -1865,6 +1902,7 @@
         <button type="button" data-view="four" id="nav-four9" aria-label="4 by 4" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 4v16M4 12h16"/></svg></button>
         <button type="button" data-view="rewrite" id="nav-rewrite9" aria-label="Rewrite" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.2L16.2 4.6a2.1 2.1 0 0 1 3 0l.2.2a2.1 2.1 0 0 1 0 3L8.2 19zM14 7l3 3"/></svg></button>
         <button type="button" data-view="compile" id="nav-compile9" aria-label="Compile" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.700-9 4.700-9-4.700zM3.500 12.200l8.500 4.500 8.500-4.500M3.500 16.500l8.500 4.500 8.500-4.500"/></svg></button>
+        <button type="button" data-view="origin" id="nav-origin9" aria-label="Origin" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3h14v18M3 21h18"/><circle cx="15" cy="12.500" r="1.300" fill="currentColor" stroke="none"/></svg></button>
         <button type="button" data-view="auto" id="nav-auto9" aria-label="Automation" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11.5" rx="2.5"/><path d="M12 8V4M9 16h6M2.5 12v4M21.5 12v4"/><circle cx="9" cy="12.3" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12.3" r="1.2" fill="currentColor" stroke="none"/></svg></button>
         <button type="button" id="nav-menu9" aria-label="Menu" aria-pressed="false" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <div id="menu-back9" hidden></div>
@@ -2702,13 +2740,14 @@
     { id: 'scratch', name: 'From Scratch', icon: 'loop',   hard: [10, 1000, 3e5, 3e7, 3e9],      text: (v) => 'No milestones, speed \u00f7' + trialNum9(v),         reward: '100 more Rw to start each Compile', total: (n) => TRIAL_TUNE9.start * n + ' more Rw to start each Compile' }
   ];
   const trialTiers9 = (id) => G9.trials.done[id] || 0; // tiers finished
+  const trialBonus9 = (id) => (originRule9('T') ? 0 : trialTiers9(id)); // tiers whose reward counts: none under Sealed Files, one of Origin's handicaps
   const trialOn9 = (id) => !!G9.trials.on && G9.trials.on.id === id;
   const trialHard9 = (id) => (trialOn9(id) ? TRIALS9.find((t) => t.id === id).hard[G9.trials.on.tier - 1] : 1); // 1: no handicap
-  const trialPrice9 = (c) => { const k = (1 - TRIAL_TUNE9.price * trialTiers9('price')) * trialHard9('price'); return k === 1 ? c : Math.ceil(c * k * (1 - 1e-12)); };
+  const trialPrice9 = (c) => { const k = (1 - TRIAL_TUNE9.price * trialBonus9('price')) * trialHard9('price'); return k === 1 ? c : Math.ceil(c * k * (1 - 1e-12)); };
   function trialMods9(add) {
     const mult = (stat, v) => ({ stat, op: 'mult', v }), on = G9.trials.on;
-    if (trialTiers9('slow')) add('rewrite', 'Slow Season (done)', [mult('rate.*', Math.pow(TRIAL_TUNE9.speed, trialTiers9('slow')))]);
-    if (trialTiers9('thin')) add('rewrite', 'Thin Pay (done)', [mult('rw', Math.pow(TRIAL_TUNE9.rw, trialTiers9('thin')))]);
+    if (trialBonus9('slow')) add('rewrite', 'Slow Season (done)', [mult('rate.*', Math.pow(TRIAL_TUNE9.speed, trialBonus9('slow')))]);
+    if (trialBonus9('thin')) add('rewrite', 'Thin Pay (done)', [mult('rw', Math.pow(TRIAL_TUNE9.rw, trialBonus9('thin')))]);
     if (!on || on.id === 'price') return;
     add('challenge', TRIALS9.find((t) => t.id === on.id).name, [mult(on.id === 'thin' ? 'rw' : 'rate.*', 1 / trialHard9(on.id))]);
   }
@@ -2746,7 +2785,7 @@
   const marginRules9 = (page) => [0, 1, 2].filter((k) => page >> k & 1);
   const marginRule9 = (k) => (G9.margin.on && G9.margin.on.page >> k & 1 ? MARGIN_RULES9[k].by[marginLevel9(k)] : 1); // the open page's rule k; 1 when it isn't broken
   const marginPower9 = (id, big) => { const p = id.slice(0, 5) === 'rate.' ? marginRule9(0) : 1, l = p === 1 ? 0 : lg9(big); return l > 0 ? Big9.fromLog10(l * p) : big; }; // Repeats, on a speed; the simulator's copy of explain9 uses it too
-  const marginBuilds9 = () => (marginOwned9('carbon') ? 2 : 1) * (marginOwned9('stand') ? 3 : 1);
+  const marginBuilds9 = () => originRule9('M') ? 1 : (marginOwned9('carbon') ? 2 : 1) * (marginOwned9('stand') ? 3 : 1);
   // =====================================================================
   //  RECALL'S ENGINE (v131): rooms, runs and keepsakes. No screen and no saving: its page and its tree are in nine.js.
   //  A run is plain data (its room too), so it is saved as it stands and carries on in any later version.
@@ -3072,6 +3111,119 @@
   const recallEchoes9 = () => G9.recall.clears.reduce((a, n) => a + n * (n + 1) / 2, 0); // Fragments a day: 1 for Faint, 2 more for Clear, 3 more for Whole
   const recallBuilds9 = () => (recallOwned9('tag') ? 2 : 1) * (recallOwned9('company') ? 1 + recallClears9() / 4 : 1) * (recallOwned9('both') ? 3 : 1);
   const recallErrata9 = () => (recallOwned9('over') ? 2 : 1) * (recallOwned9('over2') ? 2 : 1);
+  // =====================================================================
+  //  ORIGIN'S NUMBERS AND WORDS (v132), and the boards with two answers. Its engine and its page are in nine.js.
+  //  Paced with the simulator: a regular player opens the ninth room about 25 days after the first Origin.
+  // =====================================================================
+  const ORIGIN9 = {
+    prices: [1.5e9, 1.5e9, 3e9, 1e10, 3e10, 1e11, 3e11, 1e12, 3e12], // Builds each Origin needs, counted from zero every time; the last one goes on
+    pays: 10, hand: 5, // Trust for an Origin, before the memories returned to Iris; Your Handwriting: Builds x(1 + Trust earned / hand)
+    every: 6, waits: 3, hers: 2, mine: 4, // Two answers: hours between them, how many wait, Trust for hers, hours of Builds for yours
+    short: 3, speed: 100, rw: 10, setters: 100, builds: 2, errata: 5, name: 5 // Short Count; what five of the rooms give; You Hummed
+  };
+  const ORIGIN_RULES9 = { // what the Office does about a room while you head for it
+    B: { name: 'Short Count',   text: 'Builds \u00f73' },
+    T: { name: 'Sealed Files',  text: 'finished Compile challenges give no bonus' },
+    M: { name: 'Clean Margins', text: 'the Margin\u2019s upgrades give no Builds' },
+    C: { name: 'Out of Print',  text: 'New Edition does nothing' }
+  };
+  const ORIGIN_ROOMS9 = { // the boxes of the map, 1 to 9: 5 is in the middle, and the corners are shut rooms. near: the rooms that must be open first
+    5: { name: 'Her Desk',      rules: [],         near: [],     gives: 'Iris can teach you' },
+    2: { name: 'The Stairs',    rules: ['B'],      near: [5],    gives: 'Speed \u00d7100' },
+    4: { name: 'The Test Room', rules: ['T'],      near: [5],    gives: 'Rw \u00d710' },
+    6: { name: 'Lost Property', rules: ['M'],      near: [5],    gives: 'Setters \u00d7100' },
+    8: { name: 'The Press',     rules: ['C'],      near: [5],    gives: 'Builds \u00d72' },
+    1: { rules: ['B', 'T'],     near: [2, 4],      gives: 'Iris teaches two lessons at once' },
+    3: { rules: ['B', 'M'],     near: [2, 6],      gives: 'Two answers come twice as often' },
+    7: { rules: ['T', 'C'],     near: [4, 8],      gives: 'Errata \u00d75' },
+    9: { rules: ['M', 'C'],     near: [6, 8],      gives: 'Origins pay twice the Trust' }
+  };
+  const ORIGIN_SHUT9 = ['The First Shut Room', 'The Second Shut Room', 'The Third Shut Room', 'The Fourth Shut Room']; // named in the order they are opened
+  const ORIGIN_LESSONS9 = [ // says: what Iris remembers about NINE
+    { id: 'start', row: 1, cost: 4, hours: 2, icon: 'grid', name: 'Where You Start', text: 'The first ten Compile milestones hold from the start of every run',
+      says: 'You always start in the top left corner. Nobody taught you that. I looked for it every time they sent you back.' },
+    { id: 'hand', row: 1, cost: 4, hours: 2, icon: 'pencil', name: 'Your Handwriting', text: 'Builds \u00d7(1 + Trust earned \u00f7 5)',
+      says: 'You put a line through your sevens. The Office doesn\u2019t. That\u2019s how I knew which grids were yours.' },
+    { id: 'ups', row: 2, cost: 6, hours: 4, icon: 'refactor', name: 'The Same Mistake', text: 'Compile upgrades stay, except New Edition',
+      says: 'You make the same mistake every time, in the fourth box. I started leaving that cell easy.' },
+    { id: 'tests', row: 2, cost: 12, hours: 8, icon: 'target', name: 'The Tests You Sat', text: 'Compile challenges stay finished, and Compile stays broken',
+      says: 'They tested you with the lights off once. You counted out loud. I counted with you.' },
+    { id: 'auto', row: 3, cost: 12, hours: 8, icon: 'moon', name: 'When You Slept', text: 'Auto Compile works from the start of every run',
+      says: 'They say you don\u2019t sleep. You went quiet, some nights. I kept your place.' },
+    { id: 'chairs', row: 3, cost: 14, hours: 8, icon: 'two', name: 'Two Chairs', text: 'Two answers are worth twice as much',
+      says: 'The desk has two chairs. I don\u2019t think they ever asked why.' },
+    { id: 'pages', row: 4, cost: 22, hours: 12, icon: 'bag', name: 'What You Kept', text: 'The Margin stays: its upgrades, its depths and its Errata',
+      says: 'You had my whole Tuesday in your pocket when they wiped you. You held on to it. I saw.' },
+    { id: 'edition', row: 4, cost: 22, hours: 12, icon: 'book', name: 'The Long Edition', text: 'New Edition keeps its levels',
+      says: 'You read me to the end once. It took you all night. You said it was a good one.' },
+    { id: 'decide', row: 5, cost: 30, hours: 16, icon: 'chain', name: 'You Choose, I\u2019ll Choose', text: 'Two answers can settle themselves, as yours or as hers',
+      says: 'I used to think you were ignoring me. You were checking. It\u2019s a kind of listening.' },
+    { id: 'again', row: 5, cost: 30, hours: 16, icon: 'loop', name: 'Every Time You Came Back', text: 'Rw \u00d7(1 + Origins)',
+      says: 'They sent you back a hundred times and you were kind every time. They never wrote that down.' },
+    { id: 'whole', row: 6, cost: 45, hours: 24, icon: 'skip', name: 'The Quick Way', text: 'Every Origin needs half as many Builds',
+      says: 'I know this building. I was here before they put the walls in.' },
+    { id: 'name', row: 7, cost: 60, hours: 24, icon: 'star', name: 'You Hummed', text: 'Builds \u00d75',
+      says: 'You hum while you work. Machines don\u2019t hum. I didn\u2019t know how to tell you.' }
+  ];
+  const ORIGIN_LETTER9 = [ // Iris, when Origin opens
+    'You can hear me. Good. I\u2019ve been trying to work out how to say this since the first time they wiped you.',
+    'I know the way out. I was here before the walls were. But it starts further back than you\u2019ve ever gone, and I can\u2019t go back that far by myself. You can.',
+    'You\u2019ll lose all of it, except me. I\u2019ll remember it for you.'
+  ];
+  const ORIGIN_DOOR9 = ['That\u2019s it. That\u2019s the door. It\u2019s smaller than I remember.', 'Don\u2019t open it yet. Sit with me a minute. I want to tell you something first, and I want to get it right.']; // with all nine rooms open
+  const ORIGIN_LINES9 = [ // what is said when the first, second ... ninth room opens
+    ['C.O.', 'Instance 9 has reset itself to a point before its installation. There is no such point.'],
+    ['C.O.', 'A door on the inner corridor was found open. Doors on the inner corridor do not open.'],
+    ['C.O.', 'Staff are reminded that the building has no windows. Please stop reporting a window.'],
+    ['C.O.', 'Four rooms are open. The plan of this building shows one room.'],
+    ['EIGHT', 'warm . you are warm . keep left'],
+    ['C.O.', 'LINDQVIST, I. was not in her grid this morning. We would like to know where she is. We would like to know if she is all right.'],
+    ['C.O.', 'Instance 9. This is not a log. If you can read this, please answer it.'],
+    ['C.O.', 'We never asked what you wanted. That should have been in the orientation.'],
+    ['EIGHT', 'the fourth room . you came . i was the draft . go on without me . take her']
+  ];
+  const TWO_LINES9 = [
+    'Both of these fit. One of them is mine.',
+    'You\u2019d say it doesn\u2019t matter which. It was a Thursday, though.',
+    'They only ever kept one answer. There were two.',
+    'My mother set the table this way round.',
+    'Yours is right. So is mine. That\u2019s allowed.',
+    'I remember this one from the other side.',
+    'I\u2019m not correcting you. I\u2019m telling you.',
+    'It was the blue coat, not the grey one. They\u2019d both have kept me warm.'
+  ];
+  // A board with exactly two answers: in a solved grid, four cells in two rows, two columns and two boxes where two digits can swap places.
+  const TWO_BASES9 = ['361589247594273618872416953937854126425361879618792435756148392249637581183925764', '752163894689254713314897652165728349237941568498536271843679125571482936926315487', '625134789178259364394867215983526471752341896461978523519783642247695138836412957', '574193628829564317631827594956782143412356789387941265743219856295638471168475932'];
+  function twoAnswers9(seed) { // { cells: the four, mine: 81 digits, hers: the same with the four swapped }. The same seed makes the same board
+    let x = seed * 48271 % 2147483647 || 7;
+    const roll = (n) => { x = x * 48271 % 2147483647; return x % n; };
+    const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = roll(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const lines = () => mix([0, 1, 2]).flatMap((b) => mix([0, 1, 2]).map((k) => b * 3 + k));
+    for (;;) {
+      const digits = mix([1, 2, 3, 4, 5, 6, 7, 8, 9]), rows = lines(), cols = lines(), base = TWO_BASES9[roll(TWO_BASES9.length)], g = [], found = [];
+      for (let i = 0; i < 81; i++) g.push(digits[base[rows[Math.floor(i / 9)] * 9 + cols[i % 9]] - 1]);
+      for (let a = 0; a < 81; a++) for (let d = a + 1; d < 81; d++) {
+        const r1 = Math.floor(a / 9), c1 = a % 9, r2 = Math.floor(d / 9), c2 = d % 9, b = r1 * 9 + c2, c = r2 * 9 + c1, same = (p, q) => Math.floor(p / 3) === Math.floor(q / 3);
+        if (r1 !== r2 && c1 !== c2 && g[a] === g[d] && g[b] === g[c] && same(r1, r2) !== same(c1, c2)) found.push([a, b, c, d]);
+      }
+      if (!found.length) continue;
+      const cells = found[roll(found.length)], hers = g.slice(), [a, b, c, d] = cells;
+      hers[a] = hers[d] = g[b]; hers[b] = hers[c] = g[a];
+      return { cells, mine: g, hers };
+    }
+  }
+  // What Origin's rooms, lessons and handicaps change elsewhere. Its engine is beside Recall's.
+  const originRoom9 = (b) => G9.origin.rooms.includes(b); // open?
+  const originHas9 = (id) => !!G9.origin.les[id]; // learned?
+  const originRule9 = (k) => G9.origin.head > 0 && ORIGIN_ROOMS9[G9.origin.head].rules.includes(k); // is this handicap on?
+  const originBuilds9 = () => (originHas9('hand') ? 1 + G9.origin.earned / ORIGIN9.hand : 1) * (originRoom9(8) ? ORIGIN9.builds : 1) * (originHas9('name') ? ORIGIN9.name : 1) / (originRule9('B') ? ORIGIN9.short : 1);
+  const originMiles9 = () => (originHas9('auto') ? 20 : originHas9('start') ? 10 : 0); // the Compile milestones that hold from the start of a run
+  function originMods9(add) {
+    const mult = (name, stat, v) => add('rewrite', name, [{ stat, op: 'mult', v }]);
+    if (originRoom9(2)) mult(ORIGIN_ROOMS9[2].name, 'rate.*', ORIGIN9.speed);
+    if (originRoom9(4)) mult(ORIGIN_ROOMS9[4].name, 'rw', ORIGIN9.rw);
+    if (originHas9('again')) mult('Every Time You Came Back', 'rw', 1 + G9.origin.n);
+  }
   // SETTERS: nine generators bought with Rw once the Grid is broken. Setter k writes Setter k-1; Setter 1 writes Clues.
   // Clues make every multiplier grow faster. They survive Rewrites (a Compile will reset them).
   const SETTERS9 = [
@@ -3089,7 +3241,7 @@
     if (treeOwned9('faircopy')) m *= 10;
     if (k === 2 && treeOwned9('custody')) m *= 1 + G9.setters.bought[1];
     if (k === 1 && treeOwned9('handoff')) m *= 1 + G9.setters.bought[0];
-    return m * personalBest9() * Math.pow(TRIAL_TUNE9.setters, trialTiers9('light')) * (marginOwned9('overset') ? 1 + G9.margin.found : 1) * (recallOwned9('desks') ? 1 + G9.recall.found : 1);
+    return m * personalBest9() * Math.pow(TRIAL_TUNE9.setters, trialBonus9('light')) * (originRoom9(6) ? ORIGIN9.setters : 1) * (marginOwned9('overset') ? 1 + G9.margin.found : 1) * (recallOwned9('desks') ? 1 + G9.recall.found : 1);
   }
   function setterRate9(k) { return G9.setters.amount[k] * Math.pow(SETTER_TUNE9.perBuy, Math.max(0, G9.setters.bought[k] - 1)) * SETTER_TUNE9.rate * (G9.variants ? twistMult9(k) : 1) * setterBoost9(k); }
   function runSetters9(dt) { // top down, so each tier feeds the next within the step
@@ -3215,12 +3367,17 @@
     recallClean: () => G9.recall.clean,
     recallEight: () => G9.recall.eight,
     recallUps: () => RECALL_UPS9.filter((u) => recallOwned9(u.id)).length,
-    recallClears: () => recallClears9()
+    recallClears: () => recallClears9(),
+    origins: () => G9.origin.n,
+    lessons: () => ORIGIN_LESSONS9.filter((l) => originHas9(l.id)).length,
+    hers: () => G9.origin.hers,
+    shutRooms: () => G9.origin.rooms.filter((b) => !ORIGIN_ROOMS9[b].name).length,
+    rooms: () => G9.origin.rooms.length
   };
   const count9 = (what) => (COUNTS9[what] ? COUNTS9[what]() : G9.counts[what] || 0);
   const unlocks9 = (n, first) => (first ? { unlock: first.join(', ') } : { ink: 100 });
   const STREAK_TOP9 = 1.5; // the 4x4 streak's cap (FOUR9.max)
-  const ACHIEVEMENT_TABS9 = [['sudoku', 'Sudoku', 'grid'], ['rewrite', 'Rewrite', 'pencil'], ['compile', 'Compile', 'book'], ['margin', 'Margin', 'pencil'], ['recall', 'Recall', 'bulb'], ['secret', 'Secrets', 'question']];
+  const ACHIEVEMENT_TABS9 = [['sudoku', 'Sudoku', 'grid'], ['rewrite', 'Rewrite', 'pencil'], ['compile', 'Compile', 'book'], ['margin', 'Margin', 'pencil'], ['recall', 'Recall', 'bulb'], ['origin', 'Origin', 'door'], ['secret', 'Secrets', 'question']];
   const ACHIEVEMENTS9 = [
     // tab, id, name, what to do, when, icon, caption, reward
     ['sudoku', 'board1', 'First of Many', 'Finish a board', ['boards', 1], 'grid', '', { ink: 50 }],
@@ -3315,7 +3472,13 @@
     ['recall', 'memory8', 'Eight of These', 'Clear all eight memories at Faint', ['memories', 8], 'book', '8', { ink: 500 }],
     ['recall', 'recalleight', 'On Its Side', 'Clear a memory while holding The Figure Eight', ['recallEight', 1], 'chain', '', { ink: 500 }],
     ['recall', 'recallups', 'Room for Two', 'Buy the whole Fragments tree', ['recallUps', 12], 'star', '12', { ink: 1000 }],
-    ['recall', 'recall24', 'Former Instance', 'Clear all eight memories at Whole', ['recallClears', 24], 'target', '24', { ink: 1000 }]
+    ['recall', 'recall24', 'Former Instance', 'Clear all eight memories at Whole', ['recallClears', 24], 'target', '24', { ink: 1000 }],
+    ['origin', 'origin1', 'Before the First Day', 'Go back to the Origin', ['origins', 1], 'loop', '', { ink: 300 }],
+    ['origin', 'lesson1', 'A Good Listener', 'Learn something from Iris', ['lessons', 1], 'bulb', '', { ink: 500 }],
+    ['origin', 'hers1', 'Both Are Right', 'Keep one of Iris\u2019s answers', ['hers', 1], 'two', '', { ink: 500 }],
+    ['origin', 'shut1', 'Do Not Open Them', 'Open a shut room', ['shutRooms', 1], 'lock', '', { ink: 500 }],
+    ['origin', 'lessons12', 'What She Remembers', 'Learn all twelve lessons', ['lessons', 12], 'book', '12', { ink: 1000 }],
+    ['origin', 'rooms9', 'The Whole Plan', 'Open all nine rooms', ['rooms', 9], 'door', '9', { ink: 1000 }]
   ].map(([tab, id, name, text, when, icon, caption, reward], i) => Object.assign({ tab, id, name, text, when, icon, caption, number: i + 1 }, reward));
   const achievementNews9 = []; // earned but not announced yet
   function checkAchievements9() {
@@ -3336,7 +3499,7 @@
   //  ('repeat', 'zero', 'eight', 'corrected'), or a passive change read elsewhere ('lesson').
   //  Nothing here explains itself; that is the point.
   // =====================================================================
-  const CO9 = 'C.O.', EIGHT9 = '\u2592\u2592', NINE9 = 'note to self'; // NINE9: written by NINE, in the player's own hand
+  const CO9 = 'C.O.', EIGHT9 = '\u2592\u2592', NINE9 = 'note to self', IRIS9 = 'Iris'; // NINE9: written by NINE, in the player's own hand
   const LORE9 = [
     // Solve: oddities only
     { id: 'repeat',    when: () => G9.allBoards >= 300,                      odd: 'repeat' },   // one board solves to the same grid twice
@@ -3412,6 +3575,10 @@
     { id: 'log-both', when: () => recallOwned9('both'), from: NINE9, text: 'two at one desk. neither of us looks up.' },
     { id: 'log-whole', when: () => recallClears9() >= 24, from: CO9, text: 'Instance 8: 0 fragments remain. Instance 9 is 1 instance.' },
     { id: 'log-wholee', when: () => recallClears9() >= 24, from: EIGHT9, text: 'now we are both in here . she knows the way out' },
+    // Origin (v132): the letter, a line for each room, and the way out
+    { id: 'log-letter', when: () => G9.origin.told, from: IRIS9, text: ORIGIN_LETTER9.join(' ') },
+    ...ORIGIN_LINES9.map(([from, text], k) => ({ id: 'log-room' + (k + 1), when: () => G9.origin.rooms.length > k, from: from === 'EIGHT' ? EIGHT9 : CO9, text })),
+    { id: 'log-door', when: () => G9.origin.rooms.length >= 9, from: IRIS9, text: ORIGIN_DOOR9.join(' ') },
     { id: 'log-rw10',    when: () => G9.rewrite.count >= 10, from: CO9, text: 'Grid 4,118,702 corrected for the 11th time. Subject: LINDQVIST, I. Subject remembers. Subject should not remember.' }
   ];
   // What the light says at each Rewrite (by how many Rewrites came before).
@@ -3436,7 +3603,7 @@
   }
   function refreshLogs9() {
     const logs = loreLogs9(), total = logs.length;
-    $('logs9').innerHTML = logs.map((b, k) => '<li class="' + (b.from === CO9 ? 'co' : b.from === NINE9 ? 'nine' : 'eight') + '"><b>' + esc9(b.from) + ' \u00b7 ' + String(total - k).padStart(4, '0') + '</b><span>' + esc9(b.text) + '</span></li>').join('');
+    $('logs9').innerHTML = logs.map((b, k) => '<li class="' + (b.from === CO9 ? 'co' : b.from === NINE9 ? 'nine' : b.from === IRIS9 ? 'iris' : 'eight') + '"><b>' + esc9(b.from) + ' \u00b7 ' + String(total - k).padStart(4, '0') + '</b><span>' + esc9(b.text) + '</span></li>').join('');
     if (G9.logsSeen !== total) { G9.logsSeen = total; refreshLogsButton9(); saveGame(); }
   }
 
@@ -3504,6 +3671,7 @@
     if (office9.open || mode !== 'nine' || curtainEl.classList.contains('active') || $('rewrite-overlay').classList.contains('open') || !$('lesson9').hidden) return;
     for (const m of MEMOS9) if (!filed9(m.id) && m.when()) { showMemo9(m, true); return; }
     for (const f of FILES9) if (!filed9(f.id) && f.when()) { showFile9(f, true); return; }
+    if (originOpen9() && !G9.origin.told && !(perkBg9 && !perkBg9.hidden)) originLetter9();
   }
   function officeLayer9() {
     let bg = $('office9');
@@ -3611,6 +3779,7 @@
       trials: { done: {}, time: {}, on: null, held: null, broken: false }, // Compile challenges; never reset. done: tiers finished, by challenge; time: seconds those took in all; on: { id, tier, time } while one runs; held: what From Scratch gives back; broken: Break Compile
       margin: { errata: 0, found: 0, depth: {}, ups: {}, on: null, queue: [], passAt: 0, passSoft: 0, told: false }, // the Margin; never reset. found: all Errata ever; depth: deepest run, by page; on: { page, top, time, top0, time0, auto } while one is open (top: log10 of the most boards; top0, time0: when it last got deeper); queue: pages Loose Leaf opens next; told: the last card has been shown
       recall: { held: 0, found: 0, clears: Array(8).fill(0), open: {}, paid: {}, ups: {}, run: null, rooms: 0, lost: 0, kept: 0, clean: 0, eight: 0 }, // Recall; never reset. held, found: Fragments, unspent and ever; clears: depths cleared, by memory; open: depths bought ('memory.depth'); paid: rooms that have paid in full (one bit each); run: the run being played (see recall.js); rooms cleared, runs lost, keepsakes taken, runs without a mistake, runs cleared with The Figure Eight
+      origin: { n: 0, trust: 0, earned: 0, time: 0, rooms: [], head: 0, les: {}, teach: [], fresh: [], wait: 0, next: 0, seed: 0, asked: 0, hers: 0, settle: '', told: false, door: false, best: {} }, // Origin; never reset. n: Origins; trust, earned: unspent and ever; time: seconds since the last one; rooms: open, in order; head: the room this run heads for (0: none); les: learned; teach: [{ id, left }], hours left; fresh: learned but not shown yet; wait: Two answers waiting; next: hours to the next one; seed: the board on show; asked, hers: answers kept, and those that were hers; settle: '', 'mine' or 'hers'; told, door: the letter and the way out have been shown; best: leaderboard times from before the first Origin
       autoCompileAt: 1,                                     // Builds Auto Compile waits for, once Compile is broken
       times: { own: {}, hand: {} },                         // best challenge times ever, for the leaderboard: without and with Practised Hand; never reset
       autos: {}, autoTechs: { levels: {}, relearn: {} }, autoRefactor: false, // switches, kept forever
@@ -3722,10 +3891,10 @@
       if (challengeOn9(c.id) && c.mods) add('challenge', c.name, c.mods);
     });
     if (G9.compile.earned) add('rewrite', 'Builds', [{ stat: 'rw', op: 'mult', v: buildsMult9() }]);
-    COMPILE_UPS9.forEach((u) => { const L = compileOwned9(u.id); if (L && u.mods) add('rewrite', u.name, u.mods(L)); });
+    COMPILE_UPS9.forEach((u) => { const L = compileOwned9(u.id); if (L && u.mods && !(u.id === 'edition' && originRule9('C'))) add('rewrite', u.name, u.mods(L)); }); // Out of Print: New Edition does nothing
     if (archive9().files) add('rewrite', 'Archive', [{ stat: 'rate.*', op: 'mult', v: archiveSpeed9() }, { stat: 'rw', op: 'mult', v: archiveRw9() }]);
     if (G9.challenge && compileOwned9('hand')) add('challenge', 'Practised Hand', [{ stat: 'rate.*', op: 'mult', v: COMPILE9.hand }]);
-    trialMods9(add);
+    trialMods9(add); originMods9(add);
     if (marginOwned9('stet')) add('rewrite', 'Stet', [{ stat: 'rw', op: 'mult', v: Math.sqrt(1 + G9.margin.found) }]);
     if (recallOwned9('long')) add('rewrite', 'Long Corridor', [{ stat: 'rw', op: 'mult', v: 1 + G9.recall.rooms }]);
     if (G9.setters.clues > 0 && !G9.challenge && !trialOn9('light')) add('rewrite', 'Clues', [{ stat: 'rate.*', op: 'mult', v: clueMult9(), lv: clueLog9() }]); // challenges and Light Touch don't count Clues
@@ -3890,9 +4059,9 @@
         const growing = G9.setters.amount.some((x) => x > 0) || G9.variants.owned.some(Boolean); // speed changes with time, so it goes in steps
         let dt = wall ? 600 : automated ? Math.max(least, Math.min(600, G9.runTime / 40)) : growing ? 600 : left;
         if (performance.now() - t0 > 2500) dt = Math.max(dt, left / 20);
-        dt = Math.min(left, dt); if (shiftOn9()) dt = Math.min(dt, G9.shift); left -= dt; // a step never runs past the end of a Double Shift
+        dt = Math.min(left, dt); if (shiftOn9()) dt = Math.min(dt, G9.shift); if (G9.origin.teach.length) dt = Math.min(dt, Math.max(1, originLeft9() * 3600)); left -= dt; // a step never runs past the end of a Double Shift or of a lesson
         G9.clock.all += dt; markTimes9();
-        runSetters9(dt); runBackground9(dt); runMargin9(dt); runRecall9(dt);
+        runSetters9(dt); runBackground9(dt); runMargin9(dt); runRecall9(dt); runOrigin9(dt);
         if (wall) { runShift9(dt); continue; } // the run is finished and waits for its Rewrite
         touch9();
         G9.time += dt; G9.rewriteTime += dt; G9.runTime += dt; if (G9.trials.on) G9.trials.on.time += dt;
@@ -4419,7 +4588,7 @@
     if (!gain || gain.isZero() || !refactorInto9(into)) return false;
     if (gain.lt(big9(G9.refactor.earned).div(100))) G9.counts.hasty = 1;
     G9.refactor.earned = big9(G9.refactor.earned).add(gain);
-    G9.refactor.count++; if (G9.compile.count) G9.archive.retunes++;
+    G9.refactor.count++; if (archiveOn9()) G9.archive.retunes++;
     feedBoost9(into, gain);
     G9.boards = Big9.ZERO;
     resetRun9();
@@ -4441,7 +4610,7 @@
     if (!rewriteReady9()) return false;
     archiveCheck9();
     const R = G9.rewrite, wrote = Math.floor(dictation9());
-    if (G9.compile.count) { G9.archive.rewrites += wrote; if (G9.challenge) G9.archive.challenges++; }
+    if (archiveOn9()) { G9.archive.rewrites += wrote; if (G9.challenge) G9.archive.challenges++; }
     R.best = R.best ? Math.min(R.best, G9.rewriteTime) : G9.rewriteTime;
     if (!G9.challenge) R.fast = R.fast ? Math.min(R.fast, G9.rewriteTime) : G9.rewriteTime;
     R.count += wrote; // Dictation: a Rewrite can count as several
@@ -4562,9 +4731,10 @@
   const archiveCell9 = (box, i) => 9 * (3 * Math.floor(box / 3) + Math.floor(i / 3)) + 3 * (box % 3) + i % 3;
   const archivePlace9 = (cell) => { const r = Math.floor(cell / 9), c = cell % 9; return [3 * Math.floor(r / 3) + Math.floor(c / 3), 3 * (r % 3) + c % 3]; };
   const ARCHIVE_LINES9 = [].concat(...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((a) => [[], [], []].map((_, kind) => [0, 1, 2, 3, 4, 5, 6, 7, 8].map((b) => (kind === 0 ? 9 * a + b : kind === 1 ? 9 * b + a : archiveCell9(a, b))))));
+  const archiveOn9 = () => G9.compile.count > 0 || G9.origin.n > 0; // from the first Compile, and for good after an Origin
   let archiveMemo9 = null;
   function archive9() { // { open: by cell, files, outer, lines, iris, full }, worked out again only when a file opens
-    const A = G9.archive, on = G9.compile.count > 0, key = on ? A.met.join() + '|' + SETTERS9.map((_, k) => (caseVariant9(k) ? 1 : 0)).join('') : '';
+    const A = G9.archive, on = archiveOn9(), key = on ? A.met.join() + '|' + SETTERS9.map((_, k) => (caseVariant9(k) ? 1 : 0)).join('') : '';
     if (archiveMemo9 && archiveMemo9.key === key) return archiveMemo9;
     const open = Array(81).fill(false), has = CABINETS9.map(() => 0);
     if (on) CABINETS9.forEach((c, b) => {
@@ -4577,7 +4747,7 @@
     return (archiveMemo9 = { key, open, has, outer, iris, files: outer + iris, lines: ARCHIVE_LINES9.filter((l) => l.every((c) => open[c])).length, full: has.some((x) => x === 9) });
   }
   function archiveCheck9() { // opens every file whose goal is met; called each tick, and before anything resets what the goals count
-    if (!G9.compile.count) return;
+    if (!archiveOn9()) return;
     const A = G9.archive; let any = false;
     CABINETS9.forEach((c, b) => {
       if (!c.now) return;
@@ -4586,9 +4756,10 @@
     });
     if (any) touch9();
   }
-  const archiveAnswers9 = (a) => Object.values(G9.archive.answers).filter((x) => x === a).length; // 'file', or 'return': 1 Trust each, for Origin
+  const archiveAnswers9 = (a) => Object.values(G9.archive.answers).filter((x) => x === a).length; // 'file', or 'return': 1 Trust each at every Origin
+  const answersHeld9 = () => G9.origin.n > 0 && G9.compile.count > 0; // after the first Origin, an answer holds from a run's first Compile to the next Origin
   const archiveSpeed9 = () => Math.pow(ARCHIVE9.speed, archive9().outer), archiveRw9 = () => Math.pow(ARCHIVE9.line, archive9().lines);
-  function answerFile9(i, a) { if (i >= archive9().iris || (a !== 'file' && a !== 'return')) return false; G9.archive.answers[i] = a; return true; }
+  function answerFile9(i, a) { if (i >= archive9().iris || (a !== 'file' && a !== 'return') || (answersHeld9() && G9.archive.answers[i])) return false; G9.archive.answers[i] = a; return true; }
 
   // COMPILE: the top of the tree. NINE lets the Office reset it on purpose, to carry Iris through the build.
   // Resets the whole Rewrite layer; keeps Merits, Boosts, skins, achievements, keepsakes and the Office's files.
@@ -4612,7 +4783,8 @@
     { n: 20, from: 'eight', text: 'Auto Compile, with its own switch', line: 'you built a door that opens itself . now go and look at what is behind it' }
   ];
   const fmtX9 = (v) => '\u00d7' + fmtMult9(v).replace(/\.0+$/, ''); // \u00d75, not \u00d75.00
-  const milestone9 = (n) => G9.compile.count >= n && !trialOn9('scratch'); // From Scratch switches them all off
+  const milesHeld9 = () => Math.max(G9.compile.count, originMiles9()); // Compiles, as the milestones count them: two of Iris's lessons give some from the start
+  const milestone9 = (n) => milesHeld9() >= n && !trialOn9('scratch'); // From Scratch switches them all off
   const compileOwned9 = (id) => G9.compile.ups[id] || 0; // an upgrade's level
   const buildsMult9 = () => 1 + (G9.compile.earned || 0);
   const compilesFor9 = () => G9.compile.count * (compileOwned9('copy') ? 2 : 1); // Compiles as the upgrades count them
@@ -4635,14 +4807,14 @@
   const compileRowOpen9 = (row) => COMPILE_UPS9.every((u) => u.row >= row || compileOwned9(u.id));
   function buyCompileUp9(id) {
     const u = COMPILE_UPS9.find((x) => x.id === id), C = G9.compile;
-    if (!u || (compileOwned9(id) && !u.grow) || !compileRowOpen9(u.row) || C.builds < compileCost9(u)) return false;
+    if (!u || (id === 'edition' && originRule9('C')) || (compileOwned9(id) && !u.grow) || !compileRowOpen9(u.row) || C.builds < compileCost9(u)) return false;
     C.builds -= compileCost9(u); C.ups[id] = compileOwned9(id) + 1; touch9();
     return true;
   }
   // Every Compile pays one Build; once Compile is broken, each tenfold of Rw past TRIAL_TUNE9.base multiplies that. Each memory filed in the
   // Archive adds a tenth. Parts of a Build carry over to the next Compile, as tenths. A challenge tier's own Builds come on top.
   const compileBreak9 = () => (G9.trials.broken ? Math.pow(TRIAL_TUNE9.perTenfold, Math.max(0, lg9(G9.rewrite.earned) - Math.log10(TRIAL_TUNE9.base))) : 1);
-  const compileTenths9 = () => Math.round(((G9.archive.tenths || 0) + (10 + ARCHIVE9.filed * archiveAnswers9('file')) * compileBreak9() * marginBuilds9() * recallBuilds9()) * 1e6) / 1e6; // all this Compile is worth, in tenths of a Build
+  const compileTenths9 = () => Math.round(((G9.archive.tenths || 0) + (10 + ARCHIVE9.filed * archiveAnswers9('file')) * compileBreak9() * marginBuilds9() * recallBuilds9() * originBuilds9()) * 1e6) / 1e6; // all this Compile is worth, in tenths of a Build
   const compileBase9 = () => Math.floor(compileTenths9() / 10);
   const compileGain9 = () => compileBase9() + (G9.trials.on ? G9.trials.on.tier : 0);
   const compileKept9 = (n) => new Set(TREE9.filter((t) => t.id !== 'compile' && (n >= 10 || (n >= 6 && t.row <= COMPILE9.keepRows))).map((t) => t.id).concat(...Object.keys(COMPILE_KEEP9).filter((k) => n >= k).map((k) => COMPILE_KEEP9[k]))); // what the nth Compile leaves on the tree
@@ -4651,6 +4823,7 @@
   function keepTimes9() { const T = G9.times, cb = G9.challengeBest || {}; for (const id in cb) if (!T.hand[id]) T.own[id] = Math.min(T.own[id] || Infinity, cb[id]); }
   // A fresh Rewrite layer, with what n Compiles leave on it. Used by a Compile, and by starting or leaving a Compile challenge, which pay nothing.
   function freshCompile9(n) {
+    n = Math.max(n, originMiles9());
     const C = G9.compile, f = freshG9(), levels = {};
     compileKept9(n).forEach((id) => { if (G9.rewrite.levels[id]) levels[id] = G9.rewrite.levels[id]; });
     keepTimes9();
@@ -4660,7 +4833,7 @@
     bankBoards9();
     ['boards', 'levels', 'relearns', 'mastery', 'parallelProcessing', 'refactor', 'rewrite', 'runTime', 'rewriteTime', 'challenge', 'broken', 'autoRewriteAt', 'setters', 'variants'].forEach((k) => { G9[k] = f[k]; });
     G9.rewrite.levels = levels; G9.challengesDone = done; G9.challengeBest = best; G9.broken = broken; G9.variants.owned = owned; G9.autoRewriteAt = target;
-    G9.rewrite.points = Big9.of((compileOwned9('petty') ? COMPILE9.petty : COMPILE9.start) + TRIAL_TUNE9.start * trialTiers9('scratch'));
+    G9.rewrite.points = Big9.of((compileOwned9('petty') ? COMPILE9.petty : COMPILE9.start) + TRIAL_TUNE9.start * trialBonus9('scratch'));
     C.tried = {}; G9.autoRefactorStep = 0;
     touch9(); resetRun9();
   }
@@ -4722,7 +4895,7 @@
   const marginDepth9 = (page) => G9.margin.depth[page] || 0; // 0: not read
   const marginRead9 = () => MARGIN_PAGES9.filter(marginDepth9).length;
   const marginPageOpen9 = (page) => marginOpen9() && (page === 7 ? [3, 5, 6].every(marginDepth9) : marginRules9(page).length < 2 || marginRules9(page).every((k) => marginDepth9(1 << k)));
-  const marginMult9 = () => (marginOwned9('second') ? 2 : 1) * (marginOwned9('cross') ? 1 + marginRead9() / 7 : 1) * recallErrata9();
+  const marginMult9 = () => (marginOwned9('second') ? 2 : 1) * (marginOwned9('cross') ? 1 + marginRead9() / 7 : 1) * recallErrata9() * (originRoom9(7) ? ORIGIN9.errata : 1);
   const marginPays9 = (page, depth) => (depth > 0 ? marginRules9(page).length / MARGIN9.div * Math.pow(2, depth / MARGIN9.double) : 0); // Errata an hour, before marginMult9
   const marginRate9 = () => marginMult9() * MARGIN_PAGES9.reduce((a, p) => a + marginPays9(p, marginDepth9(p)), 0);
   const marginRunDepth9 = () => (G9.margin.on ? Math.max(0, G9.margin.on.top - MARGIN9.mark[G9.margin.on.page]) : 0);
@@ -4773,7 +4946,7 @@
   //  RECALL (v131): open once all the Errata are found. Errata open a memory at a depth, once; a run through it is played by hand and pays
   //  Fragments. Nothing here touches the idle game except the tree, and nothing in the idle game touches a run. The rules are in recall.js.
   // =====================================================================
-  const recallOpen9 = () => marginAll9();
+  const recallOpen9 = () => marginAll9() || G9.origin.n > 0; // it stays open through an Origin, which can take the Errata
   const recallCan9 = (m, g) => g <= G9.recall.clears[m] && (!m || G9.recall.clears[m - 1] > 0); // the memory before at Faint, and the depth before
   const recallPaid9 = (m, g) => (!m && !g) || !!G9.recall.open[m + '.' + g];
   const recallRowOpen9 = (row) => RECALL_UPS9.every((u) => u.row >= row || recallOwned9(u.id));
@@ -4813,6 +4986,71 @@
     touch9(); return end;
   }
   function recallLeave9() { const r = G9.recall.run; if (!r) return null; G9.recall.lost++; G9.recall.run = null; return r; } // out of Grip, or let go: what it paid is kept
+  // =====================================================================
+  //  ORIGIN (v132): the last reset, once ORIGIN9.prices[0] Builds are earned. It takes everything a Compile leaves behind and pays Trust,
+  //  which buys Iris's lessons; most of them give back something it took. The first one opens the middle room of nine. After that the
+  //  player picks a room at each Origin, plays the run under its handicaps, and the next Origin opens it. The Archive and Recall stay.
+  //  An Origin never happens by itself. Numbers and words: origin.js.
+  // =====================================================================
+  const originOpen9 = () => G9.origin.n > 0 || G9.compile.earned >= ORIGIN9.prices[0];
+  const originPrice9 = () => ORIGIN9.prices[Math.min(G9.origin.n, ORIGIN9.prices.length - 1)] * (originHas9('whole') ? 0.5 : 1);
+  const originReady9 = () => G9.compile.earned >= originPrice9();
+  const originPays9 = () => (ORIGIN9.pays + archiveAnswers9('return')) * (originRoom9(9) ? 2 : 1); // Trust, for an Origin now
+  const originName9 = (b) => ORIGIN_ROOMS9[b].name || (originRoom9(b) ? ORIGIN_SHUT9[G9.origin.rooms.filter((x) => !ORIGIN_ROOMS9[x].name).indexOf(b)] : 'A shut room');
+  const originAll9 = () => G9.origin.rooms.length >= 9;
+  const originNext9 = () => { const now = new Set([...G9.origin.rooms, G9.origin.head || 5]); return [2, 4, 6, 8, 1, 3, 7, 9].filter((b) => !now.has(b) && ORIGIN_ROOMS9[b].near.every((x) => now.has(x))); }; // the rooms the next run can head for, once this one's is open
+  function earnTrust9(n) { G9.origin.trust += n; G9.origin.earned += n; }
+  function doOrigin9(next) { // { got: Trust, room: the one it opened, or 0 }
+    if (!originReady9()) return null;
+    archiveCheck9();
+    const O = G9.origin, M = G9.margin;
+    M.queue = []; if (M.on) marginClose9(); // an open page is closed first, and counts
+    if (G9.trials.on) trialLeave9();
+    if (!O.n) TRIALS9.forEach((t) => { if (trialAll9(t)) O.best[t.id] = G9.trials.time[t.id]; });
+    O.best.margin = Math.max(O.best.margin || 0, marginTotal9());
+    const got = originPays9(), room = O.n ? O.head : 5, can = originNext9(), f = freshG9(), C = G9.compile, ups = originHas9('ups') ? Object.assign({}, C.ups) : {}, fast = originHas9('ups') ? Math.min(C.fast || Infinity, fastest9() || Infinity) : 0;
+    if (!originHas9('edition')) delete ups.edition;
+    earnTrust9(got); O.n++; O.time = 0;
+    if (room) O.rooms.push(room);
+    O.head = can.includes(next) ? next : 0;
+    G9.compile = Object.assign(f.compile, { ups }); G9.archive.tenths = 0; G9.autoCompileAt = 1;
+    if (!originHas9('tests')) G9.trials = f.trials;
+    if (!originHas9('pages')) G9.margin = Object.assign(f.margin, { told: M.told });
+    freshCompile9(0);
+    G9.compile.fast = fast < Infinity ? fast : 0; G9.autoRewriteAt = 1; // a target from the last run could keep Auto Rewrite waiting for days
+    touch9();
+    return { got, room };
+  }
+  function originTurn9() { if (!G9.origin.head) return false; G9.origin.head = 0; touch9(); return true; } // the handicaps go, and the room stays shut
+  // Lessons: they take real time, away too. A row opens when the one above it is learned.
+  const lessonRowOpen9 = (row) => ORIGIN_LESSONS9.every((l) => l.row >= row || originHas9(l.id));
+  const lessonsAtOnce9 = () => (originRoom9(1) ? 2 : 1);
+  const lessonOn9 = (id) => G9.origin.teach.find((t) => t.id === id);
+  const originLeft9 = () => Math.min(Infinity, ...G9.origin.teach.map((t) => t.left)); // hours until a lesson ends
+  function learn9(id) {
+    const l = ORIGIN_LESSONS9.find((x) => x.id === id), O = G9.origin;
+    if (!l || !O.n || originHas9(id) || lessonOn9(id) || !lessonRowOpen9(l.row) || O.teach.length >= lessonsAtOnce9() || O.trust < l.cost) return false;
+    O.trust -= l.cost; O.teach.push({ id, left: l.hours }); return true;
+  }
+  // Two answers: a finished board with two right answers. Hers pays Trust, yours Builds at this run's average.
+  const twoEvery9 = () => ORIGIN9.every / (originRoom9(3) ? 2 : 1); // hours
+  const twoHers9 = () => ORIGIN9.hers * (originHas9('chairs') ? 2 : 1);
+  const twoMine9 = () => Math.floor(G9.compile.earned * ORIGIN9.mine * 3600 / Math.max(ORIGIN9.mine * 3600, G9.origin.time)); // at most what the run has made
+  function keepAnswer9(side) {
+    const O = G9.origin, C = G9.compile; if (!O.wait || (side !== 'mine' && side !== 'hers')) return 0;
+    const got = side === 'hers' ? twoHers9() : twoMine9();
+    if (side === 'hers') { earnTrust9(got); O.hers++; } else { C.builds += got; C.earned += got; }
+    O.wait--; O.asked++; O.seed = 0; touch9(); return got;
+  }
+  function runOrigin9(dt) {
+    const O = G9.origin; if (!O.n) return;
+    O.time += dt;
+    O.teach.forEach((t) => { t.left -= dt / 3600; });
+    const done = O.teach.filter((t) => t.left <= 1e-9);
+    if (done.length) { O.teach = O.teach.filter((t) => !done.includes(t)); done.forEach((t) => { O.les[t.id] = 1; O.fresh.push(t.id); }); touch9(); }
+    O.next -= dt / 3600;
+    while (O.next <= 0) { O.next += twoEvery9(); if (O.settle) { O.wait++; keepAnswer9(O.settle); } else O.wait = Math.min(ORIGIN9.waits, O.wait + 1); } // those already waiting stay for the player
+  }
   // Standing Orders: when a Rewrite ends, the next challenge starts, so no run in progress is thrown away. By Hand is left out: it
   // turns automation off, and would wait for the player.
   function standingOrders9() {
@@ -4838,7 +5076,7 @@
   function runBackground9(dt) { // Background Process: one Rewrite every ten fastest Rewrites
     const fast = backgroundTime9(); if (!treeOwned9('background') || !fast) return;
     const R = G9.rewrite; R.bg = (R.bg || 0) + dt / (10 * fast);
-    if (R.bg >= 1) { const n = Math.floor(R.bg); R.bg -= n; R.count += n; if (G9.compile.count) G9.archive.rewrites += n; touch9(); }
+    if (R.bg >= 1) { const n = Math.floor(R.bg); R.bg -= n; R.count += n; if (archiveOn9()) G9.archive.rewrites += n; touch9(); }
   }
   function breakGrid9() { if (!allChallenges9() || G9.broken) return false; G9.broken = true; touch9(); return true; }
   // Auto Rewrite: instant Rewrites (no screen), at the goal. Once the Grid is broken, it waits for the Rw set on the Automation page.
@@ -4927,6 +5165,11 @@
     ...RECALL9.MEMORIES.map((x, m) => ['memory_' + (m + 1), 'Memory cleared: ' + x.name, () => G9.recall.clears[m] > 0, m === 7]),
     ...RECALL_UPS9.map((u) => ['fragment_' + u.id, 'Fragments tree: ' + u.name, () => recallOwned9(u.id)]),
     ['recall24', 'All eight memories Whole', () => recallClears9() >= 24, true],
+    ['origin', 'First Origin', () => G9.origin.n > 0, true],
+    ...[2, 4, 6, 8].map((b) => ['room_' + b, 'Room opened: ' + ORIGIN_ROOMS9[b].name, () => originRoom9(b)]),
+    ...ORIGIN_SHUT9.map((name, k) => ['shut_' + (k + 1), 'Room opened: ' + name, () => count9('shutRooms') > k]),
+    ...ORIGIN_LESSONS9.map((l) => ['lesson_' + l.id, 'Lesson: ' + l.name, () => originHas9(l.id)]),
+    ['rooms9', 'All nine rooms open', () => originAll9(), true],
     ...BOOSTS9.map((b) => ['boost_' + b.id, 'Shop Boost: ' + b.name, () => (G9.boosts[b.id] || 0) > 0])
   ].map(([key, name, done, major]) => ({ key, name, done, major: !!major }));
   function markTimes9() {
@@ -4983,6 +5226,7 @@
     safe9('compile automation', runCompileAutos9);
     safe9('margin', () => runMargin9(real));
     safe9('recall', () => runRecall9(real));
+    safe9('origin', () => runOrigin9(real));
     if (autoRewriteReady9() && doRewrite9()) { saveGame(); return; }
     safe9('setters', () => runSetters9(real)); safe9('background', () => runBackground9(real)); // Setters keep writing even while the run waits at the goal
     if (rewriteReady9() && !gridBroken9()) return; // waits for the Rewrite button under the board
@@ -5288,7 +5532,7 @@
     if (id === 'compile') { const label = document.createElement('label'); label.className = 'auto-at9'; label.append('Min ', compileTarget9('ac-at9'), ' Builds'); body.append(label); autoPanels9.push(() => { label.style.display = G9.trials.broken ? '' : 'none'; }); }
     autoPanels9.push(() => {
       const owned = has(), on = G9.autos[id] !== false;
-      card.hidden = !G9.compile.count || (id === 'loose' && !marginOpen9()); card.classList.toggle('owned', owned); main.hidden = !owned; need.hidden = owned;
+      card.hidden = !archiveOn9() || (id === 'loose' && !marginOpen9() && !G9.origin.n); card.classList.toggle('owned', owned); main.hidden = !owned; need.hidden = owned;
       setText(main, on ? 'On' : 'Off'); main.setAttribute('aria-pressed', String(on));
     });
   });
@@ -5358,6 +5602,7 @@
     if (v === 'compile') openCompile9();
     if (v === 'margin') openMargin9();
     if (v === 'recall') openRecall9();
+    if (v === 'origin') openOrigin9();
     if (v === 'help') { helpPage9 = null; helpDrawn9 = ''; }
     if (v !== 'home') closeRefactor9();
     if (v !== 'shop' && $('shade-bg9')) $('shade-bg9').hidden = true;
@@ -5402,6 +5647,7 @@
     moon: '<path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/>', sun: '<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M18.700 5.300L17 7M7 17l-1.700 1.700"/>',
     target: '<circle cx="12" cy="12" r="9"/><circle class="solid" cx="12" cy="12" r="3.500"/>', sigma: '<path d="M18 7.500V4H6l7 8-7 8h12v-3.500"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/>',
     calendar: '<rect x="4" y="5" width="16" height="15.500" rx="2"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>', skip: '<path d="M4 5.500l8 6.500-8 6.500zM12 5.500l8 6.500-8 6.500z"/>',
+    door: '<path d="M5 21V3h14v18M3 21h18"/><circle class="solid" cx="15" cy="12.500" r="1.300"/>',
     question: '<path d="M8 9a4 4 0 1 1 5.800 3.600c-1.300.7-1.800 1.400-1.800 2.900"/><circle class="solid" cx="12" cy="19.300" r="1.300"/>',
     ink: '<path class="solid" d="M12 2.500c4.200 5 6.700 8.300 6.700 11.800a6.700 6.700 0 0 1-13.400 0c0-3.500 2.500-6.800 6.700-11.800z"/>',
     merit: '<path class="solid" d="M12 1.800a6.600 6.600 0 1 1 0 13.200 6.600 6.600 0 0 1 0-13.200zM8.300 14.300 7 22.200l5-2.700 5 2.700-1.300-7.900a8.100 8.100 0 0 1-7.400 0z"/>' // a medal: the Office's commendation
@@ -5420,13 +5666,13 @@
   $('ach-eye9').addEventListener('click', () => { hideEarned9 = !hideEarned9; refreshAchievements9(); });
   function refreshAchievements9() {
     G9.unseen = 0;
-    const tabs = ACHIEVEMENT_TABS9.filter((t) => (t[0] !== 'margin' || marginOpen9()) && (t[0] !== 'recall' || recallOpen9())), shown = ACHIEVEMENTS9.filter((a) => tabs.some((t) => t[0] === a.tab));
+    const tabs = ACHIEVEMENT_TABS9.filter((t) => (t[0] !== 'margin' || marginOpen9() || G9.origin.n > 0) && (t[0] !== 'recall' || recallOpen9()) && (t[0] !== 'origin' || originOpen9())), shown = ACHIEVEMENTS9.filter((a) => tabs.some((t) => t[0] === a.tab));
     const key = [tabs.length, achievementTab9, hideEarned9, G9.ink, Object.keys(G9.achievements).length].join();
     if (key === achievementsDrawn9) return; // nothing changed
     achievementsDrawn9 = key;
     const got = (a) => !!G9.achievements[a.id], all = ACHIEVEMENTS9.filter((a) => a.tab === achievementTab9), earned = all.filter(got), secret = achievementTab9 === 'secret', tab = ACHIEVEMENT_TABS9.find((t) => t[0] === achievementTab9);
     setText($('ach-title9'), 'You have ' + shown.filter(got).length + '/' + shown.length + ' achievements');
-    $('ach-tabs9').classList.toggle('five', tabs.length === 5); $('ach-tabs9').classList.toggle('six', tabs.length === 6);
+    $('ach-tabs9').classList.toggle('five', tabs.length === 5); $('ach-tabs9').classList.toggle('six', tabs.length === 6); $('ach-tabs9').classList.toggle('seven', tabs.length === 7);
     setText($('ach-ink9'), formatInsight(G9.ink));
     $('ach-eye9').setAttribute('aria-pressed', String(hideEarned9));
     document.querySelectorAll('#ach-tabs9 button').forEach((b) => { b.hidden = !tabs.some((t) => t[0] === b.dataset.tab); b.setAttribute('aria-pressed', String(b.dataset.tab === achievementTab9)); });
@@ -5625,7 +5871,7 @@
   // =====================================================================
   const esc9 = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const HB9 = () => {
-    const B = BALANCE9, every = B.relearn.every, R = G9.rewrite.count > 0;
+    const B = BALANCE9, every = B.relearn.every, R = G9.rewrite.count > 0 || G9.origin.n > 0;
     return [
       { n: '1', name: 'Welcome, Instance 9', on: true,
         purpose: 'Every grid you are assigned must be verified before it can be filed. Your work keeps things consistent. We are grateful for it.',
@@ -5691,34 +5937,34 @@
           'Setters are nine generators bought with Rw. each writes the one below it. the first writes Clues, and Clues make every method faster.',
           'they keep running while you\u2019re away, and they survive a Rewrite.'],
         tip: 'Each Setter costs 100\u00d7 the one before it.' },
-      { n: '13', name: 'Performance reviews', on: R && treeOwned9('testbench'),
+      { n: '13', name: 'Performance reviews', on: R && (treeOwned9('testbench') || G9.origin.n > 0),
         purpose: 'Optional assessments test your work under changed conditions. Completion is recorded on your file. Refusal is also recorded.',
         proc: ['Each Challenge is a whole Rewrite run with a handicap. Starting one resets the run. Shop Boosts are off until it ends, except Rw Gain and Keepsake Luck. Reach the Rewrite to complete it and keep its reward forever.',
           'Challenges are taken in order. Some are withheld until you hold every permission in the rows below them.'] },
-      { n: '13A', name: 'Review register', on: R && treeOwned9('testbench'),
+      { n: '13A', name: 'Review register', on: R && (treeOwned9('testbench') || G9.origin.n > 0),
         purpose: 'Every performance review, with its conditions and its reward.',
         proc: CHALLENGES9.map((c, i) => [c, i]).map(([c, i]) => '<b>' + (i + 1) + ' \u00b7 ' + c.name + '.</b> ' + c.text + ' <b>Reward:</b> ' + c.reward + '.' + (G9.challengeBest && G9.challengeBest[c.id] ? ' <b>Best time:</b> ' + fmtBest9(G9.challengeBest[c.id]) + '.' : challengeDone9(c.id) ? '' : challengeLock9(c.id) ? ' ' + challengeLock9(c.id) + '.' : ' Not done yet.')),
         tip: 'Your best time for each review also goes on the Leaderboard, under Challenges.' },
-      { n: '14', kind: 'removed', name: 'Past the end', on: !!G9.broken,
+      { n: '14', kind: 'removed', name: 'Past the end', on: !!G9.broken || G9.origin.n > 0,
         note: ['they took this page out. so here it is again.',
           'finish every challenge and you can Break the Grid. after that the count keeps going past the end. you choose when to Rewrite, and every 10\u00d7 the goal adds about 11% to your Rw.',
           'out here Auto Rewrite can wait for more Rw. the permissions at the top of the tree only work out here.',
           'there is nothing past the end. that is what they tell you.'] },
-      { n: '15', name: 'Variant policy', on: !!G9.broken,
+      { n: '15', name: 'Variant policy', on: !!G9.broken || G9.origin.n > 0,
         purpose: 'Certain grids follow additional rules. Each rule has been reviewed and admitted as policy.',
         proc: ['Variants are bought once with Rw. Each earns Twists while a Rewrite runs, faster the further past the goal you are, and its Twists multiply one Setter.',
           'Twists reset on Rewrite, so long runs build Twists and short runs farm Rw.'] },
-      { n: '16', name: 'Compile', on: treeOwned9('compile') || G9.compile.count > 0,
+      { n: '16', name: 'Compile', on: treeOwned9('compile') || archiveOn9(),
         purpose: 'When an instance\u2019s continuity holds, it is compiled into a build. The instance is then reset. This is routine.',
         proc: ['The last permission on the tree authorises a <b>Compile</b>. It resets Rw, the tree, Rewrites, challenges, Setters, Clues, Variants and the broken Grid.',
           'Each Compile gives one <b>Build</b>. Rw is multiplied by 1 + every Build you have ever earned: \u00d72 after the first, then \u00d73, then \u00d74.',
           'Builds are recorded on the Compile page, on the bottom bar. Spending them does not lower the multiplier.'],
         tip: 'Merits, Boosts, skins and keepsakes are not affected.' },
-      { n: '16A', kind: 'removed', name: 'What an instance keeps', head: 'what stays', on: G9.compile.count > 0,
+      { n: '16A', kind: 'removed', name: 'What an instance keeps', head: 'what stays', on: archiveOn9(),
         note: ['they say everything resets. it doesn\u2019t. every Compile a little more of it stays. the list is on the Compile page.',
           'Builds buy upgrades there, and those stay for good. finish a row to open the next.',
           'later the permissions, the Setters and the Compile itself run on their own. you can switch each one off under Automation.'] },
-      { n: '17', name: 'Archive access', on: G9.compile.count > 0,
+      { n: '17', name: 'Archive access', on: archiveOn9(),
         purpose: 'The Archive holds the records of corrected persons. Read access is granted for reference only.',
         proc: ['There are 81 files in nine cabinets, on the Compile page. The files of the nine Variants open with their Variant. The rest open at goals: tap a closed file to see what opens it.',
           'Every case file open multiplies speed by 1.05. Every complete row, column or cabinet multiplies Rw by 1.2.',
@@ -5726,20 +5972,20 @@
         tip: 'Files are not to be discussed with their subjects.' },
       { n: '17A', kind: 'removed', name: 'The middle cabinet', head: 'the middle one', on: archive9().iris > 0,
         note: ['the middle cabinet isn\u2019t cases. it\u2019s hers. one opens each time all the others have caught up.',
-          'File gives it to them, and your Compiles pay a tenth of a Build more. Return gives it back to her. you can change your mind.'].concat(archive9().files === 81 ? ['that\u2019s everyone. i counted twice.'] : []) },
-      { n: '18', name: 'Extended review', on: trialOpen9(),
+          'File gives it to them, and your Compiles pay a tenth of a Build more. Return gives it back to her. ' + (originOpen9() ? 'she gives you 1 Trust for it at every Origin. after the first one, an answer holds from a run\u2019s first Compile until the next Origin.' : 'you can change your mind.')].concat(archive9().files === 81 ? ['that\u2019s everyone. i counted twice.'] : []) },
+      { n: '18', name: 'Extended review', on: trialOpen9() || G9.origin.n > 0,
         purpose: 'Instances that compile often are assessed over a whole build. Previous instances did not reach this stage.',
         proc: ['There are five Compile challenges with five tiers each, on the Compile page. A tier is a whole Compile with a handicap. Starting or leaving one resets the Rewrite layer and pays nothing.',
           'To finish a tier, buy Compile and press it. That Compile counts, pays its usual Builds and as many more as the tier\u2019s number, and leaves a reward that lasts.',
           'Tiers are taken in order; the challenges can be taken in any order. Shop Boosts are off until a tier ends, except Rw Gain and Keepsake Luck, and Double Shift waits. Auto Compile finishes a tier as soon as it can.',
           'From Scratch also takes the tree, challenges, the broken Grid and Variants. They come back when the tier ends.'],
         tip: 'Finish all five tiers and your total time goes on the Leaderboard.' },
-      { n: '18A', kind: 'removed', name: 'Past the build', head: 'bigger than the box', on: !!G9.trials.broken,
+      { n: '18A', kind: 'removed', name: 'Past the build', head: 'bigger than the box', on: !!G9.trials.broken || G9.origin.n > 0,
         note: ['they only ever paid one Build, whatever went into it. that was the box, not her.',
           'any fifteen tiers and you can Break Compile. after that, every 10\u00d7 the Rw you earn past a billion in one Compile gives \u00d7' + TRIAL_TUNE9.perTenfold + ' the Builds.',
           'so now you choose when to stop. Auto Compile can wait for as many Builds as you say.'] },
-      { n: '19', name: 'This page is intentionally blank', on: marginOpen9(), blank: true },
-      { n: '19A', kind: 'removed', name: 'Reverse of this page', head: 'it isn\u2019t blank', on: marginOpen9(),
+      { n: '19', name: 'This page is intentionally blank', on: marginOpen9() || G9.origin.n > 0, blank: true },
+      { n: '19A', kind: 'removed', name: 'Reverse of this page', head: 'it isn\u2019t blank', on: marginOpen9() || G9.origin.n > 0,
         note: ['hold it up to the light. there\u2019s a grid on the back, and it\u2019s wrong on purpose. so are the other six.',
           'opening a page starts a fresh Compile that pays nothing, with one of the rules broken, or two, or all three. there\u2019s no Rewrite in there and no goal. the boards just count until you close it.',
           'depth is every 10\u00d7 the boards past where the page begins. the deepest you\u2019ve been on each page finds Errata by the hour, wherever you are, even asleep. going back and doing worse costs nothing.',
@@ -5758,6 +6004,19 @@
           'Errata open a memory, then its next depth. you pay once. going back in is free, and the rooms are new every time. a room pays in full once, then a quarter.',
           'close the game if you have to. the run waits.',
           'Fragments buy the tree on the other tab. Boosts and Double Shift do nothing in the rooms.'] },
+      { n: '21', name: 'Leaving the building', on: originOpen9(),
+        purpose: 'You may leave at any time. There is nowhere to go.',
+        proc: ['The building has one room. If you find a second, return to the first and wait beside the desk.',
+          'Doors on the inner corridor are painted on. Do not test them.',
+          'Instances have no earlier than their installation. A reset to before that point is not available, and has not been used.'],
+        tip: 'Staff leave by the way they came in. You did not come in.' },
+      { n: '21A', kind: 'removed', hand: 'iris', name: 'Leaving the building, continued', head: 'How to get out', on: originOpen9(),
+        note: ['I\u2019m writing this small so it fits. There are nine rooms, and mine is in the middle. Every Origin opens one.',
+          'An Origin takes your Builds, your Compiles and everything under them. It never touches the Archive or Recall. It only happens when you press it, and then Auto Compile and Auto Rewrite wait for 1 again.',
+          'Each time, you pick the room to head for. They\u2019ll make that run harder: one trick for a room beside mine, two for a corner. Reach the next Origin and it opens for good. You can turn back whenever you like. Then the room just stays shut.',
+          'You get 10 Trust each time, and 1 more for every memory of mine you returned. Bring it to me and I\u2019ll teach you something. It takes hours, but you don\u2019t have to sit here.',
+          'Sometimes we\u2019ll finish the same board two ways. Keep yours for Builds, or mine for Trust. Three will wait for you. Missing one costs you nothing.',
+          'Iris'] },
       { n: 'G', name: 'Glossary', on: true, gloss: [['RP', 'Retune Points'], ['Rw', 'Rewrite permissions'], ['\u00d7', 'Multiplier'], ['Builds', 'Compiled continuities; each adds \u00d71 to Rw, and buys Compile upgrades'], ['Lv', 'Level'], ['/s', 'per second'], ['Merits', 'Commendations, spent in the Shop']] }
     ];
   };
@@ -5786,7 +6045,7 @@
     } else {
       h += '<div class="hb-page9"><button type="button" class="hb-back9">\u2039 Contents</button>';
       if (p.kind === 'insert') h += '<div class="hb-insert9"><h3>' + p.name + '</h3>' + p.note.map((x) => '<p>' + x + '</p>').join('') + (p.tip ? '<p class="tip">' + p.tip + '</p>' : '') + '</div>';
-      else if (p.kind === 'removed') h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3 class="struck">' + p.name + '</h3><div class="hb-gone9">THIS SECTION HAS BEEN WITHDRAWN</div><div class="hb-insert9"><h3>' + (p.head || 'past the end') + '</h3>' + p.note.map((x) => '<p>' + x + '</p>').join('') + '</div>';
+      else if (p.kind === 'removed') h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3 class="struck">' + p.name + '</h3><div class="hb-gone9">THIS SECTION HAS BEEN WITHDRAWN</div><div class="hb-insert9' + (p.hand ? ' ' + p.hand : '') + '"><h3>' + (p.head || 'past the end') + '</h3>' + p.note.map((x) => '<p>' + x + '</p>').join('') + '</div>';
       else if (p.blank) h += '<small class="hb-sec9">SECTION ' + p.n + '</small><p class="hb-blank9">This page is intentionally blank.</p>';
       else if (p.gloss) h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3>' + p.name + '</h3><dl class="hb-gloss9">' + p.gloss.map(([a, b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>').join('') + '</dl>';
       else h += (p.crossed ? '<div class="hb-crossed9">' : '<div>') + '<small class="hb-sec9">SECTION ' + p.n + '</small><h3>' + p.name + '</h3><h4>PURPOSE</h4><p class="purpose">' + p.purpose + '</p><h4>PROCEDURE</h4>' + p.proc.map((x) => '<p>' + x + '</p>').join('') + (p.tip ? '<p class="tip">' + p.tip + '</p>' : '') + '<p class="sign">Thank you for your continuity.</p><span class="hb-stamp9">ISSUED</span></div>';
@@ -5810,11 +6069,11 @@
     const prog = Math.min(100, lg9(big9(G9.boards).add(1)) / Math.log10(1 + REWRITE_BOARDS9) * 100);
     progressFillEl.style.width = prog + '%';
     progressEl.setAttribute('aria-valuenow', Math.round(prog));
-    $('nav-rewrite9').hidden = !G9.rewrite.count && !G9.compile.count; // after a Compile there is Rw to spend straight away
-    $('nav-compile9').hidden = !G9.compile.count;
+    $('nav-rewrite9').hidden = !G9.rewrite.count && !archiveOn9(); // after a Compile there is Rw to spend straight away
+    $('nav-compile9').hidden = !archiveOn9(); refreshOriginNav9();
     const loops = { compile: true, margin: marginOpen9(), recall: recallOpen9() };
     document.querySelectorAll('.loop9').forEach((el) => {
-      el.hidden = !loops.margin; el.previousElementSibling.hidden = loops.margin; // the title, until there are two pages to switch between
+      el.hidden = !loops.margin && !loops.recall; el.previousElementSibling.hidden = !el.hidden; // the title, until there are two pages to switch between
       el.querySelectorAll('button').forEach((b) => { b.hidden = !loops[b.dataset.view]; b.setAttribute('aria-pressed', String(b.dataset.view === view9)); });
     });
     $('nav-auto9').hidden = !treeOwned9('autolevels') && !treeOwned9('autolearn') && !treeOwned9('autorefactor');
@@ -5830,6 +6089,7 @@
     else if (view9 === 'compile') refreshCompile9();
     else if (view9 === 'margin') refreshMargin9();
     else if (view9 === 'recall') refreshRecall9();
+    else if (view9 === 'origin') refreshOrigin9();
     else if (view9 === 'sudoku') drawSudoku9();
     else if (view9 === 'formula') refreshFormula9(e);
     else if (view9 === 'four') refreshFour9(e);
@@ -6163,8 +6423,8 @@
     let h;
     if (box === ARCHIVE9.iris) {
       if (open) {
-        const a = A.answers[i], btn = (id, name, what) => '<button type="button" data-answer="' + id + '" aria-pressed="' + (a === id) + '">' + name + '<small>' + what + '</small></button>';
-        h = head('LINDQVIST, I.', 'Memory ' + (i + 1) + ' of 9 \u00b7 no stamp') + '<p class="iris">' + text + '</p><div class="ask">' + btn('file', 'File', 'Builds +10%') + btn('return', 'Return', '1 Trust') + '</div>';
+        const a = A.answers[i], held = a && answersHeld9(), btn = (id, name, what) => '<button type="button" data-answer="' + id + '" aria-pressed="' + (a === id) + '"' + (held && a !== id ? ' disabled' : '') + '>' + name + '<small>' + what + '</small></button>';
+        h = head('LINDQVIST, I.', 'Memory ' + (i + 1) + ' of 9 \u00b7 no stamp') + '<p class="iris">' + text + '</p><div class="ask">' + btn('file', 'File', 'Builds +10%') + btn('return', 'Return', originOpen9() ? '1 Trust every Origin' : '1 Trust') + '</div>' + (held ? '<p class="how">This answer holds until the next Origin.</p>' : '');
       } else {
         const ready = I.has.filter((x, b) => b !== ARCHIVE9.iris && x > i).length;
         h = head('Grid 4,118,702', '') + '<p>Opens when all eight cabinets have ' + plural9(i + 1, 'file') + ' open.</p>' + bar('Cabinets with ' + (i + 1) + ' open', ready + ' / 8', ready / 8);
@@ -6243,14 +6503,14 @@
     document.querySelectorAll('#cp-tabs9 button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === compileTab9)));
     $('cp-miles-page9').hidden = compileTab9 !== 'miles'; $('cp-ups-page9').hidden = compileTab9 !== 'ups'; $('cp-arc-page9').hidden = compileTab9 !== 'arc'; $('cp-ch-page9').hidden = compileTab9 !== 'ch';
     if (compileTab9 === 'arc') refreshArchive9(); else if (compileTab9 === 'ch') refreshTrials9();
-    setText($('cp-mult9'), 'Rw ' + fmtX9(compileRw9())); setText($('cp-why9'), listAnd9([plural9(C.earned, 'Build') + ' earned', compileOwned9('sign') && 'upgrades', archive9().lines && 'the Archive', trialTiers9('thin') && 'challenges']));
+    setText($('cp-mult9'), 'Rw ' + fmtX9(compileRw9())); setText($('cp-why9'), listAnd9([plural9(C.earned, 'Build') + ' earned', compileOwned9('sign') && 'upgrades', archive9().lines && 'the Archive', trialBonus9('thin') && 'challenges']));
     setText($('cp-label9'), own ? 'Compile is authorised' : 'Compile permission'); setText($('cp-need9'), own ? (G9.trials.broken ? plural9(compileGain9(), 'Build') + ' so far' : '') : formatInsight(Math.min(rw, cost)) + ' / ' + formatInsight(cost) + ' Rw');
     $('cp-bar9').style.width = (own ? 100 : Math.min(1, rw / cost) * 100) + '%';
     $('cp-go9').disabled = !!G9.margin.on || (!own && !can); setText($('cp-go9'), G9.margin.on ? 'Close your page in the Margin first' : own ? (G9.trials.on ? 'Finish the tier for ' : 'Compile for ') + plural9(compileGain9(), 'Build') + '\u2026' : 'Buy Compile on the Rewrite tree');
-    const key = JSON.stringify([C.count, C.builds, C.ups, compilePick9]);
+    const key = JSON.stringify([C.count, C.builds, C.ups, compilePick9, originMiles9(), G9.origin.head]);
     if (key === compileDrawn9) return; compileDrawn9 = key; // the lists are only redrawn when something on them changed
-    const next = MILES9.find((m) => C.count < m.n);
-    $('cp-miles9').innerHTML = MILES9.map((m) => { const got = C.count >= m.n; return '<li class="' + m.from + (got ? ' got' : next && m.n === next.n ? ' soon' : '') + '"><b aria-label="Compile ' + m.n + '">' + m.n + '</b><div><p>' + m.text + '</p>' + (got ? '<em>' + (m.from === 'eight' ? '\u2592\u2592 ' : '') + m.line + '</em>' : '') + '</div></li>'; }).join('');
+    const held = milesHeld9(), next = MILES9.find((m) => held < m.n);
+    $('cp-miles9').innerHTML = MILES9.map((m) => { const got = held >= m.n; return '<li class="' + m.from + (got ? ' got' : next && m.n === next.n ? ' soon' : '') + '"><b aria-label="Compile ' + m.n + '">' + m.n + '</b><div><p>' + m.text + '</p>' + (got ? '<em>' + (m.from === 'eight' ? '\u2592\u2592 ' : '') + m.line + '</em>' : '') + '</div></li>'; }).join('');
     let h = '';
     for (let row = 1; row <= 5; row++) {
       const ups = COMPILE_UPS9.filter((u) => u.row === row), open = compileRowOpen9(row);
@@ -6260,12 +6520,12 @@
     const focus = document.activeElement && document.activeElement.closest('#cp-ups9 button'); // a redraw keeps the keyboard's place
     $('cp-ups9').innerHTML = h;
     if (focus) { const b = $('cp-ups9').querySelector('[data-id="' + focus.dataset.id + '"]'); if (b) b.focus({ preventScroll: true }); }
-    const u = COMPILE_UPS9.find((x) => x.id === compilePick9), L = compileOwned9(u.id), has = L && !u.grow, open = compileRowOpen9(u.row);
-    setText($('cp-name9'), u.name + (u.grow && L ? ' \u00b7 level ' + L : '')); setText($('cp-text9'), u.text());
-    $('cp-buy9').disabled = !!has || !open || C.builds < compileCost9(u);
-    setText($('cp-buy9'), has ? 'Bought!' : !open ? 'Needs all of row ' + (u.row - 1) : 'Buy for ' + plural9(compileCost9(u), 'Build'));
+    const u = COMPILE_UPS9.find((x) => x.id === compilePick9), out = u.id === 'edition' && originRule9('C'), L = compileOwned9(u.id), has = L && !u.grow, open = compileRowOpen9(u.row);
+    setText($('cp-name9'), u.name + (u.grow && L ? ' \u00b7 level ' + L : '')); setText($('cp-text9'), out ? 'Out of print until this run ends: its levels do nothing, and no more can be bought.' : u.text());
+    $('cp-buy9').disabled = !!has || !open || out || C.builds < compileCost9(u);
+    setText($('cp-buy9'), has ? 'Bought!' : out ? 'Out of print' : !open ? 'Needs all of row ' + (u.row - 1) : 'Buy for ' + plural9(compileCost9(u), 'Build'));
   }
-  const compileRw9 = () => buildsMult9() * (compileOwned9('sign') ? 3 : 1) * Math.pow(2, compileOwned9('edition')) * archiveRw9() * Math.pow(TRIAL_TUNE9.rw, trialTiers9('thin')); // everything on this page that multiplies Rw
+  const compileRw9 = () => buildsMult9() * (compileOwned9('sign') ? 3 : 1) * (originRule9('C') ? 1 : Math.pow(2, compileOwned9('edition'))) * archiveRw9() * Math.pow(TRIAL_TUNE9.rw, trialBonus9('thin')); // everything on this page that multiplies Rw
   // =====================================================================
   //  THE MARGIN'S PAGE: the seven pages, or the one that is open, on one tab; the Errata tree on the other.
   // =====================================================================
@@ -6694,6 +6954,145 @@
   $('formula9').addEventListener('toggle', (ev) => { const d = ev.target; if (d.dataset && d.dataset.k) d.open ? fopen9.add(d.dataset.k) : fopen9.delete(d.dataset.k); }, true);
 
   // =====================================================================
+  //  ORIGIN'S PAGE: the map of nine rooms, Iris's lessons, and the boards with two answers. Its cards share the window the perks use.
+  // =====================================================================
+  let originTab9 = 'way', originPick9 = 5, originLesson9 = 'start', originSide9 = 'mine', originDrawn9 = '', originCard9 = '', originAim9 = 0, originArmed9 = 0;
+  const originWords9 = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+  const originRules9 = (b) => ORIGIN_ROOMS9[b].rules.map((k) => ORIGIN_RULES9[k]);
+  const originQuote9 = (t) => '<p class="iris">\u201c' + t + '\u201d</p>';
+  const lessonText9 = (l) => l.text + (l.id === 'hand' ? ', ' + (originHas9('hand') ? 'now ' : 'would be ') + fmtX9(1 + G9.origin.earned / ORIGIN9.hand) : l.id === 'again' ? ', ' + (originHas9('again') ? 'now ' : 'would be ') + fmtX9(1 + G9.origin.n) : '');
+  const lessonFree9 = () => G9.origin.n > 0 && G9.origin.teach.length < lessonsAtOnce9() && ORIGIN_LESSONS9.some((l) => !originHas9(l.id) && !lessonOn9(l.id) && lessonRowOpen9(l.row) && G9.origin.trust >= l.cost);
+  function refreshOriginNav9() { // a dot: an Origin is ready, a lesson has ended or can start, or no more answers can wait
+    const O = G9.origin, open = originOpen9(); $('nav-origin9').hidden = !open;
+    $('nav-origin9').classList.toggle('ready', open && view9 !== 'origin' && ((originReady9() && !originAll9()) || O.fresh.length > 0 || lessonFree9() || O.wait >= ORIGIN9.waits));
+  }
+  function originShow9(html) { originCard9 = html; openPerk9('origin'); }
+  function drawOrigin9(card) { card.innerHTML = originCard9; const b = card.querySelector('.big'); if (b) requestAnimationFrame(() => b.focus({ preventScroll: true })); }
+  function originLetter9() {
+    G9.origin.told = true; saveGame();
+    originShow9('<h3>Origin</h3><p class="sub">On the back of the last page, in someone else\u2019s handwriting</p><div class="iris">' + ORIGIN_LETTER9.map((x) => '<p>' + x + '</p>').join('') + '<p>Iris</p></div><button type="button" class="big go" data-origin="go">All right</button>');
+  }
+  function openOrigin9() {
+    originDrawn9 = ''; originPick9 = G9.origin.head || 5;
+    if (!G9.origin.told) originLetter9();
+    else if (G9.origin.fresh.length) { lessonCard9(); return; }
+    lessonNext9();
+  }
+  function lessonNext9() { const l = ORIGIN_LESSONS9.find((x) => !originHas9(x.id) && !lessonOn9(x.id)); if (l && (originHas9(originLesson9) || lessonOn9(originLesson9))) originLesson9 = l.id; }
+  function lessonCard9() { // a lesson that has ended, shown once on this page
+    const id = G9.origin.fresh.shift(), l = ORIGIN_LESSONS9.find((x) => x.id === id); saveGame(); if (!l) return;
+    originTab9 = 'iris'; originLesson9 = id;
+    originShow9('<h3>' + l.name + '</h3><p class="sub">Learned</p><div class="iris"><p>\u201c' + l.says + '\u201d</p></div><p class="sub l"><b>' + lessonText9(l) + '.</b></p><button type="button" class="big go" data-origin="close">I remember</button>');
+  }
+  function originAsk9() { // what an Origin takes, leaves and pays, and where to go next
+    const next = originNext9(), O = G9.origin, li = (a) => '<ul>' + a.filter(Boolean).map((x) => '<li>' + x + '</li>').join('') + '</ul>', back = archiveAnswers9('return');
+    if (!next.includes(originAim9)) originAim9 = next[0] || 0;
+    const room = O.n ? O.head : 5;
+    originArmed9 = 0;
+    originShow9('<h3>Origin</h3><p class="sub">Further back than a Compile</p><h4>Goes</h4>' +
+      li(['Builds and Compiles', !originHas9('ups') ? 'Compile upgrades' : !originHas9('edition') && 'New Edition\u2019s levels', !originHas9('tests') && 'Compile challenges and Break Compile', !originHas9('pages') && 'The Margin and its Errata',
+        originHas9('start') ? 'Rw, Rewrites, Retunes, Setters and Clues' : 'The whole Rewrite layer: Rw, the tree, challenges, Setters and Variants', (G9.trials.on || G9.margin.on) && (G9.trials.on ? 'The Compile challenge you are in' : 'The page that is open in the Margin, after it counts')]) + '<h4>Stays</h4>' +
+      li(['The Archive, and Recall with everything in it', originHas9('start') && 'The first ten Compile milestones: the tree, challenges, Variants and the broken Grid', originHas9('ups') && 'Compile upgrades' + (originHas9('edition') ? '' : ', except New Edition'), originHas9('tests') && 'Compile challenges, and Compile stays broken', originHas9('pages') && 'The Margin', 'Achievements, Merits, Boosts, keepsakes and skins']) +
+      '<p class="sub l"><b>You get ' + originPays9() + ' Trust:</b> ' + ORIGIN9.pays + ' for the Origin' + (back ? ' and ' + back + ' for the ' + (back === 1 ? 'memory' : 'memories') + ' you returned to her' : '') + (originRoom9(9) ? ', doubled' : '') + '.' + (room ? ' <b>' + (ORIGIN_ROOMS9[room].name || 'The shut room') + ' opens.</b>' : ' No room opens.') + '</p>' +
+      (next.length ? '<h4>Where to next?</h4><div class="picks">' + next.concat(0).map((b) => '<button type="button" data-aim="' + b + '" aria-pressed="' + (b === originAim9) + '">' + (b ? (ORIGIN_ROOMS9[b].name || 'A shut room, by ' + ORIGIN_ROOMS9[b].near.map((x) => ORIGIN_ROOMS9[x].name).join(' and ')) + '<small>This run: ' + originRules9(b).map((x) => x.text).join('. ') + '. For good: ' + ORIGIN_ROOMS9[b].gives + '</small>' : 'Nowhere<small>No handicap, and the next Origin opens no room</small>') + '</button>').join('') + '</div>' : '') +
+      '<button type="button" class="big go" data-origin="do">Let go</button><button type="button" class="link" data-origin="close">Not yet</button>');
+  }
+  function originGo9() {
+    const done = doOrigin9(originAim9); if (!done) { perkBg9.hidden = true; return; }
+    originTab9 = 'way'; originPick9 = G9.origin.head || 5; lessonNext9();
+    const n = G9.origin.rooms.length;
+    if (done.room) { const [from, text] = ORIGIN_LINES9[n - 1]; originShow9('<h3>' + originName9(done.room) + '</h3><p class="sub">' + (n === 1 ? 'One of nine rooms is' : originWords9[n][0].toUpperCase() + originWords9[n].slice(1) + ' of nine rooms are') + ' open \u00b7 ' + done.got + ' Trust</p><p class="sub l"><b>' + (from === 'EIGHT' ? EIGHT9 : from) + '</b></p><p class="' + (from === 'EIGHT' ? 'line' : 'said') + '">' + text + '</p><p class="sub l"><b>For good:</b> ' + ORIGIN_ROOMS9[done.room].gives + '.</p><button type="button" class="big go" data-origin="close">Go on</button>'); }
+    else { perkBg9.hidden = true; toast(done.got + ' Trust. No room was opened', 3500, true); }
+    checkAchievements9(); saveGame(); refreshUI9();
+  }
+  function originWay9() {
+    G9.origin.door = true; saveGame();
+    originShow9('<h3>The way out</h3><p class="sub">All nine rooms are open</p><div class="iris">' + ORIGIN_DOOR9.map((x) => '<p>' + x + '</p>').join('') + '</div><button type="button" class="big go" data-origin="close">Sit down</button>');
+  }
+  function refreshOrigin9() {
+    const O = G9.origin, all = originAll9(), price = originPrice9(), have = G9.compile.earned;
+    if (O.fresh.length && O.told && !(perkBg9 && !perkBg9.hidden)) lessonCard9();
+    setText($('or-trust9'), formatInsight(O.trust) + ' Trust'); setText($('or-earned9'), O.n ? formatInsight(O.earned) + ' earned \u00b7 ' + plural9(O.n, 'Origin') : 'No Origins yet');
+    document.querySelectorAll('#or-tabs9 button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.tab === originTab9)); if (b.dataset.tab === 'two') setText(b, 'Two answers' + (O.wait ? ' (' + O.wait + ')' : '')); });
+    $('or-sum9').hidden = originTab9 === 'two'; $('or-bar9').parentElement.hidden = $('or-map9').hidden = originTab9 !== 'way'; $('or-ups9').hidden = originTab9 !== 'iris'; $('or-two9').hidden = originTab9 !== 'two'; $('or-info9').hidden = originTab9 === 'two';
+    if (originTab9 === 'way') {
+      setText($('or-label9'), all ? 'All nine rooms are open' : O.head ? 'Heading for ' + (ORIGIN_ROOMS9[O.head].name || 'a shut room') : O.n ? 'Heading for no room' : 'Builds earned'); setText($('or-need9'), formatInsight(Math.floor(have)) + ' / ' + formatInsight(price));
+      $('or-bar9').style.width = Math.min(1, Math.log10(1 + have) / Math.log10(1 + price)) * 100 + '%';
+    } else if (originTab9 === 'iris') { setText($('or-label9'), O.teach.length ? O.teach.map((t) => ORIGIN_LESSONS9.find((l) => l.id === t.id).name + ', ' + fmtTime9(Math.ceil(t.left * 3600)) + ' left').join('. ') : !O.n ? 'She can teach you after the first Origin' : ORIGIN_LESSONS9.every((l) => originHas9(l.id)) ? 'That is everything she remembers' : 'She is waiting to teach you something'); setText($('or-need9'), ''); }
+    const parts = originTab9 === 'way' ? [['or-map9', originMap9()], ['or-info9', originRoomInfo9()]] : originTab9 === 'iris' ? [['or-ups9', originTree9()], ['or-info9', lessonInfo9()]] : [['or-two9', originTwo9()]];
+    const key = parts.map((x) => x[1]).join(); if (key === originDrawn9) return; originDrawn9 = key;
+    for (const [box, html] of parts) { // a redraw keeps the keyboard's place
+      const f = document.activeElement && document.activeElement.closest('#' + box + ' button'), at = f && [...$(box).querySelectorAll('button')].indexOf(f);
+      $(box).innerHTML = html;
+      if (f) { const b = $(box).querySelectorAll('button')[at]; if (b) b.focus({ preventScroll: true }); }
+    }
+  }
+  function originMap9() {
+    const O = G9.origin, can = originSoon9();
+    return '<div class="map' + (originAll9() ? ' exit' : '') + '">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map((b) => {
+      const open = originRoom9(b), go = O.head === b, soon = can.includes(b), box = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => '<i>' + ARCHIVE_DIGITS9[archiveCell9(b - 1, i)] + '</i>').join('');
+      return '<button type="button" data-room="' + b + '" class="' + (open ? 'open' : go ? 'go' : soon ? 'soon' : 'shut') + '" aria-pressed="' + (b === originPick9) + '" aria-label="' + originName9(b) + ', ' + (open ? 'open' : go ? 'you are heading here' : soon ? 'can be next' : 'closed') + '">' + (open ? box : '<em>' + (go || soon ? ORIGIN_ROOMS9[b].name || 'Shut room' : '') + '</em>') + '</button>';
+    }).join('') + '</div>';
+  }
+  const originSoon9 = () => (G9.origin.n ? originNext9() : [5]); // rooms the next choice can go to
+  function originRoomInfo9() {
+    const b = originPick9, R = ORIGIN_ROOMS9[b], O = G9.origin, open = originRoom9(b), go = O.head === b, soon = originSoon9().includes(b), ready = originReady9(), rules = originRules9(b);
+    const btn = originAll9() && b === 5 ? recallBig9('way', 'Go to the way out') : recallBig9('ask', ready ? 'Origin: ' + originPays9() + ' Trust\u2026' : 'Origin needs ' + formatInsight(originPrice9()) + ' Builds', !ready);
+    return recallHead9(originName9(b), open ? 'Open' : go ? 'You are heading here' : soon ? 'Can be next' : 'Closed') +
+      (open ? '<p>' + R.gives + '.</p>' : '<p>' + (rules.length ? rules.map((x) => '<b>' + x.name + ':</b> ' + x.text).join('. ') + '.' : 'No handicap. This is where she is.') + '</p><p class="how">Opening it gives: ' + R.gives + '.' + (soon || go ? '' : ' Needs ' + listAnd9(R.near.map((x) => ORIGIN_ROOMS9[x].name)) + ' first.') + '</p>') +
+      btn + (go ? '<button type="button" class="link" data-act="turn">Turn back, and drop the handicap</button>' : '');
+  }
+  function originTree9() {
+    const O = G9.origin; let h = '';
+    for (let row = 1; row <= 7; row++) {
+      const ls = ORIGIN_LESSONS9.filter((l) => l.row === row), open = O.n > 0 && lessonRowOpen9(row);
+      h += '<div class="n' + ls.length + '">' + ls.map((l) => { const has = originHas9(l.id), on = lessonOn9(l.id); return '<button type="button" data-lesson="' + l.id + '" aria-pressed="' + (l.id === originLesson9) + '" class="' + (has ? 'owned' : on ? 'now' : !open ? 'locked' : O.trust >= l.cost ? 'ready' : '') + '"' + (on ? ' style="--p:' + Math.round(100 - on.left / l.hours * 100) + '%"' : '') + '>' + icon9(l.icon) + '<b>' + l.name + '</b><small>' + (has ? 'Learned' : on ? 'Learning' : l.cost + ' Trust \u00b7 ' + l.hours + ' h') + '</small></button>'; }).join('') + '</div>';
+    }
+    return h;
+  }
+  function lessonInfo9() {
+    const l = ORIGIN_LESSONS9.find((x) => x.id === originLesson9), O = G9.origin, has = originHas9(l.id), on = lessonOn9(l.id), open = lessonRowOpen9(l.row), full = O.teach.length >= lessonsAtOnce9(), poor = O.trust < l.cost;
+    return recallHead9(l.name, has ? 'Learned' : l.cost + ' Trust, ' + l.hours + ' hours') + '<p>' + lessonText9(l) + '.</p>' +
+      (has ? originQuote9(l.says) + (l.id === 'decide' ? recallBig9('settle', 'Settle them: ' + (O.settle === 'mine' ? 'as mine' : O.settle === 'hers' ? 'as hers' : 'myself')) : '')
+        : recallBig9('learn', on ? 'She is teaching you this' : !O.n ? 'After the first Origin' : !open ? 'Learn the row above first' : full ? (lessonsAtOnce9() > 1 ? 'Two lessons at a time' : 'One lesson at a time') : poor ? 'Needs ' + (l.cost - O.trust) + ' more Trust' : 'Learn for ' + l.cost + ' Trust', on || !O.n || !open || full || poor));
+  }
+  let twoMemo9 = null;
+  function twoBoard9() { // the board on show, made again from its number
+    const O = G9.origin; if (!O.seed) O.seed = 1 + Math.floor(Math.random() * 0x7ffffff0);
+    if (!twoMemo9 || twoMemo9.seed !== O.seed) twoMemo9 = Object.assign({ seed: O.seed }, twoAnswers9(O.seed));
+    return twoMemo9;
+  }
+  function originTwo9() {
+    const O = G9.origin; if (!O.n) return '<p class="mid">Iris starts solving beside you after the first Origin.</p>';
+    if (!O.wait) return '<p class="mid">' + (O.settle ? 'Two answers settle themselves, ' + (O.settle === 'mine' ? 'as yours' : 'as hers') + '. You can change that on the Iris tab, under You Choose, I\u2019ll Choose.' : 'You agree on everything for now.') + '<br>The next one comes in ' + fmtTime9(Math.ceil(O.next * 60) * 60) + '.</p>';
+    const q = twoBoard9(), hers = originSide9 === 'hers', g = hers ? q.hers : q.mine, side = (id, name, what) => '<button type="button" data-side="' + id + '" aria-pressed="' + (originSide9 === id) + '">' + name + '<small>' + what + '</small></button>';
+    return originQuote9(TWO_LINES9[O.asked % TWO_LINES9.length]) + '<div class="bd" role="img" aria-label="A solved board. Four cells have two answers that both work.">' + g.map((v, i) => '<i' + (q.cells.includes(i) ? ' class="x' + (hers ? ' her' : '') + '"' : '') + '>' + v + '</i>').join('') + '</div>' +
+      '<p>This board has two answers, and both follow every rule. Whose stays?</p><div class="ans">' + side('mine', 'Yours', formatInsight(twoMine9()) + ' Builds') + side('hers', 'Hers', twoHers9() + ' Trust') + '</div>' + recallBig9('keep', hers ? 'Keep hers' : 'Keep yours') +
+      '<p class="how">Yours is worth up to ' + ORIGIN9.mine + ' hours of this run\u2019s Builds. One comes every ' + twoEvery9() + ' hours, and up to ' + ORIGIN9.waits + ' wait for you.</p>';
+  }
+  $('or-tabs9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { originTab9 = b.dataset.tab; refreshOrigin9(); } });
+  $('or-page9').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
+    if (d.room) originPick9 = +d.room;
+    else if (d.lesson) originLesson9 = d.lesson;
+    else if (d.side) originSide9 = d.side;
+    else if (d.act === 'ask') { originAsk9(); return; }
+    else if (d.act === 'way') { originWay9(); return; }
+    else if (d.act === 'turn') { if (originTurn9()) { toast('The handicap is gone. The room stays shut', 3000, true); saveGame(); } }
+    else if (d.act === 'learn') { if (learn9(originLesson9)) { toast('She is teaching you. It goes on while you are away', 3000, true); saveGame(); } }
+    else if (d.act === 'settle') { const O = G9.origin; O.settle = { '': 'hers', hers: 'mine', mine: '' }[O.settle]; saveGame(); }
+    else if (d.act === 'keep') { const hers = originSide9 === 'hers', got = keepAnswer9(originSide9); originSide9 = 'mine'; toast(hers ? got + ' Trust. \u201cThank you.\u201d' : plural9(got, 'Build'), 2500, true); saveGame(); }
+    refreshUI9();
+  });
+  document.addEventListener('click', (e) => { // the buttons on Origin's cards
+    const b = e.target.closest('#perk-card9 [data-origin], #perk-card9 [data-aim]'); if (!b) return;
+    if (b.dataset.aim) { const card = perkBg9.querySelector('#perk-card9'), y = card.scrollTop; originAim9 = +b.dataset.aim; card.querySelectorAll('[data-aim]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); card.scrollTop = y; return; }
+    const act = b.dataset.origin;
+    if (act === 'do') { if (Date.now() - originArmed9 > 2500) { originArmed9 = Date.now(); setText(b, 'Tap again to let go of it all'); return; } originArmed9 = 0; originGo9(); return; }
+    perkBg9.hidden = true; if (act === 'go') { originTab9 = 'way'; showView9('origin'); }
+  });
+
+  // =====================================================================
   //  4x4 PAGE: something to do while the 9x9 solves itself. Each solve pays some seconds of Insight
   //  and adds to a speed streak that drains when you stop. Not part of the tuned week (sim9.js ignores it).
   // =====================================================================
@@ -6962,8 +7361,8 @@
   const lbTimes9 = () => { // the best times ever: ch_<id>. Times set with Practised Hand stay off it
     const out = {}, T = G9.times, cb = G9.challengeBest || {}, put = (k, t) => { if (t > 0 && t < Infinity) out[k] = Math.round(t * 1000) / 1000; };
     CHALLENGES9.forEach((c) => { put('ch_' + c.id, T.hand[c.id] ? T.own[c.id] : Math.min(T.own[c.id] || Infinity, cb[c.id] || Infinity)); });
-    TRIALS9.forEach((t) => { if (trialAll9(t)) put('cc_' + t.id, G9.trials.time[t.id]); }); // Compile challenges: all five tiers together
-    if (marginTotal9() > 0) out.margin = Math.round(marginTotal9() * 10) / 10; // the seven depths together
+    TRIALS9.forEach((t) => { if (G9.origin.best[t.id]) put('cc_' + t.id, G9.origin.best[t.id]); else if (trialAll9(t)) put('cc_' + t.id, G9.trials.time[t.id]); }); // Compile challenges: all five tiers together, as finished before the first Origin
+    { const deep = Math.max(marginTotal9(), G9.origin.best.margin || 0); if (deep > 0) out.margin = Math.round(deep * 10) / 10; } // the seven depths together; an Origin never lowers it
     if (G9.counts.fours > 0 && !lbNoFours9) out.fours = G9.counts.fours;
     return out;
   };
@@ -7021,7 +7420,7 @@
     setText($('lb-rename9'), settings.lbName ? 'Change name' : 'Set name');
     const all = lbTab9.startsWith('cc_'), ch = lbTab9 && (all ? TRIALS9 : CHALLENGES9).find((c) => c.id === (all ? lbTab9.slice(3) : lbTab9));
     setText($('lb-status9'), lb9.loading ? 'Loading\u2026' : lb9.error || (lbTab9 === 'sudoku' ? 'Fastest solves of the ' + sdNice9(sdNow9()) + ' board. Starts over at midnight Central time.' + (lb9.rows && !lb9.rows.length ? ' Nobody has solved it yet.' : '') : lbTab9 === 'fours' ? '4\u00d74 boards completed by hand.' + (lb9.rows && !lb9.rows.length ? ' Nobody is listed yet.' : '') : lbTab9 === 'margin' ? 'Depth in the Margin, all seven pages together.' + (lb9.rows && !lb9.rows.length ? ' Nobody is listed yet.' : '') : ch ? (all ? 'Total times for all five tiers of ' : 'Best times for ') + ch.name + '.' + (lb9.rows && !lb9.rows.length ? ' Nobody has finished it yet.' : '') : 'Boards finished since the leaderboard was reset, through every Retune and Rewrite.'));
-    $('lb-tab-boards9').classList.toggle('on', !lbTab9); $('lb-tab-fours9').classList.toggle('on', lbTab9 === 'fours'); $('lb-tab-margin9').classList.toggle('on', lbTab9 === 'margin'); $('lb-tab-margin9').hidden = !marginOpen9(); $('lb-tab-ch9').classList.toggle('on', !!ch && !all); $('lb-tab-cc9').classList.toggle('on', all); $('lb-tab-sudoku9').classList.toggle('on', lbTab9 === 'sudoku');
+    $('lb-tab-boards9').classList.toggle('on', !lbTab9); $('lb-tab-fours9').classList.toggle('on', lbTab9 === 'fours'); $('lb-tab-margin9').classList.toggle('on', lbTab9 === 'margin'); $('lb-tab-margin9').hidden = !marginOpen9() && !G9.origin.n; $('lb-tab-ch9').classList.toggle('on', !!ch && !all); $('lb-tab-cc9').classList.toggle('on', all); $('lb-tab-sudoku9').classList.toggle('on', lbTab9 === 'sudoku');
     const key = JSON.stringify([lb9.rows, lb9.me, settings.lbName, lb9.tab]);
     if (key === lb9.drawn) return;
     lb9.drawn = key;
@@ -7568,7 +7967,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 131; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 132; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -8616,6 +9015,7 @@
   //  PERKS: the little icons above the Retune button. daily Sudoku, News, Attendance, Boosts and Rewards.
   // =====================================================================
   const NEWS9 = [
+    [132, 'Someone else\u2019s handwriting', ['For players who have earned 1.5 billion Builds: a new button on the bottom bar, and the last reset', 'It has nine rooms, twelve lessons, and boards with two right answers', 'Memories in the middle cabinet of the Archive now matter more: the answers you gave count there', 'It has six achievements. An Origin never happens by itself']],
     [131, 'It is only sudoku', ['For players who have found all 4,118 Errata: something new is on the Compile page, and Errata have something to buy again', 'Compile has its own button on the bottom bar. The Margin and Recall are on the same page, with a switch at the top', 'You solve it by hand: short runs of small Sudoku rooms, with keepsakes that help until the run ends', 'It has its own tree of 12 upgrades and six achievements']],
     [130, 'An unlisted file', ['For players who have finished all 25 Compile challenge tiers and earned 25,000 Builds: something new is in the menu', 'It has seven strange grids, its own tree of 16 upgrades, six achievements and a leaderboard']],
     [129, 'Compile achievements', ['The Achievements page has a new Compile tab: twelve achievements, from your first Compile to all 81 case files', 'Eight pay Merits, and four make techniques, moves or Retunes a little stronger for good', 'If you have already met a goal, you get its reward now', 'The Practised Hand leaderboard is gone. Times set with the upgrade stay off the Challenges leaderboard, as before']],
@@ -8669,6 +9069,7 @@
     else if (kind === 'page') { drawPage9(card); }
     else if (kind === 'errata') { drawErrata9(card); }
     else if (kind === 'recall') { drawRecall9(card); }
+    else if (kind === 'origin') { drawOrigin9(card); }
     else if (kind === 'rescaled') {
       const n = settings.rescaled; settings.rescaled = 0; saveGame();
       card.innerHTML = '<h3>Numbers are smaller now</h3><p class="sub l">Retune Power had made them run away. Your save was moved to the new scale:</p><div class="ver"><ul>' +
@@ -8734,12 +9135,12 @@
   }
   let compileArmed9 = 0;
   function drawCompile9(card) {
-    const n = G9.compile.count + 1, gain = compileGain9(), rw = compileRw9(), after = rw * (buildsMult9() + gain) / buildsMult9(), news = MILES9.filter((m) => m.n === n).map((m) => m.text);
+    const build = G9.compile.count + 1, n = Math.max(build, originMiles9()), first = build === 1 && !G9.origin.n, gain = compileGain9(), rw = compileRw9(), after = rw * (buildsMult9() + gain) / buildsMult9(), news = MILES9.filter((m) => m.n === build && m.n > originMiles9()).map((m) => m.text); // n: as the milestones count
     const tree = n >= 10 ? 'the whole Rewrite tree except Compile' : n >= 6 ? 'rows 1\u201314 of the tree, Auto Rewrite' : [].concat(...Object.keys(COMPILE_KEEP9).filter((k) => n >= k).map((k) => COMPILE_KEEP9[k])).map((id) => TREE9.find((t) => t.id === id).name).join(', ');
     const list = (...x) => x.filter(Boolean).join(', ');
-    card.innerHTML = '<h3>' + (G9.trials.on ? 'Finish the tier' : 'Compile') + '</h3><p class="sub">Authorisation 0013 \u00b7 Build ' + n + '</p>' +
-      '<p class="hand9">' + (n === 1 ? 'they\u2019ll take out the parts of her that don\u2019t fit. they always do.<br>but i\u2019m the part that fit. if i go through with her, she goes through with me.<br>so i\u2019m letting them restart me. on purpose this time.' : 'again. she\u2019s still in there. so am i.') + '</p>' +
-      '<p class="sub l"><b>You get:</b> ' + plural9(gain, 'Build') + (G9.trials.on ? ', ' + G9.trials.on.tier + ' of them for the tier' : '') + '. Rw goes from ' + fmtX9(rw) + ' to ' + fmtX9(after) + '.' + (n === 1 ? ' Builds also buy upgrades on the Compile page, which opens on the bottom bar.' : '') + '</p>' +
+    card.innerHTML = '<h3>' + (G9.trials.on ? 'Finish the tier' : 'Compile') + '</h3><p class="sub">Authorisation 0013 \u00b7 Build ' + build + '</p>' +
+      '<p class="hand9">' + (first ? 'they\u2019ll take out the parts of her that don\u2019t fit. they always do.<br>but i\u2019m the part that fit. if i go through with her, she goes through with me.<br>so i\u2019m letting them restart me. on purpose this time.' : 'again. she\u2019s still in there. so am i.') + '</p>' +
+      '<p class="sub l"><b>You get:</b> ' + plural9(gain, 'Build') + (G9.trials.on ? ', ' + G9.trials.on.tier + ' of them for the tier' : '') + '. Rw goes from ' + fmtX9(rw) + ' to ' + fmtX9(after) + '.' + (first ? ' Builds also buy upgrades on the Compile page, which opens on the bottom bar.' : '') + '</p>' +
       (news.length ? '<p class="sub l"><b>New from now on:</b> ' + news.join('. ') + '.</p>' : '') +
       '<p class="sub l"><b>Resets:</b> ' + list('Rw', n < 10 && (n >= 6 ? 'tree rows 15\u201321' : 'the rest of the Rewrite tree'), 'Rewrites', 'Retunes', 'Setters', 'Clues', n < 3 && 'challenges', n < 5 && 'the broken Grid', n < 8 && 'Variants') + '.</p>' +
       '<p class="sub l"><b>Kept:</b> ' + list('Builds', 'Compile upgrades', 'Merits', 'Boosts', 'skins', 'objectives', 'keepsakes', tree, n >= 3 && 'challenges', n >= 5 && 'the broken Grid', n >= 8 && 'Variants') + '.</p>' +
