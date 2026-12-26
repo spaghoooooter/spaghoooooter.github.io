@@ -858,13 +858,13 @@
   #refwin-box9 h2 { flex: 1; margin: 0; padding: .7rem 0 .7rem 56px; text-align: center; font-size: 1.25rem; font-weight: 650; letter-spacing: .02em; }
   #refwin-close9 { width: 56px; height: 52px; border: 0; border-left: 1.5px solid var(--border-strong); background: none; color: var(--text); cursor: pointer; }
   #refwin-close9 svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-  #refwin-grid9 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 8px 10px; }
+  #refwin-grid9 { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 8px; padding: 8px 8px 10px; }
   .rt9 { display: flex; flex-direction: column; min-width: 0; padding: 0 0 6px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--cell-bg); color: var(--text); font: inherit; text-align: center; cursor: pointer; touch-action: manipulation; }
   .rt9:disabled { cursor: default; }
   .rt9:disabled .rt-now9, .rt9:disabled .rt-next9 { opacity: .75; }
   .rt9.armed { border-color: var(--text); box-shadow: 0 0 0 2px var(--text); background: var(--cell-selected); }
   .rt9 h3 { margin: 0 0 4px; padding: .45rem .3rem; border-bottom: 1px solid var(--border); font-size: .82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rt9 p { margin: 2px .35rem; font-size: .72rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .rt9 p { margin: 2px .35rem; min-height: 2.5em; font-size: clamp(.58rem, 3vw, .72rem); line-height: 1.25; white-space: pre; font-variant-numeric: tabular-nums; }
   .rt9 .rt-next9 { color: var(--text-muted); }
   .rt-bar9 { position: relative; height: 22px; margin: 6px 6px 0; border: 1px solid var(--border-strong); border-radius: 6px; overflow: hidden; background: var(--bg); }
   .rt-bar9 i { position: absolute; inset: 0 auto 0 0; background: var(--cell-selected); }
@@ -1425,6 +1425,14 @@
   #board9[data-stat-tier="8"] .cell.hl::after { border: 4px dotted var(--border-strong); }
   #board9[data-stat-tier="9"] .cell.hl::after { border: 4px dashed var(--border-strong); }
   #board9[data-stat-tier] .cell.hl-aff:not(.hl)::after { border: 2px dashed var(--border-strong); }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
   /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -3287,7 +3295,10 @@
   const variantCost9 = (k) => VARIANT_TUNE9.cost * Math.pow(VARIANT_TUNE9.growth, k);
   const variantsOpen9 = () => !!G9.broken;
   const variantOwned9 = (k) => !!G9.variants.owned[k];
-  const pastGoal9 = () => Math.max(0, lg9(G9.boards) - Math.log10(REWRITE_BOARDS9)); // tenfolds past the goal
+  const pastGoal9 = () => Math.max(0, lg9(G9.boards) - Math.log10(REWRITE_BOARDS9)); // tenfolds past the goal, since the last Retune (Twists)
+  // What a Rewrite counts: with the Grid broken, the most boards reached since the last Rewrite, so a Retune never lowers it. Otherwise the boards now.
+  const rewriteTop9 = () => (gridBroken9() && !G9.margin.on ? Big9.max(big9(G9.rewriteTop), big9(G9.boards)) : big9(G9.boards));
+  const rewritePast9 = () => Math.max(0, lg9(rewriteTop9()) - Math.log10(REWRITE_BOARDS9)); // tenfolds past the goal, for the Rw
   const twistRate9 = (k) => (variantOwned9(k) ? VARIANT_TUNE9.rate * Math.pow(1 + pastGoal9(), 2) / (k + 1) * (treeOwned9('plottwist') ? 3 : 1) * (compileOwned9('threads') ? 5 : 1) : 0);
   const twistMult9 = (k) => Math.pow(1 + (G9.variants.twists[k] || 0), VARIANT_TUNE9.exp);
   function runVariants9(dt) { if (!variantsOpen9()) return; for (let k = 0; k < 9; k++) if (variantOwned9(k)) G9.variants.twists[k] = Math.min(1e300, G9.variants.twists[k] + twistRate9(k) * dt); }
@@ -3778,6 +3789,7 @@
   function freshG9() {
     return {
       boards: 0,                                            // since last Retune; Rewrite needs REWRITE_BOARDS9 of these
+      rewriteTop: 0,                                        // the most boards has been since the last Rewrite; Retunes leave it (see rewriteTop9)
       levels: {},                                           // per-run: 'level:singles'
       relearns: {},                                         // per-run
       mastery: {},                                          // per-run: what each technique's moves have added to its multiplier
@@ -3969,13 +3981,13 @@
   function addBoards9(n) { // n already includes batch; boards are a Big9 and have no ceiling once the Grid is broken
     n = big9(n); let b = big9(G9.boards);
     if (!gridBroken9()) { const room = Big9.of(REWRITE_BOARDS9).sub(b); if (n.gt(room)) n = Big9.max(0, room); }
-    G9.boards = b.add(n);
+    G9.boards = b.add(n); G9.rewriteTop = Big9.max(big9(G9.rewriteTop), G9.boards);
     if (G9.margin.on) G9.margin.on.top = Math.max(G9.margin.on.top, lg9(G9.boards)); // the most at any moment: Retunes start the count over
     G9.rankBoards = Math.min(1e300, G9.rankBoards + num9(n));
     G9.rewriteBoards = Math.min(1e300, G9.rewriteBoards + num9(n)); // lifetime totals are plain numbers (screens and the leaderboard)
     G9.allBoards = Math.max(G9.allBoards, Math.min(1e300, G9.pastBoards + G9.rewriteBoards)); // never goes down: the leaderboard refuses a lower total
   }
-  function rewriteReady9() { return !G9.margin.on && big9(G9.boards).gte(REWRITE_BOARDS9); }
+  function rewriteReady9() { return !G9.margin.on && rewriteTop9().gte(REWRITE_BOARDS9); }
   const atWall9 = () => rewriteReady9() && !gridBroken9(); // boards stop here unless the Grid is broken
 
   // =====================================================================
@@ -4605,7 +4617,7 @@
     G9.refactor.count++; if (archiveOn9()) G9.archive.retunes++;
     logRun9('rt', into, G9.runTime, 'retune', logBig9(gain));
     feedBoost9(into, gain);
-    G9.boards = Big9.ZERO;
+    G9.rewriteTop = Big9.max(big9(G9.rewriteTop), big9(G9.boards)); G9.boards = Big9.ZERO;
     resetRun9();
     return true;
   }
@@ -4618,7 +4630,7 @@
     G9.autoRefactorStep = 0; // Automate Retune's sequence starts from the top in every new Rewrite run, challenges included
     const f = freshG9();
     bankBoards9(); // the lifetime total carries on
-    G9.boards = f.boards; G9.refactor = f.refactor; G9.rewriteTime = 0; G9.variants.twists = Array(9).fill(0); logStart9('rewrite');
+    G9.boards = f.boards; G9.rewriteTop = f.rewriteTop; G9.refactor = f.refactor; G9.rewriteTime = 0; G9.variants.twists = Array(9).fill(0); logStart9('rewrite');
     resetRun9();
   }
   function doRewrite9() {
@@ -4638,7 +4650,7 @@
     return true;
   }
   function rewriteGain9() { // past the goal (once broken), each 10x the goal multiplies it by BREAK9.perTenfold
-    const past = gridBroken9() ? pastGoal9() * Math.log10(BREAK9.perTenfold) : 0; // log10 of the bonus
+    const past = gridBroken9() ? rewritePast9() * Math.log10(BREAK9.perTenfold) : 0; // log10 of the bonus
     return statB9('rw').mul(Big9.fromLog10(past)).floor();
   }
   // =====================================================================
@@ -4781,12 +4793,11 @@
   // Resets the whole Rewrite layer; keeps Merits, Boosts, skins, achievements, keepsakes and the Office's files.
   // v125: Compiles (the count) unlock milestones; Builds (the currency) buy the Compile upgrades, and every Build ever earned adds
   // 1 to a multiplier on Rw. It used to double Rw per Build, which ran away. Paced with bot9.js: see the Compile layer design.
-  const COMPILE9 = { hand: 1e4, start: 50, petty: 1500, edition: 40, editionGrow: 4, keepRows: 14 };
+  const COMPILE9 = { hand: 1e4, petty: 1500, edition: 40, editionGrow: 4, keepRows: 14 };
   const COMPILE_KEEP9 = { 1: ['autolevels', 'autorelearn', 'autolearn', 'autoparallel'], 2: ['testbench', 'autorefactor'], 4: ['autorewrite'] };
   // Milestones, by Compiles done. from: whose voice the line is in ('' : it slips through unexplained). The Office is never told.
   const MILES9 = [
     { n: 1, from: '', text: 'Keeps Automation, Auto Relearn, Auto Learn and Auto Parallel', line: 'The hands know the order before you do.' },
-    { n: 1, from: '', text: 'Every Compile starts with 50 Rw', line: 'There is something in your pocket. You did not put it there.' },
     { n: 2, from: '', text: 'Keeps Test Bench and Auto Retune', line: 'You have sat this test before.' },
     { n: 3, from: '', text: 'Keeps challenges and their best times', line: 'The answers are already filled in, in your writing.' },
     { n: 4, from: 'nine', text: 'Keeps Auto Rewrite and its Rw target', line: 'left it running. don\u2019t turn round to check.' },
@@ -4808,7 +4819,7 @@
   const COMPILE_UPS9 = [
     { id: 'hand',     row: 1, cost: 1,  icon: 'target', name: 'Practised Hand', text: () => 'Challenges finished in an earlier Compile run 10,000\u00d7 faster' }, // that is all nine: no Compile without them
     { id: 'routine',  row: 1, cost: 1,  icon: 'bolt',   name: 'Old Routine', text: () => 'Speed \u00d7(1 + Compiles), ' + nowMult9('routine', 1 + compilesFor9()), mods: () => [{ stat: 'rate.*', op: 'mult', v: 1 + compilesFor9() }] },
-    { id: 'petty',    row: 1, cost: 1,  icon: 'bag',    name: 'Petty Cash', text: () => 'Every Compile starts with 1,500 Rw instead of 50' },
+    { id: 'petty',    row: 1, cost: 1,  icon: 'bag',    name: 'Petty Cash', text: () => 'Every Compile starts with 1,500 Rw' },
     { id: 'staff',    row: 2, cost: 3,  icon: 'moon',   name: 'Night Staff', text: () => 'Setters \u00d7(1 + Builds earned), ' + nowMult9('staff', buildsMult9()) },
     { id: 'sign',     row: 2, cost: 3,  icon: 'pencil', name: 'Countersigned', label: 'Counter\u00adsigned', text: () => 'Rw \u00d73', mods: () => [{ stat: 'rw', op: 'mult', v: 3 }] },
     { id: 'standing', row: 2, cost: 5,  icon: 'robot',  name: 'Standing Orders', text: () => 'After a Rewrite, challenges start by themselves, slowest best time first: each once a Compile, except By Hand. Needs Auto Rewrite on' },
@@ -4848,9 +4859,9 @@
     const target = n >= 4 ? G9.autoRewriteAt : f.autoRewriteAt; // Auto Rewrite is kept from the 4th Compile, with its target
     if (fastest9()) C.fast = Math.min(C.fast || Infinity, fastest9());
     bankBoards9();
-    ['boards', 'levels', 'relearns', 'mastery', 'parallelProcessing', 'refactor', 'rewrite', 'runTime', 'rewriteTime', 'challenge', 'broken', 'autoRewriteAt', 'setters', 'variants'].forEach((k) => { G9[k] = f[k]; });
+    ['boards', 'rewriteTop', 'levels', 'relearns', 'mastery', 'parallelProcessing', 'refactor', 'rewrite', 'runTime', 'rewriteTime', 'challenge', 'broken', 'autoRewriteAt', 'setters', 'variants'].forEach((k) => { G9[k] = f[k]; });
     G9.rewrite.levels = levels; G9.challengesDone = done; G9.challengeBest = best; G9.broken = broken; G9.variants.owned = owned; G9.autoRewriteAt = target;
-    G9.rewrite.points = Big9.of((compileOwned9('petty') ? COMPILE9.petty : COMPILE9.start) + TRIAL_TUNE9.start * trialBonus9('scratch'));
+    G9.rewrite.points = Big9.of((compileOwned9('petty') ? COMPILE9.petty : 0) + TRIAL_TUNE9.start * trialBonus9('scratch'));
     C.tried = {}; G9.autoRefactorStep = 0;
     touch9(); resetRun9();
   }
@@ -6041,7 +6052,7 @@
         tip: 'Your best time for each review also goes on the Leaderboard, under Challenges.' },
       { n: '14', kind: 'removed', name: 'Past the end', on: !!G9.broken || G9.origin.n > 0,
         note: ['they took this page out. so here it is again.',
-          'finish every challenge and you can Break the Grid. after that the count keeps going past the end. you choose when to Rewrite, and every 10\u00d7 the goal adds about 11% to your Rw.',
+          'finish every challenge and you can Break the Grid. after that the count keeps going past the end. you choose when to Rewrite, and every 10\u00d7 the goal adds about 11% to your Rw. the furthest you got is what counts, so a Retune never lowers it.',
           'out here Auto Rewrite can wait for more Rw. the permissions at the top of the tree only work out here.',
           'there is nothing past the end. that is what they tell you.'] },
       { n: '15', name: 'Variant policy', on: !!G9.broken || G9.origin.n > 0,
@@ -6160,7 +6171,7 @@
     document.body.dataset.skin = skin9().style || '';
     document.body.classList.toggle('instant9', e.boardsPerSecond > 0.25); // boards too fast to watch: skins skip their entrance (Redacted starts barred)
     setText(rate9El, fmtSmall9(e.ips) + ' Insight/s · ' + fmtSmall9(e.boardsPerSecondB) + ' boards/s'); // always one line: placeRefactor9 shrinks it if it would run under Retune
-    const prog = Math.min(100, lg9(big9(G9.boards).add(1)) / Math.log10(1 + REWRITE_BOARDS9) * 100);
+    const prog = Math.min(100, lg9(rewriteTop9().add(1)) / Math.log10(1 + REWRITE_BOARDS9) * 100);
     progressFillEl.style.width = prog + '%';
     progressEl.setAttribute('aria-valuenow', Math.round(prog));
     $('nav-rewrite9').hidden = !G9.rewrite.count && !archiveOn9(); // after a Compile there is Rw to spend straight away
@@ -6309,8 +6320,9 @@
       const t = refactorTiles9[id], def = REFACTOR_BOOSTS9[id], L = G9.refactor.levels[id] || 0, max = L >= def.max, xp = G9.refactor.xp[id] || 0, cost = def.cost(L);
       const powered = (n) => (def.powered ? n * (1 + BALANCE9.boosts.power.effect * (G9.refactor.levels.power || 0)) : n);
       setText(t.h, '#' + (t.k + 1) + ' ' + def.name);
-      setText(t.now, '[Lv ' + L + '] ' + sci9(def.text(powered(L))));
-      setText(t.next, max ? 'MAX' : '[Lv ' + (L + 1) + '] ' + sci9(def.text(powered(L + 1))));
+      const line = (n) => '[Lv ' + n + '] ' + sci9(def.text(powered(n))).replace(' \u00d7', '\n\u00d7'); // the value always gets its own line, so the four tiles match whatever the numbers
+      setText(t.now, line(L));
+      setText(t.next, max ? 'MAX' : line(L + 1));
       t.fill.style.width = (max ? 100 : Math.min(100, 100 * num9(big9(xp).div(cost)))) + '%';
       t.fill.classList.toggle('gain', false);
       const bar = max ? 'MAX' : sci9(formatInsight(big9(xp).floor()) + ' / ' + formatInsight(cost) + (!g.isZero() ? ' (+' + formatInsight(g) + ')' : ''));
@@ -6983,7 +6995,7 @@
     const resets = [fstat9('points', 'points', 'Retune points', (v) => '\u00d7' + fx9(v), 'now worth ' + formatInsight(refactorGain9()) + ' RP'),
       fstat9('relearn', 'relearn', 'Relearn power', (v) => '\u00d7' + fx9(v), 'each Relearn multiplies speed by this')];
     if (G9.rewrite.count || rewriteReady9()) {
-      const rw = fstat9('rw', 'rw', 'Rw per Rewrite', fx9, gridBroken9() ? 'past the goal \u00d7' + fx9(Math.pow(BREAK9.perTenfold, pastGoal9())) + ' \u2192 ' + formatInsight(rewriteGain9()) : '');
+      const rw = fstat9('rw', 'rw', 'Rw per Rewrite', fx9, gridBroken9() ? 'past the goal \u00d7' + fx9(Math.pow(BREAK9.perTenfold, rewritePast9())) + ' \u2192 ' + formatInsight(rewriteGain9()) : '');
       resets.push(rw);
     }
     // 4. Every source of every bonus, grouped by where it comes from
@@ -7008,7 +7020,7 @@
       ], 'ips', 'Insight per board \u00d7 boards per second'),
       frow9('Resets', '', resets, 'resets'),
       frow9('Bonuses', mods.length + '', sources, 'sources'),
-      frow9('Totals', '', [frow9('Played', fmtTime9(G9.time)), frow9('Boards this Rewrite', formatInsight(G9.boards), null, '', 'goal ' + REWRITE_TEXT9),
+      frow9('Totals', '', [frow9('Played', fmtTime9(G9.time)), frow9('Boards this Rewrite', formatInsight(rewriteTop9()), null, '', 'goal ' + REWRITE_TEXT9),
         frow9('All boards ever', formatInsight(G9.allBoards)), frow9('Retunes', String(G9.refactor.count)), frow9('Rewrites', String(G9.rewrite.count)),
         ...(G9.rewrite.best ? [frow9('Best Rewrite', fmtTime9(G9.rewrite.best))] : [])], 'totals')
     ].join('');
@@ -8096,7 +8108,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 134; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 135; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -8156,7 +8168,7 @@
     if (f.rewrite.earned === undefined || (!f.rewrite.earned && f.rewrite.count)) f.rewrite.earned = f.rewrite.count; // before v83
     if (d.nine.G.pastBoards === undefined) { f.pastBoards = f.allBoards; f.rewriteBoards = 0; } // saves before v77: one running total
     // v111: these are Big9 now; saves keep them as "m|e" (older saves as plain numbers), so both are read back
-    f.boards = big9(f.boards); f.refactor.earned = big9(f.refactor.earned);
+    f.boards = big9(f.boards); f.rewriteTop = Big9.max(big9(f.rewriteTop), f.boards); f.refactor.earned = big9(f.refactor.earned);
     for (const k in f.refactor.xp) f.refactor.xp[k] = big9(f.refactor.xp[k]);
     for (const k in f.mastery) f.mastery[k] = big9(f.mastery[k]);
     f.rewrite.points = big9(f.rewrite.points); f.rewrite.earned = big9(f.rewrite.earned); if (f.rewrite.lastGain !== undefined) f.rewrite.lastGain = big9(f.rewrite.lastGain);
@@ -8172,7 +8184,7 @@
     if (d.nine.G.marks === undefined) beginMarks9();
     if (d.nine.G.log === undefined) { G9.log.since = Math.round(G9.clock.all); G9.log.at = {}; } // a game from before the play log: what came earlier isn't in it
     switchTo9();
-    fx.value = gridBroken9() ? 0.12 * rewriteReady9() : fractureFor(num9(G9.boards)); // a saved break is already broken
+    fx.value = fractureNow9(); // a saved break is already broken
     mode = 'nine';
     lastTick9 = Date.now();
     rescale121(d);
@@ -8498,6 +8510,8 @@
     return Math.max(0, (journey - FX.startAt) / (1 - FX.startAt));
   }
 
+  const fractureNow9 = () => (gridBroken9() ? 1 : fractureFor(num9(G9.boards))); // a broken Grid stays fully shattered, whatever the board count
+
   // drawBoard(ctx, size) paints the intact board; boardKey() changes whenever that picture would.
   function createFracture(canvas, drawBoard, boardKey) {
     const ctx = canvas.getContext('2d');
@@ -8765,7 +8779,7 @@
   function fractureFrame9(now) {
     requestAnimationFrame(fractureFrame9);
     const on = stack9El.classList.contains('active');
-    fx.target = !on ? 0 : fxPreview9 >= 0 ? fxPreview9 : gridBroken9() ? Math.min(0.12, fractureFor(num9(G9.boards))) : fractureFor(num9(G9.boards));
+    fx.target = !on ? 0 : fxPreview9 >= 0 ? fxPreview9 : fractureNow9();
     const show = on && (fx.target > 0 || fx.value > 0);
     if (show !== fxShown9) {
       fxShown9 = show;
@@ -9145,6 +9159,7 @@
   //  PERKS: the little icons above the Retune button. daily Sudoku, News, Attendance, Boosts and Rewards.
   // =====================================================================
   const NEWS9 = [
+    [135, 'It stays broken', ['Once the Grid is broken, the board stays fully shattered, whatever your board count. Challenges still start with a whole board', 'The four Retune cards are now the same size, with their values and bars lined up', 'Once the Grid is broken, a Retune no longer lowers what a Rewrite pays: it counts the most boards you reached in that Rewrite', 'A Compile no longer starts you with 50 Rw']],
     [134, 'Player times', ['The timeline sent to the developer now includes how long each challenge, reset and run took, and a summary of each day you play, to help balance the game', 'The privacy policy lists what is sent. Delete my data in Settings removes it']],
     [133, 'Join the Discord', ['Settings has a link to the new Discord server', 'Automate Parallel has a max level: it stops raising Parallel there', 'The opening can no longer be skipped with a tap', 'No Time to Lose is now earned by opening the game 10 times. If you already have it, you keep it']],
     [132, 'Someone else\u2019s handwriting', ['For players who have earned 1.5 billion Builds: a new button on the bottom bar, and the last reset', 'It has nine rooms, twelve lessons, and boards with two right answers', 'Memories in the middle cabinet of the Archive now matter more: the answers you gave count there', 'It has six achievements. An Origin never happens by itself']],
