@@ -935,6 +935,10 @@
   .auto9 .auto-into9 { margin-top: .7rem; }
   #cloud9 { display: flex; flex-direction: column; gap: .4rem; padding: .7rem; border: 1.5px solid var(--border); border-radius: 10px; }
   #set-privacy9 { display: grid; place-items: center; text-decoration: none; flex: none; }
+  /* the Discord banner: dark in every theme, like the server's own art (discord-banner.webp, a crop of the server banner) */
+  #set-discord9 { position: relative; flex: none; display: flex; align-items: center; gap: .8rem; min-height: 84px; padding: .7rem 1rem; border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(90deg, #111 58%, #1115 80%, #1112), url(data:image/webp;base64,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) right center / cover #111; }
+  #set-discord9 svg { flex: none; width: 38px; height: 38px; fill: #fff; } #set-discord9 b { display: block; font-size: 1.05rem; } #set-discord9 small { font-size: .78rem; color: #c4c4c4; }
+  #set-discord9:active { filter: brightness(1.3); } #set-discord9:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   #del-bg9 { position: fixed; inset: 0; z-index: 2960; background: rgba(0,0,0,.6); display: grid; place-items: center; padding: 1rem; } #del-bg9[hidden] { display: none; }
   #del-card9 { width: min(92vw, 380px); max-height: 86dvh; overflow: auto; background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 12px; padding: 1.1rem 1rem; }
   #del-card9 h3 { margin: 0 0 .5rem; font-size: 1.1rem; text-align: center; outline: 0; } #del-card9 p { margin: 0 0 .7rem; font-size: .86rem; color: var(--text-muted); } #del-card9 p.err { color: var(--error); }
@@ -1342,9 +1346,10 @@
   #tl-top9 { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
   #tl-top9 div { padding: .55rem .7rem; border: 1.5px solid var(--border-strong); border-radius: 10px; font-size: .78rem; color: var(--text-muted); }
   #tl-top9 b { display: block; font-size: 1.15rem; color: var(--text); font-variant-numeric: tabular-nums; }
-  #tl-dev9 { display: flex; gap: .5rem; }
+  #tl-dev9 { display: flex; flex-wrap: wrap; gap: .5rem; }
+  #tl-dev9 .set-btn { flex: 1; }
   #tl-dev9[hidden], #tl-note9:empty { display: none; }
-  #tl-dev9 select { flex: 1; min-width: 0; height: 42px; padding: 0 .6rem; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+  #tl-dev9 select { flex: 1 0 100%; min-width: 0; height: 42px; padding: 0 .6rem; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
   #tl-note9 { margin: 0 .2rem; font-size: .82rem; color: var(--text-muted); }
   #tl-list9 { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0; list-style: none; border: 1.5px solid var(--border-strong); border-radius: 10px; }
   #tl-list9 li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .6rem; min-height: 44px; padding: .3rem .7rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
@@ -1420,6 +1425,10 @@
   #board9[data-stat-tier="8"] .cell.hl::after { border: 4px dotted var(--border-strong); }
   #board9[data-stat-tier="9"] .cell.hl::after { border: 4px dashed var(--border-strong); }
   #board9[data-stat-tier] .cell.hl-aff:not(.hl)::after { border: 2px dashed var(--border-strong); }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
   /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -1877,7 +1886,7 @@
       <div class="view9" id="view-timeline9" hidden>
         <h2 class="page-title9">Timeline</h2>
         <div id="tl-top9"><div><b id="tl-all9"></b>Total time, away included</div><div><b id="tl-open9"></b>With the game open</div></div>
-        <div id="tl-dev9" hidden><select id="tl-who9" aria-label="Player"><option value="">Your timeline</option></select><button type="button" class="set-btn" id="tl-copy9">Copy table</button></div>
+        <div id="tl-dev9" hidden><select id="tl-who9" aria-label="Player"><option value="">Your timeline</option></select><button type="button" class="set-btn" id="tl-copy9">Copy table</button><button type="button" class="set-btn" id="tl-runs9">Runs file</button><button type="button" class="set-btn" id="tl-days9">Days file</button></div>
         <p id="tl-note9"></p>
         <ol id="tl-list9"></ol>
       </div>
@@ -1890,6 +1899,7 @@
         <p id="now-playing9"></p>
         <button class="set-btn" id="set-calm" type="button"></button>
         <div id="cloud9"><b>Cloud save</b><p id="cloud-status9"></p><p id="cloud-note9" hidden></p><button class="set-btn" id="cloud-in9" type="button">Sign in with Google</button><div id="cloud-row9"><button class="set-btn" id="cloud-sync9" type="button" hidden>Sync now</button><button class="set-btn" id="cloud-out9" type="button" hidden>Sign out</button></div></div>
+        <a id="set-discord9" href="https://discord.gg/WwaXDKtNjb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span><b>Join the Discord</b><small>discord.gg/WwaXDKtNjb</small></span></a>
         <button class="set-btn" id="set-reset" type="button">Erase everything</button>
         <button class="set-btn" id="set-delete9" type="button">Delete my data</button>
         <a class="set-btn" id="set-privacy9" href="https://spaghoooooter.github.io/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
@@ -3312,7 +3322,7 @@
     { id: 'levels',  node: 'autolevels',  name: 'Automate Levels',  perTech: true,  text: 'Buys levels, cheapest first, for the techniques that are on.' },
     { id: 'learn',   node: 'autolearn',   name: 'Automate Learn',   perTech: false, text: 'Learns the next technique as soon as you can afford it.' },
     { id: 'relearn', node: 'autorelearn', name: 'Automate Relearn', perTech: true,  text: 'Relearns each technique that is on as soon as it is ready.' },
-    { id: 'parallel', node: 'autoparallel', name: 'Automate Parallel', perTech: false, text: 'Raises Parallel Processing whenever boards run fast enough for another level. It never lowers it.' }
+    { id: 'parallel', node: 'autoparallel', name: 'Automate Parallel', perTech: false, text: 'Raises Parallel Processing whenever boards run fast enough for another level, up to your max level. It never lowers it.' }
   ];
   const OFFLINE_MAX9 = 24 * 3600;       // seconds of progress earned while closed
   const FAST_BPS9 = 10;                 // above this many on-screen boards/s, usage data replaces live solving
@@ -3372,7 +3382,8 @@
     lessons: () => ORIGIN_LESSONS9.filter((l) => originHas9(l.id)).length,
     hers: () => G9.origin.hers,
     shutRooms: () => G9.origin.rooms.filter((b) => !ORIGIN_ROOMS9[b].name).length,
-    rooms: () => G9.origin.rooms.length
+    rooms: () => G9.origin.rooms.length,
+    shifts: () => G9.shifts || 0
   };
   const count9 = (what) => (COUNTS9[what] ? COUNTS9[what]() : G9.counts[what] || 0);
   const unlocks9 = (n, first) => (first ? { unlock: first.join(', ') } : { ink: 100 });
@@ -3445,7 +3456,7 @@
     ['secret', 'hasty', 'Was It Worth It?', 'Retune for under 1% of the points you\u2019ve earned', ['hasty', 1], 'clock', '', { ink: 150 }],
     ['secret', 'days', 'Daily Puzzle', 'Play on 7 different days', ['days', 7], 'calendar', '7', { ink: 200 }],
     ['secret', 'corrupt', 'Bad Sector', 'Tap your Insight 9 times in a row, quickly', ['corrupt', 9], 'bolt', '', { unlock: 'the Glitch skin' }],
-    ['secret', 'skips', 'No Time to Lose', 'Skip the title 10 times', ['skips', 10], 'skip', '', { bonus: ['rate.*', 1.01] }],
+    ['secret', 'skips', 'No Time to Lose', 'Open the game 10 times', ['shifts', 10], 'skip', '', { bonus: ['rate.*', 1.01] }],
 
     // after the secrets, so that no number moves
     ['compile', 'compile1', 'For the Record', 'Compile for the first time', ['compiles', 1], 'book', '', { ink: 1000 }],
@@ -3782,6 +3793,7 @@
       origin: { n: 0, trust: 0, earned: 0, time: 0, rooms: [], head: 0, les: {}, teach: [], fresh: [], wait: 0, next: 0, seed: 0, asked: 0, hers: 0, settle: '', told: false, door: false, best: {} }, // Origin; never reset. n: Origins; trust, earned: unspent and ever; time: seconds since the last one; rooms: open, in order; head: the room this run heads for (0: none); les: learned; teach: [{ id, left }], hours left; fresh: learned but not shown yet; wait: Two answers waiting; next: hours to the next one; seed: the board on show; asked, hers: answers kept, and those that were hers; settle: '', 'mine' or 'hers'; told, door: the letter and the way out have been shown; best: leaderboard times from before the first Origin
       autoCompileAt: 1,                                     // Builds Auto Compile waits for, once Compile is broken
       times: { own: {}, hand: {} },                         // best challenge times ever, for the leaderboard: without and with Practised Hand; never reset
+      autoParallelMax: 100,                                 // the level Automate Parallel stops at; 100 (PARALLEL_MAX9) = no limit of the player's own
       autos: {}, autoTechs: { levels: {}, relearn: {} }, autoRefactor: false, // switches, kept forever
       autoRefactorAt: 2, autoRefactorInto: 'lowest', buyAmount: 1, // levels per purchase; 0 = MAX
       autoRefactorSeq: [], autoRefactorStep: 0,             // Automate Retune's sequence (like Revolution Idle's Automate Promote): [{ into, lv, t }], and the step it is on
@@ -3800,6 +3812,7 @@
       challenge: '', challengesDone: {}, challengeBest: {}, dev: {}, // the challenge being played; those completed; best times (s)
       shade: 'gray', shades: {},                            // the Shades skin's colour, and the colours bought
       marks: {}, clock: { all: 0, open: 0 },                // timeline: when each milestone first happened, and total / game-open seconds; never reset
+      log: { since: 0, at: { retune: [0, 0], rewrite: [0, 0], compile: [0, 0], origin: [0, 0] }, vers: [], rows: [], n: {}, days: [], old: [] }, // play log for balancing (see PLAY LOG); never reset
       sudoku: { day: '', clues: '', answer: '', name: '', v: [], n: [], start: 0, end: 0, ms: 0, ranked: false, streak: 0, last: '', paid: '' }, // the daily Sudoku; never reset
       awayPart: 0,                                          // share of a board left over from the last time away
       collection: {},                                       // 4x4 collectibles: id -> copies; never reset
@@ -4048,6 +4061,7 @@
   function catchUp9(seconds) {
     let left = Math.min(seconds, OFFLINE_MAX9), insight = Big9.ZERO, boards = Big9.ZERO, part = G9.awayPart || 0; // part: the unfinished share of a board, kept for next time
     const least = Math.max(1, left / 5000), t0 = performance.now();
+    logLag9 = left;
     catching9 = true; boardStale9 = false;
     try {
       while (left > 0) {
@@ -4060,7 +4074,7 @@
         let dt = wall ? 600 : automated ? Math.max(least, Math.min(600, G9.runTime / 40)) : growing ? 600 : left;
         if (performance.now() - t0 > 2500) dt = Math.max(dt, left / 20);
         dt = Math.min(left, dt); if (shiftOn9()) dt = Math.min(dt, G9.shift); if (G9.origin.teach.length) dt = Math.min(dt, Math.max(1, originLeft9() * 3600)); left -= dt; // a step never runs past the end of a Double Shift or of a lesson
-        G9.clock.all += dt; markTimes9();
+        G9.clock.all += dt; logLag9 = left; markTimes9(); safe9('play log', logTick9);
         runSetters9(dt); runBackground9(dt); runMargin9(dt); runRecall9(dt); runOrigin9(dt);
         if (wall) { runShift9(dt); continue; } // the run is finished and waits for its Rewrite
         touch9();
@@ -4075,7 +4089,7 @@
         boards = boards.add(got); // counted here: the lifetime total is a rounded number, and its difference came out as 0 once it was large
       }
     } finally {
-      G9.awayPart = part; catching9 = false; touch9();
+      G9.awayPart = part; catching9 = false; logLag9 = 0; touch9();
       if (boardStale9) { statisticalMode9 = false; newBoard9(); }
     }
     return { boards, insight };
@@ -4555,7 +4569,7 @@
     G9.levels = {}; G9.relearns = {}; G9.mastery = {}; G9.parallelProcessing = 1;
     if (treeOwned9('headstart')) ['locked', 'pairs'].forEach((id) => owned9.add(id));
     owned9.forEach((id) => { G9.levels['level:' + id] = 1; });
-    insight9 = Big9.ZERO; G9.runTime = 0;
+    insight9 = Big9.ZERO; G9.runTime = 0; logStart9('retune');
     touch9();
     statisticalMode9 = false;
     newBoard9();
@@ -4589,6 +4603,7 @@
     if (gain.lt(big9(G9.refactor.earned).div(100))) G9.counts.hasty = 1;
     G9.refactor.earned = big9(G9.refactor.earned).add(gain);
     G9.refactor.count++; if (archiveOn9()) G9.archive.retunes++;
+    logRun9('rt', into, G9.runTime, 'retune', logBig9(gain));
     feedBoost9(into, gain);
     G9.boards = Big9.ZERO;
     resetRun9();
@@ -4603,7 +4618,7 @@
     G9.autoRefactorStep = 0; // Automate Retune's sequence starts from the top in every new Rewrite run, challenges included
     const f = freshG9();
     bankBoards9(); // the lifetime total carries on
-    G9.boards = f.boards; G9.refactor = f.refactor; G9.rewriteTime = 0; G9.variants.twists = Array(9).fill(0);
+    G9.boards = f.boards; G9.refactor = f.refactor; G9.rewriteTime = 0; G9.variants.twists = Array(9).fill(0); logStart9('rewrite');
     resetRun9();
   }
   function doRewrite9() {
@@ -4615,6 +4630,7 @@
     if (!G9.challenge) R.fast = R.fast ? Math.min(R.fast, G9.rewriteTime) : G9.rewriteTime;
     R.count += wrote; // Dictation: a Rewrite can count as several
     G9.counts.fewest = Math.min(G9.counts.fewest || Infinity, G9.refactor.count); G9.counts.most = Math.max(G9.counts.most || 0, G9.refactor.count);
+    logRun9(G9.challenge ? 'ch' : 'rw', G9.challenge || '', G9.rewriteTime, 'rewrite', G9.challenge ? (compileOwned9('hand') ? 'hand' : '') : logBig9(rewriteGain9())); // hand: with Practised Hand
     if (G9.challenge) { keepTimes9(); const T = G9.times[compileOwned9('hand') ? 'hand' : 'own']; T[G9.challenge] = Math.min(T[G9.challenge] || Infinity, G9.rewriteTime); G9.challengesDone[G9.challenge] = 1; G9.challengeBest = G9.challengeBest || {}; G9.challengeBest[G9.challenge] = Math.min(G9.challengeBest[G9.challenge] || Infinity, G9.rewriteTime); G9.challenge = ''; touch9(); }
     R.lastGain = rewriteGain9(); R.points = big9(R.points).add(R.lastGain); R.earned = big9(R.earned).add(R.lastGain); archiveCheck9();
     freshRewriteRun9();
@@ -4808,7 +4824,7 @@
   function buyCompileUp9(id) {
     const u = COMPILE_UPS9.find((x) => x.id === id), C = G9.compile;
     if (!u || (id === 'edition' && originRule9('C')) || (compileOwned9(id) && !u.grow) || !compileRowOpen9(u.row) || C.builds < compileCost9(u)) return false;
-    C.builds -= compileCost9(u); C.ups[id] = compileOwned9(id) + 1; touch9();
+    C.builds -= compileCost9(u); C.ups[id] = compileOwned9(id) + 1; logRun9('cu', id + '.' + C.ups[id], logTook9('compile'), 'compile'); touch9();
     return true;
   }
   // Every Compile pays one Build; once Compile is broken, each tenfold of Rw past TRIAL_TUNE9.base multiplies that. Each memory filed in the
@@ -4823,6 +4839,7 @@
   function keepTimes9() { const T = G9.times, cb = G9.challengeBest || {}; for (const id in cb) if (!T.hand[id]) T.own[id] = Math.min(T.own[id] || Infinity, cb[id]); }
   // A fresh Rewrite layer, with what n Compiles leave on it. Used by a Compile, and by starting or leaving a Compile challenge, which pay nothing.
   function freshCompile9(n) {
+    logLeave9(); logLeft9 = false; logStart9('rewrite', 'compile');
     n = Math.max(n, originMiles9());
     const C = G9.compile, f = freshG9(), levels = {};
     compileKept9(n).forEach((id) => { if (G9.rewrite.levels[id]) levels[id] = G9.rewrite.levels[id]; });
@@ -4842,6 +4859,7 @@
     archiveCheck9();
     const C = G9.compile, n = C.count + 1, gain = compileGain9();
     G9.archive.tenths = Math.round((compileTenths9() - 10 * compileBase9()) * 1e6) / 1e6;
+    if (!G9.trials.on) logRun9('cp', '', logTook9('compile'), 'compile', gain);
     const tier = endTrial9(true);
     Object.assign(C, { count: n, builds: (C.builds || 0) + gain, earned: (C.earned || 0) + gain, last: Date.now() });
     freshCompile9(n); archiveCheck9();
@@ -4872,6 +4890,8 @@
   function endTrial9(won) { // stops the tier that is running and gives back what From Scratch took; the caller resets the layer
     const T = G9.trials, on = T.on; if (!on) return null;
     const t = TRIALS9.find((x) => x.id === on.id), h = T.held;
+    logLeave9(); logLeft9 = true; // while the handicap can still be seen; the reset that follows doesn't log it again
+    logRun9(won ? 'tr' : 'tx', on.id + '.' + on.tier, on.time, 'compile');
     keepTimes9();
     T.on = null; T.held = null;
     if (h) {
@@ -4920,6 +4940,7 @@
     const M = G9.margin, on = M.on; if (!on) return null;
     archiveCheck9();
     const depth = marginRunDepth9(), before = marginRate9(), got = { page: on.page, depth, deeper: 0, now: 0 };
+    logRun9('pg', on.page, on.time, 'compile', logRound9(depth) + (on.auto ? ' auto' : ''));
     M.on = null;
     if (depth > marginDepth9(on.page)) { M.depth[on.page] = depth; got.deeper = marginRate9() - before; got.now = MARGIN9.lump * got.deeper; findErrata9(got.now); }
     freshCompile9(G9.compile.count);
@@ -4966,6 +4987,7 @@
     const R = G9.recall; if (!recallOpen9() || R.run || !recallCan9(m, g) || !recallPaid9(m, g)) return false;
     R.run = RECALL9.start(m, g, seed === undefined ? Math.floor(Math.random() * 0x7fffffff) : seed, { grip: recallOwned9('hold') ? 1 : 0, look: recallOwned9('look') ? 1 : 0 }, R.paid[m + '.' + g] || 0);
     if (recallOwned9('pocket')) RECALL9.pocket(R.run);
+    logStart9('recall');
     return true;
   }
   function recallEnter9(type) { // the cells that were filled at once, or null
@@ -4978,6 +5000,7 @@
     const R = G9.recall, r = R.run, key = r.mem + '.' + r.grade, at = r.at, got = RECALL9.clear(r, recallAgain9()), end = { got, won: r.over === 'won', first: false, run: r };
     R.paid[key] = (R.paid[key] || 0) | (1 << at); R.rooms++; findFragments9(got);
     if (end.won) {
+      logRun9('mc', key, logTook9('recall'), 'recall', r.wrong + ' wrong');
       end.first = R.clears[r.mem] === r.grade; if (end.first) R.clears[r.mem]++;
       if (!r.wrong) R.clean++;
       if (RECALL9.has(r, 'eight')) R.eight++;
@@ -4985,7 +5008,7 @@
     }
     touch9(); return end;
   }
-  function recallLeave9() { const r = G9.recall.run; if (!r) return null; G9.recall.lost++; G9.recall.run = null; return r; } // out of Grip, or let go: what it paid is kept
+  function recallLeave9() { const r = G9.recall.run; if (!r) return null; logRun9('ml', r.mem + '.' + r.grade, logTook9('recall'), 'recall', 'room ' + (r.at + 1)); G9.recall.lost++; G9.recall.run = null; return r; } // out of Grip, or let go: what it paid is kept
   // =====================================================================
   //  ORIGIN (v132): the last reset, once ORIGIN9.prices[0] Builds are earned. It takes everything a Compile leaves behind and pays Trust,
   //  which buys Iris's lessons; most of them give back something it took. The first one opens the middle room of nine. After that the
@@ -5010,6 +5033,7 @@
     O.best.margin = Math.max(O.best.margin || 0, marginTotal9());
     const got = originPays9(), room = O.n ? O.head : 5, can = originNext9(), f = freshG9(), C = G9.compile, ups = originHas9('ups') ? Object.assign({}, C.ups) : {}, fast = originHas9('ups') ? Math.min(C.fast || Infinity, fastest9() || Infinity) : 0;
     if (!originHas9('edition')) delete ups.edition;
+    logRun9('or', room, O.n ? O.time : G9.clock.all, 'origin', got); G9.log.n = {}; logStart9('origin');
     earnTrust9(got); O.n++; O.time = 0;
     if (room) O.rooms.push(room);
     O.head = can.includes(next) ? next : 0;
@@ -5084,12 +5108,14 @@
   function autoRewriteReady9() { return autoRewriteOn9() && rewriteReady9() && !$('rewrite-overlay').classList.contains('open') && (!gridBroken9() || rewriteGain9() >= (G9.autoRewriteAt || 1)); }
   function startChallenge9(id) {
     if (!CHALLENGES9.some((c) => c.id === id) || G9.challenge === id || challengeLock9(id)) return false;
+    logLeave9();
     G9.challenge = id; touch9();
     freshRewriteRun9();
     return true;
   }
   function leaveChallenge9() {
     if (!G9.challenge) return false;
+    logLeave9();
     G9.challenge = ''; touch9();
     freshRewriteRun9();
     return true;
@@ -5130,7 +5156,7 @@
       }
     }
     if (autoOn9('learn')) { const t = nextTech9(); if (t) buyTech9(t.id); }
-    if (autoOn9('parallel')) for (let k = 0; k < 20 && changeParallel9(1); k++); // the same rule as the + button
+    if (autoOn9('parallel')) for (let k = 0; k < 20 && G9.parallelProcessing < G9.autoParallelMax && changeParallel9(1); k++); // the same rule as the + button, up to the player's max level
     for (let i = 0; i < 500; i++) {
       if (autoOn9('relearn')) TECHS9.forEach((t) => { if (autoTechOn9('relearn', t.id)) relearn9(t.id); });
       if (!autoOn9('levels') || !buyCheapest9((id) => autoTechOn9('levels', id))) break;
@@ -5184,6 +5210,61 @@
   }
 
   // =====================================================================
+  //  PLAY LOG: how long every run took, for balancing against real players. Goes to timelines/{uid} with the milestones.
+  //  G9.log.rows: single runs as text, 'kind,id,total s,open s,date (s),took,open s of it,where,extra'. took is the game's own run time,
+  //    the one best times use; -1: not known. where: Origins.Compiles, then the challenge tier that was running (@slow.2) or the room headed for (#4).
+  //    The first LOG_KEEP9 of each kind and id are kept, afresh after every Origin (a third as many then).
+  //  G9.log.days: one entry for each 24 h of total time: { d: day, date, v: LOG_STATE9 at its end, visits, s: { 'kind,id': [how many, seconds in all, shortest, longest] } }.
+  //    s counts every run, also those with no row, so late automation (thousands a day) never makes the save large.
+  //  Days older than LOG_FULL9 are kept as text in G9.log.old, one a week from then on (its sums hold the whole week).
+  // =====================================================================
+  const LOG_KINDS9 = { ch: 'Challenge completed', cx: 'Challenge left', rt: 'Retune', rw: 'Rewrite', cp: 'Compile', tr: 'Compile challenge tier completed', tx: 'Compile challenge left', pg: 'Margin page closed', mc: 'Memory cleared', ml: 'Memory lost', or: 'Origin', cu: 'Compile upgrade level', sb: 'Shop Boost level', cl: 'Reward claimed' };
+  const LOG_KEEP9 = { ch: 20, cx: 6, rt: 60, rw: 60, cp: 60, tr: 9, tx: 5, pg: 9, mc: 9, ml: 5, or: 50, cu: 9, sb: 1, cl: 0 }, LOG_ROWS9 = 1200, LOG_FULL9 = 120;
+  const LOG_BY_KIND9 = { rt: 1, cu: 1 }; // counted together, whatever the id
+  const LOG_STATE9 = ['Seconds open', 'Boards ever (log10)', 'Boards a second (log10)', 'Rewrites this Compile', 'Rw this Compile (log10)', 'Challenges done', 'Compiles', 'Builds earned (log10)', 'Compile challenge tiers', 'Errata found', 'Memories cleared', 'Fragments found', 'Origins', 'Trust earned', 'Rooms open', 'Merits held', 'Shop Boost levels', 'Milestones'];
+  let logLag9 = 0, logSeen9 = 0, logVisit9 = 1, logLeft9 = false; // seconds of time away still to be caught up; when the day was last looked at; visits not counted yet; a left challenge is already in the log
+  const logRound9 = (x) => (x < 100 ? Math.round(x * 100) / 100 : Math.round(x));
+  const logBig9 = (x) => { const l = lg9(x); return Number.isFinite(l) ? Math.round(l * 100) / 100 : 0; };
+  const logNow9 = () => Math.round(Date.now() / 1000 - logLag9);
+  function logStart9(...kinds) { kinds.forEach((k) => { G9.log.at[k] = [logRound9(G9.clock.all), logRound9(G9.clock.open)]; }); }
+  const logTook9 = (k) => (G9.log.at[k] ? Math.max(0, G9.clock.all - G9.log.at[k][0]) : -1); // since that kind of run began
+  function logRun9(...a) { safe9('play log', () => logAdd9(...a)); } // never stops the reset it is part of
+  function logAdd9(kind, id, took, from, extra) { // from: the kind of start it ran from
+    const L = G9.log, O = G9.origin, T = G9.trials.on, key = LOG_BY_KIND9[kind] ? kind : kind + ',' + id, day = logDay9(), at = L.at[from];
+    took = took >= 0 ? logRound9(took) : -1;
+    const k = kind + ',' + id + (T && kind !== 'tr' && kind !== 'tx' ? '@' : ''), sum = day.s[k] || (day.s[k] = [0, 0, -1, -1]); // @: under a Compile challenge, so not to be compared with the others
+    sum[0]++; if (took >= 0) { sum[1] = logRound9(sum[1] + took); sum[2] = sum[2] < 0 ? took : Math.min(sum[2], took); sum[3] = Math.max(sum[3], took); }
+    if ((L.n[key] || 0) >= Math.ceil(LOG_KEEP9[kind] / (O.n ? 3 : 1)) || (L.rows.length >= LOG_ROWS9 && kind !== 'or')) return;
+    L.n[key] = (L.n[key] || 0) + 1;
+    L.rows.push([kind, id, logRound9(G9.clock.all), logRound9(G9.clock.open), logNow9(), took, at ? logRound9(Math.max(0, G9.clock.open - at[1])) : -1, O.n + '.' + G9.compile.count + (T ? '@' + T.id + '.' + T.tier : '') + (O.head ? '#' + O.head : ''), extra === undefined ? '' : extra].join(','));
+  }
+  function logLeave9() { if (G9.challenge && !logLeft9) logRun9('cx', G9.challenge, G9.rewriteTime, 'rewrite'); }
+  const logState9 = () => [Math.round(G9.clock.open), logBig9(G9.allBoards), logBig9(estimate9().boardsPerSecondB), G9.rewrite.count, logBig9(G9.rewrite.earned), Object.keys(G9.challengesDone).length, G9.compile.count, logBig9(G9.compile.earned), trialsDone9(), Math.round(G9.margin.found), recallClears9(), Math.round(G9.recall.found), G9.origin.n, Math.round(G9.origin.earned), G9.origin.rooms.length, Math.round(G9.ink), Object.values(G9.boosts).reduce((a, n) => a + n, 0), Object.values(G9.marks).filter(Array.isArray).length];
+  function logDay9() { // today's entry; the day before is finished first
+    const L = G9.log, d = Math.floor(G9.clock.all / 86400), last = L.days[L.days.length - 1];
+    if (last && last.d >= d) return last;
+    if (last) last.v = logState9();
+    while (L.days.length >= LOG_FULL9) { // weeks, from the oldest
+      const x = L.days.shift(), end = L.old.length ? JSON.parse(L.old[L.old.length - 1]) : null;
+      if (end && Math.floor(end.d / 7) === Math.floor(x.d / 7)) {
+        for (const k in end.s) { const a = end.s[k], b = x.s[k]; x.s[k] = b ? [a[0] + b[0], logRound9(a[1] + b[1]), a[2] < 0 ? b[2] : b[2] < 0 ? a[2] : Math.min(a[2], b[2]), Math.max(a[3], b[3])] : a; }
+        x.visits += end.visits; L.old.pop();
+      }
+      L.old.push(JSON.stringify(x));
+    }
+    const day = { d, date: logNow9(), visits: 0, v: [], s: {} }; L.days.push(day); return day;
+  }
+  function logTick9() { // each tick, and each step of the time away
+    const L = G9.log, day = logDay9();
+    if (!L.vers.length || L.vers[L.vers.length - 1][0] !== GAME_VERSION9) L.vers.push([GAME_VERSION9, Math.round(G9.clock.all), logNow9()]);
+    if (catching9) return;
+    if (logVisit9) { day.visits += logVisit9; logVisit9 = 0; }
+    if (!day.v.length || Date.now() - logSeen9 > 60000) { logSeen9 = Date.now(); day.v = logState9(); }
+  }
+  let logHidden9 = 0; // a visit: the game is opened, or looked at again after a minute or more
+  document.addEventListener('visibilitychange', () => { if (document.hidden) logHidden9 = Date.now(); else { if (logHidden9 && Date.now() - logHidden9 >= 60000) logVisit9++; logHidden9 = 0; } });
+
+  // =====================================================================
   //  CLOCK
   // =====================================================================
   let lastTick9 = Date.now();
@@ -5221,6 +5302,7 @@
     }
     G9.clock.all += real; if (!document.hidden) G9.clock.open += real;
     safe9('timeline', markTimes9);
+    safe9('play log', logTick9);
     safe9('double shift', () => runShift9(real));
     safe9('archive', archiveCheck9);
     safe9('compile automation', runCompileAutos9);
@@ -5399,6 +5481,17 @@
   AUTOS9.forEach((a) => {
     const body = document.createElement('div'), p = document.createElement('p'), chips = a.perTech ? techChips9(a.id) : null;
     if (chips) body.append(chips.box); // how each one works is in the handbook, \u00a712
+    const cap = a.id === 'parallel' ? document.createElement('input') : null; // the highest level it may raise Parallel to
+    if (cap) {
+      const label = document.createElement('label'); label.className = 'auto-at9'; label.append('Max level ', cap); body.append(label);
+      cap.type = 'text'; cap.inputMode = 'numeric'; cap.id = 'ap-max9'; cap.setAttribute('aria-label', 'Highest Parallel level to raise to');
+      cap.addEventListener('change', () => {
+        const v = Math.floor(Number(cap.value.trim() || PARALLEL_MAX9)); // empty: no limit of your own
+        if (v >= 1) G9.autoParallelMax = Math.min(PARALLEL_MAX9, v);
+        cap.value = G9.autoParallelMax; saveGame();
+      });
+      cap.addEventListener('keydown', (e) => { if (e.key === 'Enter') cap.blur(); });
+    }
     const { card, head } = autoPanel9(a.name, true, body), main = document.createElement('button'), buy = document.createElement('span');
     main.type = 'button'; main.className = 'switch9';
     buy.className = 'need9'; buy.textContent = REWRITE_BOOSTS9[a.node].name;
@@ -5412,6 +5505,7 @@
       const owned = autoOwned9(a.id);
       card.classList.toggle('owned', owned);
       buy.hidden = owned; main.hidden = !owned;
+      if (cap) { cap.disabled = !owned; if (document.activeElement !== cap) cap.value = G9.autoParallelMax; }
       if (a.perTech) {
         const n = TECHS9.filter((t) => autoTechOn9(a.id, t.id)).length, all = n === TECHS9.length;
         setText(main, all ? 'All On' : n ? 'Some On' : 'All Off'); main.setAttribute('aria-pressed', String(all)); main.setAttribute('aria-label', a.name + ': turn all ' + (all ? 'off' : 'on'));
@@ -5845,7 +5939,7 @@
     const btn = e.target.closest('button[data-boost]'); if (!btn || btn.disabled) return;
     const b = BOOSTS9.find((x) => x.id === btn.dataset.boost), L = G9.boosts[b.id] || 0;
     if (L >= b.max || G9.ink < b.cost) return;
-    G9.ink -= b.cost; G9.boosts[b.id] = L + 1; touch9(); saveGame(); refreshShop9();
+    G9.ink -= b.cost; G9.boosts[b.id] = L + 1; logRun9('sb', b.id + '.' + (L + 1), -1); touch9(); saveGame(); refreshShop9();
   });
   let shopRun9 = 0;
   function playShop9() {
@@ -5929,7 +6023,7 @@
         proc: ['Each automation comes from a permission on the tree and has its own switch on the Automation page. It acts as soon as it can.',
           'A method at its limit still needs a Relearn by hand until Auto Relearn.',
           'Automate Levels buys levels, cheapest first, for the methods that are on. Automate Learn learns the next method as soon as you can afford it. Automate Relearn Relearns each method that is on as soon as it is ready.',
-          'Automate Parallel raises Parallel Processing whenever boards run fast enough for another level. It never lowers it.',
+          'Automate Parallel raises Parallel Processing whenever boards run fast enough for another level, and stops at the max level you set. It never lowers it.',
           'Automate Retune follows the steps you add, in order, then starts again from the top. A step runs once its Retune adds at least its levels and at least its time has passed since the last Retune. With no steps it does nothing. Drag \u2261 to reorder.',
           'Automate Rewrite finishes each Rewrite as soon as the goal is reached. Once the Grid is broken, it waits until the Rewrite would give at least the Rw you set.'] },
       { kind: 'insert', name: 'setters', on: R && (filed9('setter') || G9.setters.bought.some((x) => x > 0)),
@@ -7670,13 +7764,13 @@
   // =====================================================================
   const TL_EVERY9 = 5 * 60 * 1000, tlSent9 = { at: 0, n: -1, all: 0 };
   async function submitTimeline9() {
-    const n = Object.keys(G9.marks).length;
+    const n = Object.keys(G9.marks).length + G9.log.rows.length;
     if (!LIVE9 || savingOff || mode !== 'nine' || !settings.lbName || !lockHeld9() || navigator.onLine === false || Date.now() - tlSent9.at < TL_EVERY9) return;
-    if (n === tlSent9.n && G9.clock.all - tlSent9.all < 3600) return; // a new milestone, or an hour more on the clock
+    if (n === tlSent9.n && G9.clock.all - tlSent9.all < 3600) return; // a new milestone or run in the log, or an hour more on the clock
     tlSent9.at = Date.now();
     try {
       const { fs, db } = await firebase9();
-      await fs.setDoc(fs.doc(db, 'timelines', fb9.uid), { name: settings.lbName, version: GAME_VERSION9, total: Math.round(G9.clock.all), open: Math.round(G9.clock.open), marks: G9.marks, updated: fs.serverTimestamp() });
+      await fs.setDoc(fs.doc(db, 'timelines', fb9.uid), { name: settings.lbName, version: GAME_VERSION9, total: Math.round(G9.clock.all), open: Math.round(G9.clock.open), marks: G9.marks, log: JSON.stringify(G9.log), dev: tlDev9(), best: G9.times, trials: { done: G9.trials.done, time: G9.trials.time }, updated: fs.serverTimestamp() }); // log as text: Firestore takes no lists inside lists. dev: the DEV board was unlocked, so times may not be real
       tlSent9.n = n; tlSent9.all = G9.clock.all;
     } catch (_) {} // offline, or the rules don't allow it yet: tried again later; the save has it either way
   }
@@ -7714,6 +7808,41 @@
     const text = [['Milestone', ...ps.map((x) => x.name)], ['Total seconds', ...ps.map((x) => Math.round(x.total))], ['Seconds open', ...ps.map((x) => Math.round(x.open))], ...MARKS9.map((m) => [m.name, ...ps.map((x) => sec(x.marks[m.key]))])].map((row) => row.join('\t')).join('\n');
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast('Table copied: ' + ps.length + ' player' + (ps.length > 1 ? 's' : ''), 2000), () => toast('Copying was blocked', 2000));
   });
+
+  // The play logs of everyone, as spreadsheet files. What players sent is data from outside: a log that can't be read is left out, and no cell can start a formula.
+  const csv9 = (rows) => rows.map((r) => r.map((x) => { x = String(x === undefined || x === null ? '' : x); if (/^[=+\-@\t\r]/.test(x) && !/^-?[\d.]+$/.test(x)) x = "'" + x; return /[",\r\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(',')).join('\r\n');
+  function tlLogs9() {
+    return [{ name: settings.lbName || 'You', dev: true, log: G9.log }].concat(tlAll9 || []).map((p) => {
+      try { const log = typeof p.log === 'string' ? JSON.parse(p.log) : p.log; return log && Array.isArray(log.rows) && Array.isArray(log.days) && Array.isArray(log.old) ? { name: p.name, dev: p.dev ? 'yes' : '', log } : null; } catch (_) { return null; }
+    }).filter(Boolean);
+  }
+  const logVersion9 = (log, t) => { let v = ''; for (const x of log.vers || []) if (x[1] <= t) v = x[0]; return v; }; // the version played at that time
+  const logDate9 = (s) => (s > 0 ? new Date(s * 1000).toISOString().slice(0, 19).replace('T', ' ') : ''); // UTC
+  function runsTable9() {
+    const out = [['Player', 'DEV unlocked', 'Version', 'What', 'Which', 'Day', 'Total seconds', 'Seconds open', 'Date (UTC)', 'Took (s)', 'Took, open (s)', 'Origins', 'Compiles', 'During tier', 'Room headed for', 'Extra']];
+    for (const p of tlLogs9()) for (const row of p.log.rows) {
+      const [kind, id, all, open, date, took, tookOpen, where, extra] = String(row).split(','), [, o, c, , t, , h] = /^(\d+)\.(\d+)(@([^#]*))?(#(\d+))?/.exec(where) || [];
+      out.push([p.name, p.dev, logVersion9(p.log, +all), LOG_KINDS9[kind] || kind, id, (all / 86400).toFixed(2), all, open, logDate9(+date), took === '-1' ? '' : took, tookOpen === '-1' ? '' : tookOpen, o, c, t, h, extra]);
+    }
+    return out;
+  }
+  function daysTable9() { // one row a day for the player's state, then one for each kind of run that day
+    const out = [['Player', 'DEV unlocked', 'Version', 'Day', 'Date (UTC)', 'Visits', 'What', 'Which', 'How many', 'Average (s)', 'Shortest (s)', 'Longest (s)', ...LOG_STATE9]];
+    for (const p of tlLogs9()) for (const x of p.log.old.map((t) => { try { return JSON.parse(t); } catch (_) { return null; } }).concat(p.log.days)) {
+      if (!x || !x.s) continue;
+      const head = [p.name, p.dev, logVersion9(p.log, x.d * 86400 + 86399), x.d + 1, logDate9(x.date)];
+      out.push([...head, x.visits, 'Day', '', '', '', '', '', ...(x.v || [])]);
+      for (const k in x.s) { const [kind, id] = k.split(','), a = x.s[k]; out.push([...head, '', (LOG_KINDS9[kind] || kind) + (/@$/.test(k) ? ', in a Compile challenge' : ''), id.replace('@', ''), a[0], a[2] < 0 ? '' : logRound9(a[1] / a[0]), a[2] < 0 ? '' : a[2], a[3] < 0 ? '' : a[3]]); }
+    }
+    return out;
+  }
+  function saveTable9(name, rows) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv9(rows)], { type: 'text/csv' })); a.download = 'sudokrimental-' + name + '-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    toast(rows.length - 1 + ' rows saved', 2000);
+  }
+  $('tl-runs9').addEventListener('click', () => saveTable9('runs', runsTable9()));
+  $('tl-days9').addEventListener('click', () => saveTable9('days', daysTable9()));
 
   // =====================================================================
   //  CLOUD SAVE: sign in with Google on every device and they share one save.
@@ -7967,7 +8096,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 132; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 134; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -8041,6 +8170,7 @@
     owned9.clear(); d.nine.owned.forEach((id) => owned9.add(id)); owned9.add('singles');
     touch9();
     if (d.nine.G.marks === undefined) beginMarks9();
+    if (d.nine.G.log === undefined) { G9.log.since = Math.round(G9.clock.all); G9.log.at = {}; } // a game from before the play log: what came earlier isn't in it
     switchTo9();
     fx.value = gridBroken9() ? 0.12 * rewriteReady9() : fractureFor(num9(G9.boards)); // a saved break is already broken
     mode = 'nine';
@@ -8930,7 +9060,7 @@
   }
 
   // Every visit opens on the title card (the page starts black), then fades into the 9x9.
-  // The first visit plays the whole intro instead. A tap skips either one.
+  // The first visit plays the whole intro instead. Neither can be skipped (v133).
   // LAUNCH CHECK. During the title card the game asks the site for version.json (never cached). A newer version updates and
   // reloads before play. With no connection the title waits behind a small offline box that retries every few seconds.
   // Copies opened from a file (tests) skip it.
@@ -9015,6 +9145,8 @@
   //  PERKS: the little icons above the Retune button. daily Sudoku, News, Attendance, Boosts and Rewards.
   // =====================================================================
   const NEWS9 = [
+    [134, 'Player times', ['The timeline sent to the developer now includes how long each challenge, reset and run took, and a summary of each day you play, to help balance the game', 'The privacy policy lists what is sent. Delete my data in Settings removes it']],
+    [133, 'Join the Discord', ['Settings has a link to the new Discord server', 'Automate Parallel has a max level: it stops raising Parallel there', 'The opening can no longer be skipped with a tap', 'No Time to Lose is now earned by opening the game 10 times. If you already have it, you keep it']],
     [132, 'Someone else\u2019s handwriting', ['For players who have earned 1.5 billion Builds: a new button on the bottom bar, and the last reset', 'It has nine rooms, twelve lessons, and boards with two right answers', 'Memories in the middle cabinet of the Archive now matter more: the answers you gave count there', 'It has six achievements. An Origin never happens by itself']],
     [131, 'It is only sudoku', ['For players who have found all 4,118 Errata: something new is on the Compile page, and Errata have something to buy again', 'Compile has its own button on the bottom bar. The Margin and Recall are on the same page, with a switch at the top', 'You solve it by hand: short runs of small Sudoku rooms, with keepsakes that help until the run ends', 'It has its own tree of 12 upgrades and six achievements']],
     [130, 'An unlisted file', ['For players who have finished all 25 Compile challenge tiers and earned 25,000 Builds: something new is in the menu', 'It has seven strange grids, its own tree of 16 upgrades, six achievements and a leaderboard']],
@@ -9119,6 +9251,7 @@
     if (!lockHeld9()) { toast('Still loading your newest save. Try again in a moment.', 2500); return false; }
     const w = G9.rewards; if (!claimsWait9()) { w.at = Date.now(); w.used = 0; }
     w.used++;
+    logRun9('cl', kind, -1);
     if (kind === 'shift') { G9.shift += SHIFT9.claim; touch9(); } else G9.ink += CLAIMS9.merits;
     saveGame(); if (settings.cloud) { cloud9.at = 0; syncCloud9(false); }
     refreshPerks9(); if (view9 === 'shop') refreshShop9();
@@ -9210,21 +9343,18 @@
       ].map(([t, fn]) => setTimeout(fn, t));
     }
     let lifted = false;
-    function lift(e) {
-      const skipped = !!(e && e.type === 'click');
+    function lift() {
       if (lifted) return;
       if (!launch9.ok) { // offline, or still checking: hold the title card
-        if (launch9.checking) { setTimeout(() => lift(e), 400); return; }
-        waitForLaunch9(() => lift(e)); return;
+        if (launch9.checking) { setTimeout(lift, 400); return; }
+        waitForLaunch9(lift); return;
       }
       lifted = true;
       steps.forEach(clearTimeout);
-      curtainEl.removeEventListener('click', lift);
       if (withIntro) settings.introSeen = true;
       titleEl.classList.remove('show'); $('signin9').classList.remove('show');
       titleDone9 = true; startMusic9(); // music fades in once the title (or intro) is over
       curtainEl.classList.remove('black');
-      if (!withIntro && !intro && skipped) G9.counts.skips = (G9.counts.skips || 0) + 1;
       if (fresh) lastTick9 = Date.now(); // a saved game also gets the seconds spent on the title
       mode = 'nine';
       setTimeout(() => {
@@ -9235,7 +9365,6 @@
         saveGame();
       }, 1600);
     }
-    if (!withIntro || replayIntro) curtainEl.addEventListener('click', lift); // the very first intro plays through
   }
   buildBoard9();
   let loaded = null;
