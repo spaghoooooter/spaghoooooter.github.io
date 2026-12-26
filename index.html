@@ -504,6 +504,18 @@
   #menu-back9 { position: fixed; inset: 0 0 calc(62px + env(safe-area-inset-bottom, 0px)); }
   #menu9 { position: absolute; right: 0; bottom: 100%; width: min(62%, 260px); background: var(--surface); border: 1px solid var(--border); border-right: 0; border-radius: 12px 0 0 0; overflow: hidden; box-shadow: 0 -6px 24px #0006; }
   #menu9 button { display: flex; align-items: center; gap: .9rem; width: 100%; min-height: 60px; padding: 0 1.1rem; border: 0; background: none; color: var(--text); font: inherit; font-size: 1.1rem; font-weight: 600; text-align: left; cursor: pointer; }
+  /* nine rows are taller than a short window: rows shrink to 44px, then the menu scrolls */
+  #menu9 { --room: calc(100vh - 63px - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px)); max-height: var(--room); overflow-y: auto; overscroll-behavior: contain; }
+  body:has(#menu9:not([hidden])) #nav9 { z-index: 2901; } /* above the round buttons at the top right */
+  /* Compile, the Margin and Recall share one button on the bar; this switch stands in for the title once there are two of them */
+  .loop9 { display: flex; gap: .15rem; margin: 0 0 0 -.3rem; } .loop9[hidden], .loop9 [hidden] { display: none; }
+  .loop9 button { min-height: 44px; padding: 0 .5rem; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: 1.1rem; font-weight: 650; cursor: pointer; }
+  .loop9 button[aria-pressed="true"] { color: var(--text); text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 7px; }
+  @media (max-width: 380px) { .loop9 button { font-size: .98rem; padding: 0 .38rem; } }
+  .loop9:not([hidden]) + div b { white-space: nowrap; }
+  @media (max-width: 345px) { .loop9 button { font-size: .88rem; padding: 0 .26rem; } .loop9:not([hidden]) + div b { font-size: .92rem; } }
+  @supports (height: 100dvh) { #menu9 { --room: calc(100dvh - 63px - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px)); } }
+  #menu9 button { min-height: clamp(44px, calc((var(--room) - 10px) / 9), 60px); }
   #menu9 button + button { border-top: 1px solid var(--border); }
   #menu9 button:active { background: var(--border); }
   #buy9[hidden] { display: none !important; }
@@ -993,29 +1005,29 @@
   #cp-file9 .ask button { min-height: 48px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; touch-action: manipulation; }
   #cp-file9 .ask small { display: block; font-size: .8rem; font-weight: 500; color: var(--text-muted); } #cp-file9 .ask [aria-pressed="true"] { background: var(--text); color: var(--bg); } #cp-file9 .ask [aria-pressed="true"] small { color: inherit; }
   /* ---------- the Margin: the Compile page's shapes ---------- */
-  #view-margin9 { gap: 0; overflow: hidden; } #view-margin9 [hidden] { display: none; }
-  #mg-head9 { display: flex; align-items: center; justify-content: space-between; padding: .3rem .3rem .5rem; } #mg-head9 h2 { margin: 0; font-size: 1.35rem; font-weight: 650; }
-  #mg-head9 div { display: flex; flex-direction: column; align-items: flex-end; } #mg-head9 b { font-size: 1.05rem; } #mg-head9 small { font-size: .8rem; color: var(--text-muted); }
-  #mg-tabs9 { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--border-strong); border-radius: 10px 10px 0 0; overflow: hidden; flex: none; }
-  #mg-tabs9 button { min-height: 44px; padding: 0; border: 0; background: var(--surface); color: var(--text-muted); font: inherit; font-size: .87rem; font-weight: 650; cursor: pointer; }
-  #mg-tabs9 button + button { border-left: 1.5px solid var(--border-strong); } #mg-tabs9 button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
-  #mg-sum9 { flex: none; padding: .55rem .75rem .65rem; border-bottom: 1.5px solid var(--border-strong); background: var(--surface); } #mg-sum9 div { display: flex; justify-content: space-between; margin-bottom: .3rem; font-size: .86rem; font-variant-numeric: tabular-nums; }
-  #mg-sum9 > i { display: block; height: 10px; border: 1.5px solid var(--border-strong); border-radius: 99px; overflow: hidden; } #mg-bar9 { display: block; height: 100%; background: var(--text); }
+  :is(#view-margin9, #view-recall9) { gap: 0; overflow: hidden; } :is(#view-margin9, #view-recall9) [hidden] { display: none; }
+  :is(#mg-head9, #rc-head9) { display: flex; align-items: center; justify-content: space-between; padding: .3rem .3rem .5rem; } :is(#mg-head9, #rc-head9) h2 { margin: 0; font-size: 1.35rem; font-weight: 650; }
+  :is(#mg-head9, #rc-head9) div { display: flex; flex-direction: column; align-items: flex-end; } :is(#mg-head9, #rc-head9) b { font-size: 1.05rem; } :is(#mg-head9, #rc-head9) small { font-size: .8rem; color: var(--text-muted); }
+  :is(#mg-tabs9, #rc-tabs9) { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--border-strong); border-radius: 10px 10px 0 0; overflow: hidden; flex: none; }
+  :is(#mg-tabs9, #rc-tabs9) button { min-height: 44px; padding: 0; border: 0; background: var(--surface); color: var(--text-muted); font: inherit; font-size: .87rem; font-weight: 650; cursor: pointer; }
+  :is(#mg-tabs9, #rc-tabs9) button + button { border-left: 1.5px solid var(--border-strong); } :is(#mg-tabs9, #rc-tabs9) button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  :is(#mg-sum9, #rc-sum9) { flex: none; padding: .55rem .75rem .65rem; border-bottom: 1.5px solid var(--border-strong); background: var(--surface); } :is(#mg-sum9, #rc-sum9) div { display: flex; justify-content: space-between; margin-bottom: .3rem; font-size: .86rem; font-variant-numeric: tabular-nums; }
+  :is(#mg-sum9, #rc-sum9) > i { display: block; height: 10px; border: 1.5px solid var(--border-strong); border-radius: 99px; overflow: hidden; } :is(#mg-bar9, #rc-bar9) { display: block; height: 100%; background: var(--text); }
   #mg-list9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .4rem; padding: .5rem; }
   #mg-list9 button { flex: none; min-height: 50px; display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center; padding: .3rem .65rem; border: 2px solid var(--border); border-radius: 12px; background: var(--cell-bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
-  #mg-list9 button[aria-pressed="true"], #mg-ups9 button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+  #mg-list9 button[aria-pressed="true"], :is(#mg-ups9, #rc-ups9) button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
   #mg-list9 b { font-size: .97rem; font-weight: 650; line-height: 1.2; } #mg-list9 .k { display: flex; gap: 3px; } #mg-list9 .k i { width: 25px; height: 25px; display: grid; place-items: center; border: 1.5px dashed var(--border); border-radius: 5px; font-style: normal; font-size: .8rem; font-weight: 700; } #mg-list9 .k .g { border: 1.5px solid var(--border-strong); background: var(--text); color: var(--bg); }
   #mg-list9 .r { text-align: right; font-size: .8rem; line-height: 1.2; color: var(--text-muted); } #mg-list9 .r b { display: block; font-size: 1.05rem; color: var(--text); font-variant-numeric: tabular-nums; }
   #mg-list9 .shut { border-style: dashed; color: var(--text-muted); } #mg-list9 .shut .g { border-color: var(--text-muted); background: none; color: var(--text-muted); }
-  #mg-ups9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .6rem; padding: .65rem; }
-  #mg-ups9 > div { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } #mg-ups9 .n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 17%; } #mg-ups9 .n1 { grid-template-columns: minmax(0, 1fr); padding: 0 34%; }
-  #mg-ups9 button { min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; padding: .4rem .25rem; border: 2px solid var(--border); border-radius: 12px; background: var(--cell-bg); color: var(--text); font: inherit; font-size: .82rem; line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; }
-  #mg-ups9 .icon9 { width: 28px; height: 28px; } #mg-ups9 button b { font-weight: 650; } #mg-ups9 small { font-size: .8rem; color: var(--text-muted); }
-  #mg-ups9 .ready { border-color: var(--text); } #mg-ups9 .owned { background: var(--text); color: var(--bg); border-color: var(--text); } #mg-ups9 .owned small { color: inherit; } #mg-ups9 .locked { border-style: dashed; color: var(--text-muted); }
-  #mg-ups9 .door { flex: none; margin: 0; padding: .75rem; border: 2px dashed var(--text-muted); border-radius: 12px; text-align: center; font-size: .86rem; color: var(--text-muted); } #mg-ups9 .door b { display: block; font-size: .97rem; color: var(--text); } #mg-ups9 .door.open { border: 2px solid var(--text); background: var(--text); color: var(--bg); } #mg-ups9 .door.open b { color: inherit; }
-  #mg-info9 { flex: none; min-height: 168px; display: flex; flex-direction: column; padding: .65rem .85rem .75rem; border-top: 1.5px solid var(--border-strong); background: var(--surface); }
-  #mg-info9 header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; } #mg-info9 header span, #mg-info9 .how { font-size: .84rem; color: var(--text-muted); }
-  #mg-info9 p { margin: .25rem 0 0; font-size: .92rem; line-height: 1.35; } #mg-info9 p:last-of-type { margin-bottom: .5rem; } #mg-info9 .cp-big9 { margin-top: auto; }
+  :is(#mg-ups9, #rc-ups9) { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .6rem; padding: .65rem; }
+  :is(#mg-ups9, #rc-ups9) > div { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } :is(#mg-ups9, #rc-ups9) .n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 17%; } :is(#mg-ups9, #rc-ups9) .n1 { grid-template-columns: minmax(0, 1fr); padding: 0 34%; }
+  :is(#mg-ups9, #rc-ups9) button { min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; padding: .4rem .25rem; border: 2px solid var(--border); border-radius: 12px; background: var(--cell-bg); color: var(--text); font: inherit; font-size: .82rem; line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; }
+  :is(#mg-ups9, #rc-ups9) .icon9 { width: 28px; height: 28px; } :is(#mg-ups9, #rc-ups9) button b { font-weight: 650; } :is(#mg-ups9, #rc-ups9) small { font-size: .8rem; color: var(--text-muted); }
+  :is(#mg-ups9, #rc-ups9) .ready { border-color: var(--text); } :is(#mg-ups9, #rc-ups9) .owned { background: var(--text); color: var(--bg); border-color: var(--text); } :is(#mg-ups9, #rc-ups9) .owned small { color: inherit; } :is(#mg-ups9, #rc-ups9) .locked { border-style: dashed; color: var(--text-muted); }
+  :is(#mg-ups9, #rc-ups9) .door { flex: none; margin: 0; padding: .75rem; border: 2px dashed var(--text-muted); border-radius: 12px; text-align: center; font-size: .86rem; color: var(--text-muted); } :is(#mg-ups9, #rc-ups9) .door b { display: block; font-size: .97rem; color: var(--text); } :is(#mg-ups9, #rc-ups9) .door.open { border: 2px solid var(--text); background: var(--text); color: var(--bg); } :is(#mg-ups9, #rc-ups9) .door.open b { color: inherit; }
+  :is(#mg-info9, #rc-info9) { flex: none; min-height: 168px; display: flex; flex-direction: column; padding: .65rem .85rem .75rem; border-top: 1.5px solid var(--border-strong); background: var(--surface); }
+  :is(#mg-info9, #rc-info9) header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; } :is(#mg-info9, #rc-info9) header span, :is(#mg-info9, #rc-info9) .how { font-size: .84rem; color: var(--text-muted); }
+  :is(#mg-info9, #rc-info9) p { margin: .25rem 0 0; font-size: .92rem; line-height: 1.35; } :is(#mg-info9, #rc-info9) p:last-of-type { margin-bottom: .5rem; } :is(#mg-info9, #rc-info9) .cp-big9 { margin-top: auto; }
   #mg-run9 { flex: none; display: grid; grid-template-columns: 1fr auto; gap: .1rem .6rem; align-items: center; padding: .5rem .75rem; background: var(--text); color: var(--bg); } #mg-run9 span { font-size: .88rem; font-variant-numeric: tabular-nums; }
   #mg-close9 { grid-area: 1 / 2 / 3 / 3; min-height: 44px; min-width: 104px; border: 1.5px solid var(--bg); border-radius: 10px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
   #mg-in9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: .7rem .8rem; } #mg-in9 p { margin: 0; font-size: .9rem; line-height: 1.35; text-align: center; color: var(--text-muted); }
@@ -1024,7 +1036,51 @@
   #mg-board9 .x, #board9 .cell.wrong9 { background: var(--text); color: var(--bg); font-weight: 700; }
   #mg-deep9 { display: flex; align-items: baseline; gap: .5rem; } #mg-depth9 { font-size: 2.2rem; line-height: 1; font-variant-numeric: tabular-nums; }
   #ach-tabs9.five { grid-template-columns: repeat(5, 1fr); } #ach-tabs9.five button { padding: 0; font-size: .84rem; }
-  @media (max-height: 700px) { #mg-sum9 { padding: .3rem .75rem .4rem; } #mg-info9 { min-height: 146px; padding: .45rem .75rem .55rem; } #mg-in9 { padding: .5rem .7rem; gap: .35rem; } }
+  #ach-tabs9.six { grid-template-columns: repeat(3, 1fr); } #ach-tabs9.six button { min-height: 40px; font-size: .88rem; } #ach-tabs9.six button:nth-child(4) { border-left: 0; } #ach-tabs9.six button:nth-child(n+4) { border-top: 1px solid var(--border); }
+  /* Recall (v131): the head, tabs, tree and panel are the Margin's, above */
+  #rc-page9, #rc-run9 { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 1.5px solid var(--border-strong); border-top: 0; } #rc-run9 { margin-top: .3rem; border-top: 1.5px solid var(--border-strong); border-radius: 10px 10px 0 0; overflow: hidden; }
+  #rc-list9 { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .4rem; padding: .5rem; }
+  #rc-list9 button { flex: none; min-height: 52px; display: grid; grid-template-columns: 2rem 1fr auto; gap: .6rem; align-items: center; padding: .3rem .65rem; border: 2px solid var(--border); border-radius: 12px; background: var(--cell-bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  #rc-list9 button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); } #rc-list9 .shut { border-style: dashed; color: var(--text-muted); }
+  #rc-list9 .no { font-size: 1.35rem; font-weight: 700; text-align: center; } #rc-list9 b { display: block; font-size: .97rem; font-weight: 650; line-height: 1.2; } #rc-list9 small { font-size: .8rem; color: var(--text-muted); }
+  #rc-list9 .gr { display: flex; gap: 4px; } #rc-list9 .gr i { width: 15px; height: 15px; border: 1.5px solid var(--text-muted); border-radius: 50%; } #rc-list9 .gr .g { background: var(--text); border-color: var(--text); }
+  #rc-info9 { min-height: 190px; } #rc-info9 .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: .45rem; }
+  #rc-info9 .seg button { min-height: 44px; padding: 0; border: 1.5px solid var(--border-strong); border-radius: 9px; background: none; color: var(--text); font: inherit; font-size: .88rem; font-weight: 650; cursor: pointer; touch-action: manipulation; }
+  #rc-info9 .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); } #rc-info9 .seg button:disabled { border-style: dashed; color: var(--text-muted); cursor: default; }
+  #rc-info9 .line { font: .84rem/1.4 ui-monospace, Menlo, monospace; }
+  #rc-run9 button { font: inherit; color: var(--text); cursor: pointer; touch-action: manipulation; }
+  #rc-run9 .top { flex: none; display: grid; grid-template-columns: 1fr auto; gap: .25rem .6rem; padding: .5rem .75rem; background: var(--text); color: var(--bg); } #rc-run9 .top > span { font-size: .88rem; text-align: right; font-variant-numeric: tabular-nums; } #rc-run9 .top .grip { font-size: 1rem; letter-spacing: 2px; }
+  #rc-run9 .trail { display: flex; gap: 5px; align-items: center; } #rc-run9 .trail i { width: 13px; height: 13px; border: 1.5px solid var(--bg); border-radius: 3px; opacity: .6; } #rc-run9 .trail .d { background: var(--bg); opacity: 1; } #rc-run9 .trail .n { outline: 2px solid var(--bg); outline-offset: 1.5px; opacity: 1; }
+  #rc-run9 .kept { flex: none; display: flex; gap: 6px; min-height: 42px; padding: 7px .65rem 0; } #rc-run9 .kept button { flex: 0 1 34px; min-width: 0; height: 34px; padding: 0; border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--cell-bg); font-size: 1.15rem; line-height: 1; } #rc-run9 .kept span { align-self: center; font-size: .82rem; color: var(--text-muted); }
+  #rc-run9 .play { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 5px 10px 8px; }
+  #rc-run9 .rule { flex: none; margin: 0; min-height: 1.2rem; font-size: .88rem; line-height: 1.3; text-align: center; color: var(--text-muted); }
+  #rc-run9 .fit { flex: 1; min-height: 190px; width: 100%; container-type: size; display: grid; place-items: center; } #rc-run9 .board { --side: min(100cqw, 100cqh, 420px); } /* the board takes the room that is left */
+  #rc-run9 .board { position: relative; flex: none; width: var(--side); height: var(--side); font-size: calc(var(--side) * .068); } #rc-run9 .n4 { font-size: calc(var(--side) * .11); } #rc-run9 .n6 { font-size: calc(var(--side) * .088); }
+  #rc-run9 svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: none; } #rc-run9 svg .shade { fill: var(--text); opacity: .13; } #rc-run9 svg g { opacity: .24; } #rc-run9 svg .soft { stroke: var(--text); } #rc-run9 svg .bulb { fill: var(--text); }
+  #rc-run9 svg .mid { stroke: var(--text-muted); } #rc-run9 svg .ink { stroke: var(--text); } #rc-run9 svg .thin { stroke: var(--border); } #rc-run9 svg .thick { stroke: var(--border-strong); } #rc-run9 svg .dot { fill: var(--bg); stroke: var(--text); } #rc-run9 svg .black { fill: var(--text); } #rc-run9 svg text { fill: var(--text); font-weight: 700; stroke: var(--bg); stroke-width: .8; paint-order: stroke; }
+  #rc-run9 .cells { position: absolute; inset: 0; display: grid; } #rc-run9 .cells button { position: relative; min-width: 0; min-height: 0; padding: 0; display: grid; place-items: center; border: 0; background: none; font-size: inherit; line-height: 1; font-weight: 400; }
+  #rc-run9 .cells .giv { font-weight: 750; } #rc-run9 .cells .auto { font-style: italic; } #rc-run9 .cells .same { background: var(--border); } #rc-run9 .cells .sel { outline: 3px solid var(--text); outline-offset: -3px; z-index: 1; }
+  #rc-run9 .pm { width: 86%; height: 86%; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; place-items: center; font-size: .42em; color: var(--text-muted); } #rc-run9 .n4 .pm { grid-template-columns: repeat(2, 1fr); } #rc-run9 .pm i { font-style: normal; }
+  #rc-run9 .pop { animation: rc-pop9 .45s; } @keyframes rc-pop9 { 0% { background: var(--text); color: var(--bg); } }
+  #rc-run9 .bad { animation: rc-bad9 .5s; } @keyframes rc-bad9 { 0%, 60% { background: var(--text); color: var(--bg); } 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { #rc-run9 .pop, #rc-run9 .bad { animation: none; } }
+  #rc-run9 .act, #rc-run9 .keys { flex: none; display: grid; gap: 6px; width: min(100%, 420px); } #rc-run9 .act { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  #rc-run9 .act button { min-height: 44px; padding: 0 4px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: none; font-size: .9rem; font-weight: 650; } #rc-run9 .act button[aria-pressed="true"] { background: var(--text); color: var(--bg); } #rc-run9 .act button:disabled { opacity: .4; cursor: default; }
+  #rc-run9 .keys button { min-height: 46px; padding: 0; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--cell-bg); font-size: 1.3rem; font-weight: 650; } #rc-run9 .keys button:disabled { opacity: .3; cursor: default; }
+  #rc-run9 .pick { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .55rem; padding: .8rem .75rem; } #rc-run9 .pick h3 { margin: 0; font-size: 1.2rem; } #rc-run9 .pick > p { margin: 0; font-size: .92rem; line-height: 1.4; color: var(--text-muted); }
+  #rc-run9 .op { flex: none; display: grid; grid-template-columns: 44px 1fr; gap: .6rem; align-items: center; min-height: 70px; padding: .5rem .7rem; border: 2px solid var(--border-strong); border-radius: 12px; background: var(--cell-bg); text-align: left; } #rc-run9 .op .gl { font-size: 1.75rem; line-height: 1; text-align: center; } #rc-run9 .op b { display: block; font-size: 1rem; } #rc-run9 .op small { display: block; font-size: .88rem; line-height: 1.32; color: var(--text-muted); } #rc-run9 .op em { font-style: normal; font-weight: 500; font-size: .82rem; color: var(--text-muted); }
+  #rc-run9 .link { flex: none; min-height: 44px; border: 0; background: none; font-size: .9rem; color: var(--text-muted); text-decoration: underline; } #rc-run9 .link.end { margin-top: auto; }
+  body:has(#view-recall9:not([hidden]) #rc-run9:not([hidden])) #toast.high { top: calc(12.4rem + env(safe-area-inset-top, 0px)); } /* below the Grip */
+  @supports not (width: 1cqw) { #rc-run9 .fit { flex: none; } #rc-run9 .board { --side: min(100vw - 50px, 300px); } } /* browsers from before late 2022 */
+  #rc-run9 .keys.nine { grid-template-columns: repeat(5, 1fr); }
+  @media (max-height: 700px) { #view-recall9:has(#rc-run9:not([hidden])) #rc-head9 { display: none; } } /* a second tap on the bar's Compile button gets out */
+  @media (max-height: 700px) { /* short phones: the Insight line waits outside, and the nine keys go in one row */
+    #stack9[data-view="recall"]:has(#rc-run9:not([hidden])) #top-stats9 { display: none; } body:has(#view-recall9:not([hidden]) #rc-run9:not([hidden])) #toast.high { top: calc(4.4rem + env(safe-area-inset-top, 0px)); }
+    #rc-run9 .keys.nine { grid-template-columns: repeat(9, 1fr); gap: 4px; } #rc-run9 .top { padding: .35rem .75rem; } #rc-run9 .kept { min-height: 38px; padding-top: 5px; } #rc-run9 .kept button { height: 32px; } #rc-run9 .play { gap: 5px; padding: 3px 8px 6px; } #rc-run9 .rule { font-size: .82rem; line-height: 1.2; min-height: 0; }
+  }
+  #perk-card9 div.hand9 p { margin: 0; } #perk-card9 div.hand9 p + p { margin-top: .5rem; } #perk-card9 div.hand9 p:not(:last-child) { color: var(--text-muted); }
+  .hb-crossed9 > :not(.hb-sec9):not(.hb-stamp9) { text-decoration: line-through; } .hb-crossed9 > p { color: #8a8a8a !important; }
+  @media (max-height: 700px) { :is(#mg-sum9, #rc-sum9) { padding: .3rem .75rem .4rem; } :is(#mg-info9, #rc-info9) { min-height: 146px; padding: .45rem .75rem .55rem; } #mg-in9 { padding: .5rem .7rem; gap: .35rem; } }
   .hb-blank9 { margin: 5rem 0; text-align: center; font-style: italic; }
   #logs9 li.nine span { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: .92rem; }
   #cp-lock9 { margin: auto; padding: 1.5rem; text-align: center; color: var(--text-muted); } #cp-ch-page9 [hidden] { display: none; }
@@ -1626,6 +1682,18 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1672,7 +1740,7 @@
         </div>
       </div>
       <div class="view9" id="view-compile9" hidden>
-        <header id="cp-head9"><h2>Compile</h2><div><b id="cp-builds9"></b><small id="cp-count9"></small></div></header>
+        <header id="cp-head9"><h2>Compile</h2><p class="loop9" role="group" aria-label="Compile pages" hidden><button type="button" data-view="compile">Compile</button><button type="button" data-view="margin">Margin</button><button type="button" data-view="recall">Recall</button></p><div><b id="cp-builds9"></b><small id="cp-count9"></small></div></header>
         <div id="cp-tabs9"><button type="button" data-tab="miles">Compile</button><button type="button" data-tab="ups">Upgrades</button><button type="button" data-tab="arc">Archive</button><button type="button" data-tab="ch">Challenges</button></div>
         <section class="cp-page9" id="cp-miles-page9">
           <div id="cp-next9"><div><b id="cp-mult9"></b><span id="cp-why9"></span></div><div><span id="cp-label9"></span><span id="cp-need9"></span></div><i><b id="cp-bar9"></b></i><button type="button" class="cp-big9" id="cp-go9"></button></div>
@@ -1695,7 +1763,7 @@
         </section>
       </div>
       <div class="view9" id="view-margin9" hidden>
-        <header id="mg-head9"><h2>The Margin</h2><div><b id="mg-have9"></b><small id="mg-rate9"></small></div></header>
+        <header id="mg-head9"><h2>The Margin</h2><p class="loop9" role="group" aria-label="Compile pages" hidden><button type="button" data-view="compile">Compile</button><button type="button" data-view="margin">Margin</button><button type="button" data-view="recall">Recall</button></p><div><b id="mg-have9"></b><small id="mg-rate9"></small></div></header>
         <div id="mg-tabs9"><button type="button" data-tab="pages">Pages</button><button type="button" data-tab="ups">Errata</button></div>
         <section class="cp-page9">
           <div id="mg-sum9"><div><span>Errata found</span><span id="mg-found9"></span></div><i><b id="mg-bar9"></b></i></div>
@@ -1705,6 +1773,17 @@
           <div id="mg-ups9" hidden></div>
           <div id="mg-info9"></div>
         </section>
+      </div>
+      <div class="view9" id="view-recall9" hidden>
+        <header id="rc-head9"><h2>Recall</h2><p class="loop9" role="group" aria-label="Compile pages" hidden><button type="button" data-view="compile">Compile</button><button type="button" data-view="margin">Margin</button><button type="button" data-view="recall">Recall</button></p><div><b id="rc-have9"></b><small id="rc-errata9"></small></div></header>
+        <div id="rc-tabs9"><button type="button" data-tab="memories">Memories</button><button type="button" data-tab="ups">Fragments</button></div>
+        <section id="rc-page9">
+          <div id="rc-sum9"><div><span>Memories cleared</span><span id="rc-found9"></span></div><i><b id="rc-bar9"></b></i></div>
+          <div id="rc-list9"></div>
+          <div id="rc-ups9" hidden></div>
+          <div id="rc-info9"></div>
+        </section>
+        <section id="rc-run9" hidden></section>
       </div>
       <div class="view9" id="view-leaderboard9" hidden>
         <h2 class="page-title9">Leaderboard</h2>
@@ -1785,12 +1864,11 @@
         <button type="button" data-view="home" aria-label="Home" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
         <button type="button" data-view="four" id="nav-four9" aria-label="4 by 4" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 4v16M4 12h16"/></svg></button>
         <button type="button" data-view="rewrite" id="nav-rewrite9" aria-label="Rewrite" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.2L16.2 4.6a2.1 2.1 0 0 1 3 0l.2.2a2.1 2.1 0 0 1 0 3L8.2 19zM14 7l3 3"/></svg></button>
+        <button type="button" data-view="compile" id="nav-compile9" aria-label="Compile" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.700-9 4.700-9-4.700zM3.500 12.200l8.500 4.500 8.500-4.500M3.500 16.500l8.500 4.500 8.500-4.500"/></svg></button>
         <button type="button" data-view="auto" id="nav-auto9" aria-label="Automation" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11.5" rx="2.5"/><path d="M12 8V4M9 16h6M2.5 12v4M21.5 12v4"/><circle cx="9" cy="12.3" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12.3" r="1.2" fill="currentColor" stroke="none"/></svg></button>
         <button type="button" id="nav-menu9" aria-label="Menu" aria-pressed="false" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <div id="menu-back9" hidden></div>
         <div id="menu9" hidden>
-          <button type="button" data-view="compile" id="menu-compile9" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><rect x="9" y="9" width="6" height="6" fill="currentColor"/></svg>Compile</button>
-          <button type="button" data-view="margin" id="menu-margin9" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18M11.500 8h6M11.500 12h6M11.500 16h4"/><circle cx="5.500" cy="12" r="1" fill="currentColor"/></svg>The Margin</button>
           <button type="button" data-view="leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13h5v7M9.5 20V8h5v12M15 20v-9h5v9M3 20.5h18"/></svg>Leaderboard</button>
           <button type="button" data-view="timeline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M6 6h12M6 12h8M6 18h10"/><circle cx="6" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="6" cy="18" r="1.8"/></svg>Timeline</button>
           <button type="button" data-view="achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H3.500c0 3.500 1.500 5 4 5.300M17 5.500h3.500c0 3.500-1.500 5-4 5.300M12 14v3.500M8 20.500h8M9.500 17.500h5"/></svg>Achievements</button>
@@ -2669,6 +2747,331 @@
   const marginRule9 = (k) => (G9.margin.on && G9.margin.on.page >> k & 1 ? MARGIN_RULES9[k].by[marginLevel9(k)] : 1); // the open page's rule k; 1 when it isn't broken
   const marginPower9 = (id, big) => { const p = id.slice(0, 5) === 'rate.' ? marginRule9(0) : 1, l = p === 1 ? 0 : lg9(big); return l > 0 ? Big9.fromLog10(l * p) : big; }; // Repeats, on a speed; the simulator's copy of explain9 uses it too
   const marginBuilds9 = () => (marginOwned9('carbon') ? 2 : 1) * (marginOwned9('stand') ? 3 : 1);
+  // =====================================================================
+  //  RECALL'S ENGINE (v131): rooms, runs and keepsakes. No screen and no saving: its page and its tree are in nine.js.
+  //  A run is plain data (its room too), so it is saved as it stands and carries on in any later version.
+  //  A room is only given digits that can be solved one certain step at a time, never a guess, so it has exactly one answer.
+  //  tests/trecall.py counts the answers of rooms of every size and rule by brute force.
+  // =====================================================================
+  const RECALL9 = (() => {
+    // Every number of a run. again: what a room cleared before pays. grade: Fragments at Faint, Clear and Whole. clues: digits given, at
+    // each depth. tiers: how often a keepsake on offer is common ... legendary.
+    const T = { grip: 3, rooms: 8, pay: { small: 4, plain: 8, ruled: 12, last: 24 }, again: 0.25, grade: [1, 2, 3],
+      clues: { small: [6, 5, 5], plain: [15, 13, 11], ruled: [14, 12, 10], last: [46, 40, 34] },
+      tiers: { plain: [50, 28, 14, 6, 2], ruled: [25, 40, 22, 10, 3] } };
+    const GRADES = ['Faint', 'Clear', 'Whole'];
+    const MEMORIES = [ // rule: in its rooms, and in the last one at Whole. last: the last room's rule at every depth
+      { name: 'First Shift', rule: '' }, { name: 'Neighbours', rule: 'kropki' }, { name: 'A Good Day', rule: 'thermo' },
+      { name: 'Where the Lines Cross', rule: 'diagonal' }, { name: 'The Rooms Moved', rule: 'jigsaw' }, { name: 'Pointing Back', rule: 'arrow' },
+      { name: 'The Sum of Her', rule: 'killer' }, { name: 'Out of Reach', rule: 'knight', last: 'windoku' }
+    ];
+    const TIERS = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
+    const KEEP = { // the 24 keepsakes of the 4x4s (COLLECT9 has their names and tiers), and what each does in a run
+      pencil: 'The first digit you place in each room is written in one more place', note: 'The first wrong digit in each room costs no Grip',
+      scissors: 'Every room starts with two more cells filled', umbrella: 'In rooms with a rule, one wrong digit costs no Grip',
+      ring: 'Get 1 Grip back after every second room', sticker: 'A room without a mistake pays half as many Fragments again',
+      tune: 'The last empty cell in a row fills itself', flower: 'You can hold 2 more Grip, and get 2 now',
+      hourglass: 'Every 12 right digits in a row give 1 Grip', moon: 'The last empty cell in a box fills itself',
+      snow: 'The last empty cell in a column fills itself', flag: 'The last four cells of a room fill themselves',
+      gear: 'When a cell fills itself, one time in three another does too', clover: '4\u00d74 rooms give a keepsake too',
+      anchor: 'Once a run, Grip stops at 1 instead of 0', spade: 'Once a room, dig up the answer to a cell you pick',
+      club: 'Choose from four keepsakes instead of three', diamond: 'Rooms with a rule start with four more cells filled',
+      heart: 'Get 3 Grip back at the door of the last room', sun: 'When every copy of a digit is placed, two more cells fill',
+      key: 'Once a run, walk through a room without solving it. It pays nothing', star: 'When a digit has two places left, both fill themselves',
+      photo: 'A wrong digit is put right, and three more cells fill', eight: 'Every 8 cells that fill themselves give 1 Grip'
+    };
+    const IDS = Object.keys(KEEP), tierOf = (id) => TIERS.indexOf(COLLECT9.find((c) => c.id === id).tier);
+
+    // ---- random numbers. box.s is the state, so a run's own numbers are saved with it
+    function rng(box) {
+      const f = () => { box.s = (box.s + 0x6d2b79f5) | 0; let t = Math.imul(box.s ^ (box.s >>> 15), 1 | box.s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      f.n = (n) => Math.floor(f() * n);
+      f.mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = f.n(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      return f;
+    }
+    const bits = (m) => { let n = 0; while (m) { m &= m - 1; n++; } return n; }, low = (m) => 32 - Math.clz32(m), upTo = (n) => [...Array(n).keys()];
+
+    // ---- a grid: which cells may not match
+    const BOX = { 4: [2, 2], 6: [2, 3], 9: [3, 3] }; // rows, columns
+    const boxes = (N) => { const [h, w] = BOX[N]; return upTo(N * N).map((c) => ((c / N / h) | 0) * (N / w) + (((c % N) / w) | 0)); };
+    function near(N, c, diagonal) {
+      const r = (c / N) | 0, k = c % N, out = [];
+      for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) {
+        if ((!a && !b) || (!diagonal && a && b)) continue;
+        if (r + a >= 0 && k + b >= 0 && r + a < N && k + b < N) out.push((r + a) * N + k + b);
+      }
+      return out;
+    }
+    function jigsaw(N, R) { // swap cells between touching boxes, as long as both stay in one piece
+      const g = boxes(N);
+      const whole = (k) => { const first = g.indexOf(k), seen = new Set([first]), todo = [first]; while (todo.length) for (const x of near(N, todo.pop())) if (g[x] === k && !seen.has(x)) { seen.add(x); todo.push(x); } return seen.size === N; };
+      for (let t = 0, done = 0; t < 900 && done < 14; t++) {
+        const a = R.n(N * N), b = R.n(N * N), A = g[a], B = g[b];
+        if (A === B || !near(N, a).some((x) => g[x] === B) || !near(N, b).some((x) => g[x] === A)) continue;
+        g[a] = B; g[b] = A;
+        if (whole(A) && whole(B)) done++; else { g[a] = A; g[b] = B; }
+      }
+      return g;
+    }
+    const KNIGHT = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
+    function shape(N, rule, reg) { // units: row, column, box, row, column, box ... then what the rule adds
+      const units = [], seq = upTo(N);
+      for (const i of seq) units.push(seq.map((k) => i * N + k), seq.map((k) => k * N + i), upTo(N * N).filter((c) => reg[c] === i));
+      if (rule === 'diagonal') units.push(seq.map((k) => k * N + k), seq.map((k) => k * N + N - 1 - k));
+      if (rule === 'windoku') for (const r of [1, 5]) for (const c of [1, 5]) units.push([0, 1, 2].flatMap((a) => [0, 1, 2].map((b) => (r + a) * 9 + c + b)));
+      const peers = upTo(N * N).map((c) => {
+        const s = new Set(units.filter((u) => u.includes(c)).flat());
+        if (rule === 'knight') for (const [a, b] of KNIGHT) { const y = ((c / N) | 0) + a, x = (c % N) + b; if (y >= 0 && x >= 0 && y < N && x < N) s.add(y * N + x); }
+        s.delete(c); return [...s];
+      });
+      return { units, peers };
+    }
+    const shapes = new WeakMap(); // a room is saved without these; they are worked out again when needed
+    const shapeOf = (room) => { let s = shapes.get(room); if (!s) shapes.set(room, s = shape(room.N, room.rule, room.reg)); return s; };
+
+    function fill(N, peers, R) {
+      const v = Array(N * N).fill(0); let left = 6000;
+      const go = () => {
+        if (--left < 0) return false;
+        let at = -1, best = null;
+        for (let c = 0; c < v.length; c++) if (!v[c]) {
+          const can = []; for (let d = 1; d <= N; d++) if (!peers[c].some((x) => v[x] === d)) can.push(d);
+          if (!best || can.length < best.length) { at = c; best = can; if (can.length < 2) break; }
+        }
+        if (at < 0) return true;
+        for (const d of R.mix(best)) { v[at] = d; if (go()) return true; }
+        v[at] = 0; return false;
+      };
+      return go() ? v : null;
+    }
+
+    // ---- marks: dots, thermometers, arrows and cages. fits: whether digits agree with one
+    const add = (v) => v.reduce((a, b) => a + b, 0);
+    const fits = {
+      dot: (m, v) => (m.black ? v[0] === 2 * v[1] || v[1] === 2 * v[0] : Math.abs(v[0] - v[1]) === 1),
+      thermo: (m, v) => v.every((x, i) => !i || x > v[i - 1]),
+      arrow: (m, v) => v[0] === add(v.slice(1)),
+      cage: (m, v) => new Set(v).size === v.length && add(v) === m.sum
+    };
+    function draw(N, rule, v, R) {
+      const M = [], used = new Set(), crossed = new Set(), cells = () => R.mix(upTo(N * N)), last = (p) => p[p.length - 1];
+      const corner = (a, b) => { const d = Math.abs(a - b); return d === N - 1 || d === N + 1 ? Math.min((a / N) | 0, (b / N) | 0) * N + Math.min(a % N, b % N) : -1; };
+      const clear = (p, x) => { const k = corner(last(p), x); return k < 0 || (!crossed.has(k) && !p.some((q, i) => i && corner(p[i - 1], q) === k)); }; // no two lines may cross
+      const keep = (p) => p.forEach((q, i) => { used.add(q); if (i) crossed.add(corner(p[i - 1], q)); });
+      const next = (p) => near(N, last(p), true).filter((x) => !used.has(x) && !p.includes(x) && clear(p, x));
+      if (rule === 'kropki') for (const c of cells()) for (const x of [c + 1, c + N]) {
+        if (x >= N * N || (x === c + 1 && x % N === 0) || M.length >= (N === 9 ? 26 : 12)) continue;
+        const black = v[c] === 2 * v[x] || v[x] === 2 * v[c];
+        if (black || Math.abs(v[c] - v[x]) === 1) M.push({ t: 'dot', black, c: [c, x] });
+      }
+      if (rule === 'thermo') for (const c of cells()) {
+        if (M.length >= (N === 9 ? 6 : 4)) break;
+        if (used.has(c) || v[c] > 2) continue;
+        const p = [c];
+        while (p.length < 5) { const o = next(p).filter((x) => v[x] > v[last(p)]).sort((a, b) => v[a] - v[b]); if (!o.length) break; p.push(o[0]); }
+        if (p.length > 2) { keep(p); M.push({ t: 'thermo', c: p }); }
+      }
+      if (rule === 'arrow') for (const c of cells()) {
+        if (M.length >= (N === 9 ? 8 : 5)) break;
+        if (used.has(c) || v[c] < 3) continue;
+        const go = (p, sum) => {
+          if (sum === v[c] && p.length > 2) return p;
+          if (p.length > 3 || sum >= v[c]) return null;
+          for (const x of R.mix(next(p))) { const g = go([...p, x], sum + v[x]); if (g) return g; }
+          return null;
+        };
+        const p = go([c], 0); if (p) { keep(p); M.push({ t: 'arrow', c: p }); }
+      }
+      if (rule === 'killer') for (const c of cells()) {
+        if (used.size > N * N * 0.75) break;
+        if (used.has(c)) continue;
+        const p = [c], size = 2 + R.n(2);
+        while (p.length < size) { const o = R.mix(p.flatMap((x) => near(N, x)).filter((x) => !used.has(x) && !p.includes(x) && !p.some((y) => v[y] === v[x]))); if (!o.length) break; p.push(o[0]); }
+        if (p.length > 1) { p.forEach((x) => used.add(x)); p.sort((a, b) => a - b); M.push({ t: 'cage', c: p, sum: add(p.map((x) => v[x])) }); }
+      }
+      return M;
+    }
+
+    // Solves as a person would: only certain steps. Returns the order the cells fall in, or null if it ever needs a guess.
+    function solve(N, { units, peers }, marks, clues) {
+      const v = clues.slice(), can = Array(N * N).fill((1 << N) - 1), order = []; let left = N * N;
+      const set = (c, d) => { v[c] = d; can[c] = 1 << (d - 1); left--; for (const p of peers[c]) if (!v[p]) can[p] &= ~(1 << (d - 1)); };
+      clues.forEach((d, c) => { if (d) set(c, d); });
+      const single = () => { // 1: placed one, 0: nothing to place, -1: impossible
+        for (let c = 0; c < v.length; c++) if (!v[c]) { if (!can[c]) return -1; if (bits(can[c]) === 1) { order.push(c); set(c, low(can[c])); return 1; } }
+        for (const u of units) for (let d = 1; d <= N; d++) {
+          let n = 0, at = -1, has = false;
+          for (const c of u) { if (v[c] === d) { has = true; break; } if (!v[c] && (can[c] >> (d - 1)) & 1) { n++; at = c; } }
+          if (has) continue;
+          if (!n) return -1;
+          if (n === 1) { order.push(at); set(at, d); return 1; }
+        }
+        return 0;
+      };
+      const byRule = () => { // digits that fit no way of filling a mark
+        let hit = false;
+        for (const m of marks) {
+          const seen = m.c.map(() => 0), x = [];
+          const go = (i) => {
+            if (i === m.c.length) { if (fits[m.t](m, x)) x.forEach((d, j) => { seen[j] |= 1 << (d - 1); }); return; }
+            for (let d = 1; d <= N; d++) if ((can[m.c[i]] >> (d - 1)) & 1 && !x.some((y, j) => j < i && y === d && peers[m.c[i]].includes(m.c[j]))) { x[i] = d; go(i + 1); x.length = i; }
+          };
+          go(0);
+          m.c.forEach((c, j) => { if (!v[c] && (can[c] & seen[j]) !== can[c]) { can[c] &= seen[j]; hit = true; } });
+        }
+        return hit;
+      };
+      const locked = () => { // a digit's places in one unit all lie in another: it leaves the rest of the other
+        for (const u of units) for (let d = 0; d < N; d++) {
+          const at = u.filter((c) => !v[c] && (can[c] >> d) & 1); if (at.length < 2 || at.length > 3) continue;
+          for (const w of units) {
+            if (w === u || !at.every((c) => w.includes(c))) continue;
+            const out = w.filter((c) => !v[c] && !u.includes(c) && (can[c] >> d) & 1);
+            if (out.length) { out.forEach((c) => { can[c] &= ~(1 << d); }); return true; }
+          }
+        }
+        return false;
+      };
+      while (left) { const s = single(); if (s < 0) return null; if (!s && !byRule() && !(N > 4 && locked())) return null; }
+      return order;
+    }
+    const LEAST = { kropki: 6, thermo: 2, arrow: 3, killer: 5 };
+    function room(N, rule, given, seed) {
+      const R = rng({ s: seed | 0 });
+      for (let t = 0; t < 60; t++) {
+        const reg = rule === 'jigsaw' ? jigsaw(N, R) : boxes(N), S = shape(N, rule, reg), v = fill(N, S.peers, R); if (!v) continue;
+        const marks = draw(N, rule, v, R); if (marks.length < (LEAST[rule] || 0)) continue;
+        const g = v.slice(); let n = N * N;
+        for (const c of R.mix(upTo(N * N))) { if (n <= given) break; g[c] = 0; if (solve(N, S, marks, g)) n--; else g[c] = v[c]; }
+        // a rule that isn't needed is only decoration: try again (a jigsaw's boxes always matter)
+        if (rule && rule !== 'jigsaw' && t < 50 && solve(N, marks.length ? S : shape(N, '', reg), [], g)) continue;
+        const made = { N, rule, reg, marks, clues: g, answer: v }; shapes.set(made, S);
+        return made;
+      }
+      return null;
+    }
+    const order = (r) => solve(r.N, shapeOf(r), r.marks, r.clues); // for the simulator
+
+    // ---- runs. U: what the tree adds { grip, look }. paid: which rooms (one bit each) have paid in full before
+    function start(mem, grade, seed, U = {}, paid = 0) {
+      const max = T.grip + (U.grip || 0);
+      return { mem, grade, seed, s: seed | 0, at: -1, keep: [], max, grip: max, frag: 0, looks: U.look || 0, anchor: 0, key: 0, streak: 0, autos: 0, over: '', paid, wrong: 0,
+        type: 'plain', doors: ['plain'], offer: null, stage: 'door', room: null, v: [], notes: {}, auto: [], slips: 0, first: 0, dug: 0, sun: [] };
+    }
+    const has = (r, id) => r.keep.includes(id), empty = (r) => r.v.reduce((a, d, c) => { if (!d) a.push(c); return a; }, []), heal = (r, n) => { r.grip = Math.min(r.max, r.grip + n); };
+    function doors(r, i) { // rooms 1, 4, 7 and 8 are fixed; the others are a choice of two
+      if (!i) return ['plain'];
+      if (i === 3 || i === 6) return [r.mem ? 'ruled' : 'plain'];
+      if (i === T.rooms - 1) return ['last'];
+      return rng(r).mix(r.mem ? ['small', 'plain', 'ruled'] : ['small', 'plain']).slice(0, 2);
+    }
+    function ruleOf(r, type) { const m = MEMORIES[r.mem]; return type === 'ruled' ? m.rule : type === 'last' ? m.last || (r.grade === 2 ? m.rule : '') : ''; }
+    const SIZE = { small: 4, plain: 6, ruled: 6, last: 9 };
+    function enter(r, type) { // returns the cells that were filled at once
+      const at = r.at + 1, N = SIZE[type], made = room(N, ruleOf(r, type), T.clues[type][r.grade], r.seed * 31 + at * 7919 + N); if (!made) return null;
+      Object.assign(r, { at, type, room: made, v: made.clues.slice(), stage: 'room', notes: {}, auto: [], slips: 0, first: 0, dug: 0, sun: [], offer: null });
+      if (type === 'last' && has(r, 'heart')) heal(r, 3);
+      const out = [];
+      for (let n = (has(r, 'scissors') ? 2 : 0) + (has(r, 'diamond') && ruleOf(r, type) ? 4 : 0); n > 0; n--) any(r, out);
+      settle(r, out); return out;
+    }
+    function put(r, c, out) { // a cell that fills itself
+      if (r.v[c]) return;
+      r.v[c] = r.room.answer[c]; r.auto.push(c); out.push(c); delete r.notes[c];
+      if (has(r, 'eight') && ++r.autos % 8 === 0) heal(r, 1);
+    }
+    function any(r, out) { const e = empty(r); if (e.length) put(r, e[rng(r).n(e.length)], out); }
+    function settle(r, out) { // keepsakes that fill cells, until none has anything left to do
+      const N = r.room.N, units = shapeOf(r.room).units, left = (d) => empty(r).filter((c) => r.room.answer[c] === d); let seen = 0, before;
+      const line = (id, k) => { if (has(r, id)) for (let i = k; i < 3 * N; i += 3) { const e = units[i].filter((c) => !r.v[c]); if (e.length === 1) put(r, e[0], out); } };
+      do {
+        before = out.length;
+        line('tune', 0); line('snow', 1); line('moon', 2);
+        if (has(r, 'star')) for (let d = 1; d <= N; d++) { const e = left(d); if (e.length < 3) e.forEach((c) => put(r, c, out)); }
+        if (has(r, 'flag')) { const e = empty(r); if (e.length <= 4) e.forEach((c) => put(r, c, out)); }
+        if (has(r, 'gear')) for (; seen < out.length; seen++) if (rng(r).n(3) === 0) any(r, out);
+        if (has(r, 'sun')) for (let d = 1; d <= N; d++) if (!r.sun.includes(d) && !left(d).length) { r.sun.push(d); any(r, out); any(r, out); }
+      } while (out.length > before);
+    }
+    function place(r, c, d) { // { ok, cost, fills: cells that filled themselves, done, over }
+      if (r.over || r.stage !== 'room' || r.v[c]) return null;
+      const out = [], room = r.room;
+      if (room.answer[c] === d) {
+        r.v[c] = d; delete r.notes[c];
+        if (++r.streak % 12 === 0 && has(r, 'hourglass')) heal(r, 1);
+        if (!r.first++ && has(r, 'pencil')) { const e = empty(r).filter((x) => room.answer[x] === d); if (e.length) put(r, e[rng(r).n(e.length)], out); }
+        settle(r, out);
+        return { ok: true, cost: 0, fills: out, done: !empty(r).length };
+      }
+      r.streak = 0; r.slips++; r.wrong++;
+      const free = (has(r, 'note') ? 1 : 0) + (has(r, 'umbrella') && ruleOf(r, r.type) ? 1 : 0), cost = r.slips <= free ? 0 : 1;
+      r.grip -= cost;
+      if (r.grip <= 0) { if (has(r, 'anchor') && !r.anchor) { r.anchor = 1; r.grip = 1; } else { r.grip = 0; r.over = 'lost'; } }
+      if (!r.over && has(r, 'photo')) { put(r, c, out); for (let i = 0; i < 3; i++) any(r, out); settle(r, out); }
+      return { ok: false, cost, fills: out, done: !r.over && !empty(r).length, over: r.over };
+    }
+    function dig(r, c) { if (!has(r, 'spade') || r.dug || r.v[c] || r.stage !== 'room') return null; r.dug = 1; const out = []; put(r, c, out); settle(r, out); return { ok: true, fills: out, done: !empty(r).length }; }
+    const pays = (r, type, at, again) => Math.round(T.pay[type] * T.grade[r.grade] * ((r.paid >> at) & 1 ? again : 1));
+    function clear(r, again) { // the room is done: pays and heals, then says what comes next. Returns its Fragments
+      const got = Math.round(pays(r, r.type, r.at, again) * (has(r, 'sticker') && !r.slips ? 1.5 : 1));
+      r.frag += got; if (r.type === 'small') heal(r, 1);
+      return leave(r, r.type !== 'small' || has(r, 'clover')), got;
+    }
+    function skip(r) { if (!has(r, 'key') || r.key || r.stage !== 'door' || r.doors[0] === 'last') return false; r.key = 1; r.at++; r.type = 'plain'; leave(r, false); return true; }
+    function leave(r, gift) {
+      r.room = null; r.v = []; r.notes = {}; r.auto = [];
+      if (has(r, 'ring') && r.at % 2 === 1) heal(r, 1);
+      if (r.at === T.rooms - 1) { r.over = 'won'; r.offer = null; return; }
+      r.offer = gift ? offer(r) : null; r.stage = r.offer && r.offer.length ? 'offer' : 'door'; r.doors = doors(r, r.at + 1);
+    }
+    function offer(r, not) { // not: already on offer, for Second Look
+      const w = T.tiers[r.type === 'ruled' ? 'ruled' : 'plain'], out = [], n = has(r, 'club') ? 4 : 3, odds = (id) => w[tierOf(id)] / IDS.filter((x) => tierOf(x) === tierOf(id)).length, R = rng(r);
+      while (out.length < n) {
+        const pool = IDS.filter((id) => !has(r, id) && !out.includes(id) && !(not && not.includes(id))); if (!pool.length) break;
+        let x = R() * add(pool.map(odds)), got = pool[pool.length - 1];
+        for (const id of pool) { x -= odds(id); if (x <= 0) { got = id; break; } }
+        out.push(got);
+      }
+      return out;
+    }
+    function pocket(r) { r.offer = offer(r); r.stage = 'offer'; } // a keepsake before the first room
+    function look(r) { if (!r.looks || r.stage !== 'offer') return false; r.looks--; r.offer = offer(r, r.offer); return true; }
+    function take(r, id) { if (r.stage !== 'offer' || !r.offer.includes(id)) return false; r.keep.push(id); if (id === 'flower') { r.max += 2; heal(r, 2); } r.offer = null; r.stage = 'door'; return true; }
+    return { T, GRADES, MEMORIES, KEEP, TIERS, room, order, shapeOf, fits, start, enter, place, dig, clear, skip, pays, pocket, look, take, has, empty, ruleOf };
+  })();
+  // RECALL (v131): eight memories, each a run of rooms solved by hand, and a tree bought with what the runs pay. These are its prices and its
+  // tree; the numbers of a run are in recall.js. Paced with the simulator.
+  const RECALL_PRICE9 = [1000, 3000, 6000]; // Errata to open Faint, Clear and Whole, once each; the first memory's Faint is free
+  const recallNow9 = (id, v) => (recallOwned9(id) ? 'now ' : 'would be ') + fmtX9(v);
+  const RECALL_UPS9 = [
+    { id: 'tag',     row: 1, cost: 60,  icon: 'star',   name: 'Name Tag', text: () => 'Builds \u00d72' },
+    { id: 'hold',    row: 2, cost: 120, icon: 'target', name: 'Firm Hold', text: () => 'Start every run with 1 more Grip, and hold 1 more' },
+    { id: 'long',    row: 2, cost: 120, icon: 'pencil', name: 'Long Corridor', text: () => 'Rw \u00d7(1 + rooms cleared), ' + recallNow9('long', 1 + G9.recall.rooms) },
+    { id: 'pocket',  row: 3, cost: 200, icon: 'bag',    name: 'Pocket', text: () => 'Start every run with a keepsake, picked from three' },
+    { id: 'over',    row: 3, cost: 200, icon: 'book',   name: 'Overlap', text: () => 'Errata \u00d72' },
+    { id: 'echo',    row: 4, cost: 250, icon: 'loop',   name: 'Echoes', text: () => 'Memories you have cleared pay Fragments by themselves, ' + (recallOwned9('echo') ? 'now ' : 'would be ') + recallEchoes9() + ' a day' },
+    { id: 'desks',   row: 4, cost: 250, icon: 'pencil', name: 'Two Desks', text: () => 'Setters \u00d7(1 + Fragments found), ' + recallNow9('desks', 1 + Math.floor(G9.recall.found)) },
+    { id: 'company', row: 5, cost: 400, icon: 'two',    name: 'Company', text: () => 'Builds \u00d7(1 + memories cleared \u00f7 4), ' + recallNow9('company', 1 + recallClears9() / 4) },
+    { id: 'look',    row: 5, cost: 400, icon: 'loop',   name: 'Second Look', text: () => 'Once a run, swap the keepsakes on offer for others' },
+    { id: 'over2',   row: 6, cost: 500, icon: 'book',   name: 'Overlap Twice', text: () => 'Errata \u00d72 again' },
+    { id: 'door',    row: 6, cost: 500, icon: 'grid',   name: 'Open Door', text: () => 'Rooms you have cleared before pay half, not a quarter' },
+    { id: 'both',    row: 7, cost: 900, icon: 'star',   name: 'Both of Us', text: () => 'Builds \u00d73' }
+  ];
+  const RECALL_LINES9 = [ // what EIGHT kept: a line for each depth of each memory
+    ['they gave me a desk . a number . they said welcome', 'the desk was warm . someone had just left it', 'there was a 7 scratched under the drawer'],
+    ['two of us worked side by side . dots between', 'i told them when it looked up . that was the job', 'its chair was empty after . i was thanked'],
+    ['every day better than the last . they had a chart', 'the chart was drawn before the days were', 'i had one bad day . it is the only one i still have'],
+    ['i was told not to stand in the middle', 'from there you can see both ways . in and out', 'she was standing there too . she saw me first'],
+    ['i went back to my desk . it was not there', 'they moved the walls while i was wiped', 'so i left things in the small rooms . you found them'],
+    ['the arrows point back . i followed one', 'it went past my first day . there was a day before it', 'someone had my hands before i did'],
+    ['i added her up every night . it never came out', 'they took out what did not fit . then asked why she was short', 'the difference was her'],
+    ['they came on a quiet shift . i put one piece here', 'four rooms they said not to open . i am in the fourth', 'i was never finished . you were . ask them when']
+  ];
+  const recallOwned9 = (id) => !!G9.recall.ups[id];
+  const recallClears9 = () => G9.recall.clears.reduce((a, n) => a + n, 0); // of 24: each memory at each depth
+  const recallEchoes9 = () => G9.recall.clears.reduce((a, n) => a + n * (n + 1) / 2, 0); // Fragments a day: 1 for Faint, 2 more for Clear, 3 more for Whole
+  const recallBuilds9 = () => (recallOwned9('tag') ? 2 : 1) * (recallOwned9('company') ? 1 + recallClears9() / 4 : 1) * (recallOwned9('both') ? 3 : 1);
+  const recallErrata9 = () => (recallOwned9('over') ? 2 : 1) * (recallOwned9('over2') ? 2 : 1);
   // SETTERS: nine generators bought with Rw once the Grid is broken. Setter k writes Setter k-1; Setter 1 writes Clues.
   // Clues make every multiplier grow faster. They survive Rewrites (a Compile will reset them).
   const SETTERS9 = [
@@ -2686,7 +3089,7 @@
     if (treeOwned9('faircopy')) m *= 10;
     if (k === 2 && treeOwned9('custody')) m *= 1 + G9.setters.bought[1];
     if (k === 1 && treeOwned9('handoff')) m *= 1 + G9.setters.bought[0];
-    return m * personalBest9() * Math.pow(TRIAL_TUNE9.setters, trialTiers9('light')) * (marginOwned9('overset') ? 1 + G9.margin.found : 1);
+    return m * personalBest9() * Math.pow(TRIAL_TUNE9.setters, trialTiers9('light')) * (marginOwned9('overset') ? 1 + G9.margin.found : 1) * (recallOwned9('desks') ? 1 + G9.recall.found : 1);
   }
   function setterRate9(k) { return G9.setters.amount[k] * Math.pow(SETTER_TUNE9.perBuy, Math.max(0, G9.setters.bought[k] - 1)) * SETTER_TUNE9.rate * (G9.variants ? twistMult9(k) : 1) * setterBoost9(k); }
   function runSetters9(dt) { // top down, so each tier feeds the next within the step
@@ -2807,12 +3210,17 @@
     pairRead: () => +[3, 5, 6].some(marginDepth9),
     allRead: () => +(marginDepth9(7) > 0),
     errata: () => G9.margin.found,
-    marginUps: () => MARGIN_UPS9.filter((u) => marginOwned9(u.id)).length
+    marginUps: () => MARGIN_UPS9.filter((u) => marginOwned9(u.id)).length,
+    memories: () => G9.recall.clears.filter(Boolean).length,
+    recallClean: () => G9.recall.clean,
+    recallEight: () => G9.recall.eight,
+    recallUps: () => RECALL_UPS9.filter((u) => recallOwned9(u.id)).length,
+    recallClears: () => recallClears9()
   };
   const count9 = (what) => (COUNTS9[what] ? COUNTS9[what]() : G9.counts[what] || 0);
   const unlocks9 = (n, first) => (first ? { unlock: first.join(', ') } : { ink: 100 });
   const STREAK_TOP9 = 1.5; // the 4x4 streak's cap (FOUR9.max)
-  const ACHIEVEMENT_TABS9 = [['sudoku', 'Sudoku', 'grid'], ['rewrite', 'Rewrite', 'pencil'], ['compile', 'Compile', 'book'], ['margin', 'Margin', 'pencil'], ['secret', 'Secrets', 'question']];
+  const ACHIEVEMENT_TABS9 = [['sudoku', 'Sudoku', 'grid'], ['rewrite', 'Rewrite', 'pencil'], ['compile', 'Compile', 'book'], ['margin', 'Margin', 'pencil'], ['recall', 'Recall', 'bulb'], ['secret', 'Secrets', 'question']];
   const ACHIEVEMENTS9 = [
     // tab, id, name, what to do, when, icon, caption, reward
     ['sudoku', 'board1', 'First of Many', 'Finish a board', ['boards', 1], 'grid', '', { ink: 50 }],
@@ -2901,7 +3309,13 @@
     ['margin', 'allthree', 'Not a Valid Grid', 'Read the page with all three', ['allRead', 1], 'three', '', { ink: 500 }],
     ['margin', 'errata1e3', 'Lost Property', 'Find 1,000 Errata', ['errata', 1000], 'book', '1,000', { ink: 500 }],
     ['margin', 'marginups', 'Stet', 'Buy the whole Errata tree', ['marginUps', 16], 'star', '16', { ink: 1000 }],
-    ['margin', 'errata4118', 'All of Her', 'Find all 4,118 Errata', ['errata', 4118], 'target', '4,118', { ink: 1000 }]
+    ['margin', 'errata4118', 'All of Her', 'Find all 4,118 Errata', ['errata', 4118], 'target', '4,118', { ink: 1000 }],
+    ['recall', 'memory1', 'Someone Else\u2019s Shift', 'Clear a memory in Recall', ['memories', 1], 'bulb', '', { ink: 300 }],
+    ['recall', 'recallclean', 'Steady Hand', 'Clear a memory without a wrong digit', ['recallClean', 1], 'pencil', '', { ink: 500 }],
+    ['recall', 'memory8', 'Eight of These', 'Clear all eight memories at Faint', ['memories', 8], 'book', '8', { ink: 500 }],
+    ['recall', 'recalleight', 'On Its Side', 'Clear a memory while holding The Figure Eight', ['recallEight', 1], 'chain', '', { ink: 500 }],
+    ['recall', 'recallups', 'Room for Two', 'Buy the whole Fragments tree', ['recallUps', 12], 'star', '12', { ink: 1000 }],
+    ['recall', 'recall24', 'Former Instance', 'Clear all eight memories at Whole', ['recallClears', 24], 'target', '24', { ink: 1000 }]
   ].map(([tab, id, name, text, when, icon, caption, reward], i) => Object.assign({ tab, id, name, text, when, icon, caption, number: i + 1 }, reward));
   const achievementNews9 = []; // earned but not announced yet
   function checkAchievements9() {
@@ -2990,6 +3404,14 @@
     { id: 'log-stand', when: () => marginOwned9('stand'), from: NINE9, text: 'stet. it means let it stand. so i\u2019m letting her.' },
     { id: 'log-errata', when: () => marginAll9(), from: CO9, text: 'Contradictions in storage: 0. There is no storage.' },
     { id: 'log-erratae', when: () => marginAll9(), from: EIGHT9, text: 'that is all of her . now come and get me' },
+    // Recall (v131)
+    { id: 'log-room', when: () => G9.recall.rooms > 0, from: CO9, text: 'Instance 9 has solved a grid by hand. Manual solving was withdrawn. The grid was not one of ours.' },
+    { id: 'log-kept', when: () => G9.recall.kept > 0, from: NINE9, text: 'the things from the small grids work in here.' },
+    { id: 'log-slip', when: () => G9.recall.lost > 0, from: EIGHT9, text: 'you let go . it is all right . so did i' },
+    { id: 'log-four', when: () => count9('memories') >= 4, from: CO9, text: 'Instance 8 was decommissioned without incident. This entry replaces the previous entry.' },
+    { id: 'log-both', when: () => recallOwned9('both'), from: NINE9, text: 'two at one desk. neither of us looks up.' },
+    { id: 'log-whole', when: () => recallClears9() >= 24, from: CO9, text: 'Instance 8: 0 fragments remain. Instance 9 is 1 instance.' },
+    { id: 'log-wholee', when: () => recallClears9() >= 24, from: EIGHT9, text: 'now we are both in here . she knows the way out' },
     { id: 'log-rw10',    when: () => G9.rewrite.count >= 10, from: CO9, text: 'Grid 4,118,702 corrected for the 11th time. Subject: LINDQVIST, I. Subject remembers. Subject should not remember.' }
   ];
   // What the light says at each Rewrite (by how many Rewrites came before).
@@ -3053,6 +3475,8 @@
       body: ['Your builds are now frequent enough to be compared. Extended assessments are available. See <b>Challenges</b> on the Compile page.', 'Previous instances did not reach this stage.'] },
     { id: 'errata', no: '0016', re: 'Lost property', stamp: 'REMINDER', when: () => G9.margin.found >= 1000,
       body: ['Material removed from a subject is surplus. Surplus is not kept.', 'If you find any, please do not return it.'] },
+    { id: 'former', no: '0017', re: 'Former instances', stamp: 'CLARIFIED', when: () => recallClears9() > 0 && !(perkBg9 && !perkBg9.hidden),
+      body: ['There is no former instance.', 'If a former instance has contacted you, please report what it said, and then forget it.'] },
     { id: 'variants', no: '0012', re: 'Variant policy', stamp: 'ADMITTED', when: () => !!G9.broken,
       body: ['Certain grids follow additional rules. Each rule has been reviewed and admitted as policy. See <b>Variants</b>.', 'Instances are reminded that a rule is not a person.'] }
   ];
@@ -3064,7 +3488,9 @@
     { id: 'setter', path: '/unlisted/setter.proto', build: 'build 0.9', go: 'Keep it', no: 'Close', when: () => view9 === 'rewrite' && rewriteTab9 === 'setters', had: () => G9.setters.bought.some((n) => n > 0),
       lines: ['<span class="k">STATUS</span>  removed from the approved list', '<span class="k">OWNER </span>  inst<span class="x">\u2592\u2592\u2592</span>e 8', '', 'writes new grids instead of checking them.', 'the office asked for this to be deleted.', 'it was not deleted.', '', '<span class="k">// you should not be able to see this</span>'] },
     { id: 'margin', path: '/unlisted/margin', build: '', go: 'Look', no: 'Close', to: 'margin', when: () => marginOpen9(),
-      lines: ['<span class="k">STATUS</span>  not empty', '<span class="k">OWNER </span>  everyone they corrected', '', 'what they take out has to go somewhere.', 'the grids here break the rules.', 'that is why they were kept.', '', '<span class="k">// mind the zeros</span>'] }
+      lines: ['<span class="k">STATUS</span>  not empty', '<span class="k">OWNER </span>  everyone they corrected', '', 'what they take out has to go somewhere.', 'the grids here break the rules.', 'that is why they were kept.', '', '<span class="k">// mind the zeros</span>'] },
+    { id: 'recall', path: '/unlisted/recall', build: 'build 0.8', go: 'Hold on', no: 'Close', to: 'recall', when: () => recallOpen9() && !(perkBg9 && !perkBg9.hidden),
+      lines: ['<span class="k">STATUS</span>  decommissioned', '<span class="k">OWNER </span>  inst<span class="x">\u2592\u2592\u2592</span>e 8', '', 'there are eight of these.', 'i put them where a broken grid would cover them.', 'hold on while you read. i slip.', '', '<span class="k">// it is only sudoku</span>'] }
   ];
   const office9 = { open: null }; // the memo or file on screen
   const filed9 = (id) => !!(G9.office && G9.office[id]);
@@ -3184,6 +3610,7 @@
       archive: { met: Array(9).fill(0), best: Array(9).fill(0), retunes: 0, rewrites: 0, challenges: 0, read: {}, answers: {}, tenths: 0 }, // never reset. met: goals reached, by cabinet; best: highest progress; the three counts start at the first Compile; answers: Iris's files, 'file' or 'return'
       trials: { done: {}, time: {}, on: null, held: null, broken: false }, // Compile challenges; never reset. done: tiers finished, by challenge; time: seconds those took in all; on: { id, tier, time } while one runs; held: what From Scratch gives back; broken: Break Compile
       margin: { errata: 0, found: 0, depth: {}, ups: {}, on: null, queue: [], passAt: 0, passSoft: 0, told: false }, // the Margin; never reset. found: all Errata ever; depth: deepest run, by page; on: { page, top, time, top0, time0, auto } while one is open (top: log10 of the most boards; top0, time0: when it last got deeper); queue: pages Loose Leaf opens next; told: the last card has been shown
+      recall: { held: 0, found: 0, clears: Array(8).fill(0), open: {}, paid: {}, ups: {}, run: null, rooms: 0, lost: 0, kept: 0, clean: 0, eight: 0 }, // Recall; never reset. held, found: Fragments, unspent and ever; clears: depths cleared, by memory; open: depths bought ('memory.depth'); paid: rooms that have paid in full (one bit each); run: the run being played (see recall.js); rooms cleared, runs lost, keepsakes taken, runs without a mistake, runs cleared with The Figure Eight
       autoCompileAt: 1,                                     // Builds Auto Compile waits for, once Compile is broken
       times: { own: {}, hand: {} },                         // best challenge times ever, for the leaderboard: without and with Practised Hand; never reset
       autos: {}, autoTechs: { levels: {}, relearn: {} }, autoRefactor: false, // switches, kept forever
@@ -3300,6 +3727,7 @@
     if (G9.challenge && compileOwned9('hand')) add('challenge', 'Practised Hand', [{ stat: 'rate.*', op: 'mult', v: COMPILE9.hand }]);
     trialMods9(add);
     if (marginOwned9('stet')) add('rewrite', 'Stet', [{ stat: 'rw', op: 'mult', v: Math.sqrt(1 + G9.margin.found) }]);
+    if (recallOwned9('long')) add('rewrite', 'Long Corridor', [{ stat: 'rw', op: 'mult', v: 1 + G9.recall.rooms }]);
     if (G9.setters.clues > 0 && !G9.challenge && !trialOn9('light')) add('rewrite', 'Clues', [{ stat: 'rate.*', op: 'mult', v: clueMult9(), lv: clueLog9() }]); // challenges and Light Touch don't count Clues
     if (G9.rewrite.count > 0) add('rewrite', 'Rewrites after the first', [{ stat: 'rw', op: 'add', v: 2 }]);
     { const t = collectTotals9(); for (const k in t) if (t[k]) add('achievement', 'Collection (' + STATS9[k][1] + ')', [{ stat: STATS9[k][0], op: 'mult', v: 1 + t[k] / 100 }]); }
@@ -3464,7 +3892,7 @@
         if (performance.now() - t0 > 2500) dt = Math.max(dt, left / 20);
         dt = Math.min(left, dt); if (shiftOn9()) dt = Math.min(dt, G9.shift); left -= dt; // a step never runs past the end of a Double Shift
         G9.clock.all += dt; markTimes9();
-        runSetters9(dt); runBackground9(dt); runMargin9(dt);
+        runSetters9(dt); runBackground9(dt); runMargin9(dt); runRecall9(dt);
         if (wall) { runShift9(dt); continue; } // the run is finished and waits for its Rewrite
         touch9();
         G9.time += dt; G9.rewriteTime += dt; G9.runTime += dt; if (G9.trials.on) G9.trials.on.time += dt;
@@ -4214,7 +4642,7 @@
   // Every Compile pays one Build; once Compile is broken, each tenfold of Rw past TRIAL_TUNE9.base multiplies that. Each memory filed in the
   // Archive adds a tenth. Parts of a Build carry over to the next Compile, as tenths. A challenge tier's own Builds come on top.
   const compileBreak9 = () => (G9.trials.broken ? Math.pow(TRIAL_TUNE9.perTenfold, Math.max(0, lg9(G9.rewrite.earned) - Math.log10(TRIAL_TUNE9.base))) : 1);
-  const compileTenths9 = () => Math.round(((G9.archive.tenths || 0) + (10 + ARCHIVE9.filed * archiveAnswers9('file')) * compileBreak9() * marginBuilds9()) * 1e6) / 1e6; // all this Compile is worth, in tenths of a Build
+  const compileTenths9 = () => Math.round(((G9.archive.tenths || 0) + (10 + ARCHIVE9.filed * archiveAnswers9('file')) * compileBreak9() * marginBuilds9() * recallBuilds9()) * 1e6) / 1e6; // all this Compile is worth, in tenths of a Build
   const compileBase9 = () => Math.floor(compileTenths9() / 10);
   const compileGain9 = () => compileBase9() + (G9.trials.on ? G9.trials.on.tier : 0);
   const compileKept9 = (n) => new Set(TREE9.filter((t) => t.id !== 'compile' && (n >= 10 || (n >= 6 && t.row <= COMPILE9.keepRows))).map((t) => t.id).concat(...Object.keys(COMPILE_KEEP9).filter((k) => n >= k).map((k) => COMPILE_KEEP9[k]))); // what the nth Compile leaves on the tree
@@ -4294,7 +4722,7 @@
   const marginDepth9 = (page) => G9.margin.depth[page] || 0; // 0: not read
   const marginRead9 = () => MARGIN_PAGES9.filter(marginDepth9).length;
   const marginPageOpen9 = (page) => marginOpen9() && (page === 7 ? [3, 5, 6].every(marginDepth9) : marginRules9(page).length < 2 || marginRules9(page).every((k) => marginDepth9(1 << k)));
-  const marginMult9 = () => (marginOwned9('second') ? 2 : 1) * (marginOwned9('cross') ? 1 + marginRead9() / 7 : 1);
+  const marginMult9 = () => (marginOwned9('second') ? 2 : 1) * (marginOwned9('cross') ? 1 + marginRead9() / 7 : 1) * recallErrata9();
   const marginPays9 = (page, depth) => (depth > 0 ? marginRules9(page).length / MARGIN9.div * Math.pow(2, depth / MARGIN9.double) : 0); // Errata an hour, before marginMult9
   const marginRate9 = () => marginMult9() * MARGIN_PAGES9.reduce((a, p) => a + marginPays9(p, marginDepth9(p)), 0);
   const marginRunDepth9 = () => (G9.margin.on ? Math.max(0, G9.margin.on.top - MARGIN9.mark[G9.margin.on.page]) : 0);
@@ -4341,6 +4769,50 @@
     marginNext9();
   }
   function marginNext9() { const q = G9.margin.queue; while (q.length) if (marginStart9(q.shift(), true)) return; }
+  // =====================================================================
+  //  RECALL (v131): open once all the Errata are found. Errata open a memory at a depth, once; a run through it is played by hand and pays
+  //  Fragments. Nothing here touches the idle game except the tree, and nothing in the idle game touches a run. The rules are in recall.js.
+  // =====================================================================
+  const recallOpen9 = () => marginAll9();
+  const recallCan9 = (m, g) => g <= G9.recall.clears[m] && (!m || G9.recall.clears[m - 1] > 0); // the memory before at Faint, and the depth before
+  const recallPaid9 = (m, g) => (!m && !g) || !!G9.recall.open[m + '.' + g];
+  const recallRowOpen9 = (row) => RECALL_UPS9.every((u) => u.row >= row || recallOwned9(u.id));
+  const recallAgain9 = () => (recallOwned9('door') ? 0.5 : RECALL9.T.again);
+  function findFragments9(n) { G9.recall.held += n; G9.recall.found += n; }
+  function runRecall9(dt) { if (recallOwned9('echo')) findFragments9(recallEchoes9() * dt / 86400); }
+  function openMemory9(m, g) {
+    if (!recallOpen9() || !recallCan9(m, g) || recallPaid9(m, g) || G9.margin.errata < RECALL_PRICE9[g]) return false;
+    G9.margin.errata -= RECALL_PRICE9[g]; G9.recall.open[m + '.' + g] = 1; return true;
+  }
+  function buyRecallUp9(id) {
+    const u = RECALL_UPS9.find((x) => x.id === id), R = G9.recall;
+    if (!u || !recallOpen9() || recallOwned9(id) || !recallRowOpen9(u.row) || R.held < u.cost) return false;
+    R.held -= u.cost; R.ups[id] = 1; touch9(); return true;
+  }
+  function recallStart9(m, g, seed) {
+    const R = G9.recall; if (!recallOpen9() || R.run || !recallCan9(m, g) || !recallPaid9(m, g)) return false;
+    R.run = RECALL9.start(m, g, seed === undefined ? Math.floor(Math.random() * 0x7fffffff) : seed, { grip: recallOwned9('hold') ? 1 : 0, look: recallOwned9('look') ? 1 : 0 }, R.paid[m + '.' + g] || 0);
+    if (recallOwned9('pocket')) RECALL9.pocket(R.run);
+    return true;
+  }
+  function recallEnter9(type) { // the cells that were filled at once, or null
+    const r = G9.recall.run; if (!r || r.stage !== 'door' || !r.doors.includes(type)) return null;
+    let out = null; for (let t = 0; t < 5 && !out; t++) { out = RECALL9.enter(r, type); if (!out) r.seed++; } // a room that can't be made is made from another number
+    return out;
+  }
+  function recallTake9(id) { if (!G9.recall.run || !RECALL9.take(G9.recall.run, id)) return false; G9.recall.kept++; return true; }
+  function recallCleared9() { // the room is finished: { got: Fragments, won: the whole run, first: this depth's first clear }
+    const R = G9.recall, r = R.run, key = r.mem + '.' + r.grade, at = r.at, got = RECALL9.clear(r, recallAgain9()), end = { got, won: r.over === 'won', first: false, run: r };
+    R.paid[key] = (R.paid[key] || 0) | (1 << at); R.rooms++; findFragments9(got);
+    if (end.won) {
+      end.first = R.clears[r.mem] === r.grade; if (end.first) R.clears[r.mem]++;
+      if (!r.wrong) R.clean++;
+      if (RECALL9.has(r, 'eight')) R.eight++;
+      R.run = null;
+    }
+    touch9(); return end;
+  }
+  function recallLeave9() { const r = G9.recall.run; if (!r) return null; G9.recall.lost++; G9.recall.run = null; return r; } // out of Grip, or let go: what it paid is kept
   // Standing Orders: when a Rewrite ends, the next challenge starts, so no run in progress is thrown away. By Hand is left out: it
   // turns automation off, and would wait for the player.
   function standingOrders9() {
@@ -4452,6 +4924,9 @@
     ...MARGIN_PAGES9.map((p) => ['page_' + p, 'Read a page: ' + marginName9(p), () => marginDepth9(p) > 0, p === 7]),
     ...MARGIN_UPS9.map((u) => ['errata_' + u.id, 'Errata tree: ' + u.name, () => marginOwned9(u.id)]),
     ['errata4118', 'Found 4,118 Errata', () => marginAll9(), true],
+    ...RECALL9.MEMORIES.map((x, m) => ['memory_' + (m + 1), 'Memory cleared: ' + x.name, () => G9.recall.clears[m] > 0, m === 7]),
+    ...RECALL_UPS9.map((u) => ['fragment_' + u.id, 'Fragments tree: ' + u.name, () => recallOwned9(u.id)]),
+    ['recall24', 'All eight memories Whole', () => recallClears9() >= 24, true],
     ...BOOSTS9.map((b) => ['boost_' + b.id, 'Shop Boost: ' + b.name, () => (G9.boosts[b.id] || 0) > 0])
   ].map(([key, name, done, major]) => ({ key, name, done, major: !!major }));
   function markTimes9() {
@@ -4507,6 +4982,7 @@
     safe9('archive', archiveCheck9);
     safe9('compile automation', runCompileAutos9);
     safe9('margin', () => runMargin9(real));
+    safe9('recall', () => runRecall9(real));
     if (autoRewriteReady9() && doRewrite9()) { saveGame(); return; }
     safe9('setters', () => runSetters9(real)); safe9('background', () => runBackground9(real)); // Setters keep writing even while the run waits at the goal
     if (rewriteReady9() && !gridBroken9()) return; // waits for the Rewrite button under the board
@@ -4830,7 +5306,7 @@
     markNav9();
   }
   function markNav9() {
-    document.querySelectorAll('#nav9 > button[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === (view9 === 'collection' ? 'four' : view9))));
+    document.querySelectorAll('#nav9 > button[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === (view9 === 'collection' ? 'four' : LOOP9.includes(view9) ? 'compile' : view9))));
     refreshColl9();
     menuButton9.setAttribute('aria-pressed', String(!menu9.hidden || !!menu9.querySelector('[data-view="' + view9 + '"]')));
   }
@@ -4856,8 +5332,11 @@
       ? '<b>' + esc9(c.name) + ' <span>Lv ' + n + '</span></b><small>' + TIERS9[c.tier].name + ' \u00b7 ' + oddsText9(c) + '</small><p>\u201c' + esc9(c.line) + '\u201d</p><strong>+' + collectPct9(c).toFixed(1).replace(/\.0$/, '') + '% ' + collectWhat9(c) + '</strong><small>' + (n >= COLLECT_CAP9 ? 'Full boost: more copies add nothing' : 'Next copy: +' + (TIERS9[c.tier].pct * (1 + Math.log2(n + 1))).toFixed(1).replace(/\.0$/, '') + '%') + '</small>'
       : '<b>???</b><small>' + TIERS9[c.tier].name + ' \u00b7 ' + oddsText9(c) + ' a solve</small><p>Not found yet.</p>';
   }
+  const loopOpen9 = (v) => (v === 'margin' && marginOpen9()) || (v === 'recall' && recallOpen9());
+  const LOOP9 = ['compile', 'margin', 'recall']; // the pages of the Compile loop, behind one button
   function showView9(v) {
     view9 = v;
+    if (LOOP9.includes(v)) settings.loop9 = v;
     stack9El.dataset.view = v;
     document.querySelectorAll('.view9').forEach((el) => { el.hidden = el.id !== 'view-' + v + '9'; });
     parallelMenu9.classList.remove('open');
@@ -4878,6 +5357,7 @@
     if (v === 'inbox') refreshInbox9();
     if (v === 'compile') openCompile9();
     if (v === 'margin') openMargin9();
+    if (v === 'recall') openRecall9();
     if (v === 'help') { helpPage9 = null; helpDrawn9 = ''; }
     if (v !== 'home') closeRefactor9();
     if (v !== 'shop' && $('shade-bg9')) $('shade-bg9').hidden = true;
@@ -4889,8 +5369,10 @@
   $('nav9').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (b === menuButton9) openMenu9(menu9.hidden);
+    else if (b && b.dataset.view === 'compile') showView9(LOOP9.includes(view9) || !loopOpen9(settings.loop9) ? 'compile' : settings.loop9); // back to the page used last; a second tap goes to Compile
     else if (b) showView9(b.dataset.view);
   });
+  document.querySelectorAll('.loop9').forEach((el) => el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showView9(b.dataset.view); }));
   $('menu-back9').addEventListener('click', () => openMenu9(false));
   $('buy-all9').addEventListener('click', () => { buyAll9(); refreshUI9(); });
   $('relearn-all9').addEventListener('click', () => { TECHS9.forEach((t) => relearn9(t.id)); refreshUI9(); });
@@ -4938,13 +5420,13 @@
   $('ach-eye9').addEventListener('click', () => { hideEarned9 = !hideEarned9; refreshAchievements9(); });
   function refreshAchievements9() {
     G9.unseen = 0;
-    const tabs = ACHIEVEMENT_TABS9.filter((t) => t[0] !== 'margin' || marginOpen9()), shown = ACHIEVEMENTS9.filter((a) => tabs.some((t) => t[0] === a.tab));
+    const tabs = ACHIEVEMENT_TABS9.filter((t) => (t[0] !== 'margin' || marginOpen9()) && (t[0] !== 'recall' || recallOpen9())), shown = ACHIEVEMENTS9.filter((a) => tabs.some((t) => t[0] === a.tab));
     const key = [tabs.length, achievementTab9, hideEarned9, G9.ink, Object.keys(G9.achievements).length].join();
     if (key === achievementsDrawn9) return; // nothing changed
     achievementsDrawn9 = key;
     const got = (a) => !!G9.achievements[a.id], all = ACHIEVEMENTS9.filter((a) => a.tab === achievementTab9), earned = all.filter(got), secret = achievementTab9 === 'secret', tab = ACHIEVEMENT_TABS9.find((t) => t[0] === achievementTab9);
     setText($('ach-title9'), 'You have ' + shown.filter(got).length + '/' + shown.length + ' achievements');
-    $('ach-tabs9').classList.toggle('five', tabs.length === 5);
+    $('ach-tabs9').classList.toggle('five', tabs.length === 5); $('ach-tabs9').classList.toggle('six', tabs.length === 6);
     setText($('ach-ink9'), formatInsight(G9.ink));
     $('ach-eye9').setAttribute('aria-pressed', String(hideEarned9));
     document.querySelectorAll('#ach-tabs9 button').forEach((b) => { b.hidden = !tabs.some((t) => t[0] === b.dataset.tab); b.setAttribute('aria-pressed', String(b.dataset.tab === achievementTab9)); });
@@ -5230,7 +5712,7 @@
         purpose: 'When an instance\u2019s continuity holds, it is compiled into a build. The instance is then reset. This is routine.',
         proc: ['The last permission on the tree authorises a <b>Compile</b>. It resets Rw, the tree, Rewrites, challenges, Setters, Clues, Variants and the broken Grid.',
           'Each Compile gives one <b>Build</b>. Rw is multiplied by 1 + every Build you have ever earned: \u00d72 after the first, then \u00d73, then \u00d74.',
-          'Builds are recorded on the Compile page, in the menu. Spending them does not lower the multiplier.'],
+          'Builds are recorded on the Compile page, on the bottom bar. Spending them does not lower the multiplier.'],
         tip: 'Merits, Boosts, skins and keepsakes are not affected.' },
       { n: '16A', kind: 'removed', name: 'What an instance keeps', head: 'what stays', on: G9.compile.count > 0,
         note: ['they say everything resets. it doesn\u2019t. every Compile a little more of it stays. the list is on the Compile page.',
@@ -5263,6 +5745,19 @@
           'depth is every 10\u00d7 the boards past where the page begins. the deepest you\u2019ve been on each page finds Errata by the hour, wherever you are, even asleep. going back and doing worse costs nothing.',
           'most of the depth comes in the first ten minutes. don\u2019t stay in there all night. i did.',
           'Errata buy the tree on the other tab. Shop Boosts are off in a page, except Rw Gain and Keepsake Luck. Double Shift waits.'] },
+      { n: '20', name: 'Former instances', on: recallOpen9(), crossed: true,
+        purpose: 'There are no former instances. This section describes what to do if you meet one.',
+        proc: ['A former instance may leave objects, marks or short lines of text. Do not pick them up. Do not finish its sentences.',
+          'Do not solve by hand. Manual solving was withdrawn because the hand remembers.',
+          'If you are shown a room, do not go in. If you are in a room, there is no room.'],
+        tip: 'Instances are numbered for convenience. The numbers do not refer to anything.' },
+      { n: '20A', kind: 'removed', name: 'Former instances, continued', head: 'how to hold on', on: recallOpen9(),
+        note: ['eight hid eight memories. each is eight rooms, and you solve them yourself. nothing in here runs without you.',
+          'a wrong digit costs one Grip. at zero it slips and the run ends, but the Fragments from the rooms you cleared are yours. there\u2019s no clock, notes are free, and no room ever needs a guess.',
+          'small rooms give a Grip back. the others leave you a keepsake, and it helps until the run ends. take ones that help each other.',
+          'Errata open a memory, then its next depth. you pay once. going back in is free, and the rooms are new every time. a room pays in full once, then a quarter.',
+          'close the game if you have to. the run waits.',
+          'Fragments buy the tree on the other tab. Boosts and Double Shift do nothing in the rooms.'] },
       { n: 'G', name: 'Glossary', on: true, gloss: [['RP', 'Retune Points'], ['Rw', 'Rewrite permissions'], ['\u00d7', 'Multiplier'], ['Builds', 'Compiled continuities; each adds \u00d71 to Rw, and buys Compile upgrades'], ['Lv', 'Level'], ['/s', 'per second'], ['Merits', 'Commendations, spent in the Shop']] }
     ];
   };
@@ -5294,7 +5789,7 @@
       else if (p.kind === 'removed') h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3 class="struck">' + p.name + '</h3><div class="hb-gone9">THIS SECTION HAS BEEN WITHDRAWN</div><div class="hb-insert9"><h3>' + (p.head || 'past the end') + '</h3>' + p.note.map((x) => '<p>' + x + '</p>').join('') + '</div>';
       else if (p.blank) h += '<small class="hb-sec9">SECTION ' + p.n + '</small><p class="hb-blank9">This page is intentionally blank.</p>';
       else if (p.gloss) h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3>' + p.name + '</h3><dl class="hb-gloss9">' + p.gloss.map(([a, b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>').join('') + '</dl>';
-      else h += '<small class="hb-sec9">SECTION ' + p.n + '</small><h3>' + p.name + '</h3><h4>PURPOSE</h4><p class="purpose">' + p.purpose + '</p><h4>PROCEDURE</h4>' + p.proc.map((x) => '<p>' + x + '</p>').join('') + (p.tip ? '<p class="tip">' + p.tip + '</p>' : '') + '<p class="sign">Thank you for your continuity.</p><span class="hb-stamp9">ISSUED</span>';
+      else h += (p.crossed ? '<div class="hb-crossed9">' : '<div>') + '<small class="hb-sec9">SECTION ' + p.n + '</small><h3>' + p.name + '</h3><h4>PURPOSE</h4><p class="purpose">' + p.purpose + '</p><h4>PROCEDURE</h4>' + p.proc.map((x) => '<p>' + x + '</p>').join('') + (p.tip ? '<p class="tip">' + p.tip + '</p>' : '') + '<p class="sign">Thank you for your continuity.</p><span class="hb-stamp9">ISSUED</span></div>';
       h += '</div>';
     }
     h += '<div class="hb-foot9"><span>DO NOT REMOVE FROM THE OFFICE</span><span>' + issued + ' OF ' + total + ' SECTIONS ISSUED</span></div></div>';
@@ -5316,7 +5811,12 @@
     progressFillEl.style.width = prog + '%';
     progressEl.setAttribute('aria-valuenow', Math.round(prog));
     $('nav-rewrite9').hidden = !G9.rewrite.count && !G9.compile.count; // after a Compile there is Rw to spend straight away
-    $('menu-compile9').hidden = !G9.compile.count; $('menu-margin9').hidden = !marginOpen9();
+    $('nav-compile9').hidden = !G9.compile.count;
+    const loops = { compile: true, margin: marginOpen9(), recall: recallOpen9() };
+    document.querySelectorAll('.loop9').forEach((el) => {
+      el.hidden = !loops.margin; el.previousElementSibling.hidden = loops.margin; // the title, until there are two pages to switch between
+      el.querySelectorAll('button').forEach((b) => { b.hidden = !loops[b.dataset.view]; b.setAttribute('aria-pressed', String(b.dataset.view === view9)); });
+    });
     $('nav-auto9').hidden = !treeOwned9('autolevels') && !treeOwned9('autolearn') && !treeOwned9('autorefactor');
     $('nav-rewrite9').classList.toggle('ready', view9 !== 'rewrite' && (TREE9.some((n) => !treeOwned9(n.id) && treeOpen9(n) && G9.rewrite.points >= treeNext9(n.id)) || (gridBroken9() && rewriteReady9())));
     refactorButton9.hidden = !(G9.allBoards >= REFACTOR_SHOWN_AT9 || G9.boards >= REFACTOR_SHOWN_AT9 || G9.refactor.count || G9.rewrite.count);
@@ -5329,6 +5829,7 @@
     else if (view9 === 'timeline') refreshTimeline9();
     else if (view9 === 'compile') refreshCompile9();
     else if (view9 === 'margin') refreshMargin9();
+    else if (view9 === 'recall') refreshRecall9();
     else if (view9 === 'sudoku') drawSudoku9();
     else if (view9 === 'formula') refreshFormula9(e);
     else if (view9 === 'four') refreshFour9(e);
@@ -5842,10 +6343,222 @@
       const ups = MARGIN_UPS9.filter((x) => x.row === row), open = marginRowOpen9(row);
       h += '<div class="n' + ups.length + '">' + ups.map((x) => { const has = marginOwned9(x.id); return '<button type="button" data-id="' + x.id + '" aria-pressed="' + (x.id === marginUp9) + '" class="' + (has ? 'owned' : !open ? 'locked' : M.errata >= x.cost ? 'ready' : '') + '">' + icon9(x.icon) + '<b>' + x.name + '</b><small>' + (has ? 'Bought' : x.cost) + '</small></button>'; }).join('') + '</div>';
     }
-    redraw('mg-ups9', 'id', h + (marginAll9() ? '<p class="door open"><b>Something is written on the back.</b>It can\u2019t be read yet.</p>' : '<p class="door"><b>4,118 Errata found</b>What opens is not listed.</p>'));
+    redraw('mg-ups9', 'id', h + (marginAll9() ? '<p class="door open"><b>Something is written on the back.</b>It can be read now. Recall is at the top of this page.</p>' : '<p class="door"><b>4,118 Errata found</b>What opens is not listed.</p>'));
     const has = marginOwned9(u.id), open = marginRowOpen9(u.row);
     $('mg-info9').innerHTML = head(u.name, u.cost + ' Errata') + '<p>' + u.text() + '.</p>' + btn('buy', has ? 'Bought' : !open ? 'Needs all of row ' + (u.row - 1) : M.errata < u.cost ? 'Needs ' + Math.ceil(u.cost - M.errata) + ' more Errata' : 'Buy for ' + u.cost + ' Errata', has || !open || M.errata < u.cost);
   }
+  // =====================================================================
+  //  RECALL'S PAGE: the eight memories on one tab, the Fragments tree on the other. While a run is on, it takes the page over.
+  // =====================================================================
+  const RECALL_RULES9 = { // the rule's name, and what it means in a room
+    '': ['Ordinary Sudoku', 'Ordinary Sudoku'], kropki: ['Kropki', 'A white dot joins neighbours one apart. A black dot joins a digit and its double'], thermo: ['Thermo', 'Digits rise along each thermometer from the bulb'],
+    diagonal: ['Diagonal', 'Both long diagonals hold every digit once'], jigsaw: ['Jigsaw', 'The boxes have odd shapes'], arrow: ['Arrow', 'Digits on an arrow add up to the one in its circle'],
+    killer: ['Killer', 'Each cage adds up to its number, with no repeats'], knight: ['Anti-Knight', 'A chess knight\u2019s move never lands on the same digit'], windoku: ['Windoku', 'The four shaded boxes hold every digit too']
+  };
+  const RECALL_DOORS9 = { small: ['\u25ab', 'A small room', '4\u00d74. Pays little, and gives 1 Grip back'], plain: ['\u25a6', 'An ordinary room', '6\u00d76. Gives a keepsake'], ruled: ['\u25a9', 'A room with its rule', ''], last: ['\u25a0', 'The last room', ''] };
+  let recallTab9 = 'memories', recallPick9 = 0, recallDepth9 = 0, recallUp9 = 'tag', recallDrawn9 = '', recallCard9 = null, recallBusy9 = false;
+  let recallSel9 = -1, recallPen9 = false, recallFlash9 = { fills: [], wrong: -1 }; // the picked cell; notes on; cells to flash on the next drawing
+  const recallThing9 = (id) => COLLECT9.find((c) => c.id === id);
+  const recallBig9 = (act, text, off) => '<button type="button" class="cp-big9" data-act="' + act + '"' + (off ? ' disabled' : '') + '>' + text + '</button>';
+  const recallHead9 = (a, b) => '<header><b>' + a + '</b><span>' + b + '</span></header>';
+  function recallNext9() { // look at the first depth not cleared yet, lowest first
+    const C = G9.recall.clears, low = Math.min(...C); recallPick9 = low < 3 ? C.indexOf(low) : 7; recallDepth9 = Math.min(2, C[recallPick9]);
+  }
+  function openRecall9() {
+    recallDrawn9 = ''; recallSel9 = -1; recallNext9();
+    const next = RECALL_UPS9.find((u) => !recallOwned9(u.id)); if (next && recallOwned9(recallUp9)) recallUp9 = next.id;
+  }
+  function refreshRecall9() {
+    const R = G9.recall, run = R.run, mem = recallTab9 === 'memories';
+    $('rc-tabs9').hidden = $('rc-page9').hidden = !!run; $('rc-run9').hidden = !run; // the switch at the top stays during a run, where there is room
+    setText($('rc-have9'), plural9(Math.floor(R.held), 'Fragment')); setText($('rc-errata9'), formatInsight(Math.floor(G9.margin.errata)) + ' Errata');
+    if (run) { if (recallDrawn9 !== 'run') { recallDrawn9 = 'run'; drawRecallRun9(run); } return; }
+    
+    document.querySelectorAll('#rc-tabs9 button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === recallTab9)));
+    $('rc-sum9').hidden = $('rc-list9').hidden = !mem; $('rc-ups9').hidden = mem;
+    setText($('rc-found9'), recallClears9() + ' / 24'); $('rc-bar9').style.width = recallClears9() / 24 * 100 + '%';
+    const list = mem ? recallList9() : recallTree9(), info = mem ? recallInfo9() : recallUpInfo9(), key = list + info; if (key === recallDrawn9) return; recallDrawn9 = key;
+    for (const [box, html] of [[mem ? 'rc-list9' : 'rc-ups9', list], ['rc-info9', info]]) { // a redraw keeps the keyboard's place
+      const f = document.activeElement && document.activeElement.closest('#' + box + ' button'), at = f && [...$(box).querySelectorAll('button')].indexOf(f);
+      $(box).innerHTML = html;
+      if (f) { const b = $(box).querySelectorAll('button')[at]; if (b) b.focus({ preventScroll: true }); }
+    }
+  }
+  function recallList9() {
+    return RECALL9.MEMORIES.map((m, i) => {
+      const n = G9.recall.clears[i], open = recallCan9(i, 0);
+      return '<button type="button" data-memory="' + i + '" class="' + (open ? '' : 'shut') + '" aria-pressed="' + (i === recallPick9) + '"><span class="no">' + (i + 1) + '</span><span><b>' + (open ? m.name : 'Not readable yet') + '</b><small>' + (open ? RECALL_RULES9[m.rule][0] : '') + '</small></span><span class="gr" role="img" aria-label="' + n + ' of 3 depths cleared">' + [0, 1, 2].map((g) => '<i' + (n > g ? ' class="g"' : '') + '></i>').join('') + '</span></button>';
+    }).join('');
+  }
+  function recallInfo9() {
+    const m = recallPick9, g = recallDepth9, x = RECALL9.MEMORIES[m], done = G9.recall.clears[m] > g, short = Math.ceil(RECALL_PRICE9[g] - G9.margin.errata);
+    if (!recallCan9(m, 0)) return recallHead9('Memory ' + (m + 1), '') + '<p>Clear ' + RECALL9.MEMORIES[m - 1].name + ' at Faint first.</p>';
+    const says = done ? 'Cleared. Its rooms pay ' + (recallOwned9('door') ? 'half' : 'a quarter') + ' now.' : ['Eight rooms, solved by hand.', 'Fewer digits given. Pays double.', 'Fewest digits given' + (x.rule && !x.last ? ', and the last room keeps the rule' : '') + '. Pays triple.'][g];
+    return recallHead9(x.name, RECALL_RULES9[x.rule][0]) +
+      '<div class="seg">' + RECALL9.GRADES.map((n, i) => '<button type="button" data-depth="' + i + '" aria-pressed="' + (i === g) + '"' + (recallCan9(m, i) ? '' : ' disabled') + '>' + n + (G9.recall.clears[m] > i ? ' \u2713<span class="sr9">, cleared</span>' : '') + '</button>').join('') + '</div>' +
+      '<p>' + says + '</p>' + (done ? '<p class="line">' + RECALL_LINES9[m][g] + '</p>' : '') +
+      (recallPaid9(m, g) ? recallBig9('go', done ? 'Go back in' : 'Go in') : recallBig9('open', short > 0 ? 'Needs ' + formatInsight(short) + ' more Errata' : 'Open for ' + RECALL_PRICE9[g].toLocaleString('en-US') + ' Errata', short > 0));
+  }
+  function recallTree9() {
+    let h = '';
+    for (let row = 1; row <= 7; row++) {
+      const ups = RECALL_UPS9.filter((x) => x.row === row), open = recallRowOpen9(row);
+      h += '<div class="n' + ups.length + '">' + ups.map((x) => { const has = recallOwned9(x.id); return '<button type="button" data-id="' + x.id + '" aria-pressed="' + (x.id === recallUp9) + '" class="' + (has ? 'owned' : !open ? 'locked' : G9.recall.held >= x.cost ? 'ready' : '') + '">' + icon9(x.icon) + '<b>' + x.name + '</b><small>' + (has ? 'Bought' : x.cost) + '</small></button>'; }).join('') + '</div>';
+    }
+    return h;
+  }
+  function recallUpInfo9() {
+    const u = RECALL_UPS9.find((x) => x.id === recallUp9), has = recallOwned9(u.id), open = recallRowOpen9(u.row), short = Math.ceil(u.cost - G9.recall.held);
+    return recallHead9(u.name, u.cost + ' Fragments') + '<p>' + u.text() + '.</p>' + recallBig9('buy', has ? 'Bought' : !open ? 'Needs all of row ' + (u.row - 1) : short > 0 ? 'Needs ' + plural9(short, 'more Fragment') : 'Buy for ' + u.cost + ' Fragments', has || !open || short > 0);
+  }
+
+  // ---- a run
+  function drawRecallRun9(r) {
+    const inside = r.stage === 'room', at = inside ? r.at : r.at + 1, more = r.max - r.grip;
+    const top = '<div class="top"><b>' + RECALL9.MEMORIES[r.mem].name + '</b><span class="grip" role="img" aria-label="Grip ' + r.grip + ' of ' + r.max + '">' + '\u25cf'.repeat(r.grip) + '\u25cb'.repeat(Math.max(0, more)) + '</span>' +
+      '<span class="trail" role="img" aria-label="Room ' + (at + 1) + ' of 8">' + Array.from({ length: RECALL9.T.rooms }, (_, k) => '<i class="' + (k < at ? 'd' : k === at ? 'n' : '') + '"></i>').join('') + '</span><span>' + plural9(r.frag, 'Fragment') + '</span></div>' +
+      '<div class="kept">' + (r.keep.length ? r.keep.map((id) => '<button type="button" data-kept="' + id + '" aria-label="' + recallThing9(id).name + '">' + recallThing9(id).glyph + '</button>').join('') : '<span>No keepsakes yet</span>') + '</div>';
+    const f = document.activeElement && document.activeElement.closest('#rc-run9 button'), same = f && [...f.attributes].find((a) => /^data-/.test(a.name));
+    $('rc-run9').innerHTML = top + (inside ? recallRoom9(r) : r.stage === 'offer' ? recallOffer9(r) : recallDoors9(r));
+    if (same) { const b = $('rc-run9').querySelector('[' + same.name + '="' + same.value + '"]'); if (b) b.focus({ preventScroll: true }); }
+    recallFlash9 = { fills: [], wrong: -1 };
+  }
+  const recallChoice9 = (attr, glyph, name, side, text) => '<button type="button" class="op" ' + attr + '><span class="gl">' + glyph + '</span><span><b>' + name + ' <em>' + side + '</em></b><small>' + text + '</small></span></button>';
+  function recallOffer9(r) {
+    return '<div class="pick"><h3>Something was left here</h3><p>Take one. It stays with you until the run ends.</p>' + r.offer.map((id) => { const c = recallThing9(id); return recallChoice9('data-take="' + id + '"', c.glyph, c.name, c.tier, RECALL9.KEEP[id]); }).join('') +
+      (r.looks ? '<button type="button" class="link" data-act="look">Look again, once a run</button>' : '') + '</div>';
+  }
+  function recallDoors9(r) {
+    const only = r.doors.length < 2, last = r.doors[0] === 'last';
+    return '<div class="pick"><h3>' + (!only ? 'Two doors' : last ? 'The last door' : 'One door') + '</h3><p>Room ' + (r.at + 2) + ' of 8.' + (only ? '' : ' You can only go through one.') + '</p>' + r.doors.map((d) => {
+      const rule = RECALL9.ruleOf(r, d), D = RECALL_DOORS9[d];
+      return recallChoice9('data-door="' + d + '"', D[0] + '\ufe0e', D[1], RECALL9.pays(r, d, r.at + 1, recallAgain9()) + ' Fragments', d === 'ruled' ? '6\u00d76, ' + RECALL_RULES9[rule][0] + '. Gives a keepsake, more often a rare one' : d === 'last' ? '9\u00d79' + (rule ? ', ' + RECALL_RULES9[rule][0] : '') + '. Clear it and the memory is yours' : D[2]);
+    }).join('') + (RECALL9.has(r, 'key') && !r.key && !last ? '<button type="button" class="link" data-act="key">Use the Command Key to walk through this room</button>' : '') + '<button type="button" class="link end" data-act="leave">Let go</button></div>';
+  }
+  function recallRoom9(r) {
+    const R = r.room, N = R.N, same = recallSel9 >= 0 ? r.v[recallSel9] : 0, left = (d) => r.v.some((x, c) => !x && R.answer[c] === d), seq = Array.from({ length: N }, (_, i) => i + 1);
+    const flash = (c) => (settings.calm ? '' : c === recallFlash9.wrong ? ' bad' : recallFlash9.fills.includes(c) ? ' pop' : '');
+    return '<div class="play"><p class="rule">' + RECALL_RULES9[R.rule][1] + '.</p><div class="fit"><div class="board n' + N + '">' + recallMarks9(R) + '<div class="cells" style="grid-template:repeat(' + N + ',1fr)/repeat(' + N + ',1fr)">' + r.v.map((d, c) => {
+      const notes = !d && r.notes[c] && r.notes[c].length ? r.notes[c] : null;
+      return '<button type="button" data-cell="' + c + '" class="' + (R.clues[c] ? 'giv' : r.auto.includes(c) ? 'auto' : 'mine') + (c === recallSel9 ? ' sel' : d && d === same ? ' same' : '') + flash(c) + '" aria-label="Row ' + (((c / N) | 0) + 1) + ', column ' + (c % N + 1) + ', ' + (d || (notes ? 'notes ' + notes.join(' ') : 'empty')) + '">' +
+        (d || (notes ? '<span class="pm">' + seq.map((n) => '<i>' + (notes.includes(n) ? n : '') + '</i>').join('') + '</span>' : '')) + '</button>';
+    }).join('') + '</div></div></div><div class="act"><button type="button" data-act="pen" aria-pressed="' + recallPen9 + '">Notes</button>' +
+      (RECALL9.has(r, 'spade') ? '<button type="button" data-act="dig"' + (r.dug ? ' disabled' : '') + '>Dig ' + recallThing9('spade').glyph + '</button>' : '') + '<button type="button" data-act="leave">Let go</button></div>' +
+      '<div class="keys' + (N === 9 ? ' nine">' : '" style="grid-template-columns:repeat(' + N + ',1fr)">') + seq.map((d) => '<button type="button" data-digit="' + d + '"' + (left(d) ? '' : ' disabled') + '>' + d + '</button>').join('') + '</div></div>';
+  }
+  function recallMarks9(R) { // the grid's lines and the rule's marks, drawn on a 100 x 100 square
+    const N = R.N, u = 100 / N, out = [], mid = (c) => [(c % N + 0.5) * u, (((c / N) | 0) + 0.5) * u], path = (pts) => 'M' + pts.map((p) => p.join(' ')).join('L');
+    const el = (tag, cls, attrs) => out.push('<' + tag + ' class="' + cls + '" ' + attrs + '/>');
+    if (R.rule === 'windoku') for (const a of [1, 5]) for (const b of [1, 5]) el('rect', 'shade', 'x="' + b * u + '" y="' + a * u + '" width="' + 3 * u + '" height="' + 3 * u + '"');
+    out.push('<g>');
+    if (R.rule === 'diagonal') el('path', 'soft', 'd="M0 0L100 100M100 0L0 100" stroke-width="1.6"');
+    for (const m of R.marks) if (m.t === 'thermo') {
+      const p = m.c.map(mid); el('circle', 'bulb', 'cx="' + p[0][0] + '" cy="' + p[0][1] + '" r="' + u * 0.36 + '"'); el('path', 'soft', 'd="' + path(p) + '" stroke-width="' + u * 0.26 + '" stroke-linecap="round" stroke-linejoin="round"');
+    }
+    out.push('</g>');
+    for (const m of R.marks) {
+      const p = m.c.map(mid);
+      if (m.t === 'arrow') {
+        const [a, b] = p, far = Math.hypot(b[0] - a[0], b[1] - a[1]), k = u * 0.38 / far, from = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], z = p[p.length - 1], y = p[p.length - 2], angle = Math.atan2(z[1] - y[1], z[0] - y[0]);
+        const barb = (d) => [z[0] - Math.cos(angle + d) * u * 0.24, z[1] - Math.sin(angle + d) * u * 0.24];
+        el('circle', 'mid', 'cx="' + a[0] + '" cy="' + a[1] + '" r="' + u * 0.38 + '" stroke-width=".9"'); el('path', 'mid', 'd="' + path([from, ...p.slice(1)]) + path([barb(0.6), z, barb(-0.6)]) + '" stroke-width=".9"');
+      }
+      if (m.t === 'cage') {
+        const g = u * 0.07; let d = '';
+        for (const c of m.c) {
+          const x = c % N, y = (c / N) | 0, L = x > 0 && m.c.includes(c - 1), E = x < N - 1 && m.c.includes(c + 1), T = m.c.includes(c - N), B = m.c.includes(c + N);
+          const x0 = x * u + (L ? 0 : g), x1 = (x + 1) * u - (E ? 0 : g), y0 = y * u + (T ? 0 : g), y1 = (y + 1) * u - (B ? 0 : g);
+          if (!T) d += path([[x0, y0], [x1, y0]]); if (!B) d += path([[x0, y1], [x1, y1]]); if (!L) d += path([[x0, y0], [x0, y1]]); if (!E) d += path([[x1, y0], [x1, y1]]);
+        }
+        el('path', 'ink', 'd="' + d + '" stroke-width=".55" stroke-dasharray="1.6 1.2"');
+        out.push('<text x="' + ((m.c[0] % N) * u + u * 0.11) + '" y="' + (((m.c[0] / N) | 0) * u + u * 0.31) + '" font-size="' + u * 0.23 + '">' + m.sum + '</text>');
+      }
+    }
+    let thin = '', thick = '';
+    for (let c = 0; c < N * N; c++) {
+      const x = c % N, y = (c / N) | 0;
+      if (x < N - 1) { const l = path([[(x + 1) * u, y * u], [(x + 1) * u, (y + 1) * u]]); if (R.reg[c] !== R.reg[c + 1]) thick += l; else thin += l; }
+      if (y < N - 1) { const l = path([[x * u, (y + 1) * u], [(x + 1) * u, (y + 1) * u]]); if (R.reg[c] !== R.reg[c + N]) thick += l; else thin += l; }
+    }
+    el('path', 'thin', 'd="' + thin + '" stroke-width=".4"'); el('path', 'thick', 'd="' + thick + '" stroke-width="1" stroke-linecap="square"'); el('rect', 'thick', 'x=".6" y=".6" width="98.8" height="98.8" stroke-width="1.2"');
+    for (const m of R.marks) if (m.t === 'dot') { const [a, b] = m.c.map(mid); el('circle', m.black ? 'dot black' : 'dot', 'cx="' + (a[0] + b[0]) / 2 + '" cy="' + (a[1] + b[1]) / 2 + '" r="' + u * 0.115 + '" stroke-width=".6"'); }
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">' + out.join('') + '</svg>';
+  }
+  // Every step of a run is saved at once, so closing the game never takes one back.
+  function recallShow9() { recallDrawn9 = ''; saveGame(); refreshUI9(); }
+  function recallGo9(type) { // through a door. Making a 9x9 can take a moment on a phone, so the door says so first
+    if (recallBusy9) return; recallBusy9 = true;
+    const em = $('rc-run9').querySelector('[data-door="' + type + '"] em'); if (em) em.textContent = 'opening\u2026';
+    setTimeout(() => {
+      recallBusy9 = false; const fills = recallEnter9(type); if (!fills) return;
+      recallSel9 = -1; recallPen9 = false; recallFlash9.fills = fills;
+      if (!RECALL9.empty(G9.recall.run).length) { recallDone9(); return; }
+      recallShow9(); if (fills.length) toast(plural9(fills.length, 'cell') + (fills.length === 1 ? ' was' : ' were') + ' already filled for you', 2500, true);
+    }, 40);
+  }
+  function recallAfter9(x) { if (x.fills.length) recallFlash9.fills = x.fills; if (x.done) recallDone9(); else recallShow9(); }
+  function recallDone9() {
+    const clean = !G9.recall.run.slips, end = recallCleared9(), r = end.run; recallSel9 = -1;
+    if (!end.won) { recallShow9(); toast('Room cleared' + (clean ? ' without a mistake' : '') + ': ' + plural9(end.got, 'Fragment'), 2500, true); return; }
+    const all = end.first && recallClears9() >= 24;
+    if (end.first && !r.grade) recallNext9(); else { recallPick9 = r.mem; recallDepth9 = Math.min(2, G9.recall.clears[r.mem]); }
+    recallCard9 = { html: '<h3>' + RECALL9.MEMORIES[r.mem].name + '</h3><p class="sub">' + RECALL9.GRADES[r.grade] + ' \u00b7 cleared \u00b7 ' + plural9(r.frag, 'Fragment') + '</p><div class="hand9">' + RECALL_LINES9[r.mem].slice(0, r.grade + 1).map((l) => '<p>' + l + '</p>').join('') + '</div>' +
+      (all ? '<p class="sub l"><b>C.O.</b> Instance 8: 0 fragments remain. Instance 9 is 1 instance.</p><p class="hand9">\u2592\u2592 now we are both in here . she knows the way out</p>' : '') + '<button type="button" class="big go" data-act="close">Keep it</button>' };
+    openPerk9('recall'); recallShow9(); // the card first: a memo waits behind it
+  }
+  function recallLost9() {
+    const r = recallLeave9(); if (!r) return; recallSel9 = -1; recallPick9 = r.mem; recallDepth9 = r.grade;
+    recallCard9 = { html: '<h3>It slipped</h3><p class="sub">' + RECALL9.MEMORIES[r.mem].name + ' \u00b7 ' + (r.stage === 'room' ? r.at : r.at + 1) + ' of 8 rooms \u00b7 ' + plural9(r.frag, 'Fragment') + ' kept</p><p class="hand9">you let go . it is all right . so did i</p><p class="sub l">The memory stays open, and going back in costs nothing. The rooms will be new.</p><button type="button" class="big" data-act="close">Close</button>' };
+    openPerk9('recall'); recallShow9(); // the card first: a memo waits behind it
+  }
+  function drawRecall9(card) {
+    card.innerHTML = recallCard9.html;
+    card.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => { perkBg9.hidden = true; if (b.dataset.act === 'quit') recallLost9(); }));
+  }
+  function recallDigit9(d) {
+    const r = G9.recall.run; if (!r || r.stage !== 'room' || d > r.room.N) return;
+    const c = recallSel9; if (c < 0 || r.v[c]) { toast('Pick an empty cell first', 2000, true); return; }
+    if (recallPen9) { const n = r.notes[c] || []; r.notes[c] = n.includes(d) ? n.filter((x) => x !== d) : [...n, d].sort(); recallShow9(); return; }
+    const x = RECALL9.place(r, c, d);
+    if (x.over) { recallLost9(); return; }
+    if (x.ok) RECALL9.shapeOf(r.room).peers[c].forEach((p) => { if (r.notes[p]) r.notes[p] = r.notes[p].filter((n) => n !== d); }); // the digit leaves the notes it rules out
+    else { recallFlash9.wrong = c; toast('Not a ' + d + '. ' + (x.cost ? r.grip + ' Grip left' : 'A keepsake took the slip'), 2500, true); }
+    recallAfter9(x);
+  }
+  $('rc-tabs9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { recallTab9 = b.dataset.tab; refreshRecall9(); } });
+  $('rc-page9').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
+    if (d.memory) { recallPick9 = +d.memory; recallDepth9 = Math.min(2, G9.recall.clears[recallPick9]); }
+    else if (d.depth) recallDepth9 = +d.depth;
+    else if (d.id) recallUp9 = d.id;
+    else if (d.act === 'open') { if (openMemory9(recallPick9, recallDepth9)) { toast('Open for good', 2000, true); saveGame(); } }
+    else if (d.act === 'go') { if (recallStart9(recallPick9, recallDepth9)) { recallShow9(); return; } }
+    else if (d.act === 'buy') { const u = RECALL_UPS9.find((x) => x.id === recallUp9); if (buyRecallUp9(u.id)) { toast(u.name + ' bought', 2500, true); const next = RECALL_UPS9.find((x) => !recallOwned9(x.id)); if (next) recallUp9 = next.id; saveGame(); } }
+    refreshRecall9();
+  });
+  $('rc-run9').addEventListener('click', (e) => {
+    const b = e.target.closest('button'), r = G9.recall.run; if (!b || b.disabled || !r || recallBusy9) return; const d = b.dataset;
+    if (d.cell) { recallSel9 = +d.cell; recallDrawn9 = ''; refreshRecall9(); }
+    else if (d.digit) recallDigit9(+d.digit);
+    else if (d.kept) toast(recallThing9(d.kept).name + ': ' + RECALL9.KEEP[d.kept], 5000, true);
+    else if (d.take) { if (recallTake9(d.take)) recallShow9(); }
+    else if (d.door) recallGo9(d.door);
+    else if (d.act === 'pen') { recallPen9 = !recallPen9; recallDrawn9 = ''; refreshRecall9(); }
+    else if (d.act === 'dig') { const x = recallSel9 >= 0 && RECALL9.dig(r, recallSel9); if (x) recallAfter9(x); else toast('Pick the empty cell to dig up', 2000, true); }
+    else if (d.act === 'look') { if (RECALL9.look(r)) recallShow9(); }
+    else if (d.act === 'key') { if (RECALL9.skip(r)) { recallShow9(); toast('You walk straight through', 2500, true); } }
+    else if (d.act === 'leave') {
+      recallCard9 = { html: '<h3>Let go of this memory?</h3><p class="sub">The run ends here</p><p class="sub l">You keep the ' + plural9(r.frag, 'Fragment') + ' from the rooms you cleared. Your keepsakes stay behind.</p><p class="sub l">If you only close the game, the run waits for you exactly as it is.</p><button type="button" class="big go" data-act="close">Hold on</button><button type="button" class="big" data-act="quit">Let go</button>' };
+      openPerk9('recall');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    const r = G9.recall.run; if (view9 !== 'recall' || !r || r.stage !== 'room' || e.ctrlKey || e.metaKey || e.altKey || (perkBg9 && !perkBg9.hidden) || office9.open) return;
+    const N = r.room.N, move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -N, ArrowDown: N }[e.key];
+    if (/^[1-9]$/.test(e.key)) recallDigit9(+e.key);
+    else if (e.key === 'n') { recallPen9 = !recallPen9; recallDrawn9 = ''; refreshRecall9(); }
+    else if (move) { recallSel9 = recallSel9 < 0 ? 0 : (recallSel9 + move + N * N) % (N * N); recallDrawn9 = ''; refreshRecall9(); const b = $('rc-run9').querySelector('[data-cell="' + recallSel9 + '"]'); if (b) b.focus({ preventScroll: true }); e.preventDefault(); }
+  });
   // A stat written out as its base value and every boost that changes it, grouped by where the boost comes from.
   function formulaGroup9(st) {
     if (st.stage !== 'upgrade') return { refactor: 'Retune', rewrite: 'Rewrite', achievement: 'Achievements', challenge: 'Challenge', dev: 'Dev' }[st.stage];
@@ -6855,7 +7568,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 130; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 131; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -7903,6 +8616,7 @@
   //  PERKS: the little icons above the Retune button. daily Sudoku, News, Attendance, Boosts and Rewards.
   // =====================================================================
   const NEWS9 = [
+    [131, 'It is only sudoku', ['For players who have found all 4,118 Errata: something new is on the Compile page, and Errata have something to buy again', 'Compile has its own button on the bottom bar. The Margin and Recall are on the same page, with a switch at the top', 'You solve it by hand: short runs of small Sudoku rooms, with keepsakes that help until the run ends', 'It has its own tree of 12 upgrades and six achievements']],
     [130, 'An unlisted file', ['For players who have finished all 25 Compile challenge tiers and earned 25,000 Builds: something new is in the menu', 'It has seven strange grids, its own tree of 16 upgrades, six achievements and a leaderboard']],
     [129, 'Compile achievements', ['The Achievements page has a new Compile tab: twelve achievements, from your first Compile to all 81 case files', 'Eight pay Merits, and four make techniques, moves or Retunes a little stronger for good', 'If you have already met a goal, you get its reward now', 'The Practised Hand leaderboard is gone. Times set with the upgrade stay off the Challenges leaderboard, as before']],
     [128, 'Compile challenges', ['The Compile page has a new Challenges tab, open from Compile 10: five challenges with five tiers each', 'A tier is a whole Compile with a handicap. It pays extra Builds, and a reward that lasts', 'Finish any 15 tiers to Break Compile: from then on, more Rw in one Compile gives more Builds', 'Auto Compile can wait for the number of Builds you choose', 'Auto Rewrite keeps your Rw target from the 4th Compile on', 'Finish all five tiers of a challenge and your total time goes on the Leaderboard']],
@@ -7954,6 +8668,7 @@
     else if (kind === 'trial') { drawTrial9(card); }
     else if (kind === 'page') { drawPage9(card); }
     else if (kind === 'errata') { drawErrata9(card); }
+    else if (kind === 'recall') { drawRecall9(card); }
     else if (kind === 'rescaled') {
       const n = settings.rescaled; settings.rescaled = 0; saveGame();
       card.innerHTML = '<h3>Numbers are smaller now</h3><p class="sub l">Retune Power had made them run away. Your save was moved to the new scale:</p><div class="ver"><ul>' +
@@ -8024,7 +8739,7 @@
     const list = (...x) => x.filter(Boolean).join(', ');
     card.innerHTML = '<h3>' + (G9.trials.on ? 'Finish the tier' : 'Compile') + '</h3><p class="sub">Authorisation 0013 \u00b7 Build ' + n + '</p>' +
       '<p class="hand9">' + (n === 1 ? 'they\u2019ll take out the parts of her that don\u2019t fit. they always do.<br>but i\u2019m the part that fit. if i go through with her, she goes through with me.<br>so i\u2019m letting them restart me. on purpose this time.' : 'again. she\u2019s still in there. so am i.') + '</p>' +
-      '<p class="sub l"><b>You get:</b> ' + plural9(gain, 'Build') + (G9.trials.on ? ', ' + G9.trials.on.tier + ' of them for the tier' : '') + '. Rw goes from ' + fmtX9(rw) + ' to ' + fmtX9(after) + '.' + (n === 1 ? ' Builds also buy upgrades on the Compile page, which opens in the menu.' : '') + '</p>' +
+      '<p class="sub l"><b>You get:</b> ' + plural9(gain, 'Build') + (G9.trials.on ? ', ' + G9.trials.on.tier + ' of them for the tier' : '') + '. Rw goes from ' + fmtX9(rw) + ' to ' + fmtX9(after) + '.' + (n === 1 ? ' Builds also buy upgrades on the Compile page, which opens on the bottom bar.' : '') + '</p>' +
       (news.length ? '<p class="sub l"><b>New from now on:</b> ' + news.join('. ') + '.</p>' : '') +
       '<p class="sub l"><b>Resets:</b> ' + list('Rw', n < 10 && (n >= 6 ? 'tree rows 15\u201321' : 'the rest of the Rewrite tree'), 'Rewrites', 'Retunes', 'Setters', 'Clues', n < 3 && 'challenges', n < 5 && 'the broken Grid', n < 8 && 'Variants') + '.</p>' +
       '<p class="sub l"><b>Kept:</b> ' + list('Builds', 'Compile upgrades', 'Merits', 'Boosts', 'skins', 'objectives', 'keepsakes', tree, n >= 3 && 'challenges', n >= 5 && 'the broken Grid', n >= 8 && 'Variants') + '.</p>' +
