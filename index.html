@@ -378,6 +378,12 @@
   body.dev-no-cell-borders .cell.hl-aff::after { content: none !important; border: none !important; }
   /* ---------- 9x9 screens ---------- */
   [hidden] { display: none !important; }
+  #orbits9 { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  #board-wrap9 { position: relative; }
+  #light9 { position: absolute; pointer-events: none; z-index: 3; }
+  #gain9 { position: fixed; left: 0; right: 0; z-index: 5; pointer-events: none; text-align: center; font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; }
+  .tech-fill9 { display: none; position: absolute; inset: 0; z-index: -1; transform-origin: 0 50%; transform: scaleX(0); opacity: 0; background: linear-gradient(90deg, transparent, var(--text)); }
+  #technique-grid9 .tech-card9 { isolation: isolate; } #technique-grid9 .tech-card9:not(.plain) .tech-fill9 { display: block; }
   #fracture9 { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
   #app { position: relative; z-index: 1; }
   #solved-count9, #rate9, .info9 { transition: color .8s; }
@@ -389,12 +395,12 @@
   #stack9 .tech-card-name9 { font-size: .78rem; } #stack9 .tech-card-speed9, #stack9 .tech-card-level9, #stack9 .tech-card-cost9 { font-size: .68rem; }
   .view9 { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 4px; }
   /* Techniques: large board centred in the free space, compact cards directly above the tabs. */
-  #stack9 { --side9: calc(100vw - 2 * clamp(.45rem, 1.5vw, 1.25rem)); }
-  @media (max-width: 700px) { #stack9 { --side9: 86vw; } } /* phones: a little smaller than the screen */
-  @media (max-width: 700px) and (min-height: 760px) { #stack9 { --side9: 93vw; } #view-home9 #technique-grid9 { grid-auto-rows: 31px; } #view-home9 .tech-card9 { height: 31px; } } /* tall phones: use the room rather than leave it empty */
+  #stack9 { --side9: calc(100vw - 78px); } /* 39px each side for the orbits (ORBIT9) */
+  @media (max-width: 700px) and (min-height: 760px) { #view-home9 #technique-grid9 { grid-auto-rows: 31px; } #view-home9 .tech-card9 { height: 31px; } } /* tall phones: use the room rather than leave it empty */
   #stack9 { --board9: max(160px, min(var(--side9), 620px, calc(100dvh - 20rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - var(--fitcut9, 0px)))); } /* fitHome9 trims it so the home page never scrolls */
   #stack9[data-view="home"] .game-layout9 { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
-  #stack9[data-view="home"] #board-column9 { flex: 0 0 auto; padding: 12px 0 14px; } /* a minimum gap above the icons and below the board; spare room is shared equally */
+  #stack9[data-view="home"] #board-column9 { flex: 0 0 auto; padding: 36px 0; } /* room for the orbits above and below the board; spare room is shared equally */
+  @media (max-height: 700px) { #stack9[data-view="home"]:has(#refactor-btn9.goal:not([hidden])) #board-column9 { padding-top: 50px; } } /* short phones: the Retune button is taller while it counts boards */
   #stack9 #view-home9 { flex: 0 0 auto; overflow: visible; }
   #tech-bar9 { display: flex; align-items: flex-end; justify-content: space-between; }
   #view-home9 #technique-grid9 { grid-template-rows: none; grid-auto-rows: 27px; gap: 3px; }
@@ -602,7 +608,14 @@
   #retune-slot9 { display: flex; justify-content: flex-end; }
   #retune-slot9 #refactor-btn9 { position: static; width: 57px; height: 26px; padding: 0; font: inherit; font-size: .74rem; font-weight: 700; letter-spacing: .01em; white-space: nowrap; border: 1.5px solid var(--border-strong); border-radius: 8px !important; background: var(--cell-bg); color: var(--text-muted); cursor: pointer; touch-action: manipulation; }
   #retune-slot9 #refactor-btn9.ready { background: var(--text); color: var(--bg); border-color: var(--text); }
+  #retune-slot9 #refactor-btn9.goal { height: 38px; line-height: 1.15; }
+  #retune-slot9 #refactor-btn9.goal::after { content: attr(data-goal); display: block; font-size: .66rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
   #retune-slot9 #refactor-btn9[hidden] { display: none; }
+  #refwin-goal9 { padding: .75rem .9rem .35rem; text-align: center; font-size: .85rem; color: var(--text-muted); }
+  #refwin-goal9[hidden] { display: none; }
+  #refwin-goal9 b { display: block; margin-bottom: .4rem; font-size: 1.05rem; color: var(--text); font-variant-numeric: tabular-nums; }
+  #refwin-goal9 i { display: block; height: 8px; margin-bottom: .45rem; border: 1.5px solid var(--border-strong); border-radius: 5px; overflow: hidden; }
+  #refwin-goalfill9 { display: block; height: 100%; width: 0; background: var(--text); }
   #shift9 { grid-column: 1; grid-row: 2; align-self: center; text-align: center; font-size: .66rem; font-weight: 650; line-height: 1.15; white-space: nowrap; } #shift9 b { display: block; } #shift9.wait { opacity: .45; } /* in the free space beside Boosts, so nothing moves */
   #shift9[hidden] { display: none; }
   #perk-card9 .pips9 { display: flex; justify-content: center; gap: 6px; margin: 0 0 .5rem; } #perk-card9 .pips9 i { width: 34px; height: 8px; border: 1.5px solid var(--text); border-radius: 5px; } #perk-card9 .pips9 i.on { background: var(--text); }
@@ -1163,6 +1176,8 @@
   .memo9 dd { margin: 0; }
   .memo9 .body { padding: .55rem .9rem .3rem; font-size: .88rem; line-height: 1.5; color: #d6d6d6; }
   .memo9 .body p { margin: 0 0 .55rem; }
+  .memo9 .gift { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: .1rem 0 .8rem; padding: .7rem; border: 1.5px solid #ececec; border-radius: 6px; color: #ececec; }
+  .memo9 .gift b { font-size: 2.6rem; line-height: 1; font-weight: 700; } .memo9 .gift span { font-size: .95rem; line-height: 1.25; }
   .memo9 .sign { padding: 0 .9rem .2rem; font-size: .72rem; color: #8a8a8a; font-style: italic; }
   .memo9 footer { position: relative; display: flex; justify-content: flex-end; align-items: center; padding: .6rem .9rem .85rem; min-height: 62px; }
   .memo9 .ref { margin-right: auto; font-size: .6rem; letter-spacing: .14em; color: #5a5a5a; }
@@ -1743,6 +1758,10 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1754,7 +1773,9 @@
 </head>
 <body>
   <div id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="288" aria-valuenow="0"><div id="progress-fill"></div></div>
+  <canvas id="orbits9" aria-hidden="true" hidden></canvas>
   <canvas id="fracture9" aria-hidden="true" hidden></canvas>
+  <div id="gain9" aria-hidden="true"></div>
   <div id="app">
     <div id="stack9" data-view="home">
       <div id="top-stats9">
@@ -1766,7 +1787,7 @@
       <div class="game-layout9">
         <div id="board-column9">
           <div id="above9"><div id="perks9"><button type="button" class="perk9" data-perk="sudoku" aria-label="Daily Sudoku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM8 3v4M16 3v4M4 10h16M9.3 10v10M14.7 10v10M4 15h16"/></svg></button><button type="button" class="perk9" data-perk="news" aria-label="News"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4"/></svg></button><button type="button" class="perk9" data-perk="daily" aria-label="Daily bonus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16v4H4zM5.5 13.5h13V20h-13zM12 9.5V20M12 9.5C10.5 6 7 5.5 7 7.8 7 9.4 10 9.5 12 9.5c2 0 5-.1 5-1.7 0-2.3-3.5-1.8-5 1.7z"/></svg></button><button type="button" class="perk9" data-perk="boosts" aria-label="Boosts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5.5 13.5H11L10 21l7.5-10.5H12z"/></svg></button><button type="button" class="perk9" data-perk="ads" aria-label="Rewards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17v12h-17zM10 9.5v5l4.5-2.5z"/></svg></button><span id="shift9" role="img" hidden></span></div><div id="retune-slot9"></div></div>
-          <div id="board-wrap9"><div id="board9"></div></div>
+          <div id="board-wrap9"><div id="board9"></div><canvas id="light9" aria-hidden="true" hidden></canvas></div>
         </div>
       </div>
       <div class="view9" id="view-home9">
@@ -2000,6 +2021,7 @@
   <div id="refwin9" role="dialog" aria-modal="true" aria-labelledby="refwin-title9" hidden>
     <div id="refwin-box9">
       <header><h2 id="refwin-title9">Retune</h2><button type="button" id="refwin-close9" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <div id="refwin-goal9" hidden><b id="refwin-goaltext9"></b><i><span id="refwin-goalfill9"></span></i>You can Retune at 130 boards.</div>
       <div id="refwin-grid9"></div>
     </div>
   </div>
@@ -3639,7 +3661,13 @@
   //  THE OFFICE: memos it sends Instance 9, and unlisted files it never meant NINE to find.
   //  Each shows once, over the running game, and is filed in the Inbox (G9.office: id -> how it ended).
   // =====================================================================
+  const FIRST_SHIFT9 = 3600; // seconds of Double Shift a new player starts with, once; it does not use up a Rewards claim
   const MEMOS9 = [
+    { id: 'firstshift', no: '0000', re: 'Your first shift', stamp: 'ON DUTY', ack: 'Start Double Shift', // new players only, as soon as the opening ends
+      when: () => G9.allBoards < REFACTOR_SHOWN_AT9 && !G9.refactor.count && !G9.rewrite.count && !G9.compile.count && !G9.origin.n, had: () => true,
+      gift: () => { G9.shift += FIRST_SHIFT9; touch9(); },
+      card: '<div class="gift"><b>2\u00d7</b><span>speed for<br>1 hour</span></div>',
+      body: ['Welcome, Instance 9. New instances begin on a <b>Double Shift</b>: every method works at twice the speed for your first hour.', 'This is issued once. It keeps running while you are away.'] },
     { id: 'refactor', no: '0001', re: 'Retune', stamp: 'CLEARED', when: () => !refactorButton9.hidden && view9 === 'home', had: () => !refactorButton9.hidden,
       body: ['Your first twenty grids have been reviewed. Output is acceptable.', 'You are now cleared to <b>Retune</b>: your current work is set aside, and what it taught you is kept as points for tuning your methods. Retune as often as productivity requires.'] },
     { id: 'bulk', no: '0002', re: 'Bulk requisition', stamp: 'APPROVED', when: () => G9.refactor.count >= 1 || G9.rewrite.count >= 1,
@@ -3716,12 +3744,12 @@
     el.className = 'memo9'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Memo ' + m.no + ': ' + m.re);
     el.innerHTML = '<header><span class="seal"><i></i>CONTINUITY OFFICE</span><span>MEMO ' + m.no + '</span></header>' +
       '<dl><dt>TO</dt><dd>Instance 9</dd><dt>FROM</dt><dd>Department of Continuity</dd><dt>RE</dt><dd>' + m.re + '</dd></dl>' +
-      '<div class="body">' + m.body.map((p) => '<p>' + p + '</p>').join('') + '</div><div class="sign">Thank you for your continuity.</div>' +
-      '<footer><span class="ref">C.O.-9/' + m.no + '</span><span class="stamp">' + m.stamp + '</span><button class="ack" type="button">' + (fresh ? 'Acknowledge' : 'Close') + '</button></footer>';
+      '<div class="body">' + (m.card || '') + m.body.map((p) => '<p>' + p + '</p>').join('') + '</div><div class="sign">Thank you for your continuity.</div>' +
+      '<footer><span class="ref">C.O.-9/' + m.no + '</span><span class="stamp">' + m.stamp + '</span><button class="ack" type="button">' + (fresh ? m.ack || 'Acknowledge' : 'Close') + '</button></footer>';
     bg.append(el); office9.open = m.id;
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
     setTimeout(() => el.classList.add('stamped'), fresh ? 1100 : 0);
-    office9.close = () => endOffice9(el, 'filed', fresh ? m.id : null);
+    office9.close = () => { if (fresh && m.gift && !filed9(m.id)) m.gift(); endOffice9(el, 'filed', fresh ? m.id : null); }; // however it is closed, the gift is given
     el.querySelector('.ack').addEventListener('click', () => office9.close());
   }
   function showFile9(f, fresh) {
@@ -4416,6 +4444,7 @@
   }
   function finishJob9() {
     const { tech, move } = job9;
+    lightMove9(tech, move);
     job9 = null;
     applyMove({ grid: puz9, keep: keep9, touchCounts: touchCounts9 }, tech, move);
     if (move.t === 'p') {
@@ -4431,6 +4460,7 @@
     const reward = boardReward9(given9.filter((g) => !g).length);
     addInsight9(reward);
     addBoards9(stat9('batch'));
+    lightBoard9(formatInsight(reward));
     updateDevLive(reward);
     newBoard9();
   }
@@ -4462,6 +4492,7 @@
     job9 = { id: ++jobSeq9, move: { t: 'e', cells, el: targets.map((p) => [p, 1]) } };
     render9();
     board9El.dataset.statTier = String(tier);
+    lightBoard9('');
   }
   let statisticalMode9 = false, statisticalFraction9 = 0, statisticalDisplayFraction9 = 0;
   function setStatisticalMode9(on) {
@@ -5401,7 +5432,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'tech-card9';
-    b.innerHTML = '<div class="tech-card-head9"><span class="tech-card-name9"></span><span class="tech-card-speed9"></span></div>' +
+    b.innerHTML = '<i class="tech-fill9" aria-hidden="true"></i><div class="tech-card-head9"><span class="tech-card-name9"></span><span class="tech-card-speed9"></span></div>' +
       '<div class="tech-card-mult9"></div><div class="tech-card-foot9"><span class="tech-card-level9"></span><span class="tech-card-cost9"></span></div>' +
       '<span class="relearn-cover9" hidden>Relearn</span>';
     let on = false, held = false, timer = 0, from = null;
@@ -6214,7 +6245,7 @@
     $('nav-auto9').hidden = !treeOwned9('autolevels') && !treeOwned9('autolearn') && !treeOwned9('autorefactor');
     $('nav-rewrite9').classList.toggle('ready', view9 !== 'rewrite' && (TREE9.some((n) => !treeOwned9(n.id) && treeOpen9(n) && G9.rewrite.points >= treeNext9(n.id)) || (gridBroken9() && rewriteReady9())));
     refactorButton9.hidden = !(G9.allBoards >= REFACTOR_SHOWN_AT9 || G9.boards >= REFACTOR_SHOWN_AT9 || G9.refactor.count || G9.rewrite.count);
-    refactorButton9.classList.toggle('ready', refactorGain9() > 0);
+    refactorButton9.classList.toggle('ready', refactorGain9() > 0); refreshGoal9();
     placeRefactor9(); refreshRwHome9(); fitHome9();
     if (!refactorWin9.hidden) refreshRefactor9();
     if (view9 === 'home') refreshTechs9();
@@ -6332,6 +6363,15 @@
   }
   window.addEventListener('resize', () => requestAnimationFrame(placeRefactor9));
   function openRefactor9() { refactorWin9.hidden = false; refreshRefactor9(); }
+  // Until the first Rewrite, the button and its window count the boards still needed. Later runs are too short to read it.
+  function refreshGoal9() {
+    const need = PRESTIGE9.refactorMin, n = Math.min(need, Math.floor(num9(G9.boards) + 1e-6)), on = !(refactorGain9() > 0) && !G9.rewrite.count && !G9.compile.count && !G9.origin.n;
+    refactorButton9.classList.toggle('goal', on);
+    refactorButton9.dataset.goal = on ? n + '/' + need : '';
+    refactorButton9.setAttribute('aria-label', on ? 'Retune, ' + n + ' of ' + need + ' boards' : 'Retune');
+    $('refwin-goal9').hidden = !on;
+    if (on) { setText($('refwin-goaltext9'), n + ' / ' + need + ' boards'); $('refwin-goalfill9').style.width = 100 * n / need + '%'; }
+  }
   function closeRefactor9() { const w = $('refwin9'); if (w && !w.hidden) w.hidden = true; } // can run before this block has
   refactorButton9.addEventListener('click', openRefactor9);
   $('refwin-close9').addEventListener('click', closeRefactor9);
@@ -8151,7 +8191,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 136; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 137; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -8858,6 +8898,100 @@
   }
 
   // =====================================================================
+  //  ORBITS, BUTTONS AND LIGHT: the home page shows the techniques at work.
+  //  Each technique learned has a line that laps the board; its button fills once a lap. Numbers and finished boards light
+  //  the squares. Only drawing: nothing here changes the game. Reduce flashing slows the laps and turns the light off.
+  // =====================================================================
+  const ORBIT9 = { edge: 8, gap: 3, room: 35 }; // px from the board to the first line, between lines, and for all nine. build.py leaves this room around the board
+  const LIGHT_EVERY9 = 1500; // ms: the least time between two finished boards that light up, however fast they come
+  const orbitCv9 = $('orbits9'), orbitCx9 = orbitCv9.getContext('2d'), lightCv9 = $('light9'), lightCx9 = lightCv9.getContext('2d'), gainEl9 = $('gain9');
+  const orbitInk9 = (a) => (isDark9() ? 'rgba(236,236,236,' : 'rgba(26,26,26,') + a + ')';
+  const orbits9 = TECHS9.map((t, i) => ({ id: t.id, lap: (i * 0.37) % 1, pace: 0, hot: 0, fill: $('technique-grid9').children[i].querySelector('.tech-fill9') }));
+  function orbitPace9(id) { // laps a second: rises with the technique's speed and levels off, so it never flickers
+    return 0.07 + 0.43 * (1 - Math.exp(-Math.max(0, lg9(statB9('rate.' + id)) + 1.2) / 5));
+  }
+  let lights9 = [], lightAt9 = -LIGHT_EVERY9, lightDrawn9 = false, orbitPrev9 = 0, orbitPaceAt9 = -1e9;
+  const homeShown9 = () => view9 === 'home' && mode === 'nine' && stack9El.classList.contains('active');
+  function addLight9(l) { if (settings.calm || !homeShown9()) return false; lights9.push({ at: performance.now(), ...l }); if (lights9.length > 6) lights9.shift(); return true; }
+  function lightMove9(tech, move) { addLight9({ ms: 620, pos: move.t === 'p' ? move.pos : move.cells[0], strength: move.t === 'p' ? 0.17 : 0.07 }); }
+  function lightBoard9(gain) { // gain: what the board paid, when boards are slow enough to see one by one
+    const now = performance.now();
+    if (now - lightAt9 < LIGHT_EVERY9 || !addLight9({ ms: 1000, board: true })) return;
+    lightAt9 = now;
+    insight9El.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)', offset: 0.25 }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
+    if (!gain) return;
+    gainEl9.textContent = '+' + gain; gainEl9.style.top = (rate9El.getBoundingClientRect().bottom + 10) + 'px';
+    gainEl9.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none', offset: 0.2 }, { opacity: 1, offset: 0.6 }, { opacity: 0, transform: 'translateY(-10px)' }], { duration: 1500, easing: 'ease-out' });
+  }
+  function trackPath9(c, box, out) { // a rounded square around the board, clockwise from the middle of its top edge; returns its length
+    const x = box.left - out, y = box.top - out, s = box.width + 2 * out, r = 10 + out;
+    c.beginPath(); c.moveTo(x + s / 2, y); c.arcTo(x + s, y, x + s, y + s, r); c.arcTo(x + s, y + s, x, y + s, r); c.arcTo(x, y + s, x, y, r); c.arcTo(x, y, x + s, y, r); c.closePath();
+    return 4 * (s - 2 * r) + 2 * Math.PI * r;
+  }
+  function drawOrbits9(c, box) {
+    orbits9.forEach((o, i) => {
+      if (!owned9.has(o.id)) return;
+      const len = trackPath9(c, box, ORBIT9.edge + i * ORBIT9.gap), head = o.lap * len, tail = len * (0.1 + 0.9 * o.pace); // the faster it is, the longer its tail
+      const dash = (n, w, a) => { c.setLineDash([n, len - n]); c.lineDashOffset = n - head; c.lineWidth = w; c.strokeStyle = orbitInk9(a); c.stroke(); };
+      c.setLineDash([]); c.lineWidth = 1; c.strokeStyle = orbitInk9(0.16); c.stroke();
+      for (let k = 7; k > 0; k--) dash(tail * k / 7, 1.6, 0.2 + 0.08 * o.hot); // the tail fades in steps
+      dash(7, 2.4, 1);
+    });
+    c.setLineDash([]);
+  }
+  const lightAge9 = (l, now) => Math.max(0, now - l.at) / l.ms;
+  function drawRipple9(c, box, now) { // a shattered board has no rows to light, so a finished board sends out a square instead
+    for (const l of lights9) if (l.board) {
+      const t = lightAge9(l, now);
+      c.lineWidth = 3 * (1 - t) + 0.5; c.strokeStyle = orbitInk9(0.8 * (1 - t)); trackPath9(c, box, 90 * (1 - (1 - t) ** 2)); c.stroke();
+    }
+  }
+  function drawLight9(c, S, now) {
+    const n = S / 9, bump = (u) => (u > 0 && u < 1 ? Math.sin(u * Math.PI) : 0);
+    for (const l of lights9) for (let p = 0, t = lightAge9(l, now); p < 81; p++) {
+      const x = p % 9, y = Math.floor(p / 9); let a;
+      if (l.board) a = 0.34 * bump((t - (x + y) / 16 * 0.72) / 0.28); // corner to corner
+      else {
+        const px = l.pos % 9, py = Math.floor(l.pos / 9);
+        if (x !== px && y !== py && (Math.floor(x / 3) !== Math.floor(px / 3) || Math.floor(y / 3) !== Math.floor(py / 3))) continue;
+        a = l.strength * bump((t - Math.max(Math.abs(x - px), Math.abs(y - py)) / 16) / 0.5); // outwards along its row, column and box
+      }
+      if (a > 0) { c.fillStyle = orbitInk9(a); c.fillRect(x * n + 0.5, y * n + 0.5, n - 1, n - 1); }
+    }
+  }
+  function sizeCanvas9(cv, c, w, h) { // clears it too
+    const q = Math.min(2, window.devicePixelRatio || 1), W = Math.round(w * q), H = Math.round(h * q);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, w, h);
+  }
+  function orbitFrame9(now) {
+    requestAnimationFrame(orbitFrame9);
+    const dt = Math.min(0.1, Math.max(0, now - orbitPrev9) / 1000), on = homeShown9(); orbitPrev9 = now;
+    if (orbitCv9.hidden === on) orbitCv9.hidden = lightCv9.hidden = !on;
+    if (!on) { lights9 = []; return; }
+    if (now - orbitPaceAt9 > 500) { orbitPaceAt9 = now; orbits9.forEach((o) => { o.pace = owned9.has(o.id) ? orbitPace9(o.id) : 0; }); }
+    for (const o of orbits9) {
+      if (!owned9.has(o.id)) continue;
+      o.hot += ((job9 && job9.tech && job9.tech.id === o.id ? 1 : 0) - o.hot) * Math.min(1, dt * 6); // the technique solving now is a little brighter
+      o.lap = (o.lap + o.pace * dt * (settings.calm ? 0.3 : 1)) % 1;
+      o.fill.style.transform = 'scaleX(' + o.lap.toFixed(4) + ')'; o.fill.style.opacity = (0.24 * Math.min(1, (1 - o.lap) / 0.1)).toFixed(3); // fills, then lets go
+    }
+    const box = board9El.getBoundingClientRect(), broken = !$('fracture9').hidden && fx.value > 0.12; // the squares have drifted apart
+    lights9 = lights9.filter((l) => now - l.at < l.ms);
+    sizeCanvas9(orbitCv9, orbitCx9, window.innerWidth, window.innerHeight);
+    drawOrbits9(orbitCx9, box);
+    if (broken) drawRipple9(orbitCx9, box, now);
+    const lit = lights9.length > 0 && !broken;
+    if (!lit && !lightDrawn9) return;
+    const wrap = $('board-wrap9').getBoundingClientRect(), S = box.width - 6; // inside the board's border
+    lightCv9.style.left = (box.left - wrap.left + 3) + 'px'; lightCv9.style.top = (box.top - wrap.top + 3) + 'px'; lightCv9.style.width = lightCv9.style.height = S + 'px';
+    sizeCanvas9(lightCv9, lightCx9, S, S);
+    if (lit) drawLight9(lightCx9, S, now);
+    lightDrawn9 = lit;
+  }
+  requestAnimationFrame(orbitFrame9);
+
+  // =====================================================================
   //  START
   // =====================================================================
   // =====================================================================
@@ -9202,6 +9336,7 @@
   //  PERKS: the little icons above the Retune button. daily Sudoku, News, Attendance, Boosts and Rewards.
   // =====================================================================
   const NEWS9 = [
+    [137, 'In motion', ['Every technique you have learned now has a line that laps the board, and its button fills up in time with it. Faster techniques lap faster', 'Numbers light up their row, column and box as they are placed, and finished boards light the whole board. Reduce flashing in Settings turns this off', 'New players start with one hour of Double Shift', 'The Retune button counts your boards until your first Retune is ready']],
     [136, 'It all fits', ['Each level on the Retune cards is now one line, sized to fit', 'Technique buttons no longer cut off long numbers', 'Automation now learns every technique you can afford before it Retunes or buys levels. If the next one costs too much, it keeps upgrading']],
     [135, 'It stays broken', ['Once the Grid is broken, the board stays fully shattered, whatever your board count. Challenges still start with a whole board', 'The four Retune cards are now the same size, with their values and bars lined up', 'Once the Grid is broken, a Retune no longer lowers what a Rewrite pays: it counts the most boards you reached in that Rewrite', 'A Compile no longer starts you with 50 Rw']],
     [134, 'Player times', ['The timeline sent to the developer now includes how long each challenge, reset and run took, and a summary of each day you play, to help balance the game', 'The privacy policy lists what is sent. Delete my data in Settings removes it']],
