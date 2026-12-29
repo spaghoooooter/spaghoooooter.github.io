@@ -972,6 +972,48 @@
   #now-playing9:empty { display: none; }
   #credits9 { display: flex; flex-direction: column; gap: .3rem; margin-top: .4rem; padding: .7rem; border-top: 1px solid var(--border); font-size: .72rem; line-height: 1.35; color: var(--text-muted); }
   #credits9 b { color: var(--text); font-size: .8rem; }
+  /* ---------- Macros ---------- */
+
+  #macro-home9 { flex: none; min-height: 26px; margin-left: auto; padding: 0 .6rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--cell-bg); color: var(--text); font: inherit; font-size: .74rem; font-weight: 700; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+  @media (max-width: 360px) { #macro-home9 { padding: 0 .4rem; font-size: .7rem; } }
+  #macro-home9.on { background: var(--text); color: var(--bg); border-color: var(--text); } #macro-home9[hidden] { display: none; }
+  #view-macros9 { gap: 0; overflow: hidden; } #view-macros9 button { font: inherit; cursor: pointer; touch-action: manipulation; } #view-macros9 button:disabled { opacity: .4; cursor: default; }
+  #mc-head9 { display: flex; align-items: center; justify-content: space-between; padding: .3rem 0 .5rem .3rem; } #mc-head9 h2 { margin: 0; font-size: 1.35rem; font-weight: 650; }
+  #mc-more9 { min-height: 38px; padding: 0 .9rem; border: 1.5px solid var(--border-strong); border-radius: 9px; background: none; color: var(--text); font-size: .85rem !important; font-weight: 700 !important; }
+  #mc-body9 { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
+  #mc-slots9, #mc-modes9 { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-bottom: 1.5px solid var(--border-strong); }
+  :is(#mc-slots9, #mc-modes9) button { position: relative; min-height: 40px; padding: 0; border: 0; background: var(--surface); color: var(--text-muted); font-weight: 650; } :is(#mc-slots9, #mc-modes9) button + button { border-left: 1.5px solid var(--border-strong); }
+  :is(#mc-slots9, #mc-modes9) button[aria-pressed="true"] { background: var(--text); color: var(--bg); opacity: 1; } #mc-modes9 { border-top: 1.5px solid var(--border-strong); } #mc-modes9 button { min-height: 36px; font-size: .84rem; }
+  #mc-slots9 .run::after { content: ''; position: absolute; left: calc(50% + 10px); top: 10px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  #mc-bar9 { flex: none; display: flex; align-items: center; gap: 6px; padding: .5rem .5rem .5rem .75rem; } #mc-bar9 b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #mc-bar9 button { min-width: 78px; min-height: 42px; border: 1.5px solid var(--border-strong); border-radius: 9px; background: none; color: var(--text); font-weight: 700; } #mc-go9 { background: var(--text) !important; color: var(--bg) !important; }
+  #mc-state9 { flex: none; margin: 0; padding: .4rem .75rem; border-bottom: 1px solid var(--border); font-size: .78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  #mc-lock9 { padding: 1rem; text-align: center; color: var(--text-muted); }
+  #mc-list9 { flex: 1; min-height: 0; margin: 0; padding: 8px; list-style: none; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #mc-list9 li { margin: 0 0 5px calc(var(--d, 0) * 15px); border: 1.5px solid var(--border); border-radius: 9px; background: var(--cell-bg); }
+  #mc-list9 li.box { border-left: 5px solid var(--border-strong); } #mc-list9 li.open { border-color: var(--text); } #mc-list9 li.now { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .mc-row { width: 100%; min-height: 42px; padding: .35rem .7rem; border: 0; background: none; color: inherit; font-size: .88rem !important; line-height: 1.25 !important; text-align: left; } .box .mc-row { font-weight: 650; } .note .mc-row { font-style: italic; color: var(--text-muted); }
+  .mc-row small { display: block; font-size: .74rem; opacity: .7; }
+  .mc-form { display: grid; gap: 7px; padding: 2px .7rem .6rem; } .mc-form:empty { display: none; }
+  :is(.mc-form, #mc-sheet9) label { display: grid; gap: 3px; font-size: .78rem; font-weight: 600; color: var(--text-muted); }
+  :is(.mc-form, #mc-sheet9) :is(select, input) { width: 100%; min-width: 0; height: 42px; box-sizing: border-box; padding: 0 .5rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+  .mc-cond { display: grid; gap: 5px; } .mc-cond > [data-f="j"] { width: auto; justify-self: start; } .mc-cond > div { display: flex; align-items: center; gap: 5px; } .mc-cond [data-f="op"] { flex: 0 0 58px; } .mc-cond input { flex: 1 1 60px; }
+  .mc-cond small { flex: 0 1 auto; font-size: .74rem; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; } .mc-cond button { flex: none; width: 38px; height: 42px; border: 1.5px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text); }
+  .mc-flag { position: relative; min-height: 42px; padding: 0 .7rem 0 2.2rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text); font-size: .86rem !important; text-align: left; } .mc-flag::before { content: ''; position: absolute; left: .7rem; top: 50%; width: 15px; height: 15px; margin-top: -9px; border: 1.5px solid currentColor; border-radius: 4px; } .mc-flag[aria-pressed="true"]::before { background: var(--text); box-shadow: inset 0 0 0 2px var(--cell-bg); }
+  #view-macros9 .wide { min-height: 42px; border: 1.5px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text); font-size: .86rem; font-weight: 650; } #view-macros9 .wide.go { background: var(--text); color: var(--bg); }
+  .mc-tools { display: flex; gap: 5px; padding: 0 .7rem .6rem; } .mc-tools button { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 .2rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text); font-size: .8rem !important; font-weight: 650 !important; } .mc-tools button:last-child:nth-child(n+6) { flex-grow: 1.4; }
+  .mc-tools .icon9 { width: 17px; height: 17px; vertical-align: middle; }
+  #mc-list9 .empty { padding: 1.1rem; border-style: dashed; text-align: center; } #mc-list9 .empty p { margin: .4rem 0 .8rem; font-size: .86rem; color: var(--text-muted); } #mc-list9 .empty button { min-height: 42px; padding: 0 1.2rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text); font-weight: 650; }
+  #mc-add9 { flex: none; min-height: 48px; border: 0; border-top: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text); font-weight: 700 !important; }
+  #mc-sheet9 { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; gap: 8px; padding: 0 .75rem 1rem; overflow-y: auto; background: var(--bg); } #mc-sheet9 > * { flex: none; }
+  #mc-sheet9 header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: 0 -.75rem; padding: .45rem .5rem .45rem .75rem; border-bottom: 1.5px solid var(--border-strong); background: var(--bg); } #mc-sheet9 h3 { margin: 0; font-size: 1.05rem; } #mc-sheet9 header button { min-height: 40px; padding: 0 .9rem; border: 1.5px solid var(--border-strong); border-radius: 9px; background: none; color: var(--text); font-weight: 700; }
+  #mc-sheet9 h4 { margin: .5rem 0 0; font-size: .86rem; color: var(--text-muted); } #mc-sheet9 .how { margin: 0; font-size: .82rem; line-height: 1.35; color: var(--text-muted); } #mc-codesays9:empty { display: none; }
+  .mc-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .mc-kinds.one { grid-template-columns: 1fr; } .mc-kinds button { padding: .55rem .65rem; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--cell-bg); color: var(--text); text-align: left; } .mc-kinds b { display: block; font-size: .9rem; } .mc-kinds small { display: block; margin-top: 2px; font-size: .76rem; line-height: 1.3; color: var(--text-muted); }
+  #mc-code9 { flex: 1 0 200px; width: 100%; box-sizing: border-box; padding: .6rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); font: 16px/1.4 ui-monospace, Menlo, Consolas, monospace; white-space: pre; resize: none; } #mc-sheet9 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .mc-mine { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; } .mc-mine small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mc-mine > button:last-child { font-weight: 650; }
+  .mc-look { list-style: none; margin: 0; padding: 0; } .mc-look li { margin-left: calc(var(--d) * 15px); padding: .4rem 0; border-bottom: 1px solid var(--border); font-size: .86rem; }
+  .mc-log { list-style: none; margin: 0; padding: 0; } .mc-log li { display: grid; grid-template-columns: 5.6rem 1fr; gap: .5rem; padding: .4rem 0; border-bottom: 1px solid var(--border); font-size: .84rem; } .mc-log time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  @media (max-height: 700px) { #stack9[data-view="macros"] #top-stats9 { display: none; } }
   /* ---------- Compile page ---------- */
   #view-compile9 { gap: 0; overflow: hidden; }
   #cp-head9 { display: flex; align-items: center; justify-content: space-between; padding: .3rem .3rem .5rem; }
@@ -1762,6 +1804,10 @@
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1791,8 +1837,21 @@
         </div>
       </div>
       <div class="view9" id="view-home9">
-        <div id="tech-bar9"><div id="buy9"><button id="buy-all9" type="button">Buy all</button><button id="buy-amount9" type="button">1</button><button id="relearn-all9" type="button">Relearn all</button></div><button id="refactor-btn9" type="button" hidden>Retune</button><button id="rw-home9" type="button" hidden>Rewrite</button></div>
+        <div id="tech-bar9"><div id="buy9"><button id="buy-all9" type="button">Buy all</button><button id="buy-amount9" type="button">1</button><button id="relearn-all9" type="button">Relearn all</button></div><button id="refactor-btn9" type="button" hidden>Retune</button><button id="rw-home9" type="button" hidden>Rewrite</button><button id="macro-home9" type="button" hidden>Macros</button></div>
         <div id="technique-grid9" aria-label="Techniques"></div>
+      </div>
+      <div class="view9" id="view-macros9" hidden>
+        <header id="mc-head9"><h2>Macros</h2><button type="button" id="mc-more9">More</button></header>
+        <p id="mc-lock9" hidden>Macros are a Compile upgrade.</p>
+        <div id="mc-body9">
+          <div id="mc-slots9" role="group" aria-label="Macro"></div>
+          <div id="mc-bar9"><b id="mc-title9"></b><button type="button" id="mc-pause9" hidden>Pause</button><button type="button" id="mc-go9">Start</button></div>
+          <div id="mc-modes9" role="group" aria-label="When it reaches the end"><button type="button" data-mode="once">Once</button><button type="button" data-mode="loop">Loop</button><button type="button" data-mode="pong">Ping-pong</button></div>
+          <p id="mc-state9"></p>
+          <ol id="mc-list9"></ol>
+          <button type="button" id="mc-add9">Add a block</button>
+          <div id="mc-sheet9" hidden></div>
+        </div>
       </div>
       <div class="view9" id="view-rewrite9" hidden>
         <header id="rw-head9"><h2>Rewrite</h2><button type="button" id="rw-go9" hidden></button><div><b id="rw-points9"></b><small id="rw-count9"></small></div></header>
@@ -2770,7 +2829,7 @@
     { id: 'hard',      name: 'Hard Mode',      icon: 'target',  text: 'Every board has only 24 clues.',         flag: true,                                       reward: 'Boards pay \u00d72 Insight', rewardMods: [{ stat: 'insight', op: 'mult', v: 2 }] },
     { id: 'norelearn', name: 'No Going Back',  icon: 'loop',    text: 'You can\u2019t Relearn.',                flag: true,                                       reward: 'Each Relearn \u00d7+0.03', rewardMods: [{ stat: 'relearn', op: 'add', v: 0.03 }] },
     { id: 'single',    name: 'Single Digit',   icon: 'two',     text: 'Only Singles\u2019 multiplier pays.',    flag: true,                                       reward: 'Multipliers grow \u00d71.5', rewardMods: [{ stat: 'gain.*', op: 'mult', v: 1.5 }] },
-    { id: 'byhand',    name: 'By Hand',        icon: 'robot',   text: 'All automation is off.',                 flag: true,                                       reward: '+1 Rw every Rewrite',      rewardMods: [{ stat: 'rw', op: 'add', v: 1 }] },
+    { id: 'byhand',    name: 'By Hand',        icon: 'robot',   text: 'All automation is off, except macros.',                 flag: true,                                       reward: '+1 Rw every Rewrite',      rewardMods: [{ stat: 'rw', op: 'add', v: 1 }] },
     { id: 'slowclock', name: 'Slow Clock',     icon: 'clock',   text: 'Every technique is 50,000\u00d7 slower.', mods: [{ stat: 'rate.*', op: 'mult', get v() { return CHALLENGE_TUNE9.slow; } }], reward: 'Speed \u00d71.5',           rewardMods: [{ stat: 'rate.*', op: 'mult', v: 1.5 }] },
     { id: 'blind',     name: 'Blind Spot',     icon: 'question', text: 'Retune upgrades are 64% weaker.',     flag: true,                                       reward: 'Speed \u00d72',            rewardMods: [{ stat: 'rate.*', op: 'mult', v: 2 }] },
     { id: 'budget',    name: 'Tight Budget',   icon: 'refactor', text: 'Retunes give 100 billion times fewer points.', mods: [{ stat: 'points', op: 'mult', get v() { return CHALLENGE_TUNE9.budget; } }], reward: 'Retune points \u00d72',   rewardMods: [{ stat: 'points', op: 'mult', v: 2 }] }
@@ -3299,7 +3358,7 @@
   function buySetter9(k) {
     const c = setterCost9(k);
     if (!settersOpen9() || big9(G9.rewrite.points).lt(c) || (k > 0 && !G9.setters.bought[k - 1])) return false;
-    G9.rewrite.points = big9(G9.rewrite.points).sub(c); G9.setters.bought[k]++; G9.setters.amount[k]++; touch9(); return true;
+    G9.rewrite.points = big9(G9.rewrite.points).sub(c); G9.setters.bought[k]++; G9.setters.amount[k]++; logRun9('se', k + 1, logTook9('compile'), 'compile', G9.setters.bought[k]); touch9(); return true;
   }
   function maxSetters9() { let any = false; for (let k = 8; k >= 0; k--) while (buySetter9(k)) any = true; return any; }
   const clueExp9 = () => (SETTER_TUNE9.clueExp + (treeOwned9('fineprint') ? 0.05 : 0) + redraft9()) * marginRule9(1); // Zeros, in the Margin
@@ -3332,7 +3391,7 @@
   function runVariants9(dt) { if (!variantsOpen9()) return; for (let k = 0; k < 9; k++) if (variantOwned9(k)) G9.variants.twists[k] = Math.min(1e300, G9.variants.twists[k] + twistRate9(k) * dt); }
   function buyVariant9(k) {
     if (!variantsOpen9() || variantOwned9(k) || (k > 0 && !variantOwned9(k - 1)) || big9(G9.rewrite.points).lt(variantCost9(k))) return false;
-    G9.rewrite.points = big9(G9.rewrite.points).sub(variantCost9(k)); G9.variants.owned[k] = true; touch9(); return true;
+    G9.rewrite.points = big9(G9.rewrite.points).sub(variantCost9(k)); G9.variants.owned[k] = true; logRun9('va', VARIANTS9[k].id, logTook9('compile'), 'compile'); touch9(); return true;
   }
   // All nine done: the Grid can be broken. Then 6.67e21 is no wall: boards keep counting, a Rewrite happens when you
   // choose (or Auto Rewrite says), and Rw grows with how far past the goal you went.
@@ -3536,7 +3595,7 @@
     for (const a of ACHIEVEMENTS9) {
       if (G9.achievements[a.id] || !(count9(a.when[0]) >= a.when[1])) continue;
       G9.achievements[a.id] = 1; any = true;
-      G9.ink += a.ink || 0;
+      G9.ink += a.ink || 0; logRun9('ac', a.id, -1);
       G9.unseen++;
       achievementNews9.push(a);
     }
@@ -3831,14 +3890,15 @@
       parallelUnlocked: false,
       refactor: { count: 0, earned: 0, levels: {}, xp: {} }, // cleared by Rewrite; xp: points on each upgrade's bar
       rewrite: { count: 0, points: 0, levels: {}, best: 0, earned: 0, fast: 0, bg: 0 }, // until Compile; points are Rw, levels the tree; fast: fastest outside challenges; bg: Background Process
-      compile: { count: 0, builds: 0, earned: 0, ups: {}, tried: {}, fast: 0 }, // survives everything; builds: unspent; ups: upgrade levels; tried: challenges Standing Orders has started since the last Compile; fast: fastest Rewrite of any Compile
-      archive: { met: Array(9).fill(0), best: Array(9).fill(0), retunes: 0, rewrites: 0, challenges: 0, read: {}, answers: {}, tenths: 0 }, // never reset. met: goals reached, by cabinet; best: highest progress; the three counts start at the first Compile; answers: Iris's files, 'file' or 'return'
+      compile: { count: 0, builds: 0, earned: 0, ups: {}, tried: {}, fast: 0 }, // survives everything; builds: unspent; ups: upgrade levels; tried: challenges macros have started since the last Compile; fast: fastest Rewrite of any Compile
+      archive: { met: Array(9).fill(0), best: Array(9).fill(0), bulk: 1, retunes: 0, rewrites: 0, challenges: 0, read: {}, answers: {}, tenths: 0 }, // never reset. met: goals reached, by cabinet; best: highest progress; the three counts start at the first Compile; bulk: retunes counts every level a Retune gives (v138); answers: Iris's files, 'file' or 'return'
       trials: { done: {}, time: {}, on: null, held: null, broken: false }, // Compile challenges; never reset. done: tiers finished, by challenge; time: seconds those took in all; on: { id, tier, time } while one runs; held: what From Scratch gives back; broken: Break Compile
       margin: { errata: 0, found: 0, depth: {}, ups: {}, on: null, queue: [], passAt: 0, passSoft: 0, told: false }, // the Margin; never reset. found: all Errata ever; depth: deepest run, by page; on: { page, top, time, top0, time0, auto } while one is open (top: log10 of the most boards; top0, time0: when it last got deeper); queue: pages Loose Leaf opens next; told: the last card has been shown
       recall: { held: 0, found: 0, clears: Array(8).fill(0), open: {}, paid: {}, ups: {}, run: null, rooms: 0, lost: 0, kept: 0, clean: 0, eight: 0 }, // Recall; never reset. held, found: Fragments, unspent and ever; clears: depths cleared, by memory; open: depths bought ('memory.depth'); paid: rooms that have paid in full (one bit each); run: the run being played (see recall.js); rooms cleared, runs lost, keepsakes taken, runs without a mistake, runs cleared with The Figure Eight
       origin: { n: 0, trust: 0, earned: 0, time: 0, rooms: [], head: 0, les: {}, teach: [], fresh: [], wait: 0, next: 0, seed: 0, asked: 0, hers: 0, settle: '', told: false, door: false, best: {} }, // Origin; never reset. n: Origins; trust, earned: unspent and ever; time: seconds since the last one; rooms: open, in order; head: the room this run heads for (0: none); les: learned; teach: [{ id, left }], hours left; fresh: learned but not shown yet; wait: Two answers waiting; next: hours to the next one; seed: the board on show; asked, hers: answers kept, and those that were hers; settle: '', 'mine' or 'hers'; told, door: the letter and the way out have been shown; best: leaderboard times from before the first Origin
       autoCompileAt: 1,                                     // Builds Auto Compile waits for, once Compile is broken
-      times: { own: {}, hand: {} },                         // best challenge times ever, for the leaderboard: without and with Practised Hand; never reset
+      macros: { by: '', list: [], saved: [], pick: 0, start: -1, follow: true, run: null }, // macros.js; never reset. pick: the one on show; start: the one that starts when the game opens (-1: none); follow: the page scrolls to the block being run
+      times: { own: {}, hand: {} },                         // best challenge times ever, for the leaderboard; never reset. hand: set with Practised Hand (until v138), not ranked
       autoParallelMax: 100,                                 // the level Automate Parallel stops at; 100 (PARALLEL_MAX9) = no limit of the player's own
       autos: {}, autoTechs: { levels: {}, relearn: {} }, autoRefactor: false, // switches, kept forever
       autoRefactorAt: 2, autoRefactorInto: 'lowest', buyAmount: 1, // levels per purchase; 0 = MAX
@@ -3858,7 +3918,7 @@
       challenge: '', challengesDone: {}, challengeBest: {}, dev: {}, // the challenge being played; those completed; best times (s)
       shade: 'gray', shades: {},                            // the Shades skin's colour, and the colours bought
       marks: {}, clock: { all: 0, open: 0 },                // timeline: when each milestone first happened, and total / game-open seconds; never reset
-      log: { since: 0, at: { retune: [0, 0], rewrite: [0, 0], compile: [0, 0], origin: [0, 0] }, vers: [], rows: [], n: {}, days: [], old: [] }, // play log for balancing (see PLAY LOG); never reset
+      log: { since: 0, at: { retune: [0, 0], rewrite: [0, 0], compile: [0, 0], origin: [0, 0] }, vers: [], rows: [], book: [], n: {}, sum: {}, days: [], old: [] }, // play log for balancing (see PLAY LOG); never reset
       sudoku: { day: '', clues: '', answer: '', name: '', v: [], n: [], start: 0, end: 0, ms: 0, ranked: false, streak: 0, last: '', paid: '' }, // the daily Sudoku; never reset
       awayPart: 0,                                          // share of a board left over from the last time away
       collection: {},                                       // 4x4 collectibles: id -> copies; never reset
@@ -3952,7 +4012,6 @@
     if (G9.compile.earned) add('rewrite', 'Builds', [{ stat: 'rw', op: 'mult', v: buildsMult9() }]);
     COMPILE_UPS9.forEach((u) => { const L = compileOwned9(u.id); if (L && u.mods && !(u.id === 'edition' && originRule9('C'))) add('rewrite', u.name, u.mods(L)); }); // Out of Print: New Edition does nothing
     if (archive9().files) add('rewrite', 'Archive', [{ stat: 'rate.*', op: 'mult', v: archiveSpeed9() }, { stat: 'rw', op: 'mult', v: archiveRw9() }]);
-    if (G9.challenge && compileOwned9('hand')) add('challenge', 'Practised Hand', [{ stat: 'rate.*', op: 'mult', v: COMPILE9.hand }]);
     trialMods9(add); originMods9(add);
     if (marginOwned9('stet')) add('rewrite', 'Stet', [{ stat: 'rw', op: 'mult', v: Math.sqrt(1 + G9.margin.found) }]);
     if (recallOwned9('long')) add('rewrite', 'Long Corridor', [{ stat: 'rw', op: 'mult', v: 1 + G9.recall.rooms }]);
@@ -4105,7 +4164,7 @@
   // and get longer still if a slow phone needs over 2.5 s for them, so opening the game never hangs.
   let catching9 = false, boardStale9 = false; // while catching up, nothing is drawn or saved half-way
   function catchUp9(seconds) {
-    let left = Math.min(seconds, OFFLINE_MAX9), insight = Big9.ZERO, boards = Big9.ZERO, part = G9.awayPart || 0; // part: the unfinished share of a board, kept for next time
+    let took = 0, left = Math.min(seconds, OFFLINE_MAX9), insight = Big9.ZERO, boards = Big9.ZERO, part = G9.awayPart || 0; // part: the unfinished share of a board, kept for next time
     const least = Math.max(1, left / 5000), t0 = performance.now();
     logLag9 = left;
     catching9 = true; boardStale9 = false;
@@ -4114,12 +4173,14 @@
         touch9(); archiveCheck9();
         runCompileAutos9();
         if (autoRewriteReady9()) doRewrite9();
+        safe9('macro', () => runMacro9(took));
         const wall = atWall9(), automated = AUTOS9.some((a) => autoOn9(a.id)) || autoRefactorOn9();
         if (!wall) { if (automated) runAutos9(); checkAchievements9(); }
         const growing = G9.setters.amount.some((x) => x > 0) || G9.variants.owned.some(Boolean); // speed changes with time, so it goes in steps
         let dt = wall ? 600 : automated ? Math.max(least, Math.min(600, G9.runTime / 40)) : growing ? 600 : left;
+        dt = Math.min(dt, Math.max(least, macroStep9()));
         if (performance.now() - t0 > 2500) dt = Math.max(dt, left / 20);
-        dt = Math.min(left, dt); if (shiftOn9()) dt = Math.min(dt, G9.shift); if (G9.origin.teach.length) dt = Math.min(dt, Math.max(1, originLeft9() * 3600)); left -= dt; // a step never runs past the end of a Double Shift or of a lesson
+        dt = Math.min(left, dt); if (shiftOn9()) dt = Math.min(dt, G9.shift); if (G9.origin.teach.length) dt = Math.min(dt, Math.max(1, originLeft9() * 3600)); left -= dt; took = dt; // a step never runs past the end of a Double Shift or of a lesson
         G9.clock.all += dt; logLag9 = left; markTimes9(); safe9('play log', logTick9);
         runSetters9(dt); runBackground9(dt); runMargin9(dt); runRecall9(dt); runOrigin9(dt);
         if (wall) { runShift9(dt); continue; } // the run is finished and waits for its Rewrite
@@ -4529,14 +4590,14 @@
     const t = nextTech9();
     if (!t || t.id !== id || big9(insight9).lt(t.cost)) return false;
     insight9 = big9(insight9).sub(t.cost);
-    owned9.add(id);
+    owned9.add(id); logRun9('te', id, G9.runTime, 'retune');
     G9.levels['level:' + id] = 1;
     touch9();
     return true;
   }
   function relearn9(id) {
     if (!relearnPending9(id)) return false;
-    G9.relearns[id] = relearnCount9(id) + 1;
+    G9.relearns[id] = relearnCount9(id) + 1; logRun9('rl', id, G9.runTime, 'retune', G9.relearns[id]);
     G9.levels['level:' + id] = 1;
     job9 = null;
     touch9();
@@ -4576,7 +4637,7 @@
     const l = insight9.div(cost).log10() + Math.log10(0.1 * (g - 1)), many = l > 15 ? l : Math.log10(1 + Math.pow(10, l)); // log of 1 + 10% of Insight in levels
     const n = Math.max(1, Math.min(room, g > 1 ? Math.floor(many / Math.log10(g)) : 1));
     insight9 = insight9.sub(n > 1 ? cost.mul(Big9.of(g).pow(n).sub(1).div(g - 1)) : cost);
-    G9.levels['level:' + id] = techLevel9(id) + n;
+    G9.levels['level:' + id] = techLevel9(id) + n; logRun9('lv', id, G9.runTime, 'retune', techLevel9(id), n);
     touch9();
     return id;
   }
@@ -4586,7 +4647,7 @@
     if (!canBuyLevels9(id)) return;
     const { cost, count } = purchase9(id);
     insight9 = big9(insight9).sub(cost); // paid in one go, so rounding on huge numbers can't drop the last level
-    G9.levels['level:' + id] = techLevel9(id) + count;
+    G9.levels['level:' + id] = techLevel9(id) + count; logRun9('lv', id, G9.runTime, 'retune', techLevel9(id), count);
     touch9();
   }
   // The Buy button: learns what it can, then makes one purchase of every technique that can be paid for, cheapest first.
@@ -4606,7 +4667,7 @@
   const PARALLEL_MAX9 = 100; // 10^100 boards per board on screen is plenty, and keeps every stat inside a double
   function changeParallel9(delta) {
     if (delta > 0 ? !(estimate9().bps >= PARALLEL_NEED9) || challengeOn9('onescreen') || G9.parallelProcessing >= PARALLEL_MAX9 : G9.parallelProcessing <= 1) return false;
-    G9.parallelProcessing += delta;
+    G9.parallelProcessing += delta; if (delta > 0) logRun9('pl', '', G9.runTime, 'retune', G9.parallelProcessing);
     touch9();
     if (!statisticalMode9) newBoard9(); // a board solved at one Parallel level can't be cashed in at another
     return true;
@@ -4651,7 +4712,7 @@
     if (!gain || gain.isZero() || !refactorInto9(into)) return false;
     if (gain.lt(big9(G9.refactor.earned).div(100))) G9.counts.hasty = 1;
     G9.refactor.earned = big9(G9.refactor.earned).add(gain);
-    G9.refactor.count++; if (archiveOn9()) G9.archive.retunes++;
+    G9.refactor.count++; if (archiveOn9()) G9.archive.retunes += Math.max(1, levelsFrom9(into, gain)); // in bulk: a Retune worth 30 levels counts as 30
     logRun9('rt', into, G9.runTime, 'retune', logBig9(gain));
     feedBoost9(into, gain);
     G9.rewriteTop = Big9.max(big9(G9.rewriteTop), big9(G9.boards)); G9.boards = Big9.ZERO;
@@ -4679,11 +4740,10 @@
     if (!G9.challenge) R.fast = R.fast ? Math.min(R.fast, G9.rewriteTime) : G9.rewriteTime;
     R.count += wrote; // Dictation: a Rewrite can count as several
     G9.counts.fewest = Math.min(G9.counts.fewest || Infinity, G9.refactor.count); G9.counts.most = Math.max(G9.counts.most || 0, G9.refactor.count);
-    logRun9(G9.challenge ? 'ch' : 'rw', G9.challenge || '', G9.rewriteTime, 'rewrite', G9.challenge ? (compileOwned9('hand') ? 'hand' : '') : logBig9(rewriteGain9())); // hand: with Practised Hand
-    if (G9.challenge) { keepTimes9(); const T = G9.times[compileOwned9('hand') ? 'hand' : 'own']; T[G9.challenge] = Math.min(T[G9.challenge] || Infinity, G9.rewriteTime); G9.challengesDone[G9.challenge] = 1; G9.challengeBest = G9.challengeBest || {}; G9.challengeBest[G9.challenge] = Math.min(G9.challengeBest[G9.challenge] || Infinity, G9.rewriteTime); G9.challenge = ''; touch9(); }
+    logRun9(G9.challenge ? 'ch' : 'rw', G9.challenge || '', G9.rewriteTime, 'rewrite', G9.challenge ? [compileOwned9('cases') ? 'cases' : '', macroBy9()].filter(Boolean).join(' ') : logBig9(rewriteGain9())); // cases: with Case Experience; macro: a macro started it
+    if (G9.challenge) { keepTimes9(); const T = G9.times.own; T[G9.challenge] = Math.min(T[G9.challenge] || Infinity, G9.rewriteTime); G9.challengesDone[G9.challenge] = 1; G9.challengeBest = G9.challengeBest || {}; G9.challengeBest[G9.challenge] = Math.min(G9.challengeBest[G9.challenge] || Infinity, G9.rewriteTime); G9.challenge = ''; touch9(); }
     R.lastGain = rewriteGain9(); R.points = big9(R.points).add(R.lastGain); R.earned = big9(R.earned).add(R.lastGain); archiveCheck9();
     freshRewriteRun9();
-    standingOrders9();
     return true;
   }
   function rewriteGain9() { // past the goal (once broken), each 10x the goal multiplies it by BREAK9.perTenfold
@@ -4782,7 +4842,7 @@
   // now: progress towards the goals, as it stands; best: kept as the highest seen (otherwise it only grows). variants: [place in the cabinet, Variant].
   const CABINETS9 = [
     { name: 'Figures', variants: [[1, 0]], best: true, goals: [1e90, 1e100, 1e110, 1e120, 1e130, 1e140, 1e150, 1e160], now: () => G9.rewriteBoards, text: (v) => 'Solve ' + v + ' boards in one Rewrite' },
-    { name: 'Moods', variants: [[3, 1]], goals: [1e4, 2e4, 4e4, 7e4, 12e4, 2e5, 35e4, 5e5], now: () => G9.archive.retunes, text: (v) => 'Retune ' + v + ' times' },
+    { name: 'Moods', variants: [[3, 1]], goals: [2e5, 4e5, 8e5, 14e5, 24e5, 4e6, 7e6, 1e7], now: () => G9.archive.retunes, text: (v) => 'Retune ' + v + ' times' },
     { name: 'Holdings', variants: [[0, 2], [7, 3]], best: true, goals: [3e9, 1e11, 3e12, 1e14, 3e15, 1e17, 1e18], now: () => num9(G9.rewrite.earned), text: (v) => 'Earn ' + v + ' Rw in one Compile' },
     { name: 'Disputes', variants: [[1, 4]], goals: [2e4, 3e4, 5e4, 8e4, 125e3, 2e5, 3e5, 5e5], now: () => G9.archive.rewrites, text: (v) => 'Rewrite ' + v + ' times' },
     { name: 'Iris', variants: [], goals: [] },
@@ -4822,15 +4882,15 @@
     if (any) touch9();
   }
   const archiveAnswers9 = (a) => Object.values(G9.archive.answers).filter((x) => x === a).length; // 'file', or 'return': 1 Trust each at every Origin
-  const answersHeld9 = () => G9.origin.n > 0 && G9.compile.count > 0; // after the first Origin, an answer holds from a run's first Compile to the next Origin
+  const answersHeld9 = () => G9.compile.count > 0; // an answer can't be changed once given. After an Origin all nine can be, until that run's first Compile
   const archiveSpeed9 = () => Math.pow(ARCHIVE9.speed, archive9().outer), archiveRw9 = () => Math.pow(ARCHIVE9.line, archive9().lines);
-  function answerFile9(i, a) { if (i >= archive9().iris || (a !== 'file' && a !== 'return') || (answersHeld9() && G9.archive.answers[i])) return false; G9.archive.answers[i] = a; return true; }
+  function answerFile9(i, a) { if (i >= archive9().iris || (a !== 'file' && a !== 'return') || (answersHeld9() && G9.archive.answers[i])) return false; G9.archive.answers[i] = a; logRun9('aa', (i + 1) + '.' + a, logTook9('origin'), 'origin'); return true; }
 
   // COMPILE: the top of the tree. NINE lets the Office reset it on purpose, to carry Iris through the build.
   // Resets the whole Rewrite layer; keeps Merits, Boosts, skins, achievements, keepsakes and the Office's files.
   // v125: Compiles (the count) unlock milestones; Builds (the currency) buy the Compile upgrades, and every Build ever earned adds
   // 1 to a multiplier on Rw. It used to double Rw per Build, which ran away. Paced with bot9.js: see the Compile layer design.
-  const COMPILE9 = { hand: 1e4, petty: 1500, edition: 40, editionGrow: 4, keepRows: 14 };
+  const COMPILE9 = { cases: 10, petty: 1500, edition: 40, editionGrow: 4, keepRows: 14 };
   const COMPILE_KEEP9 = { 1: ['autolevels', 'autorelearn', 'autolearn', 'autoparallel'], 2: ['testbench', 'autorefactor'], 4: ['autorewrite'] };
   // Milestones, by Compiles done. from: whose voice the line is in ('' : it slips through unexplained). The Office is never told.
   const MILES9 = [
@@ -4853,13 +4913,14 @@
   const buildsMult9 = () => 1 + (G9.compile.earned || 0);
   const compilesFor9 = () => G9.compile.count * (compileOwned9('copy') ? 2 : 1); // Compiles as the upgrades count them
   const nowMult9 = (id, v) => (compileOwned9(id) ? 'now ' : 'would be ') + fmtX9(v);
+  const caseSpeed9 = () => COMPILE9.cases + G9.archive.challenges; // Case Experience: the Archive counts every challenge finished since the first Compile, and is never reset
   const COMPILE_UPS9 = [
-    { id: 'hand',     row: 1, cost: 1,  icon: 'target', name: 'Practised Hand', text: () => 'Challenges finished in an earlier Compile run 10,000\u00d7 faster' }, // that is all nine: no Compile without them
+    { id: 'cases',    row: 1, cost: 1,  icon: 'target', name: 'Case Experience', text: () => 'Speed \u00d7(10 + challenges finished since your first Compile), repeats included, ' + nowMult9('cases', caseSpeed9()), mods: () => [{ stat: 'rate.*', op: 'mult', v: caseSpeed9() }] }, // Practised Hand until v138
     { id: 'routine',  row: 1, cost: 1,  icon: 'bolt',   name: 'Old Routine', text: () => 'Speed \u00d7(1 + Compiles), ' + nowMult9('routine', 1 + compilesFor9()), mods: () => [{ stat: 'rate.*', op: 'mult', v: 1 + compilesFor9() }] },
     { id: 'petty',    row: 1, cost: 1,  icon: 'bag',    name: 'Petty Cash', text: () => 'Every Compile starts with 1,500 Rw' },
     { id: 'staff',    row: 2, cost: 3,  icon: 'moon',   name: 'Night Staff', text: () => 'Setters \u00d7(1 + Builds earned), ' + nowMult9('staff', buildsMult9()) },
     { id: 'sign',     row: 2, cost: 3,  icon: 'pencil', name: 'Countersigned', label: 'Counter\u00adsigned', text: () => 'Rw \u00d73', mods: () => [{ stat: 'rw', op: 'mult', v: 3 }] },
-    { id: 'standing', row: 2, cost: 5,  icon: 'robot',  name: 'Standing Orders', text: () => 'After a Rewrite, challenges start by themselves, slowest best time first: each once a Compile, except By Hand. Needs Auto Rewrite on' },
+    { id: 'macros',   row: 2, cost: 5,  icon: 'robot',  name: 'Macros', text: () => 'Adds Macros to the main screen: sequences you program yourself, that buy, reset and complete challenges in the order you choose' }, // Standing Orders until v138
     { id: 'clocked',  row: 3, cost: 5,  icon: 'clock',  name: 'Never Clocked Out', text: () => 'Background Process always uses your fastest Rewrite from any Compile' },
     { id: 'skin',     row: 3, cost: 8,  icon: 'refactor', name: 'Thick Skin', text: () => 'Retune points \u00d7(1 + Compiles), ' + nowMult9('skin', 1 + compilesFor9()), mods: () => [{ stat: 'points', op: 'mult', v: 1 + compilesFor9() }] },
     { id: 'threads',  row: 3, cost: 8,  icon: 'loop',   name: 'Loose Threads', text: () => 'Twists grow 5\u00d7 as fast' },
@@ -4869,6 +4930,11 @@
   ];
   const compileCost9 = (u) => u.cost * (u.grow ? Math.pow(u.grow, compileOwned9(u.id)) : 1);
   const compileRowOpen9 = (row) => COMPILE_UPS9.every((u) => u.row >= row || compileOwned9(u.id));
+  function casesLoad9() { // Practised Hand (until v138) becomes Case Experience: owners keep it, and the date they bought it
+    const ups = G9.compile.ups, M = G9.marks; if (!ups.hand) return;
+    ups.cases = 1; delete ups.hand;
+    if (M.build_hand !== undefined) { M.build_cases = M.build_hand; delete M.build_hand; }
+  }
   function buyCompileUp9(id) {
     const u = COMPILE_UPS9.find((x) => x.id === id), C = G9.compile;
     if (!u || (id === 'edition' && originRule9('C')) || (compileOwned9(id) && !u.grow) || !compileRowOpen9(u.row) || C.builds < compileCost9(u)) return false;
@@ -4883,7 +4949,7 @@
   const compileGain9 = () => compileBase9() + (G9.trials.on ? G9.trials.on.tier : 0);
   const compileKept9 = (n) => new Set(TREE9.filter((t) => t.id !== 'compile' && (n >= 10 || (n >= 6 && t.row <= COMPILE9.keepRows))).map((t) => t.id).concat(...Object.keys(COMPILE_KEEP9).filter((k) => n >= k).map((k) => COMPILE_KEEP9[k]))); // what the nth Compile leaves on the tree
   const backgroundTime9 = () => (compileOwned9('clocked') && G9.compile.fast ? Math.min(G9.compile.fast, fastest9() || Infinity) : fastest9());
-  // The leaderboard's own-pace times: until a challenge is first finished with Practised Hand, its best time in the game is one of them.
+  // The leaderboard's times: a best time in the game is one of them, unless Practised Hand (until v138) set it.
   function keepTimes9() { const T = G9.times, cb = G9.challengeBest || {}; for (const id in cb) if (!T.hand[id]) T.own[id] = Math.min(T.own[id] || Infinity, cb[id]); }
   // A fresh Rewrite layer, with what n Compiles leave on it. Used by a Compile, and by starting or leaving a Compile challenge, which pay nothing.
   function freshCompile9(n) {
@@ -4939,7 +5005,7 @@
     const T = G9.trials, on = T.on; if (!on) return null;
     const t = TRIALS9.find((x) => x.id === on.id), h = T.held;
     logLeave9(); logLeft9 = true; // while the handicap can still be seen; the reset that follows doesn't log it again
-    logRun9(won ? 'tr' : 'tx', on.id + '.' + on.tier, on.time, 'compile');
+    logRun9(won ? 'tr' : 'tx', on.id + '.' + on.tier, on.time, 'compile', on.by ? 'macro' : ''); // by: a macro started it
     keepTimes9();
     T.on = null; T.held = null;
     if (h) {
@@ -4953,7 +5019,7 @@
   function trialLeave9() { if (!G9.trials.on) return false; archiveCheck9(); endTrial9(false); freshCompile9(G9.compile.count); return true; }
   const trialsDone9 = () => TRIALS9.reduce((a, t) => a + trialTiers9(t.id), 0);
   const trialAll9 = (t) => trialTiers9(t.id) >= t.hard.length;
-  function breakCompile9() { if (G9.trials.broken || G9.trials.on || trialsDone9() < TRIAL_TUNE9.need) return false; G9.trials.broken = true; touch9(); return true; }
+  function breakCompile9() { if (G9.trials.broken || G9.trials.on || trialsDone9() < TRIAL_TUNE9.need) return false; G9.trials.broken = true; logRun9('bc', '', logTook9('origin'), 'origin'); touch9(); return true; }
   // =====================================================================
   //  THE MARGIN (v130): open once every Compile challenge tier is done and MARGIN9.builds Builds are earned. Opening a page starts a fresh
   //  Rewrite layer that pays nothing, with the page's rules broken and no goal, Rewrite or Compile; closing it leaves another. The deepest run
@@ -4975,7 +5041,7 @@
   function buyMarginUp9(id) {
     const u = MARGIN_UPS9.find((x) => x.id === id), M = G9.margin;
     if (!u || !marginOpen9() || marginOwned9(id) || !marginRowOpen9(u.row) || M.errata < u.cost) return false;
-    M.errata -= u.cost; M.ups[id] = 1; touch9(); return true;
+    M.errata -= u.cost; M.ups[id] = 1; logRun9('mu', id, logTook9('origin'), 'origin'); touch9(); return true;
   }
   function marginStart9(page, auto) {
     if (!MARGIN_PAGES9.includes(page) || !marginPageOpen9(page) || G9.margin.on || G9.trials.on) return false;
@@ -5024,12 +5090,12 @@
   function runRecall9(dt) { if (recallOwned9('echo')) findFragments9(recallEchoes9() * dt / 86400); }
   function openMemory9(m, g) {
     if (!recallOpen9() || !recallCan9(m, g) || recallPaid9(m, g) || G9.margin.errata < RECALL_PRICE9[g]) return false;
-    G9.margin.errata -= RECALL_PRICE9[g]; G9.recall.open[m + '.' + g] = 1; return true;
+    G9.margin.errata -= RECALL_PRICE9[g]; G9.recall.open[m + '.' + g] = 1; logRun9('rd', m + '.' + g, logTook9('origin'), 'origin'); return true;
   }
   function buyRecallUp9(id) {
     const u = RECALL_UPS9.find((x) => x.id === id), R = G9.recall;
     if (!u || !recallOpen9() || recallOwned9(id) || !recallRowOpen9(u.row) || R.held < u.cost) return false;
-    R.held -= u.cost; R.ups[id] = 1; touch9(); return true;
+    R.held -= u.cost; R.ups[id] = 1; logRun9('ru', id, logTook9('origin'), 'origin'); touch9(); return true;
   }
   function recallStart9(m, g, seed) {
     const R = G9.recall; if (!recallOpen9() || R.run || !recallCan9(m, g) || !recallPaid9(m, g)) return false;
@@ -5040,13 +5106,13 @@
   }
   function recallEnter9(type) { // the cells that were filled at once, or null
     const r = G9.recall.run; if (!r || r.stage !== 'door' || !r.doors.includes(type)) return null;
-    let out = null; for (let t = 0; t < 5 && !out; t++) { out = RECALL9.enter(r, type); if (!out) r.seed++; } // a room that can't be made is made from another number
+    let out = null; for (let t = 0; t < 5 && !out; t++) { out = RECALL9.enter(r, type); if (!out) r.seed++; } if (out) logStart9('room'); // a room that can't be made is made from another number
     return out;
   }
   function recallTake9(id) { if (!G9.recall.run || !RECALL9.take(G9.recall.run, id)) return false; G9.recall.kept++; return true; }
   function recallCleared9() { // the room is finished: { got: Fragments, won: the whole run, first: this depth's first clear }
     const R = G9.recall, r = R.run, key = r.mem + '.' + r.grade, at = r.at, got = RECALL9.clear(r, recallAgain9()), end = { got, won: r.over === 'won', first: false, run: r };
-    R.paid[key] = (R.paid[key] || 0) | (1 << at); R.rooms++; findFragments9(got);
+    R.paid[key] = (R.paid[key] || 0) | (1 << at); R.rooms++; findFragments9(got); logRun9('rr', key + '.' + (at + 1), logTook9('room'), 'room', r.wrong + ' wrong so far');
     if (end.won) {
       logRun9('mc', key, logTook9('recall'), 'recall', r.wrong + ' wrong');
       end.first = R.clears[r.mem] === r.grade; if (end.first) R.clears[r.mem]++;
@@ -5102,7 +5168,7 @@
   function learn9(id) {
     const l = ORIGIN_LESSONS9.find((x) => x.id === id), O = G9.origin;
     if (!l || !O.n || originHas9(id) || lessonOn9(id) || !lessonRowOpen9(l.row) || O.teach.length >= lessonsAtOnce9() || O.trust < l.cost) return false;
-    O.trust -= l.cost; O.teach.push({ id, left: l.hours }); return true;
+    O.trust -= l.cost; O.teach.push({ id, left: l.hours }); logRun9('le', id, logTook9('origin'), 'origin'); return true;
   }
   // Two answers: a finished board with two right answers. Hers pays Trust, yours Builds at this run's average.
   const twoEvery9 = () => ORIGIN9.every / (originRoom9(3) ? 2 : 1); // hours
@@ -5112,24 +5178,347 @@
     const O = G9.origin, C = G9.compile; if (!O.wait || (side !== 'mine' && side !== 'hers')) return 0;
     const got = side === 'hers' ? twoHers9() : twoMine9();
     if (side === 'hers') { earnTrust9(got); O.hers++; } else { C.builds += got; C.earned += got; }
-    O.wait--; O.asked++; O.seed = 0; touch9(); return got;
+    logRun9('tw', side, logTook9('origin'), 'origin', got); O.wait--; O.asked++; O.seed = 0; touch9(); return got;
   }
   function runOrigin9(dt) {
     const O = G9.origin; if (!O.n) return;
     O.time += dt;
     O.teach.forEach((t) => { t.left -= dt / 3600; });
     const done = O.teach.filter((t) => t.left <= 1e-9);
-    if (done.length) { O.teach = O.teach.filter((t) => !done.includes(t)); done.forEach((t) => { O.les[t.id] = 1; O.fresh.push(t.id); }); touch9(); }
+    if (done.length) { O.teach = O.teach.filter((t) => !done.includes(t)); done.forEach((t) => { O.les[t.id] = 1; O.fresh.push(t.id); logRun9('ld', t.id, logTook9('origin'), 'origin'); }); touch9(); }
     O.next -= dt / 3600;
     while (O.next <= 0) { O.next += twoEvery9(); if (O.settle) { O.wait++; keepAnswer9(O.settle); } else O.wait = Math.min(ORIGIN9.waits, O.wait + 1); } // those already waiting stay for the player
   }
-  // Standing Orders: when a Rewrite ends, the next challenge starts, so no run in progress is thrown away. By Hand is left out: it
-  // turns automation off, and would wait for the player.
-  function standingOrders9() {
-    if (!compileOwned9('standing') || G9.autos.standing === false || G9.challenge || !autoRewriteOn9()) return;
-    const best = (c) => (G9.challengeBest && G9.challengeBest[c.id]) || Infinity, tried = G9.compile.tried;
-    const next = CHALLENGES9.filter((c) => c.id !== 'byhand' && !tried[c.id] && !challengeLock9(c.id)).sort((a, b) => (best(a) === best(b) ? 0 : best(b) - best(a)))[0];
-    if (next) { tried[next.id] = 1; startChallenge9(next.id); }
+  // =====================================================================
+  //  MACROS: programmed sequences, from the Compile upgrade 'macros' (it replaced Standing Orders). Modelled on Revolution Idle's Macro
+  //  Builder. Nothing else in the game starts a challenge by itself, and a challenge block only starts one: playing it is up to the player's own blocks, By Hand included. A macro is a flat list of blocks, each { t: kind, d: depth, ...fields };
+  //  a block that holds others (box) owns the deeper ones right after it. A macro never does what the game's own automation can't do yet:
+  //  see `on` of each block. It makes at most one reset a tick, like the automations. One runs at a time, away too. The page is macropage.js.
+  //  G9.macros = { list: [{ name, mode, b }], saved: [{ name, b }], pick, start, follow, by, run }; by: the last challenge a macro started; run = { m, pc, back, st, at, age, pass, paused, why }:
+  //  pc: place in macroProg9(); st: the boxes it is inside, [{ i, n }]; at: seconds on this block. saved: the player's own blocks, copied in when used.
+  // =====================================================================
+  const MACRO9 = { slots: 5, blocks: 60, saved: 24, deep: 6, steps: 200, name: 24, text: 80, conds: 6 };
+  const macrosOwned9 = () => !!compileOwned9('macros');
+  const macroRun9 = () => G9.macros.run;
+  function macroList9() { const L = G9.macros.list; while (L.length < MACRO9.slots) L.push({ name: 'Macro ' + (L.length + 1), mode: 'once', b: [] }); return L; }
+  const late9 = () => G9.origin.n > 0; // has seen every layer
+  // ---- what conditions can look at: id, name, value, shown from
+  const MACRO_VALUES9 = [
+    ['Board', [
+      ['insight', 'Insight', () => insight9], ['boards', 'Boards since the last Retune', () => G9.boards], ['bps', 'Boards a second', () => estimate9().boardsPerSecondB],
+      ['parallel', 'Parallel level', () => G9.parallelProcessing], ['techniques', 'Techniques learned', () => owned9.size]]],
+    ['Retune', [
+      ['retunes', 'Retunes this Rewrite', () => G9.refactor.count], ['retuneTime', 'Seconds since the last Retune', () => G9.runTime],
+      ['retuneAdds', 'Levels a Retune adds to the lowest', () => { const id = macroInto9('lowest'); return id ? levelsFrom9(id, refactorGain9()) : 0; }],
+      ...Object.keys(REFACTOR_BOOSTS9).map((id) => ['level' + id[0].toUpperCase() + id.slice(1), REFACTOR_BOOSTS9[id].name + ' level', () => G9.refactor.levels[id] || 0])]],
+    ['Rewrite', [
+      ['rw', 'Rw', () => G9.rewrite.points], ['rwEarned', 'Rw earned this Compile', () => G9.rewrite.earned], ['rwPays', 'Rw a Rewrite pays now', () => (rewriteReady9() ? rewriteGain9() : 0)],
+      ['rewrites', 'Rewrites this Compile', () => G9.rewrite.count], ['rewriteTime', 'Seconds since the last Rewrite', () => G9.rewriteTime], ['rewriteBoards', 'Boards a Rewrite counts', () => rewriteTop9()],
+      ['clues', 'Clues', () => G9.setters.clues], ['permissions', 'Permissions owned', () => TREE9.filter((n) => treeOwned9(n.id)).length]]],
+    ['Challenges', [
+      ['inChallenge', 'In a challenge (1 yes, 0 no)', () => (G9.challenge ? 1 : 0)], ['challenge', 'Number of the challenge being played (0: none)', () => 1 + CHALLENGES9.findIndex((c) => c.id === G9.challenge)], ['challengesDone', 'Challenges completed', () => Object.keys(G9.challengesDone).length],
+      ['challengesLeft', 'Challenges not started this Compile', () => macroChallenges9().length]]],
+    ['Compile', [
+      ['builds', 'Builds', () => G9.compile.builds], ['buildsEarned', 'Builds earned', () => G9.compile.earned], ['buildsPays', 'Builds a Compile pays now', () => compileGain9()],
+      ['compiles', 'Compiles', () => G9.compile.count], ['compileTime', 'Seconds since the last Compile', () => Math.max(0, logTook9('compile'))],
+      ['inTier', 'In a Compile challenge (1 yes, 0 no)', () => (G9.trials.on ? 1 : 0), () => trialOpen9() || late9()], ['tiers', 'Compile challenge tiers done', () => trialsDone9(), () => trialOpen9() || late9()]]],
+    ['Archive', [
+      ['filedRetunes', 'Retunes counted by the Archive', () => G9.archive.retunes], ['filedRewrites', 'Rewrites counted by the Archive', () => G9.archive.rewrites],
+      ['filedChallenges', 'Challenges counted by the Archive', () => G9.archive.challenges], ['files', 'Files open', () => archive9().files]]],
+    ['The Margin', [
+      ['errata', 'Errata', () => G9.margin.errata], ['inPage', 'A page is open (1 yes, 0 no)', () => (G9.margin.on ? 1 : 0)], ['pageDepth', 'Depth of the open page', () => marginRunDepth9()],
+      ['pageTime', 'Seconds the page has been open', () => (G9.margin.on ? G9.margin.on.time : 0)]], () => marginOpen9() || late9()],
+    ['This macro', [
+      ['pass', 'Pass number', () => (macroRun9() ? macroRun9().pass : 0)], ['macroTime', 'Seconds it has been running', () => (macroRun9() ? macroRun9().age : 0)], ['shift', 'Seconds of Double Shift left', () => G9.shift]]]
+  ];
+  const MACRO_VALUE9 = {}; MACRO_VALUES9.forEach(([, list, on]) => list.forEach(([id, name, get, own]) => { MACRO_VALUE9[id] = { id, name, get, on: own || on || (() => true) }; }));
+  const MACRO_OPS9 = { '>=': ['\u2265', (c) => c >= 0], '>': ['>', (c) => c > 0], '=': ['=', (c) => c === 0], '<=': ['\u2264', (c) => c <= 0], '<': ['<', (c) => c < 0], '!=': ['\u2260', (c) => c !== 0] };
+  const MACRO_JOINS9 = { and: (a, b) => a && b, or: (a, b) => a || b, xor: (a, b) => a !== b };
+  function macroNumber9(t) { // typed text as '1.5e90', or null
+    t = String(t).replace(/[,\s]/g, '').toLowerCase(); const m = /^(\d+\.?\d*|\.\d+)(?:e\+?(\d{1,9}))?$/.exec(t);
+    return m && +m[1] < 1e15 ? String(+m[1]) + (m[2] ? 'e' + +m[2] : '') : null;
+  }
+  const macroShow9 = (t) => { const v = Big9.parse(t); return v.e < 6 ? String(+v.toNumber().toFixed(3)) : v.format().replace(/\.?0+e/, 'e'); };
+  function macroCompare9(a, b) { a = big9(a); b = big9(b); const c = a.cmp(b); if (!c) return 0; const top = Big9.max(a, b); return Math.abs(a.sub(b).div(top).toNumber()) < 1e-12 ? 0 : c; }
+  const macroTrue9 = (c) => c.reduce((was, x, i) => { const now = MACRO_OPS9[x.op][1](macroCompare9(MACRO_VALUE9[x.v].get(), Big9.parse(x.n))); return i ? MACRO_JOINS9[x.j](was, now) : now; }, true); // read from left to right
+  const macroCondText9 = (c) => c.map((x, i) => (i ? ' ' + x.j + ' ' : '') + MACRO_VALUE9[x.v].name.replace(/ \(1 yes, 0 no\)/, '') + ' ' + MACRO_OPS9[x.op][0] + ' ' + macroShow9(x.n)).join('');
+  // ---- choices
+  const macroInto9 = (into) => (!['lowest', 'highest', 'most'].includes(into) ? (refactorInto9(into) ? into : null) : Object.keys(REFACTOR_BOOSTS9).filter(refactorInto9).map((id) => [id, G9.refactor.levels[id] || 0]).map((x) => [x[0], into === 'lowest' ? -x[1] : into === 'highest' ? x[1] : levelsFrom9(x[0], refactorGain9())]).sort((a, b) => b[1] - a[1]).map((x) => x[0])[0] || null);
+  const macroChallenges9 = () => CHALLENGES9.filter((c) => !G9.compile.tried[c.id] && !challengeLock9(c.id)); // not started by a macro since the last Compile
+  const MACRO_AMOUNTS9 = () => [['max', 'Max'], ...BUY_AMOUNTS9.filter(Boolean).map((n) => [String(n), String(n)])];
+  // Buys levels of one technique: as many as it can afford, or n together (fewer at the limit), all or nothing like its button.
+  function macroLevels9(id, amount) {
+    const was = G9.buyAmount, L = techLevel9(id);
+    try { G9.buyAmount = amount === 'max' ? 0 : +amount; buyLevels9(id); } finally { G9.buyAmount = was; }
+    return techLevel9(id) > L;
+  }
+  function macroTechs9(pick) { // the techniques a Buy levels block means, in the order to buy them; those at their limit wait for a Relearn
+    const can = TECHS9.map((t) => t.id).filter((id) => owned9.has(id) && !levelsFull9(id)), cost = (a, b) => upgradeCost9(a).cmp(upgradeCost9(b));
+    if (pick === 'all') return can.sort(cost);
+    if (pick === 'lowest') return can.sort((a, b) => techLevel9(a) - techLevel9(b) || cost(a, b)).slice(0, 1);
+    if (pick === 'cheapest') return can.sort(cost).slice(0, 1);
+    if (pick === 'newest') return TECHS9.map((t) => t.id).filter((id) => owned9.has(id)).slice(-1).filter((id) => can.includes(id));
+    return can.filter((id) => id === pick);
+  }
+  const MACRO_AUTOS9 = { levels: 'Automate Levels', learn: 'Automate Learn', relearn: 'Automate Relearn', parallel: 'Automate Parallel', retune: 'Automate Retune', rewrite: 'Automate Rewrite', tree: 'Automate Permissions', setters: 'Automate Setters', compile: 'Auto Compile', loose: 'Loose Leaf' };
+  const MACRO_TARGETS9 = { rewrite: ['Automate Rewrite: Min Rw', (n) => { G9.autoRewriteAt = Math.max(1, Math.floor(n)); }], compile: ['Auto Compile: Min Builds', (n) => { G9.autoCompileAt = Math.max(1, Math.floor(n)); }], parallel: ['Automate Parallel: Max level', (n) => { G9.autoParallelMax = Math.max(1, Math.min(PARALLEL_MAX9, Math.floor(n))); }] };
+  const pairs9 = (o) => Object.keys(o).map((k) => [k, Array.isArray(o[k]) ? o[k][0] : o[k]]);
+  const techPick9 = (...first) => () => [...first, ...TECHS9.map((t) => [t.id, t.name])];
+  const low9 = (name, id) => (/^(all|one|lowest|highest|most|cheapest|newest)$/.test(id) ? name[0].toLowerCase() + name.slice(1) : name); // a choice in the middle of a sentence
+  const optName9 = (f, v) => (f.opts().find((o) => String(o[0]) === String(v)) || ['', String(v)])[1];
+  const F9 = {
+    cond: { k: 'c', type: 'cond' }, wait: { k: 'w', type: 'flag', name: 'Wait until it can', def: true },
+    pick: (name, opts, def) => ({ k: 'id', type: 'pick', name, opts, def }), amount: { k: 'a', type: 'pick', name: 'How many', opts: MACRO_AMOUNTS9, def: 'max' }, num: (name, def, min, max) => ({ k: 'n', type: 'num', name, def, min, max }), text: (name) => ({ k: 's', type: 'text', name, def: '' })
+  };
+  // ---- the blocks. run: true: done, go on; 'reset': done, and the tick ends; false: not yet (it stays, or is skipped when "Wait until it can" is off)
+  const MACRO_BLOCKS9 = {
+    if: { g: 'Logic', name: 'If', code: 'If', box: true, what: 'Runs the blocks inside when its conditions are met', f: [F9.cond], say: (b) => 'If ' + macroCondText9(b.c) },
+    elif: { g: '', name: 'Else if', code: 'ElseIf', box: true, f: [F9.cond], say: (b) => 'Else if ' + macroCondText9(b.c) },
+    else: { g: '', name: 'Else', code: 'Else', box: true, f: [], say: () => 'Else' },
+    repeat: { g: 'Logic', name: 'Repeat', code: 'Repeat', box: true, what: 'Runs the blocks inside a number of times, or forever', f: [F9.num('Times (0: forever)', 3, 0, 1e6)], say: (b) => (b.n ? 'Repeat ' + macroShow9(b.n) + ' times' : 'Repeat forever') },
+    until: { g: 'Logic', name: 'Repeat until', code: 'RepeatUntil', box: true, what: 'Runs the blocks inside until its conditions are met. It looks before each round', f: [F9.cond], say: (b) => 'Repeat until ' + macroCondText9(b.c) },
+    group: { g: 'Logic', name: 'Group', code: 'Group', box: true, what: 'Holds blocks under a label of your own, and runs them once', f: [F9.text('Label')], say: (b) => b.s || 'Group' },
+    break: { g: 'Logic', name: 'Break', code: 'Break', what: 'Leaves the Repeat it is in', f: [], say: () => 'Break out of the Repeat' },
+    wait: { g: 'Waiting', name: 'Wait', code: 'Wait', what: 'Waits a number of seconds', f: [F9.num('Seconds', 5, 0, 1e7)], say: (b) => 'Wait ' + macroShow9(b.n) + ' s' },
+    waitfor: { g: 'Waiting', name: 'Wait until', code: 'WaitUntil', what: 'Waits for its conditions, or until it gives up', f: [F9.cond, F9.num('Give up after, in seconds (0: never)', 0, 0, 1e7)], say: (b) => 'Wait until ' + macroCondText9(b.c) + (+b.n ? ', at most ' + macroShow9(b.n) + ' s' : '') },
+    stop: { g: 'This macro', name: 'Stop', code: 'Stop', what: 'Ends the macro', f: [], say: () => 'Stop the macro' },
+    pause: { g: 'This macro', name: 'Pause', code: 'Pause', what: 'Pauses until you press Resume', f: [], say: () => 'Pause until Resume' },
+    restart: { g: 'This macro', name: 'Restart', code: 'Restart', what: 'Goes back to the first block', f: [], say: () => 'Restart from the top' },
+    goto: { g: 'This macro', name: 'Go to macro', code: 'GoTo', what: 'Ends this macro and starts another', f: [F9.pick('Macro', () => macroList9().map((m, i) => [String(i + 1), i + 1 + ': ' + m.name]), '1')], say: (b) => 'Go to macro ' + optName9(MACRO_BLOCKS9.goto.f[0], b.id) },
+    say: { g: 'This macro', name: 'Message', code: 'Message', what: 'Shows a message and writes it in the log', f: [F9.text('Text')], say: (b) => 'Message: ' + (b.s || '\u2026'), run: (b) => { if (!catching9) toast(b.s || '\u2026', 3500, true); return true; } },
+    note: { g: 'This macro', name: 'Note', code: 'Note', what: 'A note to yourself. It does nothing', f: [F9.text('Text')], say: (b) => '\u201c' + (b.s || '\u2026') + '\u201d' },
+    learn: { g: 'Techniques', name: 'Learn techniques', code: 'Learn', what: 'Learns new techniques, in order', f: [F9.pick('How many', () => [['all', 'All you can afford'], ['one', 'Only the next one']], 'all'), { ...F9.wait, def: false }], say: (b) => (b.id === 'one' ? 'Learn the next technique' : 'Learn techniques, all it can'),
+      run: (b) => { if (!nextTech9()) return true; let any = false; for (let t; (t = nextTech9()) && buyTech9(t.id);) { any = true; if (b.id === 'one') break; } return any; } },
+    levels: { g: 'Techniques', name: 'Buy levels', code: 'BuyLevels', what: 'Buys levels: of all techniques, the lowest, the cheapest or one you choose', f: [F9.pick('Of', techPick9(['all', 'All techniques'], ['lowest', 'The lowest level'], ['cheapest', 'The cheapest'], ['newest', 'The last one learned']), 'all'), F9.amount, { ...F9.wait, def: false }],
+      say: (b) => 'Buy levels: ' + low9(optName9(MACRO_BLOCKS9.levels.f[0], b.id), b.id) + ', ' + (b.a === 'max' ? 'Max' : b.a + (b.id === 'all' ? ' each' : '')),
+      run: (b) => { let any = false; if (b.id === 'all' && b.a === 'max') { for (let i = 0; i < 500 && buyCheapest9(); i++) any = true; return any; } macroTechs9(b.id).forEach((id) => { if (macroLevels9(id, b.a)) any = true; }); return any; } },
+    relearn: { g: 'Techniques', name: 'Relearn', code: 'Relearn', what: 'Relearns techniques that have reached their limit', f: [F9.pick('Which', techPick9(['all', 'All that are ready'], ['lowest', 'The ready one with the fewest Relearns']), 'all'), { ...F9.wait, def: false }], say: (b) => 'Relearn: ' + low9(optName9(MACRO_BLOCKS9.relearn.f[0], b.id), b.id),
+      run: (b) => { let ids = TECHS9.map((t) => t.id).filter(relearnPending9); if (b.id === 'lowest') ids = ids.sort((x, y) => relearnCount9(x) - relearnCount9(y)).slice(0, 1); else if (b.id !== 'all') ids = ids.filter((id) => id === b.id); ids.forEach(relearn9); return ids.length > 0; } },
+    parallel: { g: 'Techniques', name: 'Parallel', code: 'Parallel', what: 'Raises or lowers Parallel, as far as the board allows', f: [F9.pick('Change', () => [['max', 'As high as it goes'], ['set', 'To the level below'], ['up', 'Up by that many'], ['down', 'Down by that many']], 'max'), F9.num('Level, or how many', 1, 1, 100)], say: (b) => 'Parallel: ' + { max: 'as high as it goes', set: 'level ' + b.n, up: 'up ' + b.n, down: 'down ' + b.n }[b.id],
+      run: (b) => { const now = G9.parallelProcessing, n = Math.floor(b.n), to = b.id === 'max' ? PARALLEL_MAX9 : b.id === 'set' ? n : b.id === 'up' ? now + n : now - n; for (let i = 0; i < 100 && G9.parallelProcessing !== to && changeParallel9(G9.parallelProcessing < to ? 1 : -1); i++); return true; } },
+    retune: { g: 'Resets', name: 'Retune', code: 'Retune', what: 'Retunes into an upgrade', f: [F9.pick('Into', () => [['lowest', 'The lowest'], ['highest', 'The highest'], ['most', 'The one that gains the most levels'], ...Object.keys(REFACTOR_BOOSTS9).map((id) => [id, REFACTOR_BOOSTS9[id].name])], 'lowest'), F9.num('Only if it adds at least this many levels', 0, 0, 1e6), F9.wait],
+      say: (b) => 'Retune into ' + low9(optName9(MACRO_BLOCKS9.retune.f[0], b.id), b.id) + (+b.n ? ', +' + macroShow9(b.n) + ' levels or more' : ''),
+      run: (b) => { const id = macroInto9(b.id), x = refactorGain9(); return !!id && !x.isZero() && (!+b.n || levelsFrom9(id, x) >= b.n) && doRefactor9(id) && 'reset'; } },
+    rewrite: { g: 'Resets', name: 'Rewrite', code: 'Rewrite', what: 'Rewrites', f: [F9.num('Only if it pays at least this many Rw', 1, 1, 1e300), F9.wait], on: () => (treeOwned9('autorewrite') ? '' : 'Needs the Auto Rewrite permission'),
+      say: (b) => 'Rewrite' + (+b.n > 1 ? ' at ' + macroShow9(b.n) + ' Rw or more' : ''), run: (b) => rewriteReady9() && (!gridBroken9() || rewriteGain9().gte(Big9.parse(b.n))) && doRewrite9() && 'reset' },
+    compile: { g: 'Resets', name: 'Compile', code: 'Compile', what: 'Buys the Compile permission when it can, and Compiles', f: [F9.num('Only if it pays at least this many Builds', 1, 1, 1e300), F9.wait], on: () => (milestone9(20) ? '' : trialOn9('scratch') ? 'Not in From Scratch' : 'Needs Compile 20'),
+      say: (b) => 'Compile' + (+b.n > 1 ? ' at ' + macroShow9(b.n) + ' Builds or more' : ''), run: (b) => !G9.challenge && compileGain9() >= b.n && macroCompile9() && 'reset' },
+    challenge: { g: 'Challenges', name: 'Start a challenge', code: 'Challenge', what: 'Starts it. The blocks after it play it', f: [F9.pick('Challenge', () => CHALLENGES9.map((c, i) => [c.id, i + 1 + ': ' + c.name]), 'onescreen'), F9.wait], on: () => '',
+      say: (b) => 'Start challenge ' + optName9(MACRO_BLOCKS9.challenge.f[0], b.id), run: (b) => { if (G9.challenge === b.id) return true; if (!startChallenge9(b.id)) return false; G9.compile.tried[b.id] = 1; G9.macros.by = b.id; return 'reset'; } },
+    leave: { g: 'Challenges', name: 'Leave the challenge', code: 'LeaveChallenge', what: 'Gives up the challenge being played', f: [], say: () => 'Leave the challenge', run: () => (leaveChallenge9() ? 'reset' : true) },
+    trial: { g: 'Challenges', name: 'Start a Compile challenge', code: 'CompileChallenge', what: 'Starts its next tier. The blocks after it play it', f: [F9.pick('Compile challenge', () => TRIALS9.map((t) => [t.id, t.name]), 'slow'), F9.wait], seen: () => trialOpen9() || late9(), on: () => (trialOpen9() ? '' : 'Needs Compile ' + TRIAL_TUNE9.opens),
+      say: (b) => 'Start the next tier of ' + optName9(MACRO_BLOCKS9.trial.f[0], b.id), run: (b) => { if (trialAll9(TRIALS9.find((t) => t.id === b.id)) || trialOn9(b.id)) return true; if (!trialStart9(b.id)) return false; G9.trials.on.by = 1; return 'reset'; } },
+    leavetrial: { g: 'Challenges', name: 'Leave the Compile challenge', code: 'LeaveCompileChallenge', what: 'Gives up the tier being played', f: [], seen: () => trialOpen9() || late9(), say: () => 'Leave the Compile challenge', run: () => (trialLeave9() ? 'reset' : true) },
+    permission: { g: 'Buying', name: 'Buy a permission', code: 'BuyPermission', what: 'Buys on the Rewrite tree', f: [F9.pick('Permission', () => [['cheapest', 'Every one you can afford, cheapest first'], ...TREE9.map((n) => [n.id, n.name])], 'cheapest'), F9.wait], on: () => (milestone9(7) ? '' : trialOn9('scratch') ? 'Not in From Scratch' : 'Needs Compile 7'),
+      say: (b) => 'Buy ' + (b.id === 'cheapest' ? 'permissions, cheapest first' : 'permission: ' + optName9(MACRO_BLOCKS9.permission.f[0], b.id)),
+      run: (b) => { if (b.id !== 'cheapest') return treeMaxed9(b.id) || buyBoost9('rewrite', b.id); let any = false; for (let n; (n = TREE9.filter((x) => x.id !== 'compile' && !treeMaxed9(x.id) && treeOpen9(x)).sort((p, q) => p.cost - q.cost)[0]);) { if (!buyBoost9('rewrite', n.id)) return any; any = true; } return true; } },
+    setter: { g: 'Buying', name: 'Buy Setters', code: 'BuySetters', what: 'Buys Setters: all of them, the one with the fewest, or one you choose', f: [F9.pick('Which', () => [['all', 'All, highest first'], ['lowest', 'The one bought the fewest times'], ...SETTERS9.map((s, k) => [String(k + 1), s.name])], 'all'), F9.amount, F9.wait], on: () => (milestone9(9) ? '' : trialOn9('scratch') ? 'Not in From Scratch' : 'Needs Compile 9'),
+      say: (b) => 'Buy Setters: ' + low9(optName9(MACRO_BLOCKS9.setter.f[0], b.id), b.id) + ', ' + (b.a === 'max' ? 'Max' : 'up to ' + b.a + (b.id === 'all' ? ' each' : '')),
+      run: (b) => { const n = b.a === 'max' ? 1e4 : +b.a, open = [8, 7, 6, 5, 4, 3, 2, 1, 0].filter((k) => !k || G9.setters.bought[k - 1]); let any = false;
+        if (b.id === 'all' && b.a === 'max') return maxSetters9();
+        (b.id === 'all' ? open : b.id === 'lowest' ? open.sort((x, y) => G9.setters.bought[x] - G9.setters.bought[y]).slice(0, 1) : [b.id - 1]).forEach((k) => { for (let i = 0; i < n && buySetter9(k); i++) any = true; }); return any; } },
+    variant: { g: 'Buying', name: 'Buy Variants', code: 'BuyVariants', what: 'Buys Variants, in order', f: [F9.pick('How many', () => [['all', 'All you can afford'], ['one', 'Only the next one']], 'all'), F9.wait], say: (b) => (b.id === 'one' ? 'Buy the next Variant' : 'Buy Variants, all it can'), run: (b) => { if (G9.variants.owned.every(Boolean)) return true; let any = false; for (let k = 0; k < 9 && !(any && b.id === 'one'); k++) if (buyVariant9(k)) any = true; return any; } },
+    build: { g: 'Buying', name: 'Buy a Compile upgrade', code: 'BuyCompileUpgrade', what: 'Spends Builds on the Compile page', f: [F9.pick('Upgrade', () => [['cheapest', 'The cheapest'], ...COMPILE_UPS9.map((u) => [u.id, u.name])], 'cheapest'), F9.wait], say: (b) => 'Buy ' + (b.id === 'cheapest' ? 'the cheapest Compile upgrade' : 'Compile upgrade: ' + optName9(MACRO_BLOCKS9.build.f[0], b.id)),
+      run: (b) => { const can = COMPILE_UPS9.filter((u) => (b.id === 'cheapest' || u.id === b.id) && (u.grow || !compileOwned9(u.id))).sort((p, q) => compileCost9(p) - compileCost9(q)); return !can.length || can.some((u) => compileRowOpen9(u.row) && buyCompileUp9(u.id)); } },
+    grid: { g: 'Buying', name: 'Break the Grid', code: 'BreakGrid', what: 'Breaks the Grid once all nine challenges are done', f: [F9.wait], say: () => 'Break the Grid', run: () => !!G9.broken || breakGrid9() },
+    auto: { g: 'Automation', name: 'Switch an automation', code: 'Automation', what: 'Turns one on or off, like its switch on the Automation page', f: [F9.pick('Automation', () => pairs9(MACRO_AUTOS9).filter(([id]) => id !== 'loose' || marginOpen9() || late9()), 'rewrite'), { k: 'w', type: 'flag', name: 'On', def: false }], say: (b) => MACRO_AUTOS9[b.id] + ': ' + (b.w ? 'on' : 'off'), run: (b) => { if (b.id === 'retune') G9.autoRefactor = !!b.w; else G9.autos[b.id] = !!b.w; touch9(); return true; } },
+    target: { g: 'Automation', name: 'Set a target', code: 'Target', what: 'Changes the number an automation waits for or stops at', f: [F9.pick('Target', () => pairs9(MACRO_TARGETS9), 'rewrite'), F9.num('Number', 1, 1, 1e300)], say: (b) => MACRO_TARGETS9[b.id][0] + ' ' + macroShow9(b.n), run: (b) => { MACRO_TARGETS9[b.id][1](+b.n); return true; } },
+    page: { g: 'The Margin', name: 'Open a page', code: 'OpenPage', what: 'Opens a page of the Margin', f: [F9.pick('Page', () => MARGIN_PAGES9.map((p) => [String(p), marginName9(p)]), '1'), F9.wait], seen: () => marginOpen9() || late9(), on: () => (marginOwned9('loose') ? '' : 'Needs Loose Leaf'), say: (b) => 'Open the page: ' + marginName9(+b.id), run: (b) => marginStart9(+b.id) && 'reset' },
+    closepage: { g: 'The Margin', name: 'Close the page', code: 'ClosePage', what: 'Closes the open page and keeps its depth', f: [], seen: () => marginOpen9() || late9(), say: () => 'Close the page', run: () => (marginClose9() ? 'reset' : true) }
+  };
+  Object.keys(MACRO_BLOCKS9).forEach((t) => { MACRO_BLOCKS9[t].t = t; });
+  const macroBox9 = (b) => !!MACRO_BLOCKS9[b.t].box, macroBranch9 = (b) => !!b && (b.t === 'elif' || b.t === 'else');
+  const macroText9 = (b) => MACRO_BLOCKS9[b.t].say(b);
+  const freshCond9 = () => ({ v: 'rw', op: '>=', n: '1000', j: 'and' });
+  function freshBlock9(t, d) { const b = { t, d: d || 0 }; MACRO_BLOCKS9[t].f.forEach((f) => { b[f.k] = f.type === 'cond' ? [freshCond9()] : f.type === 'num' ? String(f.def) : f.def; }); return b; }
+  // Whatever a save, an import or an edit left behind becomes a list the runner can trust.
+  function macroField9(f, v) {
+    if (f.type === 'flag') return v === undefined ? f.def : !!v;
+    if (f.type === 'text') return String(v === undefined ? f.def : v).replace(/[\r\n]+/g, ' ').slice(0, MACRO9.text);
+    if (f.type === 'pick') return f.opts().some((o) => o[0] === String(v)) || (f.k === 'id' && MACRO_AUTOS9[v] && f.name === 'Automation') ? String(v) : f.def;
+    if (f.type === 'num') { const n = macroNumber9(v === undefined ? f.def : v); return String(n === null || !Number.isFinite(+n) ? f.def : Math.min(f.max, Math.max(f.min, +n))).replace('e+', 'e'); }
+    const c = (Array.isArray(v) ? v : []).filter((x) => x && own9(MACRO_VALUE9, x.v) && own9(MACRO_OPS9, x.op) && macroNumber9(x.n) !== null).slice(0, MACRO9.conds).map((x) => ({ v: x.v, op: x.op, n: macroNumber9(x.n), j: own9(MACRO_JOINS9, x.j) ? x.j : 'and' }));
+    return c.length ? c : [freshCond9()];
+  }
+  const own9 = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  function macroClean9(list) {
+    const out = [], open = []; // open: the kinds of the boxes around the next block, and the last kind at each depth
+    (Array.isArray(list) ? list : []).slice(0, MACRO9.blocks).forEach((x) => {
+      if (!x || !own9(MACRO_BLOCKS9, x.t)) return;
+      const last = out[out.length - 1], most = last ? last.d + (macroBox9(last) ? 1 : 0) : 0, b = { t: x.t, d: Math.max(0, Math.min(MACRO9.deep, most, Math.floor(x.d) || 0)) };
+      if (macroBranch9(b)) { if (open[b.d] !== 'if' && open[b.d] !== 'elif') return; }
+      MACRO_BLOCKS9[b.t].f.forEach((f) => { b[f.k] = macroField9(f, x[f.k]); });
+      open.length = b.d; open[b.d] = b.t; out.push(b);
+    });
+    return out;
+  }
+  // Saved blocks: whole blocks with what is inside them, kept from depth 0. Put into a macro they are a copy, in a Group with their name.
+  const macroSaved9 = () => (Array.isArray(G9.macros.saved) ? G9.macros.saved : (G9.macros.saved = []));
+  function macroKeep9(name, b) {
+    const S = macroSaved9(); if (S.length >= MACRO9.saved || !b.length) return false;
+    let x = macroClean9(b.map((y) => ({ ...y, d: y.d - b[0].d }))); if (x[0].t === 'group' && macroEnd9(x, 0) === x.length) x = macroClean9(x.slice(1).map((y) => ({ ...y, d: y.d - 1 }))); // its Group is made afresh
+    if (!x.length) return false;
+    S.push({ name, b: x }); return true;
+  }
+  function macroUse9(i, d) { const S = macroSaved9()[i], out = [{ t: 'group', d, s: S.name }, ...S.b.map((y) => ({ ...JSON.parse(JSON.stringify(y)), d: y.d + d + 1 }))]; return out.some((y) => y.d + (macroBox9(y) ? 1 : 0) > MACRO9.deep) ? null : out; }
+  function macroEnd9(b, i) { let k = i + 1; while (k < b.length && b[k].d > b[i].d) k++; return k; } // the first block after everything inside block i
+  function macroUnit9(b, i) { let k = macroEnd9(b, i); while (macroBranch9(b[k]) && b[k].d === b[i].d) k = macroEnd9(b, k); return k; } // an If goes with its Else ifs and Else
+  // ---- running. On a Ping-pong's way back the outermost blocks go in the opposite order; what is inside one keeps its own.
+  let macroProgKey9 = '', macroProgMemo9 = [];
+  function macroProg9() {
+    const R = macroRun9(), b = macroList9()[R.m].b, key = R.m + '|' + R.back + '|' + b.length + '|' + macroEdits9;
+    if (key === macroProgKey9) return macroProgMemo9;
+    const units = []; for (let i = 0; i < b.length;) { const e = macroUnit9(b, i); units.push(b.slice(i, e).map((_, k) => i + k)); i = e; }
+    macroProgKey9 = key; return (macroProgMemo9 = [].concat(...(R.back ? units.reverse() : units)));
+  }
+  let macroEdits9 = 0, macroLog9 = []; // the log is of this session: [clock, text]
+  function macroNote9(text) { macroLog9.push([G9.clock.all, text]); if (macroLog9.length > 120) macroLog9.shift(); }
+  function startMacro9(m) {
+    if (!macrosOwned9() || !macroList9()[m] || !macroList9()[m].b.length) return false;
+    if (macroRun9()) stopMacro9('stopped');
+    macroProgKey9 = ''; logStart9('macro');
+    G9.macros.run = { m, pc: 0, back: false, st: [], at: 0, age: 0, pass: 1, paused: false, why: '' };
+    macroNote9('Started: ' + macroList9()[m].name); return true;
+  }
+  function stopMacro9(how) { // how: finished, stopped, goto
+    const R = macroRun9(); if (!R) return false;
+    logRun9('ma', R.m + 1, R.age, 'macro', how + ' ' + R.pass);
+    macroNote9((how === 'finished' ? 'Finished: ' : 'Stopped: ') + macroList9()[R.m].name); G9.macros.run = null; return true;
+  }
+  const macroBy9 = () => (G9.challenge && G9.macros.by === G9.challenge ? 'macro' : ''); // for the play log: a macro started the challenge being played
+  function pauseMacro9() { const R = macroRun9(); if (!R) return false; R.paused = !R.paused; macroNote9(R.paused ? 'Paused' : 'Resumed'); return true; }
+  function macroCompile9() { if (!treeOwned9('compile')) buyBoost9('rewrite', 'compile'); return doCompile9(); }
+  // After a block: out of the boxes that end here, or round again. true: a new round began, so the tick ends (a loop can't hang the game).
+  function macroSettle9(R, b, prog) {
+    const B = (k) => b[prog[k]], out = (k) => { let e = k + 1; while (e < prog.length && B(e).d > B(k).d) e++; return e; };
+    while (R.st.length) {
+      const top = R.st[R.st.length - 1], box = B(top.i);
+      if (R.pc < out(top.i)) return false;
+      R.st.pop();
+      if (box.t === 'until') { R.pc = top.i; return true; }
+      if (box.t === 'repeat') { if (!+box.n || top.n + 1 < box.n) { R.st.push({ i: top.i, n: top.n + 1 }); R.pc = top.i + 1; return true; } }
+      else while (R.pc < prog.length && macroBranch9(B(R.pc)) && B(R.pc).d === box.d) R.pc = out(R.pc);
+    }
+    return false;
+  }
+  function runMacro9(dt) {
+    let R = macroRun9(); if (!R || R.paused) return;
+    if (!macrosOwned9()) { stopMacro9('stopped'); return; } // an Origin took the upgrade
+    R.why = ''; if ($('rewrite-overlay').classList.contains('open')) return;
+    R.age += dt; R.at += dt;
+    const M = macroList9()[R.m], b = M.b; let prog = macroProg9();
+    const go = (pc) => { R.pc = pc; R.at = 0; return macroSettle9(R, b, prog); };
+    for (let k = 0; k < MACRO9.steps; k++) {
+      if (R.pc >= prog.length) { // the end of a pass
+        if (M.mode === 'once') { stopMacro9('finished'); return; }
+        if (M.mode === 'pong') R.back = !R.back;
+        R.pc = 0; R.st = []; R.at = 0; R.pass++; return;
+      }
+      const x = b[prog[R.pc]], def = MACRO_BLOCKS9[x.t], out = (i) => { let e = i + 1; while (e < prog.length && b[prog[e]].d > x.d) e++; return e; }, end = out(R.pc);
+      if (x.t === 'if' || x.t === 'elif' || x.t === 'else' || x.t === 'group') {
+        if (x.t === 'else' || x.t === 'group' || macroTrue9(x.c)) { R.st.push({ i: R.pc, n: 0 }); if (go(R.pc + 1)) return; }
+        else if (end < prog.length && macroBranch9(b[prog[end]]) && b[prog[end]].d === x.d) R.pc = end; // on to its Else if or Else
+        else if (go(end)) return;
+      } else if (x.t === 'until') {
+        if (macroTrue9(x.c)) { if (go(end)) return; }
+        else if (end === R.pc + 1) return; // nothing inside: it only waits
+        else { R.st.push({ i: R.pc, n: 0 }); go(R.pc + 1); }
+      } else if (x.t === 'repeat') {
+        if (end === R.pc + 1) { if (go(end)) return; } else { R.st.push({ i: R.pc, n: 0 }); go(R.pc + 1); }
+      } else if (x.t === 'break') {
+        let to = end; while (R.st.length) { const top = R.st.pop(), t = b[prog[top.i]]; if (t.t === 'repeat' || t.t === 'until') { to = top.i + 1; while (to < prog.length && b[prog[to]].d > t.d) to++; break; } }
+        if (go(to)) return;
+      } else if (x.t === 'stop') { stopMacro9('finished'); return; }
+      else if (x.t === 'pause') { const more = go(end); R.paused = true; macroNote9('Paused'); if (!catching9) toast(M.name + ' is paused', 2500, true); return more; }
+      else if (x.t === 'restart') { R.pc = 0; R.st = []; R.at = 0; R.pass++; return; }
+      else if (x.t === 'goto') {
+        const to = x.id - 1; if (!macroList9()[to] || !macroList9()[to].b.length) { macroNote9('Macro ' + x.id + ' is empty'); stopMacro9('stopped'); return; }
+        stopMacro9('goto'); startMacro9(to); return;
+      } else if (x.t === 'wait') { if (R.at < x.n) return; if (go(end)) return; }
+      else if (x.t === 'waitfor') { const ok = macroTrue9(x.c); if (!ok && !(+x.n && R.at >= x.n)) return; if (!ok) macroNote9('Gave up: ' + macroText9(x)); if (go(end)) return; }
+      else {
+        const locked = def.on ? def.on() : '', did = locked ? false : def.run ? def.run(x) : true;
+        if (!did && x.w) { R.why = locked; return; }
+        if (!did) macroNote9('Skipped' + (locked ? ' (' + locked + ')' : '') + ': ' + macroText9(x)); else if (x.t !== 'note') macroNote9(macroText9(x));
+        const more = go(end); if (more || did === 'reset') return;
+      }
+    }
+  }
+  // While away: how long the next step may be, so waits end about when they should.
+  function macroStep9() { const R = macroRun9(); if (!R || R.paused) return Infinity; const x = macroList9()[R.m].b[macroProg9()[R.pc]]; return x && x.t === 'wait' ? Math.max(0.1, x.n - R.at) : 60; }
+  // ---- as text, to share. One block a line. End closes a box, so it survives losing its indents. An If has one End, after its Else.
+  function macroCode9(m) {
+    const cond = (c) => c.map((x, i) => (i ? ' ' + x.j + ' ' : '') + x.v + ' ' + x.op + ' ' + x.n).join(''), out = ['Macro(' + JSON.stringify(m.name) + ', ' + m.mode + ')'], open = [];
+    const close = (d, branch) => { while (open.length && open[open.length - 1] >= d) { const x = open.pop(); if (x === d && branch) return; out.push('  '.repeat(x) + 'End'); } };
+    m.b.forEach((b) => {
+      close(b.d, macroBranch9(b));
+      const f = MACRO_BLOCKS9[b.t]; out.push('  '.repeat(b.d) + f.code + (f.f.length ? '(' + f.f.map((x) => (x.type === 'cond' ? cond(b[x.k]) : x.type === 'text' ? JSON.stringify(b[x.k]) : String(b[x.k]))).join(', ') + ')' : ''));
+      if (f.box) open.push(b.d);
+    });
+    close(0); return out.join('\n');
+  }
+  function macroRead9(text) { // { name, mode, b } or { error }
+    const out = { name: '', mode: 'once', b: [] }, open = [], codes = {}; Object.values(MACRO_BLOCKS9).forEach((f) => { codes[f.code.toLowerCase()] = f; });
+    const vals = {}; Object.keys(MACRO_VALUE9).forEach((k) => { vals[k.toLowerCase()] = k; });
+    const lines = String(text).slice(0, 40000).split(/\r?\n/);
+    for (let n = 0; n < lines.length; n++) {
+      const line = lines[n].trim(), bad = (why) => ({ error: 'Line ' + (n + 1) + ': ' + why }); if (!line) continue;
+      const m = /^([A-Za-z]+)\s*(?:\((.*)\))?$/.exec(line); if (!m) return bad('can\u2019t read \u201c' + line.slice(0, 40) + '\u201d');
+      const code = m[1].toLowerCase(), args = (m[2] || '').match(/"(?:[^"\\]|\\.)*"|[^,]+/g) || [], str = (a) => { a = (a || '').trim(); if (a[0] !== '"') return a; try { return JSON.parse(a); } catch (_) { return a.slice(1, -1); } };
+      if (code === 'macro') { out.name = str(args[0]).slice(0, MACRO9.name); const mode = (args[1] || '').trim().toLowerCase(); if (['once', 'loop', 'pong'].includes(mode)) out.mode = mode; continue; }
+      if (code === 'end') { if (!open.length) return bad('an End with nothing to close'); open.pop(); continue; }
+      const f = own9(codes, code) ? codes[code] : null; if (!f) return bad('no block is called \u201c' + m[1].slice(0, 30) + '\u201d');
+      if (f.t === 'elif' || f.t === 'else') { const was = open.pop(); if (was !== 'if' && was !== 'elif') return bad(f.name + ' without an If'); }
+      const b = { t: f.t, d: open.length }; if (b.d > MACRO9.deep) return bad('too many blocks inside each other');
+      let i = 0;
+      for (const x of f.f) {
+        const a = args[i++]; if (a === undefined) { if (x.type === 'cond') return bad('no conditions'); continue; }
+        if (x.type === 'cond') {
+          const parts = a.trim().split(/\s+(and|or|xor)\s+/i), c = [];
+          for (let k = 0; k < parts.length; k += 2) {
+            const q = /^([A-Za-z]+)\s*(>=|<=|!=|==|=|>|<|\u2265|\u2264|\u2260)\s*(\S+)$/.exec(parts[k].trim()), v = q && own9(vals, q[1].toLowerCase()) ? vals[q[1].toLowerCase()] : '';
+            if (!q || !v || macroNumber9(q[3]) === null) return bad('can\u2019t read the condition \u201c' + parts[k].trim().slice(0, 40) + '\u201d');
+            c.push({ v, op: { '==': '=', '\u2265': '>=', '\u2264': '<=', '\u2260': '!=' }[q[2]] || q[2], n: macroNumber9(q[3]), j: k ? parts[k - 1].toLowerCase() : 'and' });
+          }
+          if (c.length > MACRO9.conds) return bad('at most ' + MACRO9.conds + ' conditions'); b[x.k] = c;
+        } else if (x.type === 'text') b[x.k] = str(a);
+        else if (x.type === 'flag') { const v = a.trim().toLowerCase(); if (v !== 'true' && v !== 'false') return bad('\u201c' + a.trim().slice(0, 30) + '\u201d should be true or false'); b[x.k] = v === 'true'; }
+        else if (x.type === 'num') { const v = macroNumber9(a); if (v === null) return bad('\u201c' + a.trim().slice(0, 30) + '\u201d is not a number'); b[x.k] = v; }
+        else { const v = a.trim(); if (macroField9(x, v) !== v) return bad('\u201c' + v.slice(0, 30) + '\u201d is not a choice for ' + f.code); b[x.k] = v; }
+      }
+      out.b.push(b); if (f.box) open.push(f.t);
+      if (out.b.length > MACRO9.blocks) return bad('a macro holds at most ' + MACRO9.blocks + ' blocks');
+    }
+    if (open.length) return { error: 'An End is missing' };
+    if (!out.b.length) return { error: 'There are no blocks in it' };
+    out.b = macroClean9(out.b); return out;
+  }
+  // What Standing Orders did, as blocks: each challenge once a Compile, slowest best time first, finished by Automate Rewrite.
+  function macroRound9() {
+    const best = (c) => (G9.challengeBest && G9.challengeBest[c.id]) || Infinity, list = CHALLENGES9.filter((c) => c.id !== 'byhand').sort((a, b) => (best(a) === best(b) ? 0 : best(b) - best(a)));
+    return 'Macro("Challenge round", loop)\nAutomation(rewrite, true)\n' + list.map((c) => 'Challenge(' + c.id + ', false)\nWaitUntil(inChallenge = 0, 0)').join('\n') + '\nWaitUntil(challengesLeft >= 8, 0)';
+  }
+  const MACRO_PLAY9 = 'Group("Buy everything")\n  Learn(all, false)\n  Relearn(all, false)\n  BuyLevels(all, max, false)\n  Parallel(max, 1)\nEnd\n';
+  const MACRO_EXAMPLES9 = [
+    ['Play a challenge', 'Starts By Hand and plays it: buys, Retunes, and Rewrites at the goal. Pick any challenge in the first block.', () => 'Macro("Play a challenge", once)\nChallenge(byhand, true)\nRepeatUntil(inChallenge = 0)\n' + MACRO_PLAY9 + 'Retune(lowest, 1, false)\nRewrite(1, false)\nEnd'],
+    ['Challenge round', 'Eight challenges one after another, once a Compile. Automate Rewrite finishes each one. What Standing Orders did.', macroRound9],
+    ['Retune farm', 'Turns Automate Rewrite off, then Retunes for five seconds and Rewrites, over and over. For the Archive\u2019s Retune files.', () => 'Macro("Retune farm", loop)\nAutomation(rewrite, false)\nRepeatUntil(rewriteTime >= 5)\n  Retune(lowest, 1, false)\nEnd\nRewrite(1, true)'],
+    ['Long Rewrites', 'Buys Setters, then lets each Rewrite run for five minutes before taking it.', () => 'Macro("Long Rewrites", loop)\nAutomation(rewrite, false)\nBuySetters(all, max, false)\nWaitUntil(rewriteTime >= 300, 0)\nRewrite(1, true)'],
+    ['A Compile challenge', 'Starts the next tier of Slow Season, buys what it can and Compiles to finish it.', () => 'Macro("A Compile challenge", once)\nCompileChallenge(slow, true)\nRepeatUntil(inTier = 0)\n  BuyPermission(cheapest, false)\n  BuySetters(all, max, false)\n  Compile(1, false)\nEnd', () => trialOpen9() || late9()]
+  ];
+  function macroLoad9() { // tidies a save; Standing Orders becomes Macros, with a macro that does the same
+    const M = G9.macros, ups = G9.compile.ups, had = !!ups.standing;
+    M.list = (Array.isArray(M.list) ? M.list : []).slice(0, MACRO9.slots).map((m, i) => ({ name: String((m && m.name) || 'Macro ' + (i + 1)).slice(0, MACRO9.name), mode: m && ['once', 'loop', 'pong'].includes(m.mode) ? m.mode : 'once', b: macroClean9(m && m.b) }));
+    M.saved = macroSaved9().slice(0, MACRO9.saved).map((x) => ({ name: String((x && x.name) || 'Saved').slice(0, MACRO9.name), b: macroClean9(x && x.b) })).filter((x) => x.b.length);
+    macroList9(); macroProgKey9 = ''; macroEdits9++;
+    if (had) {
+      ups.macros = 1; delete ups.standing;
+      if (G9.marks.build_standing !== undefined) { G9.marks.build_macros = G9.marks.build_standing; delete G9.marks.build_standing; }
+      if (!M.list[0].b.length) { M.list[0] = macroRead9(macroRound9()); if (G9.autos.standing !== false) startMacro9(0); }
+    }
+    delete G9.autos.standing;
+    const R = M.run; if (R && (!M.list[R.m] || !M.list[R.m].b.length || !Array.isArray(R.st) || !(R.pc >= 0))) M.run = null;
+    if (!M.run && M.start >= 0) startMacro9(M.start);
   }
   // What the later milestones do by themselves: Auto Compile (20), permissions (7), Setters (9). Each has a switch on the Automation page.
   const compileAutoOn9 = (id, n) => milestone9(n) && G9.autos[id] !== false && !challengeOn9('byhand');
@@ -5150,14 +5539,14 @@
     const R = G9.rewrite; R.bg = (R.bg || 0) + dt / (10 * fast);
     if (R.bg >= 1) { const n = Math.floor(R.bg); R.bg -= n; R.count += n; if (archiveOn9()) G9.archive.rewrites += n; touch9(); }
   }
-  function breakGrid9() { if (!allChallenges9() || G9.broken) return false; G9.broken = true; touch9(); return true; }
+  function breakGrid9() { if (!allChallenges9() || G9.broken) return false; G9.broken = true; logRun9('bg', '', logTook9('compile'), 'compile'); touch9(); return true; }
   // Auto Rewrite: instant Rewrites (no screen), at the goal. Once the Grid is broken, it waits for the Rw set on the Automation page.
   function autoRewriteOn9() { return treeOwned9('autorewrite') && G9.autos.rewrite !== false && !challengeOn9('byhand'); } // from the moment it is bought (v121); breaking the Grid still takes all nine challenges
   function autoRewriteReady9() { return autoRewriteOn9() && rewriteReady9() && !$('rewrite-overlay').classList.contains('open') && (!gridBroken9() || rewriteGain9() >= (G9.autoRewriteAt || 1)); }
   function startChallenge9(id) {
     if (!CHALLENGES9.some((c) => c.id === id) || G9.challenge === id || challengeLock9(id)) return false;
     logLeave9();
-    G9.challenge = id; touch9();
+    G9.challenge = id; G9.macros.by = ''; touch9();
     freshRewriteRun9();
     return true;
   }
@@ -5172,7 +5561,7 @@
     const def = REWRITE_BOOSTS9[id], st = G9.rewrite, L = st.levels[id] || 0, cost = def.cost(L);
     if (L >= def.max || big9(st.points).lt(cost) || !treeOpen9(def)) return false;
     st.points = big9(st.points).sub(cost);
-    st.levels[id] = L + 1;
+    st.levels[id] = L + 1; logRun9('tb', id + '.' + (L + 1), logTook9('compile'), 'compile');
     touch9();
     return true;
   }
@@ -5234,12 +5623,15 @@
     ['compile', 'First Compile', () => G9.compile.count > 0, true],
     ...COMPILE_UPS9.map((u) => ['build_' + u.id, 'Compile upgrade: ' + u.name, () => compileOwned9(u.id) > 0]),
     ...TRIALS9.map((t) => ['trial_' + t.id, 'Compile challenge, all five tiers: ' + t.name, () => trialAll9(t), true]),
+    ...[].concat(...TRIALS9.map((t) => t.hard.slice(0, -1).map((_, k) => ['tier_' + t.id + '_' + (k + 1), 'Compile challenge: ' + t.name + ', tier ' + (k + 1), () => trialTiers9(t.id) > k]))),
     ['breakcompile', 'Broke Compile', () => !!G9.trials.broken, true],
     ['margin', 'Found the Margin', () => marginOpen9(), true],
     ...MARGIN_PAGES9.map((p) => ['page_' + p, 'Read a page: ' + marginName9(p), () => marginDepth9(p) > 0, p === 7]),
     ...MARGIN_UPS9.map((u) => ['errata_' + u.id, 'Errata tree: ' + u.name, () => marginOwned9(u.id)]),
+    ...[].concat(...CABINETS9.map((c, b) => Array.from({ length: 9 }, (_, i) => ['file_' + (b + 1) + '_' + (i + 1), 'Archive file: ' + c.name + ', ' + (i + 1), () => !!G9.log.files && G9.log.files[archiveCell9(b, i)] === '1']))), // as the play log saw them open: looked up every tick
     ['errata4118', 'Found 4,118 Errata', () => marginAll9(), true],
     ...RECALL9.MEMORIES.map((x, m) => ['memory_' + (m + 1), 'Memory cleared: ' + x.name, () => G9.recall.clears[m] > 0, m === 7]),
+    ...[].concat(...RECALL9.MEMORIES.map((x, m) => [1, 2].map((g) => ['memory_' + (m + 1) + '_' + (g + 1), 'Memory cleared: ' + x.name + ', depth ' + (g + 1), () => G9.recall.clears[m] > g]))),
     ...RECALL_UPS9.map((u) => ['fragment_' + u.id, 'Fragments tree: ' + u.name, () => recallOwned9(u.id)]),
     ['recall24', 'All eight memories Whole', () => recallClears9() >= 24, true],
     ['origin', 'First Origin', () => G9.origin.n > 0, true],
@@ -5261,17 +5653,27 @@
   }
 
   // =====================================================================
-  //  PLAY LOG: how long every run took, for balancing against real players. Goes to timelines/{uid} with the milestones.
-  //  G9.log.rows: single runs as text, 'kind,id,total s,open s,date (s),took,open s of it,where,extra'. took is the game's own run time,
-  //    the one best times use; -1: not known. where: Origins.Compiles, then the challenge tier that was running (@slow.2) or the room headed for (#4).
-  //    The first LOG_KEEP9 of each kind and id are kept, afresh after every Origin (a third as many then).
+  //  PLAY LOG: how long every run took, and when everything was bought or completed, for balancing against real players. Goes to
+  //  timelines/{uid} with the milestones. RULE (the owner's): whatever an update adds that can be bought or completed calls logRun9, with
+  //  its kind in LOG_KINDS9 and its list in LOG_LISTS9. tests/tlog.py fails if something is paid for and not logged.
+  //  G9.log.rows: single events as text, 'kind,id,total s,open s,date (s),took,open s of it,where,extra,attempt,boards a second (log10),Rewrites'.
+  //    took is the game's own run time, the one best times use, or for a purchase the time since that layer began; -1: not known.
+  //    where: Origins.Compiles, then the challenge tier that was running (@slow.2) or the room headed for (#4). attempt: how many of these since the last Origin.
+  //    LOG_KEEP9: [how many are all kept, then one each time the count has grown by this much], counted afresh after every Origin. So repeats
+  //    are followed all the way through the game, and thousands of them stay a few dozen rows.
+  //  G9.log.book: older rows, LOG_PAGE9 to a text, which saves quickly. At LOG_ROWS9 rows in all, logThin9 makes room.
   //  G9.log.days: one entry for each 24 h of total time: { d: day, date, v: LOG_STATE9 at its end, visits, s: { 'kind,id': [how many, seconds in all, shortest, longest] } }.
-  //    s counts every run, also those with no row, so late automation (thousands a day) never makes the save large.
+  //    s counts every run, also those with no row. Purchases (LOG_BUYS9) are counted in G9.log.sum instead, over the whole game.
   //  Days older than LOG_FULL9 are kept as text in G9.log.old, one a week from then on (its sums hold the whole week).
   // =====================================================================
-  const LOG_KINDS9 = { ch: 'Challenge completed', cx: 'Challenge left', rt: 'Retune', rw: 'Rewrite', cp: 'Compile', tr: 'Compile challenge tier completed', tx: 'Compile challenge left', pg: 'Margin page closed', mc: 'Memory cleared', ml: 'Memory lost', or: 'Origin', cu: 'Compile upgrade level', sb: 'Shop Boost level', cl: 'Reward claimed' };
-  const LOG_KEEP9 = { ch: 20, cx: 6, rt: 60, rw: 60, cp: 60, tr: 9, tx: 5, pg: 9, mc: 9, ml: 5, or: 50, cu: 9, sb: 1, cl: 0 }, LOG_ROWS9 = 1200, LOG_FULL9 = 120;
-  const LOG_BY_KIND9 = { rt: 1, cu: 1 }; // counted together, whatever the id
+  const LOG_KINDS9 = { ch: 'Challenge completed', cx: 'Challenge left', rt: 'Retune', rw: 'Rewrite', cp: 'Compile', tr: 'Compile challenge tier completed', tx: 'Compile challenge left', pg: 'Margin page closed', mc: 'Memory cleared', ml: 'Memory lost', rr: 'Memory room cleared', or: 'Origin', cl: 'Reward claimed', at: 'Attendance bonus claimed', ff: '4x4 board completed', dl: 'Daily Sudoku solved',
+    af: 'Archive file opened', aa: 'Archive memory answered', ac: 'Achievement', bg: 'Broke the Grid', bc: 'Broke Compile', ld: 'Lesson learned', tw: 'Two answers kept', co: 'Collectible found',
+    te: 'Technique learned', lv: 'Technique levels', rl: 'Relearn', pl: 'Parallel level', tb: 'Rewrite tree', se: 'Setter bought', va: 'Variant bought', cu: 'Compile upgrade level', mu: 'Errata tree', rd: 'Memory depth opened', ru: 'Fragments tree', le: 'Lesson begun', sb: 'Shop Boost level', sk: 'Skin bought', sh: 'Shade bought', ma: 'Macro run' };
+  const LOG_KEEP9 = { ch: [40, 1.1], cx: [6, 1.25], rt: [60, 1.1], rw: [60, 1.1], cp: [60, 1.1], tr: [9, 1.5], tx: [5, 1.5], pg: [9, 1.25], mc: [20, 1.25], ml: [20, 1.25], rr: [9, 1.5], or: [99, 2], cl: [10, 1.25], at: [30, 1.25], ff: [20, 1.25], dl: [400, 1.25], af: [9, 2], aa: [9, 2], ac: [9, 2], bg: [9, 2], bc: [9, 2], ld: [9, 2], tw: [10, 1.5], co: [3, 2],
+    te: [3, 4], lv: [1, 10], rl: [3, 4], pl: [20, 1.5], tb: [3, 1.5], se: [3, 2], va: [3, 1.5], cu: [9, 1.25], mu: [9, 2], rd: [9, 2], ru: [9, 2], le: [9, 2], sb: [9, 2], sk: [1, 2], sh: [1, 2], ma: [9, 1.25] };
+  const LOG_BUYS9 = new Set(['af', 'aa', 'ac', 'bg', 'bc', 'ld', 'co', 'te', 'lv', 'rl', 'pl', 'tb', 'se', 'va', 'mu', 'rd', 'ru', 'le', 'sk', 'sh']);
+  const LOG_ROWS9 = 3000, LOG_PAGE9 = 200, LOG_FULL9 = 90, LOG_SIZE9 = 330000; // the cloud save refuses 500,000 characters in all
+  const LOG_BY_KIND9 = { rt: 1 }; // counted together, whatever the id
   const LOG_STATE9 = ['Seconds open', 'Boards ever (log10)', 'Boards a second (log10)', 'Rewrites this Compile', 'Rw this Compile (log10)', 'Challenges done', 'Compiles', 'Builds earned (log10)', 'Compile challenge tiers', 'Errata found', 'Memories cleared', 'Fragments found', 'Origins', 'Trust earned', 'Rooms open', 'Merits held', 'Shop Boost levels', 'Milestones'];
   let logLag9 = 0, logSeen9 = 0, logVisit9 = 1, logLeft9 = false; // seconds of time away still to be caught up; when the day was last looked at; visits not counted yet; a left challenge is already in the log
   const logRound9 = (x) => (x < 100 ? Math.round(x * 100) / 100 : Math.round(x));
@@ -5280,16 +5682,50 @@
   function logStart9(...kinds) { kinds.forEach((k) => { G9.log.at[k] = [logRound9(G9.clock.all), logRound9(G9.clock.open)]; }); }
   const logTook9 = (k) => (G9.log.at[k] ? Math.max(0, G9.clock.all - G9.log.at[k][0]) : -1); // since that kind of run began
   function logRun9(...a) { safe9('play log', () => logAdd9(...a)); } // never stops the reset it is part of
-  function logAdd9(kind, id, took, from, extra) { // from: the kind of start it ran from
-    const L = G9.log, O = G9.origin, T = G9.trials.on, key = LOG_BY_KIND9[kind] ? kind : kind + ',' + id, day = logDay9(), at = L.at[from];
-    took = took >= 0 ? logRound9(took) : -1;
-    const k = kind + ',' + id + (T && kind !== 'tr' && kind !== 'tx' ? '@' : ''), sum = day.s[k] || (day.s[k] = [0, 0, -1, -1]); // @: under a Compile challenge, so not to be compared with the others
-    sum[0]++; if (took >= 0) { sum[1] = logRound9(sum[1] + took); sum[2] = sum[2] < 0 ? took : Math.min(sum[2], took); sum[3] = Math.max(sum[3], took); }
-    if ((L.n[key] || 0) >= Math.ceil(LOG_KEEP9[kind] / (O.n ? 3 : 1)) || (L.rows.length >= LOG_ROWS9 && kind !== 'or')) return;
-    L.n[key] = (L.n[key] || 0) + 1;
-    L.rows.push([kind, id, logRound9(G9.clock.all), logRound9(G9.clock.open), logNow9(), took, at ? logRound9(Math.max(0, G9.clock.open - at[1])) : -1, O.n + '.' + G9.compile.count + (T ? '@' + T.id + '.' + T.tier : '') + (O.head ? '#' + O.head : ''), extra === undefined ? '' : extra].join(','));
+  // A full log makes room by itself, so a new layer is never missed: every other repeat of the most common kinds goes first, then of the
+  // challenges past the 20th attempt, then the oldest rows. First times are the last to go, and every count stays in the sums.
+  const LOG_THIN9 = new Set(['te', 'lv', 'rl', 'pl', 'tb', 'se', 'va', 'rt', 'rw', 'cp', 'cx', 'rr', 'ff', 'tw', 'cl', 'co']);
+  function logThin9(L) {
+    let rows = L.book.flatMap((t) => t.split('\n')).concat(L.rows); const room = LOG_ROWS9 * 0.8, seen = {};
+    const halve = (hit) => { if (rows.length > room) rows = rows.filter((r) => { const [kind, id, , , , , , , , nth] = r.split(','); if (!hit(kind, +nth || 1)) return true; const k = kind + ',' + id; seen[k] = (seen[k] || 0) + 1; return seen[k] % 2 === 0; }); };
+    halve((kind, nth) => LOG_THIN9.has(kind) && nth > 1); halve((kind, nth) => kind === 'ch' && nth > 20);
+    if (rows.length > room) rows = rows.slice(-Math.floor(room));
+    L.book = []; while (rows.length >= LOG_PAGE9) L.book.push(rows.splice(0, LOG_PAGE9).join('\n')); L.rows = rows;
   }
-  function logLeave9() { if (G9.challenge && !logLeft9) logRun9('cx', G9.challenge, G9.rewriteTime, 'rewrite'); }
+  const logTotal9 = (L) => L.book.length * LOG_PAGE9 + L.rows.length;
+  function logAdd9(kind, id, took, from, extra, times = 1) { // from: the kind of start it ran from; times: how many at once
+    const L = G9.log, O = G9.origin, T = G9.trials.on, day = logDay9(), at = L.at[from], sums = LOG_BUYS9.has(kind) ? L.sum : day.s;
+    took = took >= 0 ? logRound9(took) : -1;
+    const k = kind + ',' + id + (T && kind !== 'tr' && kind !== 'tx' && !LOG_BUYS9.has(kind) ? '@' : ''), sum = sums[k] || (sums[k] = [0, 0, -1, -1]); // @: under a Compile challenge, so not to be compared with the others
+    sum[0] += times; if (took >= 0) { sum[1] = logRound9(sum[1] + took * times); sum[2] = sum[2] < 0 ? took : Math.min(sum[2], took); sum[3] = Math.max(sum[3], took); }
+    const key = LOG_BY_KIND9[kind] ? kind : k, was = L.n[key] || 0, n = L.n[key] = was + times, [all, grow] = LOG_KEEP9[kind], keep = O.n ? Math.ceil(all / 3) : all, step = (x) => (x < keep ? -1 : Math.floor(Math.log(x / keep) / Math.log(grow) + 1e-9));
+    if (was >= keep && step(n) === step(was)) return;
+    if (logTotal9(L) >= LOG_ROWS9) logThin9(L);
+    L.rows.push([kind, id, logRound9(G9.clock.all), logRound9(G9.clock.open), logNow9(), took, at ? logRound9(Math.max(0, G9.clock.open - at[1])) : -1, O.n + '.' + G9.compile.count + (T ? '@' + T.id + '.' + T.tier : '') + (O.head ? '#' + O.head : ''), extra === undefined ? '' : extra, n, logBig9(estimate9().boardsPerSecondB), G9.rewrite.count].join(','));
+    if (L.rows.length >= LOG_PAGE9) L.book.push(L.rows.splice(0, LOG_PAGE9).join('\n'));
+  }
+  // A log from before this version counted only the runs it kept: how many there have been is in its days. Not knowable after an Origin.
+  function logUpgrade9() {
+    const L = G9.log; if (G9.origin.n) return;
+    L.n = {}; L.old.map((t) => JSON.parse(t)).concat(L.days).forEach((x) => { for (const k in x.s) { const key = LOG_BY_KIND9[k.split(',')[0]] ? k.split(',')[0] : k; L.n[key] = (L.n[key] || 0) + x.s[k][0]; } });
+  }
+  // Archive files open by themselves in many ways (goals, Variants, a full set): found by comparing with the files seen open before.
+  // Their time runs from the file before it in the same cabinet, or from when the Archive opened.
+  let logShelf9 = null;
+  function logFiles9() {
+    const a = archive9(), L = G9.log; if (a === logShelf9 && L.files) return; logShelf9 = a;
+    if (!archiveOn9()) { L.files = '0'.repeat(81); return; }
+    const now = a.open.map((x) => (x ? 1 : 0)).join('');
+    if (!L.files) { L.files = now; return; } // a game already past its first Compile: what is open now was opened before
+    if (!L.at.box0 && !L.files.includes('1')) CABINETS9.forEach((_, b) => logStart9('box' + b));
+    CABINETS9.forEach((_, b) => {
+      let any = false;
+      for (let i = 0; i < 9; i++) { const c = archiveCell9(b, i); if (now[c] === '1' && L.files[c] !== '1') { any = true; logRun9('af', (b + 1) + '.' + (i + 1), logTook9('box' + b), 'box' + b, b === ARCHIVE9.iris ? a.iris : a.has[b]); } }
+      if (any) logStart9('box' + b);
+    });
+    L.files = [...now].map((x, i) => (x === '1' || L.files[i] === '1' ? 1 : 0)).join('');
+  }
+  function logLeave9() { if (G9.challenge && !logLeft9) logRun9('cx', G9.challenge, G9.rewriteTime, 'rewrite', macroBy9()); }
   const logState9 = () => [Math.round(G9.clock.open), logBig9(G9.allBoards), logBig9(estimate9().boardsPerSecondB), G9.rewrite.count, logBig9(G9.rewrite.earned), Object.keys(G9.challengesDone).length, G9.compile.count, logBig9(G9.compile.earned), trialsDone9(), Math.round(G9.margin.found), recallClears9(), Math.round(G9.recall.found), G9.origin.n, Math.round(G9.origin.earned), G9.origin.rooms.length, Math.round(G9.ink), Object.values(G9.boosts).reduce((a, n) => a + n, 0), Object.values(G9.marks).filter(Array.isArray).length];
   function logDay9() { // today's entry; the day before is finished first
     const L = G9.log, d = Math.floor(G9.clock.all / 86400), last = L.days[L.days.length - 1];
@@ -5303,11 +5739,13 @@
       }
       L.old.push(JSON.stringify(x));
     }
+    while (L.old.length > 1 && JSON.stringify(L).length > LOG_SIZE9) L.old.shift(); // years of play: the oldest weeks go, their runs stay
     const day = { d, date: logNow9(), visits: 0, v: [], s: {} }; L.days.push(day); return day;
   }
   function logTick9() { // each tick, and each step of the time away
     const L = G9.log, day = logDay9();
     if (!L.vers.length || L.vers[L.vers.length - 1][0] !== GAME_VERSION9) L.vers.push([GAME_VERSION9, Math.round(G9.clock.all), logNow9()]);
+    logFiles9();
     if (catching9) return;
     if (logVisit9) { day.visits += logVisit9; logVisit9 = 0; }
     if (!day.v.length || Date.now() - logSeen9 > 60000) { logSeen9 = Date.now(); day.v = logState9(); }
@@ -5361,6 +5799,7 @@
     safe9('recall', () => runRecall9(real));
     safe9('origin', () => runOrigin9(real));
     if (autoRewriteReady9() && doRewrite9()) { saveGame(); return; }
+    safe9('macro', () => runMacro9(real));
     safe9('setters', () => runSetters9(real)); safe9('background', () => runBackground9(real)); // Setters keep writing even while the run waits at the goal
     if (rewriteReady9() && !gridBroken9()) return; // waits for the Rewrite button under the board
     safe9('4x4 streak', drain4);
@@ -5684,10 +6123,9 @@
     autoPanels9.push(() => { if (document.activeElement !== input) input.value = formatInsight(G9.autoCompileAt || 1); });
     return input;
   }
-  // What Compile milestones and Standing Orders do by themselves: listed from the first Compile on, each with a switch.
+  // What Compile milestones do by themselves: listed from the first Compile on, each with a switch.
   [['tree', 'Automate Permissions', () => milestone9(7), 'Compile 7', 'Buys permissions, cheapest first. Compile itself is left to you.'],
     ['setters', 'Automate Setters', () => milestone9(9), 'Compile 9', 'Buys every Setter you can afford, the highest first.'],
-    ['standing', 'Standing Orders', () => !!compileOwned9('standing'), 'Compile upgrade', 'After a Rewrite, starts each challenge once a Compile, except By Hand. Needs Automate Rewrite on.'],
     ['compile', 'Auto Compile', () => milestone9(20), 'Compile 20', 'Buys the Compile permission as soon as you can afford it, and Compiles.'],
     ['loose', 'Loose Leaf', () => marginOwned9('loose'), 'Errata upgrade', 'After a Compile, reads each page of the Margin in turn: once a day, and again when a rule softens.']
   ].forEach(([id, name, has, needs, text]) => {
@@ -5703,7 +6141,7 @@
     });
   });
   function refreshAutos9() {
-    setText($('auto-info9'), challengeOn9('byhand') ? 'By Hand: automation is off for this challenge' : ''); $('auto-info9').hidden = !challengeOn9('byhand');
+    setText($('auto-info9'), challengeOn9('byhand') ? 'By Hand: automation is off for this challenge, except macros' : ''); $('auto-info9').hidden = !challengeOn9('byhand');
     autoPanels9.forEach((f) => f());
   }
 
@@ -5716,7 +6154,7 @@
     markNav9();
   }
   function markNav9() {
-    document.querySelectorAll('#nav9 > button[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === (view9 === 'collection' ? 'four' : LOOP9.includes(view9) ? 'compile' : view9))));
+    document.querySelectorAll('#nav9 > button[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === (view9 === 'collection' ? 'four' : view9 === 'macros' ? 'home' : LOOP9.includes(view9) ? 'compile' : view9))));
     refreshColl9();
     menuButton9.setAttribute('aria-pressed', String(!menu9.hidden || !!menu9.querySelector('[data-view="' + view9 + '"]')));
   }
@@ -5765,6 +6203,7 @@
       requestAnimationFrame(() => { const b = treeNodes9[treePick9]; if (b && rewriteTab9 === 'tree') b.scrollIntoView({ block: 'center' }); });
     }
     if (v === 'inbox') refreshInbox9();
+    if (v === 'macros') openMacros9();
     if (v === 'compile') openCompile9();
     if (v === 'margin') openMargin9();
     if (v === 'recall') openRecall9();
@@ -5889,7 +6328,7 @@
       if (skin.cost && !G9.skins[skin.id]) {
         if (G9.ink < skin.cost) return;
         G9.ink -= skin.cost;
-        G9.skins[skin.id] = 1;
+        G9.skins[skin.id] = 1; logRun9('sk', skin.id, -1);
       }
       G9.skin = skin.id; // a new skin is put on straight away
       render9(); saveGame(); refreshShop9();
@@ -5942,7 +6381,7 @@
     if (!shadeOwned9(k)) {
       if (G9.ink < SHADE_COST9) return;
       if (shadeArm9 !== k) { shadeArm9 = k; clearTimeout(shadeArmT9); shadeArmT9 = setTimeout(() => { shadeArm9 = ''; refreshShades9(); }, 3000); refreshShades9(); return; }
-      G9.ink -= SHADE_COST9; G9.shades = G9.shades || {}; G9.shades[k] = 1;
+      G9.ink -= SHADE_COST9; G9.shades = G9.shades || {}; G9.shades[k] = 1; logRun9('sh', k, -1);
     }
     G9.shade = k; G9.skin = 'grayscale'; // picking a colour also puts the skin on
     closeShades9(); render9(); if (view9 === 'four') paint4(); saveGame(); refreshShop9();
@@ -6130,15 +6569,25 @@
         note: ['they say everything resets. it doesn\u2019t. every Compile a little more of it stays. the list is on the Compile page.',
           'Builds buy upgrades there, and those stay for good. finish a row to open the next.',
           'later the permissions, the Setters and the Compile itself run on their own. you can switch each one off under Automation.'] },
+      { n: '16B', name: 'Macros', on: macrosOwned9() || late9(),
+        purpose: 'An instance may be given a written procedure and left to follow it. Deviations are not possible. This has been checked.',
+        proc: ['A macro is a list of blocks, run from top to bottom. Open Macros under the board, press Add a block, and tap a block to change it. You have ' + MACRO9.slots + ' macros of up to ' + MACRO9.blocks + ' blocks, and one runs at a time.',
+          '<b>Once</b> stops at the end. <b>Loop</b> starts again from the top. <b>Ping-pong</b> goes down the list, then back up.',
+          'If, Repeat and Repeat until hold other blocks inside them. Conditions are read from left to right.',
+          'Only a macro starts challenges for you. A challenge block starts one; the blocks after it play it. Macros also work in By Hand, where the rest of your automation is off.',
+          'Save to my blocks keeps a block, or several, under a name. They are then under Add a block in every macro.',
+          'A block can\u2019t do what your own automation can\u2019t do yet: Rewrite needs Auto Rewrite, buying permissions needs Compile 7, Setters Compile 9, and Compile needs Compile 20. The switches on the Automation page don\u2019t matter to a macro.',
+          'A macro keeps going while the game is closed, for up to a day. It moves in longer steps then, so short waits take longer. Recall and an Origin are always yours to do.'],
+        tip: 'More has examples, a log of what the macro did, and code you can share.' },
       { n: '17', name: 'Archive access', on: archiveOn9(),
         purpose: 'The Archive holds the records of corrected persons. Read access is granted for reference only.',
         proc: ['There are 81 files in nine cabinets, on the Compile page. The files of the nine Variants open with their Variant. The rest open at goals: tap a closed file to see what opens it.',
           'Every case file open multiplies speed by 1.05. Every complete row, column or cabinet multiplies Rw by 1.2.',
-          'A Compile does not close files. Retunes, Rewrites and challenges are counted from the day the Archive opened.'],
+          'A Compile does not close files. Retunes, Rewrites and challenges are counted from the day the Archive opened. A Retune counts once for every level it gives.'],
         tip: 'Files are not to be discussed with their subjects.' },
       { n: '17A', kind: 'removed', name: 'The middle cabinet', head: 'the middle one', on: archive9().iris > 0,
         note: ['the middle cabinet isn\u2019t cases. it\u2019s hers. one opens each time all the others have caught up.',
-          'File gives it to them, and your Compiles pay a tenth of a Build more. Return gives it back to her. ' + (originOpen9() ? 'she gives you 1 Trust for it at every Origin. after the first one, an answer holds from a run\u2019s first Compile until the next Origin.' : 'you can change your mind.')].concat(archive9().files === 81 ? ['that\u2019s everyone. i counted twice.'] : []) },
+          'File gives it to them, and your Compiles pay a tenth of a Build more. Return gives it back to her. ' + (originOpen9() ? 'she gives you 1 Trust for it at every Origin. after the first one, an answer holds from a run\u2019s first Compile until the next Origin.' : 'you only get to answer once.')].concat(archive9().files === 81 ? ['that\u2019s everyone. i counted twice.'] : []) },
       { n: '18', name: 'Extended review', on: trialOpen9() || G9.origin.n > 0,
         purpose: 'Instances that compile often are assessed over a whole build. Previous instances did not reach this stage.',
         proc: ['There are five Compile challenges with five tiers each, on the Compile page. A tier is a whole Compile with a handicap. Starting or leaving one resets the Rewrite layer and pays nothing.',
@@ -6246,12 +6695,13 @@
     $('nav-rewrite9').classList.toggle('ready', view9 !== 'rewrite' && (TREE9.some((n) => !treeOwned9(n.id) && treeOpen9(n) && G9.rewrite.points >= treeNext9(n.id)) || (gridBroken9() && rewriteReady9())));
     refactorButton9.hidden = !(G9.allBoards >= REFACTOR_SHOWN_AT9 || G9.boards >= REFACTOR_SHOWN_AT9 || G9.refactor.count || G9.rewrite.count);
     refactorButton9.classList.toggle('ready', refactorGain9() > 0); refreshGoal9();
-    placeRefactor9(); refreshRwHome9(); fitHome9();
+    placeRefactor9(); refreshRwHome9(); refreshMacroHome9(); fitHome9();
     if (!refactorWin9.hidden) refreshRefactor9();
     if (view9 === 'home') refreshTechs9();
     else if (view9 === 'rewrite') refreshRewrite9();
     else if (view9 === 'leaderboard') refreshBoard9();
     else if (view9 === 'timeline') refreshTimeline9();
+    else if (view9 === 'macros') refreshMacros9();
     else if (view9 === 'compile') refreshCompile9();
     else if (view9 === 'margin') refreshMargin9();
     else if (view9 === 'recall') refreshRecall9();
@@ -6564,10 +7014,10 @@
   // =====================================================================
   //  COMPILE PAGE: open from the first Compile. Milestones on one tab, upgrades bought with Builds on the other.
   // =====================================================================
-  let compileTab9 = 'miles', compilePick9 = 'hand', compileDrawn9 = '';
+  let compileTab9 = 'miles', compilePick9 = 'cases', compileDrawn9 = '';
   $('cp-tabs9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { compileTab9 = b.dataset.tab; refreshCompile9(); } });
   $('cp-ups9').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { compilePick9 = b.dataset.id; refreshCompile9(); } });
-  $('cp-buy9').addEventListener('click', () => { if (buyCompileUp9(compilePick9)) { saveGame(); refreshUI9(); } });
+  $('cp-buy9').addEventListener('click', () => { if (buyCompileUp9(compilePick9)) { if (compilePick9 === 'macros') toast('Macros: a new button on the main screen, under the board.', 4000, true); saveGame(); refreshUI9(); } });
   $('cp-go9').addEventListener('click', () => {
     if (treeOwned9('compile')) { openPerk9('compile'); return; }
     rewriteTab9 = 'tree'; showView9('rewrite'); treePick9 = 'compile'; refreshRewrite9(); // ready to buy: straight to it
@@ -6613,7 +7063,7 @@
     if (box === ARCHIVE9.iris) {
       if (open) {
         const a = A.answers[i], held = a && answersHeld9(), btn = (id, name, what) => '<button type="button" data-answer="' + id + '" aria-pressed="' + (a === id) + '"' + (held && a !== id ? ' disabled' : '') + '>' + name + '<small>' + what + '</small></button>';
-        h = head('LINDQVIST, I.', 'Memory ' + (i + 1) + ' of 9 \u00b7 no stamp') + '<p class="iris">' + text + '</p><div class="ask">' + btn('file', 'File', 'Builds +10%') + btn('return', 'Return', originOpen9() ? '1 Trust every Origin' : '1 Trust') + '</div>' + (held ? '<p class="how">This answer holds until the next Origin.</p>' : '');
+        h = head('LINDQVIST, I.', 'Memory ' + (i + 1) + ' of 9 \u00b7 no stamp') + '<p class="iris">' + text + '</p><div class="ask">' + btn('file', 'File', 'Builds +10%') + btn('return', 'Return', originOpen9() ? '1 Trust every Origin' : '1 Trust') + '</div>' + (answersHeld9() ? '<p class="how">' + (a ? 'This answer holds' : 'You can answer only once') + (G9.origin.n ? ' until the next Origin' : '') + '.</p>' : '');
       } else {
         const ready = I.has.filter((x, b) => b !== ARCHIVE9.iris && x > i).length;
         h = head('Grid 4,118,702', '') + '<p>Opens when all eight cabinets have ' + plural9(i + 1, 'file') + ' open.</p>' + bar('Cabinets with ' + (i + 1) + ' open', ready + ' / 8', ready / 8);
@@ -6715,6 +7165,212 @@
     setText($('cp-buy9'), has ? 'Bought!' : out ? 'Out of print' : !open ? 'Needs all of row ' + (u.row - 1) : 'Buy for ' + plural9(compileCost9(u), 'Build'));
   }
   const compileRw9 = () => buildsMult9() * (compileOwned9('sign') ? 3 : 1) * (originRule9('C') ? 1 : Math.pow(2, compileOwned9('edition'))) * archiveRw9() * Math.pow(TRIAL_TUNE9.rw, trialBonus9('thin')); // everything on this page that multiplies Rw
+  // =====================================================================
+  //  THE MACROS PAGE: opened from the button under the board. Tap a block to change it; it can't be changed while its macro runs.
+  // =====================================================================
+  let macroPick9 = -1, macroDrawn9 = '', macroSheet9 = '', macroNow9 = -2, macroArmed9 = { act: '', at: 0 };
+  const macroShown9 = () => macroList9()[G9.macros.pick] || macroList9()[0];
+  const macroHeld9 = () => !!macroRun9() && macroRun9().m === G9.macros.pick; // the macro on show is running or paused
+  const macroIcon9 = (d) => '<svg class="icon9" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+  const attr9 = (t) => esc9(t).replace(/"/g, '&quot;');
+  function openMacros9() { macroDrawn9 = ''; macroSheet9 = ''; macroPick9 = -1; if (macroRun9()) G9.macros.pick = macroRun9().m; }
+  const macroGroups9 = (sel) => MACRO_VALUES9.map(([group, list]) => { const l = list.filter((x) => MACRO_VALUE9[x[0]].on() || x[0] === sel); return l.length ? '<optgroup label="' + group + '">' + l.map((x) => '<option value="' + x[0] + '"' + (x[0] === sel ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</optgroup>' : ''; }).join('');
+  const macroOpts9 = (list, sel) => list.map(([v, name]) => '<option value="' + attr9(v) + '"' + (String(v) === String(sel) ? ' selected' : '') + '>' + esc9(name) + '</option>').join('');
+  function macroForm9(b) { // the open block's fields
+    return MACRO_BLOCKS9[b.t].f.map((f) => {
+      if (f.type === 'cond') return b.c.map((x, i) => '<div class="mc-cond" data-c="' + i + '">' + (i ? '<select data-f="j" aria-label="Joined by">' + macroOpts9([['and', 'and'], ['or', 'or'], ['xor', 'either, not both']], x.j) + '</select>' : '') +
+        '<select data-f="v" aria-label="What to look at">' + macroGroups9(x.v) + '</select><div><select data-f="op" aria-label="Compared">' + macroOpts9(Object.keys(MACRO_OPS9).map((o) => [o, MACRO_OPS9[o][0]]), x.op) + '</select>' +
+        '<input data-f="n" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Number" value="' + attr9(x.n) + '"><small data-now="' + x.v + '"></small>' + (b.c.length > 1 ? '<button type="button" data-act="uncond" aria-label="Remove this condition">\u00d7</button>' : '') + '</div></div>').join('') +
+        (b.c.length < MACRO9.conds ? '<button type="button" class="wide" data-act="cond">+ Condition</button>' : '');
+      if (f.type === 'pick') return '<label>' + f.name + '<select data-k="' + f.k + '">' + macroOpts9(f.opts(), b[f.k]) + '</select></label>';
+      if (f.type === 'flag') return '<button type="button" class="mc-flag" data-act="flag" data-k="' + f.k + '" aria-pressed="' + !!b[f.k] + '">' + f.name + '</button>';
+      return '<label>' + f.name + '<input data-k="' + f.k + '" type="text" autocapitalize="' + (f.type === 'text' ? 'sentences' : 'off') + '" autocomplete="off" spellcheck="false" maxlength="' + MACRO9.text + '" value="' + attr9(b[f.k]) + '"></label>';
+    }).join('');
+  }
+  // ---- moving things about
+  function macroBefore9(b, i) { let k = i - 1; while (k >= 0 && (b[k].d > b[i].d || (b[k].d === b[i].d && macroBranch9(b[k])))) k--; return k >= 0 && b[k].d === b[i].d ? k : -1; } // the block above at the same depth, or -1
+  function macroMove9(b, i, act) { // the block's new place, or -1 when it can't
+    if (macroBranch9(b[i])) return -1;
+    const e = macroUnit9(b, i), d = b[i].d, up = macroBefore9(b, i), size = e - i;
+    const put = (at, by) => { const x = b.splice(i, size); x.forEach((y) => { y.d += by; }); if (at > i) at -= size; b.splice(at, 0, ...x); return at; };
+    if (act === 'up') { if (up >= 0) return put(up, 0); if (!d) return -1; let p = i - 1; while (b[p].d >= d) p--; if (macroBranch9(b[p])) return put(p, 0); return put(p, -1); } // past the top of its box: above it, or into the branch before
+    if (act === 'down') {
+      if (e < b.length && b[e].d === d) return put(macroUnit9(b, e), 0);
+      if (!d) return -1;
+      if (macroBranch9(b[e]) && b[e].d === d - 1) return put(e + 1, 0); // into the next branch
+      return put(e, -1);
+    }
+    if (act === 'in') { if (up < 0 || !macroBox9(b[up])) return -1; if (Math.max(...b.slice(i, e).map((x) => x.d + (macroBox9(x) ? 1 : 0))) >= MACRO9.deep) return -1; return put(i, 1); }
+    if (act === 'out') { if (!d) return -1; let p = i - 1; while (b[p].d >= d) p--; while (macroBranch9(b[p])) { p--; while (b[p].d > d - 1) p--; } return put(macroUnit9(b, p), -1); }
+    return -1;
+  }
+  const macroCan9 = (b, i, act) => macroMove9(b.map((x) => ({ ...x })), i, act) >= 0;
+  function macroPlace9(b, t) { // where a new block goes: inside the box that is open, or under the block that is open, or at the end
+    const i = macroPick9; let at = b.length, d = 0;
+    if (b[i]) { const box = macroBox9(b[i]) && b[i].d < MACRO9.deep; at = box ? macroEnd9(b, i) : macroUnit9(b, i); d = b[i].d + (box ? 1 : 0); }
+    if (t && macroBox9({ t }) && d >= MACRO9.deep) return null;
+    return { at, d };
+  }
+  function macroChanged9(pick) { macroEdits9++; if (pick !== undefined) macroPick9 = pick; macroDrawn9 = ''; saveGame(); refreshMacros9(); }
+  const macroSure9 = (act) => { const ok = macroArmed9.act === act && Date.now() - macroArmed9.at < 2500; macroArmed9 = ok ? { act: '', at: 0 } : { act, at: Date.now() }; return ok; };
+  function macroAct9(act, el) {
+    const M = macroShown9(), b = M.b, i = macroPick9, x = b[i];
+    if (act === 'add') { if (b.length >= MACRO9.blocks) toast('A macro holds at most ' + MACRO9.blocks + ' blocks', 2500, true); else macroSheet9 = 'add'; macroDrawn9 = ''; refreshMacros9(); return; }
+    if (!x) return;
+    if (act === 'delete') {
+      const e = x.t === 'if' ? macroUnit9(b, i) : macroEnd9(b, i);
+      if (e - i > 1 && !macroSure9('delete')) { setText(el, 'Delete ' + (e - i) + '?'); return; }
+      b.splice(i, e - i); macroChanged9(-1);
+    } else if (act === 'copy') {
+      const e = macroUnit9(b, i); if (b.length + e - i > MACRO9.blocks) { toast('A macro holds at most ' + MACRO9.blocks + ' blocks', 2500, true); return; }
+      b.splice(e, 0, ...JSON.parse(JSON.stringify(b.slice(i, e)))); macroChanged9(e);
+    } else if (act === 'save') { macroSheet9 = 'save'; macroScope9 = 'this'; refreshMacros9(); }
+    else if (act === 'group') { const e = macroUnit9(b, i); if (b.length >= MACRO9.blocks || b.slice(i, e).some((y) => y.d + (macroBox9(y) ? 1 : 0) >= MACRO9.deep)) { toast('There is no room for a group here', 2500, true); return; } b.slice(i, e).forEach((y) => y.d++); b.splice(i, 0, freshBlock9('group', x.d - 1)); macroChanged9(i); }
+    else if (act === 'elif' || act === 'else') {
+      const at = act === 'else' ? (() => { let k = macroEnd9(b, i); while (macroBranch9(b[k]) && b[k].d === x.d) k = macroEnd9(b, k); return k; })() : macroEnd9(b, i);
+      if (b.length >= MACRO9.blocks) return; b.splice(at, 0, freshBlock9(act, x.d)); macroChanged9(at);
+    } else if (act === 'cond') { x.c.push(freshCond9()); macroChanged9(); }
+    else if (act === 'uncond') { x.c.splice(+el.closest('[data-c]').dataset.c, 1); macroChanged9(); }
+    else if (act === 'flag') { x[el.dataset.k] = !x[el.dataset.k]; macroChanged9(); }
+    else { const to = macroMove9(b, i, act); if (to >= 0) macroChanged9(to); }
+  }
+  // ---- the page
+  const macroHasElse9 = (b, i) => { let k = macroEnd9(b, i); while (b[k] && b[k].t === 'elif' && b[k].d === b[i].d) k = macroEnd9(b, k); return !!b[k] && b[k].t === 'else' && b[k].d === b[i].d; };
+  function drawMacroList9() {
+    const M = macroShown9(), b = M.b, held = macroHeld9(), list = $('mc-list9');
+    if (!b.length) { list.innerHTML = '<li class="empty"><b>This macro is empty</b><p>Blocks run from top to bottom. Add the first one, or start from an example.</p><button type="button" data-sheet="examples">Examples</button></li>'; return; }
+    list.innerHTML = b.map((x, i) => {
+      const f = MACRO_BLOCKS9[x.t], open = i === macroPick9 && !held, why = f.on ? f.on() : '', tool = (act, name, d) => '<button type="button" data-act="' + act + '" aria-label="' + name + '"' + (macroCan9(b, i, act) ? '' : ' disabled') + '>' + macroIcon9(d) + '</button>';
+      return '<li data-i="' + i + '" style="--d:' + x.d + '" class="' + [open ? 'open' : '', f.box ? 'box' : '', x.t === 'note' ? 'note' : ''].filter(Boolean).join(' ') + '"><button type="button" class="mc-row" data-pick aria-expanded="' + open + '"><span>' + esc9(macroText9(x)) + (why ? '<small>' + why + '</small>' : '') + '</span></button>' +
+        (open ? '<div class="mc-form">' + macroForm9(x) + '</div><div class="mc-tools">' + (macroBranch9(x) ? '' : tool('up', 'Move up', 'M12 19V5M6 11l6-6 6 6') + tool('down', 'Move down', 'M12 5v14M6 13l6 6 6-6') + tool('out', 'Move out', 'M19 12H5M11 6l-6 6 6 6') + tool('in', 'Move into the block above', 'M5 12h14M13 6l6 6-6 6') + '<button type="button" data-act="copy">Copy</button>') + '<button type="button" data-act="delete">Delete</button></div>' +
+          (macroBranch9(x) ? '' : '<div class="mc-tools"><button type="button" data-act="group">Put in a group</button><button type="button" data-act="save">Save to my blocks</button></div>') + (x.t === 'if' || x.t === 'elif' ? '<div class="mc-tools"><button type="button" data-act="elif">+ Else if</button>' + (macroHasElse9(b, i) ? '' : '<button type="button" data-act="else">+ Else</button>') + '</div>' : '') : '') + '</li>';
+    }).join('');
+  }
+  const MACRO_SCOPES9 = { this: 'This block and what is inside it', down: 'This block and those under it', all: 'The whole macro' };
+  let macroScope9 = 'this', macroMine9 = 0;
+  function macroScopeBlocks9(k) {
+    const b = macroShown9().b, i = macroPick9; if (k === 'all' || !b[i]) return b;
+    let e = macroUnit9(b, i); if (k === 'down') while (e < b.length && b[e].d === b[i].d && !macroBranch9(b[e])) e = macroUnit9(b, e);
+    return b.slice(i, e);
+  }
+  function drawMacroSheet9() {
+    const s = $('mc-sheet9'), M = macroShown9(), head = (t) => '<header><h3>' + t + '</h3><button type="button" data-close>Close</button></header>', kind = macroSheet9;
+    s.hidden = !kind; if (!kind) return;
+    if (kind === 'add') {
+      const groups = [], x = M.b[macroPick9], at = macroPlace9(M.b);
+      Object.values(MACRO_BLOCKS9).forEach((f) => { if (!f.g || (f.seen && !f.seen())) return; let g = groups.find((y) => y[0] === f.g); if (!g) groups.push(g = [f.g, []]); g[1].push(f); });
+      s.innerHTML = head('Add a block') + '<p class="how">' + (x ? 'It goes ' + (at.d > x.d ? 'inside' : 'under') + ' \u201c' + esc9(macroText9(x)) + '\u201d.' : 'It goes at the end. To add in the middle, open the block above first.') + '</p>' +
+        (macroSaved9().length ? '<h4>My blocks</h4><div class="mc-kinds one">' + macroSaved9().map((y, i) => '<div class="mc-mine"><button type="button" data-mine="' + i + '"><b>' + esc9(y.name) + '</b><small>' + plural9(y.b.length, 'block') + ': ' + esc9(y.b.slice(0, 3).map(macroText9).join(' \u00b7 ')) + '</small></button><button type="button" data-edit="' + i + '" aria-label="Rename or delete ' + attr9(y.name) + '">Edit</button></div>').join('') + '</div>' : '') +
+        groups.map(([g, list]) => '<h4>' + g + '</h4><div class="mc-kinds">' + list.map((f) => '<button type="button" data-new="' + f.t + '"><b>' + f.name + '</b><small>' + f.what + (f.on && f.on() ? '. ' + f.on() : '') + '</small></button>').join('') + '</div>').join('');
+    } else if (kind === 'save') {
+      const n = Object.keys(MACRO_SCOPES9).map((k) => [k, macroScopeBlocks9(k)]), x = M.b[macroPick9];
+      s.innerHTML = head('Save to my blocks') + '<p class="how">Saved blocks are under Add a block, in every macro. Using them puts in a copy, in a group with this name.</p><label>Name<input id="mc-label9" type="text" maxlength="' + MACRO9.name + '" autocomplete="off" value="' + attr9(x.t === 'group' ? x.s.slice(0, MACRO9.name) : '') + '"></label><h4>What to save</h4>' +
+        n.map(([k, l]) => '<button type="button" class="mc-flag" data-scope="' + k + '" aria-pressed="' + (k === macroScope9) + '">' + MACRO_SCOPES9[k] + ' (' + plural9(l.length, 'block') + ')</button>').join('') + '<button type="button" class="wide go" data-more="keep">Save</button>';
+    } else if (kind === 'mine') {
+      const y = macroSaved9()[macroMine9];
+      s.innerHTML = head('Saved blocks') + '<label>Name<input id="mc-label9" type="text" maxlength="' + MACRO9.name + '" autocomplete="off" value="' + attr9(y.name) + '"></label><ol class="mc-look">' + y.b.map((z) => '<li style="--d:' + z.d + '">' + esc9(macroText9(z)) + '</li>').join('') + '</ol><button type="button" class="wide" data-more="forget">Delete from my blocks</button>';
+    } else if (kind === 'more') {
+      s.innerHTML = head('Macro ' + (G9.macros.pick + 1)) + '<label>Name<input id="mc-name9" type="text" maxlength="' + MACRO9.name + '" autocomplete="off" value="' + attr9(M.name) + '"></label>' +
+        '<button type="button" class="mc-flag" data-more="start" aria-pressed="' + (G9.macros.start === G9.macros.pick) + '">Start it when the game opens</button><button type="button" class="mc-flag" data-more="follow" aria-pressed="' + !!G9.macros.follow + '">Scroll to the block being run</button>' +
+        '<button type="button" class="wide" data-sheet="examples">Examples</button><button type="button" class="wide" data-sheet="code">Copy or paste as text</button><button type="button" class="wide" data-sheet="log">Log</button><button type="button" class="wide" data-more="clear"' + (M.b.length ? '' : ' disabled') + '>Clear this macro</button>';
+    } else if (kind === 'examples') {
+      s.innerHTML = head('Examples') + '<p class="how">An example replaces the blocks of macro ' + (G9.macros.pick + 1) + '. Change it as you like.</p><div class="mc-kinds one">' + MACRO_EXAMPLES9.map((e, i) => (e[3] && !e[3]() ? '' : '<button type="button" data-example="' + i + '"><b>' + e[0] + '</b><small>' + e[1] + '</small></button>')).join('') + '</div>';
+    } else if (kind === 'code') {
+      s.innerHTML = head('As text') + '<p class="how">Copy this to share the macro, or paste one over it and press Load.</p><textarea id="mc-code9" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Macro as text">' + esc9(M.b.length ? macroCode9(M) : '') + '</textarea><p class="how" id="mc-codesays9" role="status"></p><div class="two"><button type="button" class="wide" data-more="copy">Copy</button><button type="button" class="wide go" data-more="load">Load</button></div>';
+    } else {
+      s.innerHTML = head('Log') + '<ol class="mc-log">' + (macroLog9.length ? macroLog9.slice().reverse().map(([t, x]) => '<li><time>' + fmtTime9(Math.max(0, G9.clock.all - t)) + ' ago</time><span>' + esc9(x) + '</span></li>').join('') : '<li><span>Nothing has run since the game opened.</span></li>') + '</ol>';
+    }
+    s.scrollTop = 0;
+  }
+  function macroStatus9() {
+    const R = macroRun9(); if (!R) return 'Not running';
+    const M = macroList9()[R.m], i = macroProg9()[R.pc], x = M.b[i], where = R.m === G9.macros.pick ? '' : (R.m + 1) + ': ' + M.name + ' \u00b7 ';
+    return where + (R.paused ? 'Paused \u00b7 ' : '') + (x ? 'block ' + (i + 1) + ' of ' + M.b.length : 'starting') + (M.mode === 'once' ? '' : ' \u00b7 pass ' + formatInsight(R.pass)) + ' \u00b7 ' + fmtTime9(Math.floor(R.age)) + (R.why ? ' \u00b7 ' + R.why[0].toLowerCase() + R.why.slice(1) : '');
+  }
+  function refreshMacros9() {
+    const M = macroShown9(), R = macroRun9(), held = macroHeld9(), own = macrosOwned9();
+    $('mc-lock9').hidden = own; ['mc-body9', 'mc-more9'].forEach((id) => { $(id).hidden = !own; }); if (!own) { $('mc-sheet9').hidden = true; return; }
+    setText($('mc-state9'), macroStatus9());
+    const go = $('mc-go9'), pause = $('mc-pause9');
+    setText(go, R && held ? 'Stop' : 'Start'); go.disabled = !held && !M.b.length; pause.hidden = !held; setText(pause, R && R.paused ? 'Resume' : 'Pause');
+    const key = [G9.macros.pick, macroEdits9, macroPick9, held, R ? R.m : -1, macroSheet9, macroMine9, macroSaved9().length, M.mode, macroList9().map((m) => m.name + (m.b.length ? 1 : 0)).join('|')].join();
+    if (key !== macroDrawn9) {
+      const keep = $('mc-list9').scrollTop, f = document.activeElement, had = f && f.closest('#mc-list9') ? [f.dataset.act, f.hasAttribute('data-pick')] : null;
+      macroDrawn9 = key; macroNow9 = -2;
+      $('mc-slots9').innerHTML = macroList9().map((m, i) => '<button type="button" data-slot="' + i + '" aria-pressed="' + (i === G9.macros.pick) + '" class="' + (R && R.m === i ? 'run' : '') + '" aria-label="' + attr9('Macro ' + (i + 1) + ', ' + m.name + (R && R.m === i ? ', running' : '')) + '">' + (i + 1) + '</button>').join('');
+      setText($('mc-title9'), M.name);
+      document.querySelectorAll('#mc-modes9 button').forEach((x) => { x.setAttribute('aria-pressed', String(x.dataset.mode === M.mode)); x.disabled = held; });
+      drawMacroList9(); $('mc-list9').scrollTop = keep; drawMacroSheet9();
+      const add = $('mc-add9'); add.disabled = held; setText(add, held ? 'Stop the macro to change it' : 'Add a block');
+      const open = $('mc-list9').querySelector('.open'); if (open) { open.scrollIntoView({ block: 'nearest' }); if (had) { const t = had[1] ? open.querySelector('[data-pick]') : had[0] && open.querySelector('[data-act="' + had[0] + '"]'); if (t) t.focus({ preventScroll: true }); } }
+    }
+    const now = held ? macroProg9()[R.pc] : -1;
+    if (now !== macroNow9) {
+      macroNow9 = now; $('mc-list9').querySelectorAll('.now').forEach((x) => x.classList.remove('now'));
+      const li = now >= 0 && $('mc-list9').querySelector('[data-i="' + now + '"]'); if (li) { li.classList.add('now'); if (G9.macros.follow) li.scrollIntoView({ block: 'nearest' }); }
+    }
+    $('mc-list9').querySelectorAll('[data-now]').forEach((el) => setText(el, 'now ' + macroShow9(big9(MACRO_VALUE9[el.dataset.now].get()).save())));
+  }
+  function refreshMacroHome9() { // the button under the board
+    const b = $('macro-home9'), R = macroRun9(); b.hidden = !macrosOwned9(); if (b.hidden) return;
+    b.classList.toggle('on', !!R && !R.paused); setText(b, !R ? 'Macros' : R.paused ? 'Paused' : 'Macro ' + (R.m + 1)); b.setAttribute('aria-label', !R ? 'Macros' : 'Macro ' + (R.m + 1) + (R.paused ? ', paused' : ', running')); // short: the Rewrite button sits beside it
+  }
+  $('macro-home9').addEventListener('click', () => showView9('macros'));
+  $('mc-more9').addEventListener('click', () => { macroSheet9 = macroSheet9 ? '' : 'more'; refreshMacros9(); });
+  $('mc-slots9').addEventListener('click', (e) => { const b = e.target.closest('[data-slot]'); if (!b) return; G9.macros.pick = +b.dataset.slot; macroPick9 = -1; $('mc-list9').scrollTop = 0; refreshMacros9(); });
+  $('mc-modes9').addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (!b || macroHeld9()) return; macroShown9().mode = b.dataset.mode; macroChanged9(); });
+  $('mc-go9').addEventListener('click', () => { if (macroHeld9()) stopMacro9('stopped'); else { macroPick9 = -1; startMacro9(G9.macros.pick); } saveGame(); refreshMacros9(); });
+  $('mc-pause9').addEventListener('click', () => { pauseMacro9(); saveGame(); refreshMacros9(); });
+  $('mc-add9').addEventListener('click', () => macroAct9('add'));
+  $('mc-list9').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.sheet) { macroSheet9 = b.dataset.sheet; refreshMacros9(); return; }
+    if (macroHeld9()) { toast('Stop the macro to change it', 2000, true); return; }
+    if (b.dataset.pick !== undefined) { const i = +b.closest('li').dataset.i; macroPick9 = macroPick9 === i ? -1 : i; refreshMacros9(); return; }
+    if (b.dataset.act) macroAct9(b.dataset.act, b);
+  });
+  $('mc-list9').addEventListener('change', (e) => { // a field: kept if it makes sense, put back if not
+    const el = e.target, x = macroShown9().b[macroPick9]; if (!x || macroHeld9()) return;
+    if (el.dataset.f) {
+      const c = x.c[+el.closest('[data-c]').dataset.c];
+      if (el.dataset.f === 'n') { const n = macroNumber9(el.value); if (n === null) toast('Type a number, such as 5000 or 1e90', 2500, true); else c.n = n; } else c[el.dataset.f] = el.value;
+    } else if (el.dataset.k) {
+      const f = MACRO_BLOCKS9[x.t].f.find((y) => y.k === el.dataset.k);
+      if (f.type === 'num' && macroNumber9(el.value) === null) toast('Type a number, such as 5000 or 1e90', 2500, true); else x[f.k] = macroField9(f, el.value);
+    }
+    macroChanged9();
+  });
+  $('mc-list9').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.target.blur(); });
+  function macroReplace9(got) { const L = macroList9(), i = G9.macros.pick; if (macroHeld9()) stopMacro9('stopped'); L[i] = { name: got.name || L[i].name, mode: got.mode, b: got.b }; macroSheet9 = ''; macroChanged9(-1); }
+  $('mc-sheet9').addEventListener('change', (e) => { if (e.target.id === 'mc-label9' && macroSheet9 === 'mine') { macroSaved9()[macroMine9].name = e.target.value.trim().slice(0, MACRO9.name) || 'Saved'; saveGame(); } if (e.target.id === 'mc-name9') { macroShown9().name = e.target.value.trim().slice(0, MACRO9.name) || 'Macro ' + (G9.macros.pick + 1); saveGame(); refreshMacros9(); } });
+  $('mc-sheet9').addEventListener('click', (e) => {
+    const b = e.target.closest('button'), M = macroShown9(); if (!b || b.disabled) return; const act = b.dataset.more;
+    if (b.dataset.close !== undefined) { macroSheet9 = macroSheet9 === 'mine' ? 'add' : ''; refreshMacros9(); }
+    else if (b.dataset.edit) { macroMine9 = +b.dataset.edit; macroSheet9 = 'mine'; refreshMacros9(); }
+    else if (b.dataset.scope) { macroScope9 = b.dataset.scope; $('mc-sheet9').querySelectorAll('[data-scope]').forEach((y) => y.setAttribute('aria-pressed', String(y === b))); }
+    else if (b.dataset.mine) {
+      const p = macroPlace9(M.b), x = macroUse9(+b.dataset.mine, p.d);
+      if (!x || M.b.length + x.length > MACRO9.blocks) { toast(x ? 'A macro holds at most ' + MACRO9.blocks + ' blocks' : 'That is as deep as blocks can go', 2500, true); return; }
+      M.b.splice(p.at, 0, ...x); macroSheet9 = ''; macroChanged9(p.at);
+    } else if (act === 'keep') {
+      const name = $('mc-label9').value.trim().slice(0, MACRO9.name); if (!name) { toast('Give it a name first', 2000, true); $('mc-label9').focus(); return; }
+      if (macroSaved9().length >= MACRO9.saved) { toast('You can keep ' + MACRO9.saved + ' saved blocks. Delete one first', 3000, true); return; }
+      if (!macroKeep9(name, macroScopeBlocks9(macroScope9))) { toast('There is nothing in it to save', 2500, true); return; }
+      macroSheet9 = ''; saveGame(); refreshMacros9(); toast(name + ' is under Add a block', 2500, true);
+    } else if (act === 'forget') { if (!macroSure9('forget')) { setText(b, 'Tap again to delete it'); return; } macroSaved9().splice(macroMine9, 1); macroSheet9 = 'add'; saveGame(); refreshMacros9(); }
+    else if (b.dataset.sheet) { macroSheet9 = b.dataset.sheet; refreshMacros9(); }
+    else if (b.dataset.new) {
+      const p = macroPlace9(M.b, b.dataset.new); if (!p) { toast('That is as deep as blocks can go', 2500, true); return; }
+      M.b.splice(p.at, 0, freshBlock9(b.dataset.new, p.d)); macroSheet9 = ''; macroChanged9(p.at);
+    } else if (b.dataset.example) {
+      if (M.b.length && !macroSure9('example' + b.dataset.example)) { b.querySelector('small').textContent = 'Tap again to replace the blocks of this macro'; return; }
+      macroReplace9(macroRead9(MACRO_EXAMPLES9[+b.dataset.example][2]()));
+    } else if (act === 'start') { G9.macros.start = G9.macros.start === G9.macros.pick ? -1 : G9.macros.pick; b.setAttribute('aria-pressed', String(G9.macros.start === G9.macros.pick)); saveGame(); }
+    else if (act === 'follow') { G9.macros.follow = !G9.macros.follow; b.setAttribute('aria-pressed', String(G9.macros.follow)); saveGame(); }
+    else if (act === 'clear') { if (!macroSure9('clear')) { setText(b, 'Tap again to clear it'); return; } macroReplace9({ name: 'Macro ' + (G9.macros.pick + 1), mode: 'once', b: [] }); }
+    else if (act === 'copy') { const t = $('mc-code9'), says = (x) => setText($('mc-codesays9'), x), old = () => { t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} says(ok ? 'Copied' : 'Couldn\u2019t copy. Select the text and copy it yourself.'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(() => says('Copied'), old); else old(); }
+    else if (act === 'load') { const got = macroRead9($('mc-code9').value); if (got.error) { setText($('mc-codesays9'), got.error); return; } if (M.b.length && !macroSure9('load')) { setText(b, 'Tap again to replace'); return; } macroReplace9(got); toast('Loaded ' + plural9(got.b.length, 'block'), 2000, true); }
+  });
   // =====================================================================
   //  THE MARGIN'S PAGE: the seven pages, or the one that is open, on one tab; the Errata tree on the other.
   // =====================================================================
@@ -7335,7 +7991,7 @@
   function rollCollect9() { // one hand-solved 4x4
     const found = COLLECT9.filter((c) => Math.random() < findChance9(c));
     if (!found.length) return;
-    found.forEach((c) => { G9.collection[c.id] = collected9(c) + 1; });
+    found.forEach((c) => { G9.collection[c.id] = collected9(c) + 1; logRun9('co', c.id, -1, '', G9.collection[c.id]); });
     checkAchievements9(); touch9(); saveGame();
     const best = found.sort((a, b) => b.odds - a.odds)[0];
     showFind9(best, found.length - 1);
@@ -7374,6 +8030,7 @@
     return n;
   }
   function newPuzzle4() {
+    logStart9('four');
     const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }, sol = Array(16).fill(0);
     (function fill(p) { if (p === 16) return true; for (const d of mix([1, 2, 3, 4])) if (!sol.some((v, q) => v === d && sees4(p, q))) { sol[p] = d; if (fill(p + 1)) return true; } sol[p] = 0; return false; })(0);
     const g = sol.slice();
@@ -7406,7 +8063,7 @@
     addInsight9(got);
     streak4 = Math.min(FOUR9.max, +(streak4 + FOUR9.step).toFixed(2)); streakAt4 = Date.now();
     G9.counts.streakTop = Math.max(G9.counts.streakTop || 0, streak4);
-    G9.counts.fours = (G9.counts.fours || 0) + 1;
+    G9.counts.fours = (G9.counts.fours || 0) + 1; logRun9('ff', '', logTook9('four'), 'four');
     rollCollect9();
     touch9();
     const note = $('four-gain9');
@@ -7547,7 +8204,7 @@
   // Best challenge times go on the same line, one field per challenge (ch_<id>, in seconds); a challenge never finished has no field,
   // so its list only shows players who finished it.
   let lbNoFours9 = false; // the Firestore rules refused the 4x4 count: leave it out, so boards and times still go up
-  const lbTimes9 = () => { // the best times ever: ch_<id>. Times set with Practised Hand stay off it
+  const lbTimes9 = () => { // the best times ever: ch_<id>. Times set with Practised Hand, until v138, stay off it
     const out = {}, T = G9.times, cb = G9.challengeBest || {}, put = (k, t) => { if (t > 0 && t < Infinity) out[k] = Math.round(t * 1000) / 1000; };
     CHALLENGES9.forEach((c) => { put('ch_' + c.id, T.hand[c.id] ? T.own[c.id] : Math.min(T.own[c.id] || Infinity, cb[c.id] || Infinity)); });
     TRIALS9.forEach((t) => { if (G9.origin.best[t.id]) put('cc_' + t.id, G9.origin.best[t.id]); else if (trialAll9(t)) put('cc_' + t.id, G9.trials.time[t.id]); }); // Compile challenges: all five tiers together, as finished before the first Origin
@@ -7773,7 +8430,7 @@
     sdBusy9 = false; sdDrawn9 = ''; drawSudoku9();
   }
   function sdSolved9() {
-    const s = G9.sudoku; s.end = Date.now();
+    const s = G9.sudoku; s.end = Date.now(); logRun9('dl', s.day, (s.end - s.start) / 1000, '', s.ranked ? 'ranked' : 'unranked');
     s.streak = s.last === sdPrev9(s.day) ? s.streak + 1 : 1; s.last = s.day;
     if (s.paid < s.day) { s.paid = s.day; G9.ink += SUDOKU_MERITS9; }
     sdTry9 = 0; saveGame(); refreshPerks9(); sdSend9();
@@ -7859,7 +8516,7 @@
   // =====================================================================
   const TL_EVERY9 = 5 * 60 * 1000, tlSent9 = { at: 0, n: -1, all: 0 };
   async function submitTimeline9() {
-    const n = Object.keys(G9.marks).length + G9.log.rows.length;
+    const n = Object.keys(G9.marks).length + ',' + logTotal9(G9.log);
     if (!LIVE9 || savingOff || mode !== 'nine' || !settings.lbName || !lockHeld9() || navigator.onLine === false || Date.now() - tlSent9.at < TL_EVERY9) return;
     if (n === tlSent9.n && G9.clock.all - tlSent9.all < 3600) return; // a new milestone or run in the log, or an hour more on the clock
     tlSent9.at = Date.now();
@@ -7913,21 +8570,39 @@
   }
   const logVersion9 = (log, t) => { let v = ''; for (const x of log.vers || []) if (x[1] <= t) v = x[0]; return v; }; // the version played at that time
   const logDate9 = (s) => (s > 0 ? new Date(s * 1000).toISOString().slice(0, 19).replace('T', ' ') : ''); // UTC
+  // The name behind each id, for the files. A list missing here only leaves the name empty; the row is there either way.
+  const LOG_LISTS9 = { ch: CHALLENGES9, cx: CHALLENGES9, tr: TRIALS9, tx: TRIALS9, te: TECHS9, lv: TECHS9, rl: TECHS9, tb: TREE9, va: VARIANTS9, cu: COMPILE_UPS9, mu: MARGIN_UPS9, ru: RECALL_UPS9, le: ORIGIN_LESSONS9, ld: ORIGIN_LESSONS9, sb: BOOSTS9, sk: SKINS9, ac: ACHIEVEMENTS9, co: COLLECT9 };
+  function logName9(kind, id) {
+    const [a, b] = String(id).split('.'), list = LOG_LISTS9[kind], x = list && list.find((d) => String(d.id) === a);
+    if (x) return x.name + (b ? ' ' + b : '');
+    if (kind === 'rt') return (REFACTOR_BOOSTS9[a] || {}).name || '';
+    if (kind === 'se') return (SETTERS9[a - 1] || {}).name || '';
+    if (kind === 'af') return (CABINETS9[a - 1] || {}).name ? CABINETS9[a - 1].name + ', file ' + b : '';
+    if (kind === 'pg') return MARGIN_PAGES9.includes(+a) ? marginName9(+a) : '';
+    if (/^(mc|ml|rd|rr)$/.test(kind)) return (RECALL9.MEMORIES[a] || {}).name ? RECALL9.MEMORIES[a].name + ', depth ' + (+b + 1) : '';
+    if (kind === 'or') return +a ? 'Opened room ' + a : 'Opened no room';
+    return '';
+  }
+  const LOG_HEAD9 = ['Player', 'DEV unlocked', 'Version'];
   function runsTable9() {
-    const out = [['Player', 'DEV unlocked', 'Version', 'What', 'Which', 'Day', 'Total seconds', 'Seconds open', 'Date (UTC)', 'Took (s)', 'Took, open (s)', 'Origins', 'Compiles', 'During tier', 'Room headed for', 'Extra']];
-    for (const p of tlLogs9()) for (const row of p.log.rows) {
-      const [kind, id, all, open, date, took, tookOpen, where, extra] = String(row).split(','), [, o, c, , t, , h] = /^(\d+)\.(\d+)(@([^#]*))?(#(\d+))?/.exec(where) || [];
-      out.push([p.name, p.dev, logVersion9(p.log, +all), LOG_KINDS9[kind] || kind, id, (all / 86400).toFixed(2), all, open, logDate9(+date), took === '-1' ? '' : took, tookOpen === '-1' ? '' : tookOpen, o, c, t, h, extra]);
+    const out = [[...LOG_HEAD9, 'What', 'Which', 'Name', 'Attempt', 'Day', 'Total seconds', 'Seconds open', 'Date (UTC)', 'Took (s)', 'Took, open (s)', 'Origins', 'Compiles', 'Rewrites this Compile', 'Boards a second (log10)', 'During tier', 'Room headed for', 'Extra']];
+    for (const p of tlLogs9()) for (const row of (p.log.book || []).flatMap((t) => String(t).split('\n')).concat(p.log.rows)) {
+      const [kind, id, all, open, date, took, tookOpen, where, extra, nth, bps, rw] = String(row).split(','), [, o, c, , t, , h] = /^(\d+)\.(\d+)(@([^#]*))?(#(\d+))?/.exec(where) || [];
+      out.push([p.name, p.dev, logVersion9(p.log, +all), LOG_KINDS9[kind] || kind, id, logName9(kind, id), nth, (all / 86400).toFixed(2), all, open, logDate9(+date), took === '-1' ? '' : took, tookOpen === '-1' ? '' : tookOpen, o, c, rw, bps, t, h, extra]);
     }
     return out;
   }
-  function daysTable9() { // one row a day for the player's state, then one for each kind of run that day
-    const out = [['Player', 'DEV unlocked', 'Version', 'Day', 'Date (UTC)', 'Visits', 'What', 'Which', 'How many', 'Average (s)', 'Shortest (s)', 'Longest (s)', ...LOG_STATE9]];
-    for (const p of tlLogs9()) for (const x of p.log.old.map((t) => { try { return JSON.parse(t); } catch (_) { return null; } }).concat(p.log.days)) {
-      if (!x || !x.s) continue;
-      const head = [p.name, p.dev, logVersion9(p.log, x.d * 86400 + 86399), x.d + 1, logDate9(x.date)];
-      out.push([...head, x.visits, 'Day', '', '', '', '', '', ...(x.v || [])]);
-      for (const k in x.s) { const [kind, id] = k.split(','), a = x.s[k]; out.push([...head, '', (LOG_KINDS9[kind] || kind) + (/@$/.test(k) ? ', in a Compile challenge' : ''), id.replace('@', ''), a[0], a[2] < 0 ? '' : logRound9(a[1] / a[0]), a[2] < 0 ? '' : a[2], a[3] < 0 ? '' : a[3]]); }
+  function daysTable9() { // for each player: what was bought over the whole game, then one row a day for the player's state and one for each kind of run that day
+    const out = [[...LOG_HEAD9, 'Day', 'Date (UTC)', 'Visits', 'What', 'Which', 'Name', 'How many', 'Average (s)', 'Shortest (s)', 'Longest (s)', ...LOG_STATE9]];
+    const sums = (head, s) => { for (const k in s) { const [kind, id] = k.split(','), a = s[k], w = id.replace('@', ''); out.push([...head, '', (LOG_KINDS9[kind] || kind) + (/@$/.test(k) ? ', in a Compile challenge' : ''), w, logName9(kind, w), a[0], a[2] < 0 ? '' : logRound9(a[1] / a[0]), a[2] < 0 ? '' : a[2], a[3] < 0 ? '' : a[3]]); } };
+    for (const p of tlLogs9()) {
+      sums([p.name, p.dev, '', 'All', ''], p.log.sum || {});
+      for (const x of p.log.old.map((t) => { try { return JSON.parse(t); } catch (_) { return null; } }).concat(p.log.days)) {
+        if (!x || !x.s) continue;
+        const head = [p.name, p.dev, logVersion9(p.log, x.d * 86400 + 86399), x.d + 1, logDate9(x.date)];
+        out.push([...head, x.visits, 'Day', '', '', '', '', '', '', ...(x.v || [])]);
+        sums(head, x.s);
+      }
     }
     return out;
   }
@@ -8191,7 +8866,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 137; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 138; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -8251,6 +8926,7 @@
     if (f.rewrite.earned === undefined || (!f.rewrite.earned && f.rewrite.count)) f.rewrite.earned = f.rewrite.count; // before v83
     if (d.nine.G.pastBoards === undefined) { f.pastBoards = f.allBoards; f.rewriteBoards = 0; } // saves before v77: one running total
     // v111: these are Big9 now; saves keep them as "m|e" (older saves as plain numbers), so both are read back
+    if (d.nine.G.archive && !d.nine.G.archive.bulk) f.archive.retunes = 20 * (f.archive.retunes || 0); // before v138 a Retune counted as one, and the goals were 20 times lower
     f.boards = big9(f.boards); f.rewriteTop = Big9.max(big9(f.rewriteTop), f.boards); f.refactor.earned = big9(f.refactor.earned);
     for (const k in f.refactor.xp) f.refactor.xp[k] = big9(f.refactor.xp[k]);
     for (const k in f.mastery) f.mastery[k] = big9(f.mastery[k]);
@@ -8260,11 +8936,14 @@
     delete f.boosts.challenge;
     const keen = f.rewrite.levels.keen || 0; // Keen Eye had three levels until v120: the 2nd cost 10 Rw and the 3rd 100, and both come back
     if (keen > 1) { f.rewrite.levels.keen = 1; f.rewrite.points = big9(f.rewrite.points).add(keen > 2 ? 110 : 10); }
-    G9 = f;
+    G9 = f; casesLoad9(); macroLoad9();
     insight9 = Big9.of(d.nine.insight || 0); // a number in saves before v79
     owned9.clear(); d.nine.owned.forEach((id) => owned9.add(id)); owned9.add('singles');
     touch9();
     if (d.nine.G.marks === undefined) beginMarks9();
+    safe9('play log', logFiles9);
+    if (d.nine.G.marks !== undefined && d.version < GAME_VERSION9) MARKS9.forEach((m) => { if (G9.marks[m.key] === undefined && m.done()) G9.marks[m.key] = -1; }); // milestones this version added, done before it: no time
+    if (d.nine.G.log !== undefined && d.nine.G.log.sum === undefined) safe9('play log', logUpgrade9);
     if (d.nine.G.log === undefined) { G9.log.since = Math.round(G9.clock.all); G9.log.at = {}; } // a game from before the play log: what came earlier isn't in it
     switchTo9();
     fx.value = fractureNow9(); // a saved break is already broken
@@ -9336,6 +10015,9 @@
   //  PERKS: the little icons above the Retune button. daily Sudoku, News, Attendance, Boosts and Rewards.
   // =====================================================================
   const NEWS9 = [
+    [138, 'Macros', ['Macros replace Standing Orders on the Compile page: build sequences that buy, Retune, Rewrite, start challenges and Compile, with conditions, repeats and your own saved blocks. The button is under the board. If you had Standing Orders, you have Macros, with one that does the same',
+      'Only a macro starts challenges for you, and one can play By Hand too', 'Case Experience replaces Practised Hand on the Compile page: speed \u00d7(10 + challenges finished since your first Compile), and repeats count. If you had Practised Hand, you have Case Experience', 'Retunes count in bulk towards the Archive\u2019s Retune files: one that gives 30 levels counts as 30. Their goals, and your count so far, are 20\u00d7 higher to match. Files already open stay open', 'An answer to one of Iris\u2019s memories, File or Return, can no longer be changed once given. An Origin still lets you answer again',
+      'The Timeline has a line for every Archive file, every Compile challenge tier and every depth of a memory', 'The play log sent to the developer now also has what you buy and complete, and more of your repeat challenge runs, to help balance the game. The privacy policy lists what is sent. Delete my data in Settings removes it']],
     [137, 'In motion', ['Every technique you have learned now has a line that laps the board, and its button fills up in time with it. Faster techniques lap faster', 'Numbers light up their row, column and box as they are placed, and finished boards light the whole board. Reduce flashing in Settings turns this off', 'New players start with one hour of Double Shift', 'The Retune button counts your boards until your first Retune is ready']],
     [136, 'It all fits', ['Each level on the Retune cards is now one line, sized to fit', 'Technique buttons no longer cut off long numbers', 'Automation now learns every technique you can afford before it Retunes or buys levels. If the next one costs too much, it keeps upgrading']],
     [135, 'It stays broken', ['Once the Grid is broken, the board stays fully shattered, whatever your board count. Challenges still start with a whole board', 'The four Retune cards are now the same size, with their values and bars lined up', 'Once the Grid is broken, a Retune no longer lowers what a Rewrite pays: it counts the most boards you reached in that Rewrite', 'A Compile no longer starts you with 50 Rw']],
@@ -9430,7 +10112,7 @@
       if (!dailyReady9()) return;
       if (!lockHeld9()) { toast('Still loading your newest save. Try again in a moment.', 2500); return; }
       const at = dailyDay9(), amt = dailyAmount9(at);
-      G9.ink += amt; G9.daily.at = Date.now(); G9.daily.day = (at + 1) % DAILY9.days;
+      G9.ink += amt; logRun9('at', 'day ' + (at + 1), -1); G9.daily.at = Date.now(); G9.daily.day = (at + 1) % DAILY9.days;
       saveGame(); if (settings.cloud) { cloud9.at = 0; syncCloud9(false); } refreshPerks9(); if (view9 === 'shop') refreshShop9(); drawDaily9(card);
     });
   }
