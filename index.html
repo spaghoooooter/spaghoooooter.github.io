@@ -232,7 +232,7 @@
   #curtain.active { pointer-events: auto; }
   #curtain.black { opacity: 1; }
   #title {
-    color: #ececec;
+    color: var(--gec, #ececec);
     font-size: clamp(1.4rem, 6vw, 2.75rem);
     font-weight: 300;
     letter-spacing: 0.22em;
@@ -442,17 +442,17 @@
   #technique-grid9 .tech-card9 { touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
   #technique-grid9 .tech-card9[aria-disabled="true"] { cursor: default; }
   #technique-grid9 .tech-card9[aria-disabled="true"]:active { background: var(--cell-bg); }
-  #lesson9 { position: fixed; inset: 0; z-index: 3200; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: .8rem; padding: calc(1.5rem + env(safe-area-inset-top, 0px)) 14px calc(1rem + env(safe-area-inset-bottom, 0px)); background: #000; color: #ececec; text-align: center; animation: lesson-in9 .3s ease both; }
+  #lesson9 { position: fixed; inset: 0; z-index: 3200; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: .8rem; padding: calc(1.5rem + env(safe-area-inset-top, 0px)) 14px calc(1rem + env(safe-area-inset-bottom, 0px)); background: #000; color: var(--gec, #ececec); text-align: center; animation: lesson-in9 .3s ease both; }
   #lesson9[hidden] { display: none; }
   #lesson9 > :first-child { margin-top: auto; }
   #lesson-name9 { margin-bottom: 0; font-size: clamp(1.4rem, 6vw, 2.4rem); font-weight: 300; letter-spacing: .22em; padding-left: .22em; text-transform: uppercase; }
-  #lesson-about9 { margin: 0; color: #a8a8a8; font-size: .98rem; }
+  #lesson-about9 { margin: 0; color: var(--ga8, #a8a8a8); font-size: .98rem; }
   #lesson-board9 { display: block; flex: 0 0 auto; width: min(100%, 460px, max(230px, 100dvh - 385px)); aspect-ratio: 1; margin: .3rem 0; }
   #lesson-steps9 { list-style: none; margin: 0; padding: 0; width: min(100%, 400px); display: grid; gap: .5rem; font-size: 1rem; line-height: 1.35; }
-  #lesson-steps9 li { text-wrap: balance; color: #8a8a8a; transition: color .5s; }
-  #lesson-steps9 li.lit { color: #fff; }
-  #lesson-uses9 { margin: 0; color: #8a8a8a; font-size: .8rem; }
-  #lesson-close9 { flex: 0 0 auto; margin: auto 0 0; width: min(100%, 400px); min-height: 48px; border: 1px solid #6a6a6a; border-radius: 10px; background: #151515; color: #ececec; font: inherit; font-weight: 600; cursor: pointer; }
+  #lesson-steps9 li { text-wrap: balance; color: var(--g8a, #8a8a8a); transition: color .5s; }
+  #lesson-steps9 li.lit { color: var(--gff, #fff); }
+  #lesson-uses9 { margin: 0; color: var(--g8a, #8a8a8a); font-size: .8rem; }
+  #lesson-close9 { flex: 0 0 auto; margin: auto 0 0; width: min(100%, 400px); min-height: 48px; border: 1px solid var(--g6a, #6a6a6a); border-radius: 10px; background: #151515; color: var(--gec, #ececec); font: inherit; font-weight: 600; cursor: pointer; }
   #lesson-name9, #lesson-about9, #lesson-board9, #lesson-steps9, #lesson-uses9 { animation: lesson-slide9 .75s cubic-bezier(.16, 1, .3, 1) both; }
   #lesson-about9 { animation-delay: .07s; } #lesson-board9 { animation-delay: .14s; } #lesson-steps9 { animation-delay: .24s; } #lesson-uses9 { animation-delay: .32s; }
   @keyframes lesson-in9 { from { opacity: 0; } }
@@ -636,43 +636,43 @@
   #perk-card9 .ver ul { margin: .3rem 0 0; padding-left: 1.1rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
   /* the Instance Handbook */
   .hb9 { border: 1.5px solid var(--text); border-radius: 4px; background: #0d0d0d; margin: .3rem 0 0; }
-  .hb-lh9 { display: flex; justify-content: space-between; align-items: center; padding: .7rem .85rem .55rem; border-bottom: 1px solid #3a3a3a; font-size: .6rem; letter-spacing: .18em; color: #8a8a8a; }
+  .hb-lh9 { display: flex; justify-content: space-between; align-items: center; padding: .7rem .85rem .55rem; border-bottom: 1px solid var(--g3a, #3a3a3a); font-size: .6rem; letter-spacing: .18em; color: var(--g8a, #8a8a8a); }
   .hb-seal9 { display: inline-flex; align-items: center; gap: .45rem; color: var(--text); font-weight: 600; }
   .hb-seal9 i { width: 14px; height: 14px; border: 1.5px solid var(--text); border-radius: 50%; position: relative; }
   .hb-seal9 i::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--text); border-radius: 50%; }
   .hb-title9 { padding: .8rem .85rem .4rem; text-align: center; display: flex; flex-direction: column; gap: .2rem; }
   .hb-title9 b { font-size: .95rem; font-weight: 600; }
-  .hb-title9 small { font-size: .62rem; letter-spacing: .14em; color: #8a8a8a; }
-  .hb-toc9 { margin: .2rem .85rem .8rem; border-top: 1px solid #3a3a3a; }
-  .hb-toc9 button { display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: baseline; gap: .4rem; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #222; color: var(--text); font: inherit; padding: .62rem 0; cursor: pointer; }
-  .hb-toc9 button span { font-size: .68rem; color: #5a5a5a; letter-spacing: .08em; }
+  .hb-title9 small { font-size: .62rem; letter-spacing: .14em; color: var(--g8a, #8a8a8a); }
+  .hb-toc9 { margin: .2rem .85rem .8rem; border-top: 1px solid var(--g3a, #3a3a3a); }
+  .hb-toc9 button { display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: baseline; gap: .4rem; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--g22, #222); color: var(--text); font: inherit; padding: .62rem 0; cursor: pointer; }
+  .hb-toc9 button span { font-size: .68rem; color: var(--g5a, #5a5a5a); letter-spacing: .08em; }
   .hb-toc9 button b { font-size: .9rem; font-weight: 560; }
-  .hb-toc9 button small { font-size: .56rem; letter-spacing: .16em; color: #8a8a8a; }
-  .hb-toc9 button.locked { cursor: default; } .hb-toc9 button.locked b, .hb-toc9 button.locked small { color: #444; }
+  .hb-toc9 button small { font-size: .56rem; letter-spacing: .16em; color: var(--g8a, #8a8a8a); }
+  .hb-toc9 button.locked { cursor: default; } .hb-toc9 button.locked b, .hb-toc9 button.locked small { color: var(--g44, #444); }
   .hb-toc9 button.insert { border-bottom-style: dashed; }
   .hb-toc9 button.insert b, #help-body9 .hb-insert9 h3, .hb-insert9 p { font-family: "Bradley Hand", "Segoe Print", "Chalkboard SE", "Marker Felt", cursive; font-weight: 400; }
-  .hb-toc9 button.insert b { font-size: 1rem; color: #c9c9c9; }
-  .hb-toc9 button.removed b { text-decoration: line-through; color: #555; }
+  .hb-toc9 button.insert b { font-size: 1rem; color: var(--gc9, #c9c9c9); }
+  .hb-toc9 button.removed b { text-decoration: line-through; color: var(--g55, #555); }
   .hb-page9 { padding: .1rem .85rem 1rem; }
-  .hb-back9 { background: none; border: 0; color: #8a8a8a; font: inherit; font-weight: 600; font-size: .78rem; padding: .7rem 0 .4rem; cursor: pointer; }
-  .hb-sec9 { display: block; font-size: .62rem; letter-spacing: .18em; color: #5a5a5a; }
+  .hb-back9 { background: none; border: 0; color: var(--g8a, #8a8a8a); font: inherit; font-weight: 600; font-size: .78rem; padding: .7rem 0 .4rem; cursor: pointer; }
+  .hb-sec9 { display: block; font-size: .62rem; letter-spacing: .18em; color: var(--g5a, #5a5a5a); }
   #help-body9 .hb-page9 h3 { margin: .2rem 0 .1rem; font-size: 1.05rem; font-weight: 650; text-align: left; }
-  #help-body9 .hb-page9 h3.struck { text-decoration: line-through; color: #666; }
-  #help-body9 .hb-page9 h4 { margin: 1rem 0 .3rem; font-size: .62rem; letter-spacing: .2em; color: #8a8a8a; font-weight: 600; text-align: left; }
-  .hb-page9 p { margin: .35rem 0; font-size: .9rem; line-height: 1.55; color: #d6d6d6; }
-  .hb-page9 .purpose { font-style: italic; color: #bdbdbd; border-left: 1.5px solid #3a3a3a; padding-left: .7rem; }
-  .hb-page9 .tip { font-size: .8rem; color: #8a8a8a; }
-  .hb-page9 .sign { margin-top: .8rem; font-size: .72rem; font-style: italic; color: #8a8a8a; }
+  #help-body9 .hb-page9 h3.struck { text-decoration: line-through; color: var(--g66, #666); }
+  #help-body9 .hb-page9 h4 { margin: 1rem 0 .3rem; font-size: .62rem; letter-spacing: .2em; color: var(--g8a, #8a8a8a); font-weight: 600; text-align: left; }
+  .hb-page9 p { margin: .35rem 0; font-size: .9rem; line-height: 1.55; color: var(--gd6, #d6d6d6); }
+  .hb-page9 .purpose { font-style: italic; color: var(--gbd, #bdbdbd); border-left: 1.5px solid var(--g3a, #3a3a3a); padding-left: .7rem; }
+  .hb-page9 .tip { font-size: .8rem; color: var(--g8a, #8a8a8a); }
+  .hb-page9 .sign { margin-top: .8rem; font-size: .72rem; font-style: italic; color: var(--g8a, #8a8a8a); }
   .hb-stamp9 { display: inline-block; margin-top: .5rem; transform: rotate(-6deg); border: 2px solid var(--text); padding: .12rem .5rem; font-size: .7rem; font-weight: 800; letter-spacing: .22em; opacity: .85; }
-  .hb-insert9 { position: relative; margin: .6rem .2rem .2rem; padding: .9rem .9rem 1rem; background: #141414; border: 1px dashed #6a6a6a; transform: rotate(-.5deg); }
+  .hb-insert9 { position: relative; margin: .6rem .2rem .2rem; padding: .9rem .9rem 1rem; background: #141414; border: 1px dashed var(--g6a, #6a6a6a); transform: rotate(-.5deg); }
   .hb-insert9::before { content: ""; position: absolute; top: -7px; left: 46%; width: 34px; height: 12px; background: rgba(200,200,200,.18); transform: rotate(3deg); }
   #help-body9 .hb-insert9 h3 { font-size: 1.25rem; margin: 0 0 .4rem; }
-  .hb-insert9 p { font-size: 1rem; line-height: 1.45; color: #c9c9c9; }
-  .hb-insert9 p.tip { font-family: inherit; font-size: .76rem; color: #8a8a8a; margin-top: .7rem; }
-  .hb-gone9 { margin: .6rem 0; padding: 1.4rem .8rem; border: 1px solid #2a2a2a; text-align: center; color: #555; font-size: .68rem; letter-spacing: .2em; }
+  .hb-insert9 p { font-size: 1rem; line-height: 1.45; color: var(--gc9, #c9c9c9); }
+  .hb-insert9 p.tip { font-family: inherit; font-size: .76rem; color: var(--g8a, #8a8a8a); margin-top: .7rem; }
+  .hb-gone9 { margin: .6rem 0; padding: 1.4rem .8rem; border: 1px solid var(--g2a, #2a2a2a); text-align: center; color: var(--g55, #555); font-size: .68rem; letter-spacing: .2em; }
   .hb-gloss9 { display: grid; grid-template-columns: 4.2rem 1fr; gap: .4rem .6rem; font-size: .88rem; margin: .6rem 0; }
-  .hb-gloss9 dt { color: #8a8a8a; font-weight: 600; } .hb-gloss9 dd { margin: 0; color: #d6d6d6; }
-  .hb-foot9 { display: flex; justify-content: space-between; gap: .6rem; padding: .6rem .85rem .8rem; border-top: 1px solid #3a3a3a; font-size: .56rem; letter-spacing: .14em; color: #5a5a5a; }
+  .hb-gloss9 dt { color: var(--g8a, #8a8a8a); font-weight: 600; } .hb-gloss9 dd { margin: 0; color: var(--gd6, #d6d6d6); }
+  .hb-foot9 { display: flex; justify-content: space-between; gap: .6rem; padding: .6rem .85rem .8rem; border-top: 1px solid var(--g3a, #3a3a3a); font-size: .56rem; letter-spacing: .14em; color: var(--g5a, #5a5a5a); }
   .hp-box9 { margin: 0 0 .6rem; padding: .7rem .85rem; border-radius: 10px; background: var(--cell-bg); }
   ul.hp-box9 { padding-left: 1.9rem; }
   ul.hp-box9 li + li { margin-top: .3rem; }
@@ -794,7 +794,7 @@
   body[data-skin="channel"] .bad .dg9 { background: #d9534f; }
   body[data-skin="channel"]:not(.instant9) .autofill-pending .dg9 { color: transparent; }
   body[data-skin="channel"]:not(.instant9) .autofill-pending .dg9::before { content: ""; position: absolute; left: calc(50% - .5em); top: calc(50% - .11em); width: .22em; height: .22em; border-radius: 50%; background: #fff; box-shadow: .39em 0 #fff, .78em 0 #fff; animation: typing9 .9s ease-in-out infinite; }
-  @keyframes typing9 { 0%, 100% { box-shadow: .39em 0 #fff8, .78em 0 #fff8; background: #fff; } 33% { box-shadow: .39em 0 #fff, .78em 0 #fff8; background: #fff8; } 66% { box-shadow: .39em 0 #fff8, .78em 0 #fff; background: #fff8; } }
+  @keyframes typing9 { 0%, 100% { box-shadow: .39em 0 #fff8, .78em 0 #fff8; background: var(--gff, #fff); } 33% { box-shadow: .39em 0 var(--gff, #fff), .78em 0 #fff8; background: #fff8; } 66% { box-shadow: .39em 0 #fff8, .78em 0 var(--gff, #fff); background: #fff8; } }
   @media (prefers-reduced-motion: reduce) { body[data-skin="channel"] .autofill-pending .dg9::before { animation: none !important; } }
   body[data-skin="glitch"] #four-board9 .dg9 { animation-duration: calc(2.5s + var(--h, .5) * 3s); } /* only a few digits here, so they twitch more often */
   #four-board9.won { animation: four-won9 .55s ease; }
@@ -857,11 +857,11 @@
   #toast { position: fixed; left: 50%; bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: max-content; max-width: 88vw; padding: .6rem .9rem; border-radius: 10px; background: var(--border-strong); color: var(--bg); font-size: .85rem; text-align: center; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 6000; }
   #toast.open { opacity: 1; }
   #toast.high { bottom: auto; top: calc(6.1rem + env(safe-area-inset-top, 0px)); }
-  #rewrite-overlay { position: fixed; inset: 0; z-index: 3500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; padding: 1.5rem; background: #000; color: #ececec; text-align: center; opacity: 0; pointer-events: none; transition: opacity 1.6s ease; }
+  #rewrite-overlay { position: fixed; inset: 0; z-index: 3500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; padding: 1.5rem; background: #000; color: var(--gec, #ececec); text-align: center; opacity: 0; pointer-events: none; transition: opacity 1.6s ease; }
   #rewrite-overlay.open { opacity: 1; pointer-events: auto; }
   #rewrite-boards { font-size: clamp(1.1rem, 5.4vw, 2.4rem); font-weight: 300; font-variant-numeric: tabular-nums; }
-  #rewrite-overlay p { margin: 0; max-width: 34ch; line-height: 1.5; color: #b5b5b5; }
-  #rewrite-go { font: inherit; font-size: 1.1rem; letter-spacing: .16em; text-transform: uppercase; padding: .9rem 2rem; border: 1.5px solid #ececec; border-radius: 999px; background: #000; color: #ececec; }
+  #rewrite-overlay p { margin: 0; max-width: 34ch; line-height: 1.5; color: var(--gb5, #b5b5b5); }
+  #rewrite-go { font: inherit; font-size: 1.1rem; letter-spacing: .16em; text-transform: uppercase; padding: .9rem 2rem; border: 1.5px solid var(--gec, #ececec); border-radius: 999px; background: #000; color: var(--gec, #ececec); }
   .set-btn { font: inherit; font-size: .9rem; min-height: 42px; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--cell-bg); color: var(--text); }
   #save-box { display: flex; flex-direction: column; gap: .5rem; }
   #save-text { width: 100%; height: 5rem; font: .7rem ui-monospace, monospace; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
@@ -963,15 +963,15 @@
   #redeem9 div { display: flex; gap: .4rem; } #redeem9 .set-btn { flex: none; padding: 0 1rem; font-weight: 650; }
   #redeem-in9 { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 0 .7rem; border: 1.5px solid var(--border-strong); border-radius: 9px; background: var(--bg); color: var(--text); font: 600 1rem/1 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; } #redeem-in9::placeholder { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text-muted); }
   /* the Discord menu: a memo with the server's art on top (discord-banner.webp, a crop of the server banner) */
-  .memo9 .art9 { position: relative; display: flex; align-items: center; gap: .8rem; min-height: 92px; padding: .7rem .9rem; border-bottom: 1px solid #3a3a3a; background: linear-gradient(90deg, #0d0d0d 50%, #0d0d0d22 82%, #0d0d0d11), url(data:image/webp;base64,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) right center / cover #0d0d0d; }
-  .memo9 .art9 svg { flex: none; width: 40px; height: 40px; fill: #fff; } .memo9 .art9 b { display: block; font-size: 1.15rem; line-height: 1.2; }
-  .memo9 .calls9 { display: grid; gap: .5rem; margin: .1rem 0 .7rem; } .memo9 .calls9 > div { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: .1rem .7rem; padding: .6rem .7rem; border: 1.5px solid #5a5a5a; border-radius: 6px; }
-  .memo9 .calls9 svg { grid-row: span 2; width: 28px; height: 28px; fill: none; stroke: #ececec; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; } .memo9 .calls9 b { font-size: .95rem; color: #fff; } .memo9 .calls9 span { font-size: .8rem; line-height: 1.35; color: #b4b4b4; }
-  .memo9 .wide9 { display: grid; gap: .5rem; padding: .3rem .9rem .9rem; } .memo9 .wide9 > * { display: grid; place-items: center; width: 100%; min-height: 46px; border: 1.5px solid #ececec; border-radius: 6px; background: none; color: #ececec; font: 650 .92rem/1.2 inherit; font-family: inherit; text-decoration: none; cursor: pointer; }
-  .memo9 .wide9 .go { background: #ececec; color: #0d0d0d; } .memo9 .wide9 > :active { filter: brightness(1.3); } .memo9 .wide9 > :focus-visible { outline: 2px solid #fff; outline-offset: 2px; } .memo9 .wide9 .two9 { grid-template-columns: 1fr 1fr; gap: .5rem; min-height: 0; border: 0; } .memo9 .two9 button { width: 100%; min-height: 44px; border: 1.5px solid #5a5a5a; border-radius: 6px; background: none; color: #d6d6d6; font: inherit; font-size: .85rem; cursor: pointer; }
+  .memo9 .art9 { position: relative; display: flex; align-items: center; gap: .8rem; min-height: 92px; padding: .7rem .9rem; border-bottom: 1px solid var(--g3a, #3a3a3a); background: linear-gradient(90deg, #0d0d0d 50%, #0d0d0d22 82%, #0d0d0d11), url(data:image/webp;base64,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) right center / cover #0d0d0d; }
+  .memo9 .art9 svg { flex: none; width: 40px; height: 40px; fill: var(--gff, #fff); } .memo9 .art9 b { display: block; font-size: 1.15rem; line-height: 1.2; }
+  .memo9 .calls9 { display: grid; gap: .5rem; margin: .1rem 0 .7rem; } .memo9 .calls9 > div { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: .1rem .7rem; padding: .6rem .7rem; border: 1.5px solid var(--g5a, #5a5a5a); border-radius: 6px; }
+  .memo9 .calls9 svg { grid-row: span 2; width: 28px; height: 28px; fill: none; stroke: var(--gec, #ececec); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; } .memo9 .calls9 b { font-size: .95rem; color: var(--gff, #fff); } .memo9 .calls9 span { font-size: .8rem; line-height: 1.35; color: var(--gb4, #b4b4b4); }
+  .memo9 .wide9 { display: grid; gap: .5rem; padding: .3rem .9rem .9rem; } .memo9 .wide9 > * { display: grid; place-items: center; width: 100%; min-height: 46px; border: 1.5px solid var(--gec, #ececec); border-radius: 6px; background: none; color: var(--gec, #ececec); font: 650 .92rem/1.2 inherit; font-family: inherit; text-decoration: none; cursor: pointer; }
+  .memo9 .wide9 .go { background: var(--gec, #ececec); color: #0d0d0d; } .memo9 .wide9 > :active { filter: brightness(1.3); } .memo9 .wide9 > :focus-visible { outline: 2px solid var(--gff, #fff); outline-offset: 2px; } .memo9 .wide9 .two9 { grid-template-columns: 1fr 1fr; gap: .5rem; min-height: 0; border: 0; } .memo9 .two9 button { width: 100%; min-height: 44px; border: 1.5px solid var(--g5a, #5a5a5a); border-radius: 6px; background: none; color: var(--gd6, #d6d6d6); font: inherit; font-size: .85rem; cursor: pointer; }
   /* a code was accepted: the new display plays on a board, its name comes out from under the bar, and the stamp lands */
-  .memo9 .issue9 { display: grid; justify-items: center; gap: .5rem; padding: .2rem 0 .5rem; } .memo9 .issue9 canvas { width: min(200px, 30dvh); aspect-ratio: 1; } .memo9 .issue9 small { font-size: .62rem; letter-spacing: .18em; color: #8a8a8a; }
-  .memo9 .name9 { position: relative; padding: .1rem .5rem; font-size: 1.3rem; font-weight: 750; color: #fff; } .memo9 .name9::after { content: ""; position: absolute; inset: 0; border-radius: 2px; background: #ececec; transform-origin: right center; transition: transform .5s cubic-bezier(.6,0,.2,1) .15s; } .memo9.stamped .name9::after { transform: scaleX(0); }
+  .memo9 .issue9 { display: grid; justify-items: center; gap: .5rem; padding: .2rem 0 .5rem; } .memo9 .issue9 canvas { width: min(200px, 30dvh); aspect-ratio: 1; } .memo9 .issue9 small { font-size: .62rem; letter-spacing: .18em; color: var(--g8a, #8a8a8a); }
+  .memo9 .name9 { position: relative; padding: .1rem .5rem; font-size: 1.3rem; font-weight: 750; color: var(--gff, #fff); } .memo9 .name9::after { content: ""; position: absolute; inset: 0; border-radius: 2px; background: var(--gec, #ececec); transform-origin: right center; transition: transform .5s cubic-bezier(.6,0,.2,1) .15s; } .memo9.stamped .name9::after { transform: scaleX(0); }
   .memo9.reward9 .stamp { top: 58px; bottom: auto; right: 14px; }
   .memo9:has(.wide9) { max-height: calc(100dvh - 12px); overflow-y: auto; }
   @media (max-height: 680px) { /* small phones: all of it on one screen */
@@ -1200,7 +1200,7 @@
     #rc-run9 .keys.nine { grid-template-columns: repeat(9, 1fr); gap: 4px; } #rc-run9 .top { padding: .35rem .75rem; } #rc-run9 .kept { min-height: 38px; padding-top: 5px; } #rc-run9 .kept button { height: 32px; } #rc-run9 .play { gap: 5px; padding: 3px 8px 6px; } #rc-run9 .rule { font-size: .82rem; line-height: 1.2; min-height: 0; }
   }
   #perk-card9 div.hand9 p { margin: 0; } #perk-card9 div.hand9 p + p { margin-top: .5rem; } #perk-card9 div.hand9 p:not(:last-child) { color: var(--text-muted); }
-  .hb-crossed9 > :not(.hb-sec9):not(.hb-stamp9) { text-decoration: line-through; } .hb-crossed9 > p { color: #8a8a8a !important; }
+  .hb-crossed9 > :not(.hb-sec9):not(.hb-stamp9) { text-decoration: line-through; } .hb-crossed9 > p { color: var(--g8a, #8a8a8a) !important; }
   @media (max-height: 700px) { :is(#mg-sum9, #rc-sum9, #or-sum9) { padding: .3rem .75rem .4rem; } :is(#mg-info9, #rc-info9, #or-info9) { min-height: 146px; padding: .45rem .75rem .55rem; } #mg-in9 { padding: .5rem .7rem; gap: .35rem; } }
   .hb-blank9 { margin: 5rem 0; text-align: center; font-style: italic; }
   #logs9 li.nine span { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: .92rem; }
@@ -1224,62 +1224,62 @@
   #four-board9.lore8 button { color: transparent !important; position: relative; }
   #four-board9.lore8 button::after { content: '8'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text); font-size: 1.6em; font-weight: 600; }
   #four-board9.lore8 button .mark9 { visibility: hidden; }
-  #rewrite-lore9 { margin-top: .4rem; font: 600 .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .18em; color: #6d6d6d !important; }
+  #rewrite-lore9 { margin-top: .4rem; font: 600 .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .18em; color: var(--g6d, #6d6d6d) !important; }
   #rewrite-lore9:empty { display: none; }
   #view-logs9 { gap: .6rem; }
   /* ---- the Office: sign-in, memos, unlisted files, Inbox ---- */
   #signin9 { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
   #signin-mid9 { position: absolute; left: 0; right: 0; top: calc(50% + clamp(1.4rem, 6vw, 2.75rem) * .9 + 1rem); display: flex; flex-direction: column; align-items: center; }
   #signin9.show { opacity: 1; }
-  #signin-text9 { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: #8a8a8a; min-height: 1em; }
-  #signin-bar9 { margin-top: .8rem; width: min(60vw, 220px); height: 2px; background: #222; overflow: hidden; opacity: 0; transition: opacity .3s; }
+  #signin-text9 { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--g8a, #8a8a8a); min-height: 1em; }
+  #signin-bar9 { margin-top: .8rem; width: min(60vw, 220px); height: 2px; background: var(--g22, #222); overflow: hidden; opacity: 0; transition: opacity .3s; }
   #signin-bar9.on { opacity: 1; }
-  #signin-bar9 i { display: block; height: 100%; width: 30%; background: #ececec; animation: signin9 1.2s ease-in-out infinite; }
+  #signin-bar9 i { display: block; height: 100%; width: 30%; background: var(--gec, #ececec); animation: signin9 1.2s ease-in-out infinite; }
   @keyframes signin9 { 0% { transform: translateX(-110%); } 100% { transform: translateX(360%); } }
   #signin-head9 { position: absolute; left: 6%; right: 6%; top: max(30px, 6vh, env(safe-area-inset-top)); display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 500; letter-spacing: .06em; color: rgba(236,236,236,.5); border-bottom: 1px solid rgba(236,236,236,.25); padding-bottom: 8px; }
   #curtain:has(#intro9) #signin9 { display: none; }
   #office9 { position: fixed; inset: 0; z-index: 2900; background: rgba(0,0,0,.55); }
   #office9[hidden] { display: none; }
   .memo9, .file9 { position: absolute; left: 50%; top: 50%; width: min(92vw, 400px); }
-  .memo9 { transform: translate(-50%, -46%); opacity: 0; background: #0d0d0d; color: #ececec; border: 1.5px solid #ececec; border-radius: 4px; box-shadow: 0 18px 60px rgba(0,0,0,.7); transition: transform .5s cubic-bezier(.2,.9,.25,1), opacity .35s; }
+  .memo9 { transform: translate(-50%, -46%); opacity: 0; background: #0d0d0d; color: var(--gec, #ececec); border: 1.5px solid var(--gec, #ececec); border-radius: 4px; box-shadow: 0 18px 60px rgba(0,0,0,.7); transition: transform .5s cubic-bezier(.2,.9,.25,1), opacity .35s; }
   .memo9.in { transform: translate(-50%, -50%); opacity: 1; }
   .memo9.out { transform: translate(-50%, -54%); opacity: 0; transition-duration: .3s; }
-  .memo9 header { display: flex; justify-content: space-between; align-items: center; padding: .7rem .9rem .6rem; border-bottom: 1px solid #3a3a3a; font-size: .62rem; letter-spacing: .18em; color: #8a8a8a; }
-  .memo9 .seal { display: inline-flex; align-items: center; gap: .45rem; color: #ececec; font-weight: 600; }
-  .memo9 .seal i { width: 14px; height: 14px; border: 1.5px solid #ececec; border-radius: 50%; position: relative; }
-  .memo9 .seal i::after { content: ""; position: absolute; inset: 3px; border: 1px solid #ececec; border-radius: 50%; }
+  .memo9 header { display: flex; justify-content: space-between; align-items: center; padding: .7rem .9rem .6rem; border-bottom: 1px solid var(--g3a, #3a3a3a); font-size: .62rem; letter-spacing: .18em; color: var(--g8a, #8a8a8a); }
+  .memo9 .seal { display: inline-flex; align-items: center; gap: .45rem; color: var(--gec, #ececec); font-weight: 600; }
+  .memo9 .seal i { width: 14px; height: 14px; border: 1.5px solid var(--gec, #ececec); border-radius: 50%; position: relative; }
+  .memo9 .seal i::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--gec, #ececec); border-radius: 50%; }
   .memo9 dl { margin: 0; padding: .7rem .9rem .2rem; display: grid; grid-template-columns: 3.2rem 1fr; row-gap: .22rem; font-size: .74rem; }
-  .memo9 dt { color: #5a5a5a; letter-spacing: .12em; font-size: .62rem; padding-top: .1rem; }
+  .memo9 dt { color: var(--g5a, #5a5a5a); letter-spacing: .12em; font-size: .62rem; padding-top: .1rem; }
   .memo9 dd { margin: 0; }
-  .memo9 .body { padding: .55rem .9rem .3rem; font-size: .88rem; line-height: 1.5; color: #d6d6d6; }
+  .memo9 .body { padding: .55rem .9rem .3rem; font-size: .88rem; line-height: 1.5; color: var(--gd6, #d6d6d6); }
   .memo9 .body p { margin: 0 0 .55rem; }
-  .memo9 .gift { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: .1rem 0 .8rem; padding: .7rem; border: 1.5px solid #ececec; border-radius: 6px; color: #ececec; }
+  .memo9 .gift { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: .1rem 0 .8rem; padding: .7rem; border: 1.5px solid var(--gec, #ececec); border-radius: 6px; color: var(--gec, #ececec); }
   .memo9 .gift b { font-size: 2.6rem; line-height: 1; font-weight: 700; } .memo9 .gift span { font-size: .95rem; line-height: 1.25; }
-  .memo9 .sign { padding: 0 .9rem .2rem; font-size: .72rem; color: #8a8a8a; font-style: italic; }
+  .memo9 .sign { padding: 0 .9rem .2rem; font-size: .72rem; color: var(--g8a, #8a8a8a); font-style: italic; }
   .memo9 footer { position: relative; display: flex; justify-content: flex-end; align-items: center; padding: .6rem .9rem .85rem; min-height: 62px; }
-  .memo9 .ref { margin-right: auto; font-size: .6rem; letter-spacing: .14em; color: #5a5a5a; }
-  .memo9 .ack { border: 1.5px solid #ececec; background: none; color: #ececec; font: 600 .8rem inherit; font-family: inherit; letter-spacing: .06em; padding: .5rem .9rem; border-radius: 6px; cursor: pointer; }
-  .memo9 .ack:active { background: #ececec; color: #000; }
-  .memo9 .stamp { position: absolute; right: 20px; bottom: 64px; background: rgba(13,13,13,.55); border: 2px solid #ececec; color: #ececec; padding: .2rem .55rem; font-size: .78rem; font-weight: 800; letter-spacing: .22em; border-radius: 3px; pointer-events: none; opacity: 0; transform: rotate(-9deg) scale(2.4); }
+  .memo9 .ref { margin-right: auto; font-size: .6rem; letter-spacing: .14em; color: var(--g5a, #5a5a5a); }
+  .memo9 .ack { border: 1.5px solid var(--gec, #ececec); background: none; color: var(--gec, #ececec); font: 600 .8rem inherit; font-family: inherit; letter-spacing: .06em; padding: .5rem .9rem; border-radius: 6px; cursor: pointer; }
+  .memo9 .ack:active { background: var(--gec, #ececec); color: #000; }
+  .memo9 .stamp { position: absolute; right: 20px; bottom: 64px; background: rgba(13,13,13,.55); border: 2px solid var(--gec, #ececec); color: var(--gec, #ececec); padding: .2rem .55rem; font-size: .78rem; font-weight: 800; letter-spacing: .22em; border-radius: 3px; pointer-events: none; opacity: 0; transform: rotate(-9deg) scale(2.4); }
   .memo9.stamped .stamp { animation: stamp9 .32s cubic-bezier(.3,1.6,.5,1) forwards; }
   @keyframes stamp9 { to { opacity: .88; transform: rotate(-9deg) scale(1); } }
-  .file9 { transform: translate(-50%, -50%); opacity: 0; background: #050505; border: 1px dashed #6a6a6a; border-radius: 2px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .74rem; color: #cfcfcf; box-shadow: 0 18px 60px rgba(0,0,0,.8); overflow: hidden; }
+  .file9 { transform: translate(-50%, -50%); opacity: 0; background: #050505; border: 1px dashed var(--g6a, #6a6a6a); border-radius: 2px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .74rem; color: var(--gcf, #cfcfcf); box-shadow: 0 18px 60px rgba(0,0,0,.8); overflow: hidden; }
   .file9.in { opacity: 1; animation: flick9 .5s steps(1); }
   .file9.out { opacity: 0; transition: opacity .18s; }
   @keyframes flick9 { 0% { opacity: 0; } 10% { opacity: 1; } 18% { opacity: .15; } 26% { opacity: 1; transform: translate(-50.6%, -50%); } 34% { transform: translate(-50%, -50%); } 60% { opacity: .7; } 64% { opacity: 1; } }
   .file9::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); }
-  .file9 .bar { display: flex; justify-content: space-between; padding: .5rem .75rem; border-bottom: 1px dashed #444; color: #9a9a9a; font-size: .66rem; }
-  .file9 .bar b { color: #e6e6e6; font-weight: 600; }
-  .file9 .warn { padding: .45rem .75rem; font-size: .62rem; letter-spacing: .16em; color: #000; background: #cfcfcf; }
+  .file9 .bar { display: flex; justify-content: space-between; padding: .5rem .75rem; border-bottom: 1px dashed var(--g44, #444); color: var(--g9a, #9a9a9a); font-size: .66rem; }
+  .file9 .bar b { color: var(--ge6, #e6e6e6); font-weight: 600; }
+  .file9 .warn { padding: .45rem .75rem; font-size: .62rem; letter-spacing: .16em; color: #000; background: var(--gcf, #cfcfcf); }
   .file9 pre { margin: 0; padding: .7rem .75rem .3rem; white-space: pre-wrap; line-height: 1.55; min-height: 9.5em; font: inherit; }
-  .file9 .k { color: #7c7c7c; }
-  .file9 .x { color: #fff; background: #2a2a2a; }
-  .file9 .cur { display: inline-block; width: .55em; height: 1.05em; vertical-align: -.15em; background: #cfcfcf; animation: blink9 1s steps(1) infinite; }
+  .file9 .k { color: var(--g7c, #7c7c7c); }
+  .file9 .x { color: var(--gff, #fff); background: var(--g2a, #2a2a2a); }
+  .file9 .cur { display: inline-block; width: .55em; height: 1.05em; vertical-align: -.15em; background: var(--gcf, #cfcfcf); animation: blink9 1s steps(1) infinite; }
   @keyframes blink9 { 50% { opacity: 0; } }
   .file9 .acts { display: flex; gap: 8px; justify-content: flex-end; padding: .3rem .75rem .8rem; }
-  .file9 button { font: inherit; font-weight: 600; font-size: .72rem; background: none; color: #cfcfcf; border: 1px solid #6a6a6a; padding: .45rem .75rem; border-radius: 2px; cursor: pointer; }
-  .file9 button.go { color: #000; background: #cfcfcf; border-color: #cfcfcf; }
-  .file9 .gone { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: #050505; color: #9a9a9a; letter-spacing: .2em; font-size: .66rem; }
+  .file9 button { font: inherit; font-weight: 600; font-size: .72rem; background: none; color: var(--gcf, #cfcfcf); border: 1px solid var(--g6a, #6a6a6a); padding: .45rem .75rem; border-radius: 2px; cursor: pointer; }
+  .file9 button.go { color: #000; background: var(--gcf, #cfcfcf); border-color: var(--gcf, #cfcfcf); }
+  .file9 .gone { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: #050505; color: var(--g9a, #9a9a9a); letter-spacing: .2em; font-size: .66rem; }
   .file9.closing .gone { display: flex; }
   .file9.glitch { animation: jit9 .12s steps(2) 3; }
   @keyframes jit9 { 50% { transform: translate(calc(-50% + 3px), -50%); filter: contrast(1.6); } }
@@ -1365,7 +1365,7 @@
   .machine9 { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: center; cursor: pointer; touch-action: manipulation; } .machine9[hidden] { display: none; }
   .machine9 i { position: relative; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 3px; border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--bg); color: var(--text); overflow: hidden; }
   .machine9 i::before { content: ''; position: absolute; inset: 0; background: var(--text); transform: scaleY(var(--on, 0)); transform-origin: 50% 100%; transition: transform .3s; }
-  .machine9 i svg { position: relative; mix-blend-mode: difference; stroke: #ececec; }
+  .machine9 i svg { position: relative; mix-blend-mode: difference; stroke: var(--gec, #ececec); }
   .machine9.need i { border-style: dashed; } .machine9.need i svg { opacity: .45; }
   .machine9 b { display: block; font-size: .7rem; line-height: 1.25; font-weight: 650; } .machine9 span { display: block; font-size: .66rem; line-height: 1.2; color: var(--text-muted); }
   .machine9[aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
@@ -1434,7 +1434,7 @@
   #coll-info9 strong { font-size: .9rem; }
   /* ---------- Shades picker ---------- */
   .shade-btn9 { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; }
-  .shade-btn9 .dot9 { width: .8em; height: .8em; border-radius: 3px; border: 1px solid #777; flex: none; }
+  .shade-btn9 .dot9 { width: .8em; height: .8em; border-radius: 3px; border: 1px solid var(--g77, #777); flex: none; }
   #shade-bg9 { position: fixed; inset: 0; z-index: 60; background: #000b; display: grid; place-items: center; }
   #shade-bg9[hidden] { display: none; }
   #shade-pop9 { width: min(360px, 92vw); padding: .7rem; border: 1.5px solid var(--text); border-radius: 14px; background: var(--bg); box-shadow: 0 12px 40px #000; }
@@ -1483,14 +1483,14 @@
   #sd-clock9 { text-align: right; font-size: 1.35rem; font-weight: 650; font-variant-numeric: tabular-nums; }
   #sd-play9 { position: relative; }
   #sd-grid9 { width: 100%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr)); border: 3px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--cell-bg); }
-  #sd-grid9 button { min-width: 0; min-height: 0; margin: 0; padding: 0; display: grid; place-items: center; position: relative; border: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0; background: none; color: #bdbdbd; font: inherit; font-size: calc(var(--sd) * .056); line-height: 1; touch-action: manipulation; }
+  #sd-grid9 button { min-width: 0; min-height: 0; margin: 0; padding: 0; display: grid; place-items: center; position: relative; border: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0; background: none; color: var(--gbd, #bdbdbd); font: inherit; font-size: calc(var(--sd) * .056); line-height: 1; touch-action: manipulation; }
   #sd-grid9 button:nth-child(3n):not(:nth-child(9n)) { border-right: 2.5px solid var(--border-strong); }
   #sd-grid9 button:nth-child(n+19):nth-child(-n+27), #sd-grid9 button:nth-child(n+46):nth-child(-n+54) { border-bottom: 2.5px solid var(--border-strong); }
   #sd-grid9 button:nth-child(9n) { border-right: 0; } #sd-grid9 button:nth-child(n+73) { border-bottom: 0; }
-  #sd-grid9 .given { font-weight: 700; color: #fff; } #sd-grid9 .near { background: #202020; } #sd-grid9 .same { background: #484848; } #sd-grid9 .sel { background: #6a6a6a; color: #fff; }
+  #sd-grid9 .given { font-weight: 700; color: var(--gff, #fff); } #sd-grid9 .near { background: var(--g20, #202020); } #sd-grid9 .same { background: var(--g48, #484848); } #sd-grid9 .sel { background: var(--g6a, #6a6a6a); color: var(--gff, #fff); }
   #sd-grid9 .bad { color: var(--error); } #sd-grid9 .bad::after { content: ""; position: absolute; inset: 3px; border: 1.5px solid var(--error); border-radius: 5px; }
-  #sd-grid9 .notes { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; font-size: calc(var(--sd) * .025); color: #b4b4b4; }
-  #sd-grid9 .notes i { font-style: normal; display: grid; place-items: center; } #sd-grid9 .notes .hit { color: #fff; font-weight: 800; }
+  #sd-grid9 .notes { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; font-size: calc(var(--sd) * .025); color: var(--gb4, #b4b4b4); }
+  #sd-grid9 .notes i { font-style: normal; display: grid; place-items: center; } #sd-grid9 .notes .hit { color: var(--gff, #fff); font-weight: 800; }
   #sd-cover9 { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; padding: 1.2rem; text-align: center; background: var(--bg); border: 3px solid var(--border-strong); border-radius: 10px; }
   #sd-cover9[hidden], #sd-tools9[hidden], #sd-keys9[hidden] { display: none; }
   #sd-cover9 b { font-size: 1.3rem; } #sd-cover9 span { font-size: .84rem; color: var(--text-muted); } #sd-cover9 .big { font-size: 1rem; color: var(--text); }
@@ -1583,6 +1583,35 @@
   #board9[data-stat-tier="8"] .cell.hl::after { border: 4px dotted var(--border-strong); }
   #board9[data-stat-tier="9"] .cell.hl::after { border: 4px dashed var(--border-strong); }
   #board9[data-stat-tier] .cell.hl-aff:not(.hl)::after { border: 2px dashed var(--border-strong); }
+  /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
+  html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, textarea { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  /* ---------- COLOR (nine.js, section COLOR): only looks, and only while body has .color9. Never put a size, a margin or a border width here. ----------
+     Every color is worked out from --hue. The page's hue is on body; the things below each get one of nine, and whatever is inside them follows.
+     --gXX are the grays written out in the rest of the stylesheet: build.py turns each #XXXXXX gray into var(--gXX, #XXXXXX) and fills in GRAYS. */
+  .color9, .color9 :where([data-hue], #perks9 > *, #top-stats9 > *, #buy9 > *, #technique-grid9 > *, #nav9 > button, #menu9 > *, .loop9 > *, #refwin-grid9 > *, #rw-tabs9 > *, #tree9 > button, #ch-grid9 > *, #ch-progress9 > *, #st-list9 > *, #var-list9 > *,
+    #cp-tabs9 > *, #cp-sum9 > *, .path9, .uprow9, #cp-drawer9 > *, #cp-grid9 > *, #cp-list9 > *, #mg-tabs9 > *, #mg-list9 > *, #mg-ups9 button, #rc-tabs9 > *, #rc-list9 > *, #rc-ups9 button, #or-tabs9 > *, #or-map9 .map > *, #or-ups9 button,
+    .machine9, .chip9, #auto-did9 > *, #mc-slots9 > *, #mc-modes9 > *, #mc-list9 > *, #lb-tabs9 > *, #lb-list9 > *, #tl-top9 > *, #tl-list9 > *, #ach-tabs9 > *, #ach-bonus9 li, #ach-list9 > *, #shop-tabs9 > *, .boost9, .shop-list9 > *, #coll-grid9 > *,
+    #help-tabs9 > *, #help-body9 .hb-toc9 > *, .hb-page9 > :is(h3, h4), #inbox-tabs9 > *, #inbox9 > *, #logs9 > *, #formula9 .fd9, #formula9 .fr9, #ff9 p, .ff-var9, #view-settings9 > *, #credits9 > *, #lesson-steps9 > *, .calls9 > *) {
+    --bg: hsl(var(--hue) 32% 8%); --surface: hsl(var(--hue) 30% 12%); --cell-bg: hsl(var(--hue) 28% 11%); --cell-selected: hsl(var(--hue) 34% 20%); --border: hsl(var(--hue) 38% 28%);
+    --text: hsl(var(--hue) 85% 74%); --border-strong: hsl(var(--hue) 85% 72%); --text-muted: hsl(var(--hue) 40% 60%); --g20: hsl(var(--hue) 36% 11%); --g22: hsl(var(--hue) 37% 12%); --g2a: hsl(var(--hue) 39% 15%); --g3a: hsl(var(--hue) 42% 20%); --g44: hsl(var(--hue) 44% 24%); --g48: hsl(var(--hue) 45% 25%); --g55: hsl(var(--hue) 48% 30%); --g5a: hsl(var(--hue) 49% 32%); --g66: hsl(var(--hue) 52% 36%); --g6a: hsl(var(--hue) 52% 37%); --g6d: hsl(var(--hue) 53% 38%); --g77: hsl(var(--hue) 55% 42%); --g7c: hsl(var(--hue) 56% 44%); --g8a: hsl(var(--hue) 59% 42%); --g9a: hsl(var(--hue) 63% 47%); --ga8: hsl(var(--hue) 66% 51%); --gb4: hsl(var(--hue) 68% 55%); --gb5: hsl(var(--hue) 69% 55%); --gbd: hsl(var(--hue) 70% 58%); --gc9: hsl(var(--hue) 73% 61%); --gcf: hsl(var(--hue) 74% 63%); --gd6: hsl(var(--hue) 76% 65%); --ge6: hsl(var(--hue) 79% 70%); --gec: hsl(var(--hue) 80% 72%); --gff: hsl(var(--hue) 85% 78%);
+  }
+  /* digits: 1 to 9 each have their own. The square itself keeps the page's hue */
+  .color9 [data-hue] { --cell-bg: inherit; --bg: inherit; --border: inherit; --border-strong: inherit; --cell-selected: inherit; --text: hsl(var(--hue) 85% 80%); --text-muted: hsl(var(--hue) 85% 64%); --gbd: var(--text-muted); --gff: var(--text); }
+  /* the nine hues in turn. :where keeps these weak, so a hue set by nine.js (hueOf9) and any color the game sets itself both win */
+  :where(.color9) :where([data-hue], #perks9 > *, #top-stats9 > *, #buy9 > *, #technique-grid9 > *, #nav9 > button, #menu9 > *, .loop9 > *, #refwin-grid9 > *, #rw-tabs9 > *, #tree9 > button, #ch-grid9 > *, #ch-progress9 > *, #st-list9 > *, #var-list9 > *, #cp-tabs9 > *, #cp-sum9 > *, .path9, .uprow9, #cp-drawer9 > *, #cp-grid9 > *, #cp-list9 > *, #mg-tabs9 > *, #mg-list9 > *, #mg-ups9 button, #rc-tabs9 > *, #rc-list9 > *, #rc-ups9 button, #or-tabs9 > *, #or-map9 .map > *, #or-ups9 button, .machine9, .chip9, #auto-did9 > *, #mc-slots9 > *, #mc-modes9 > *, #mc-list9 > *, #lb-tabs9 > *, #lb-list9 > *, #tl-top9 > *, #tl-list9 > *, #ach-tabs9 > *, #ach-bonus9 li, #ach-list9 > *, #shop-tabs9 > *, .boost9, .shop-list9 > *, #coll-grid9 > *, #help-tabs9 > *, #help-body9 .hb-toc9 > *, .hb-page9 > :is(h3, h4), #inbox-tabs9 > *, #inbox9 > *, #logs9 > *, #formula9 .fd9, #formula9 .fr9, #ff9 p, .ff-var9, #view-settings9 > *, #credits9 > *, #lesson-steps9 > *, .calls9 > *) { color: var(--text); }
+  :where(.color9) :where([data-hue], #perks9 > *, #top-stats9 > *, #buy9 > *, #technique-grid9 > *, #nav9 > button, #menu9 > *, .loop9 > *, #refwin-grid9 > *, #rw-tabs9 > *, #tree9 > button, #ch-grid9 > *, #ch-progress9 > *, #st-list9 > *, #var-list9 > *, #cp-tabs9 > *, #cp-sum9 > *, .path9, .uprow9, #cp-drawer9 > *, #cp-grid9 > *, #cp-list9 > *, #mg-tabs9 > *, #mg-list9 > *, #mg-ups9 button, #rc-tabs9 > *, #rc-list9 > *, #rc-ups9 button, #or-tabs9 > *, #or-map9 .map > *, #or-ups9 button, .machine9, .chip9, #auto-did9 > *, #mc-slots9 > *, #mc-modes9 > *, #mc-list9 > *, #lb-tabs9 > *, #lb-list9 > *, #tl-top9 > *, #tl-list9 > *, #ach-tabs9 > *, #ach-bonus9 li, #ach-list9 > *, #shop-tabs9 > *, .boost9, .shop-list9 > *, #coll-grid9 > *, #help-tabs9 > *, #help-body9 .hb-toc9 > *, .hb-page9 > :is(h3, h4), #inbox-tabs9 > *, #inbox9 > *, #logs9 > *, #formula9 .fd9, #formula9 .fr9, #ff9 p, .ff-var9, #view-settings9 > *, #credits9 > *, #lesson-steps9 > *, .calls9 > *):nth-child(9n + 1) { --hue: 205; } .color9 [data-hue="1"] { --hue: 205; }
+  :where(.color9) :where([data-hue], #perks9 > *, #top-stats9 > *, #buy9 > *, #technique-grid9 > *, #nav9 > button, #menu9 > *, .loop9 > *, #refwin-grid9 > *, #rw-tabs9 > *, #tree9 > button, #ch-grid9 > *, #ch-progress9 > *, #st-list9 > *, #var-list9 > *, #cp-tabs9 > *, #cp-sum9 > *, .path9, .uprow9, #cp-drawer9 > *, #cp-grid9 > *, #cp-list9 > *, #mg-tabs9 > *, #mg-list9 > *, #mg-ups9 button, #rc-tabs9 > *, #rc-list9 > *, #rc-ups9 button, #or-tabs9 > *, #or-map9 .map > *, #or-ups9 button, .machine9, .chip9, #auto-did9 > *, #mc-slots9 > *, #mc-modes9 > *, #mc-list9 > *, #lb-tabs9 > *, #lb-list9 > *, #tl-top9 > *, #tl-list9 > *, #ach-tabs9 > *, #ach-bonus9 li, #ach-list9 > *, #shop-tabs9 > *, .boost9, .shop-list9 > *, #coll-grid9 > *, #help-tabs9 > *, #help-body9 .hb-toc9 > *, .hb-page9 > :is(h3, h4), #inbox-tabs9 > *, #inbox9 > *, #logs9 > *, #formula9 .fd9, #formula9 .fr9, #ff9 p, .ff-var9, #view-settings9 > *, #credits9 > *, #lesson-steps9 > *, .calls9 > *):nth-child(9n + 2) { --hue: 172; } .color9 [data-hue="2"] { --hue: 172; }
+  :where(.color9) :where([data-hue], #perks9 > *, #top-stats9 > *, #buy9 > *, #technique-grid9 > *, #nav9 > button, #menu9 > *, .loop9 > *, #refwin-grid9 > *, #rw-tabs9 > *, #tree9 > button, #ch-grid9 > *, #ch-progress9 > *, #st-list9 > *, #var-list9 > *, #cp-tabs9 > *, #cp-sum9 > *, .path9, .uprow9, #cp-drawer9 > *, #cp-grid9 > *, #cp-list9 > *, #mg-tabs9 > *, #mg-list9 > *, #mg-ups9 button, #rc-tabs9 > *, #rc-list9 > *, #rc-ups9 button, #or-tabs9 > *, #or-map9 .map > *, #or-ups9 button, .machine9, .chip9, #auto-did9 > *, #mc-slots9 > *, #mc-modes9 > *, #mc-list9 > *, #lb-tabs9 > *, #lb-list9 > *, #tl-top9 > *, #tl-list9 > *, #ach-tabs9 > *, #ach-bonus9 li, #ach-list9 > *, #shop-tabs9 > *, .boost9, .shop-list9 > *, #coll-grid9 > *, #help-tabs9 > *, #help-body9 .hb-toc9 > *, .hb-page9 > :is(h3, h4), #inbox-tabs9 > *, #inbox9 > *, #logs9 > *, #formula9 .fd9, #formula9 .fr9, #ff9 p, .ff-var9, #view-settings9 > *, #credits9 > *, #lesson-steps9 > *, .calls9 > *):nth-child(9n + 3) { --hue: 140; } .color9 [data-hue="3"] { --hue: 140; }
+  :where(.color9) :where([data-hue], #perks9 > *, #top-stats9 > *, #buy9 > *, #technique-grid9 > *, #nav9 > button, #menu9 > *, .loop9 > *, #refwin-grid9 > *, #rw-tabs9 > *, #tree9 > button, #ch-grid9 > *, #ch-progress9 > *, #st-list9 > *, #var-list9 > *, #cp-tabs9 > *, #cp-sum9 > *, .path9, .uprow9, #cp-drawer9 > *, #cp-grid9 > *, #cp-list9 > *, #mg-tabs9 > *, #mg-list9 > *, #mg-ups9 button, #rc-tabs9 > *, #rc-list9 > *, #rc-ups9 button, #or-tabs9 > *, #or-map9 .map > *, #or-ups9 button, .machine9, .chip9, #auto-did9 > *, #mc-slots9 > *, #mc-modes9 > *, #mc-list9 > *, #lb-tabs9 > *, #lb-list9 > *, #tl-top9 > *, #tl-list9 > *, #ach-tabs9 > *, #ach-bonus9 li, #ach-list9 > *, #shop-tabs9 > *, .boost9, .shop-list9 > *, #coll-grid9 > *, #help-tabs9 > *, #help-body9 .hb-toc9 > *, .hb-page9 > :is(h3, h4), #inbox-tabs9 > *, #inbox9 > *, #logs9 > *, #formula9 .fd9, #formula9 .fr9, #ff9 p, .ff-var9, #view-settings9 > *, #credits9 > *, #lesson-steps9 > *, .calls9 > *):nth-child(9n + 4) { --hue: 95; } .color9 [data-hue="4"] { --hue: 95; }
+  :where(.color9) :where([data-hue], #perks9 > *, #top-stats9 > *, #buy9 > *, #technique-grid9 > *, #nav9 > button, #menu9 > *, .loop9 > *, #refwin-grid9 > *, #rw-tabs9 > *, #tree9 > button, #ch-grid9 > *, #ch-progress9 > *, #st-list9 > *, #var-list9 > *, #cp-tabs9 > *, #cp-sum9 > *, .path9, .uprow9, #cp-drawer9 > *, #cp-grid9 > *, #cp-list9 > *, #mg-tabs9 > *, #mg-list9 > *, #mg-ups9 button, #rc-tabs9 > *, #rc-list9 > *, #rc-ups9 button, #or-tabs9 > *, #or-map9 .map > *, #or-ups9 button, .machine9, .chip9, #auto-did9 > *, #mc-slots9 > *, #mc-modes9 > *, #mc-list9 > *, #lb-tabs9 > *, #lb-list9 > *, #tl-top9 > *, #tl-list9 > *, #ach-tabs9 > *, #ach-bonus9 li, #ach-list9 > *, #shop-tabs9 > *, .boost9, .shop-list9 > *, #coll-grid9 > *, #help-tabs9 > *, #help-body9 .hb-toc9 > *, .hb-page9 > :is(h3, h4), #inbox-tabs9 > *, #inbox9 > *, #logs9 > *, #formula9 .fd9, #formula9 .fr9, #ff9 p, .ff-var9, #view-settings9 > *, #credits9 > *, #lesson-steps9 > *, .calls9 > *):nth-child(9n + 5) { --hue: 50; } .color9 [data-hue="5"] { --hue: 50; }
+  :where(.color9) :where([data-hue], #perks9 > *, #top-stats9 > *, #buy9 > *, #technique-grid9 > *, #nav9 > button, #menu9 > *, .loop9 > *, #refwin-grid9 > *, #rw-tabs9 > *, #tree9 > button, #ch-grid9 > *, #ch-progress9 > *, #st-list9 > *, #var-list9 > *, #cp-tabs9 > *, #cp-sum9 > *, .path9, .uprow9, #cp-drawer9 > *, #cp-grid9 > *, #cp-list9 > *, #mg-tabs9 > *, #mg-list9 > *, #mg-ups9 button, #rc-tabs9 > *, #rc-list9 > *, #rc-ups9 button, #or-tabs9 > *, #or-map9 .map > *, #or-ups9 button, .machine9, .chip9, #auto-did9 > *, #mc-slots9 > *, #mc-modes9 > *, #mc-list9 > *, #lb-tabs9 > *, #lb-list9 > *, #tl-top9 > *, #tl-list9 > *, #ach-tabs9 > *, #ach-bonus9 li, #ach-list9 > *, #shop-tabs9 > *, .boost9, .shop-list9 > *, #coll-grid9 > *, #help-tabs9 > *, #help-body9 .hb-toc9 > *, .hb-page9 > :is(h3, h4), #inbox-tabs9 > *, #inbox9 > *, #logs9 > *, #formula9 .fd9, #formula9 .fr9, #ff9 p, .ff-var9, #view-settings9 > *, #credits9 > *, #lesson-steps9 > *, .calls9 > *):nth-child(9n + 6) { --hue: 28; } .color9 [data-hue="6"] { --hue: 28; }
+  :where(.color9) :where([data-hue], #perks9 > *, #top-stats9 > *, #buy9 > *, #technique-grid9 > *, #nav9 > button, #menu9 > *, .loop9 > *, #refwin-grid9 > *, #rw-tabs9 > *, #tree9 > button, #ch-grid9 > *, #ch-progress9 > *, #st-list9 > *, #var-list9 > *, #cp-tabs9 > *, #cp-sum9 > *, .path9, .uprow9, #cp-drawer9 > *, #cp-grid9 > *, #cp-list9 > *, #mg-tabs9 > *, #mg-list9 > *, #mg-ups9 button, #rc-tabs9 > *, #rc-list9 > *, #rc-ups9 button, #or-tabs9 > *, #or-map9 .map > *, #or-ups9 button, .machine9, .chip9, #auto-did9 > *, #mc-slots9 > *, #mc-modes9 > *, #mc-list9 > *, #lb-tabs9 > *, #lb-list9 > *, #tl-top9 > *, #tl-list9 > *, #ach-tabs9 > *, #ach-bonus9 li, #ach-list9 > *, #shop-tabs9 > *, .boost9, .shop-list9 > *, #coll-grid9 > *, #help-tabs9 > *, #help-body9 .hb-toc9 > *, .hb-page9 > :is(h3, h4), #inbox-tabs9 > *, #inbox9 > *, #logs9 > *, #formula9 .fd9, #formula9 .fr9, #ff9 p, .ff-var9, #view-settings9 > *, #credits9 > *, #lesson-steps9 > *, .calls9 > *):nth-child(9n + 7) { --hue: 2; } .color9 [data-hue="7"] { --hue: 2; }
+  :where(.color9) :where([data-hue], #perks9 > *, #top-stats9 > *, #buy9 > *, #technique-grid9 > *, #nav9 > button, #menu9 > *, .loop9 > *, #refwin-grid9 > *, #rw-tabs9 > *, #tree9 > button, #ch-grid9 > *, #ch-progress9 > *, #st-list9 > *, #var-list9 > *, #cp-tabs9 > *, #cp-sum9 > *, .path9, .uprow9, #cp-drawer9 > *, #cp-grid9 > *, #cp-list9 > *, #mg-tabs9 > *, #mg-list9 > *, #mg-ups9 button, #rc-tabs9 > *, #rc-list9 > *, #rc-ups9 button, #or-tabs9 > *, #or-map9 .map > *, #or-ups9 button, .machine9, .chip9, #auto-did9 > *, #mc-slots9 > *, #mc-modes9 > *, #mc-list9 > *, #lb-tabs9 > *, #lb-list9 > *, #tl-top9 > *, #tl-list9 > *, #ach-tabs9 > *, #ach-bonus9 li, #ach-list9 > *, #shop-tabs9 > *, .boost9, .shop-list9 > *, #coll-grid9 > *, #help-tabs9 > *, #help-body9 .hb-toc9 > *, .hb-page9 > :is(h3, h4), #inbox-tabs9 > *, #inbox9 > *, #logs9 > *, #formula9 .fd9, #formula9 .fr9, #ff9 p, .ff-var9, #view-settings9 > *, #credits9 > *, #lesson-steps9 > *, .calls9 > *):nth-child(9n + 8) { --hue: 325; } .color9 [data-hue="8"] { --hue: 325; }
+  :where(.color9) :where([data-hue], #perks9 > *, #top-stats9 > *, #buy9 > *, #technique-grid9 > *, #nav9 > button, #menu9 > *, .loop9 > *, #refwin-grid9 > *, #rw-tabs9 > *, #tree9 > button, #ch-grid9 > *, #ch-progress9 > *, #st-list9 > *, #var-list9 > *, #cp-tabs9 > *, #cp-sum9 > *, .path9, .uprow9, #cp-drawer9 > *, #cp-grid9 > *, #cp-list9 > *, #mg-tabs9 > *, #mg-list9 > *, #mg-ups9 button, #rc-tabs9 > *, #rc-list9 > *, #rc-ups9 button, #or-tabs9 > *, #or-map9 .map > *, #or-ups9 button, .machine9, .chip9, #auto-did9 > *, #mc-slots9 > *, #mc-modes9 > *, #mc-list9 > *, #lb-tabs9 > *, #lb-list9 > *, #tl-top9 > *, #tl-list9 > *, #ach-tabs9 > *, #ach-bonus9 li, #ach-list9 > *, #shop-tabs9 > *, .boost9, .shop-list9 > *, #coll-grid9 > *, #help-tabs9 > *, #help-body9 .hb-toc9 > *, .hb-page9 > :is(h3, h4), #inbox-tabs9 > *, #inbox9 > *, #logs9 > *, #formula9 .fd9, #formula9 .fr9, #ff9 p, .ff-var9, #view-settings9 > *, #credits9 > *, #lesson-steps9 > *, .calls9 > *):nth-child(9n + 9) { --hue: 272; } .color9 [data-hue="9"] { --hue: 272; }
+  /* the 4x4's middle lines are its squares' borders: the page's hue, not the digit's */
+  .color9 { --page-ink: hsl(var(--hue) 85% 72%); } .color9 #four-board9 button:nth-child(4n + 2) { border-right-color: var(--page-ink); } .color9 #four-board9 button:nth-child(n + 5):nth-child(-n + 8) { border-bottom-color: var(--page-ink); }
   /* An app, not a page: nothing can be selected, dragged or zoomed. Text boxes still work. */
   html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body, body * { touch-action: pan-x pan-y !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -2099,6 +2128,7 @@
         <label id="set-vol-row9">Volume <input type="range" id="set-volume9" min="0" max="100" step="1" aria-label="Music volume"><span id="set-volume-out9"></span></label>
         <p id="now-playing9"></p>
         <button class="set-btn" id="set-calm" type="button"></button>
+        <button class="set-btn" id="set-color9" type="button" hidden></button>
         <div id="cloud9"><b>Cloud save</b><p id="cloud-status9"></p><p id="cloud-note9" hidden></p><button class="set-btn" id="cloud-in9" type="button">Sign in with Google</button><div id="cloud-row9"><button class="set-btn" id="cloud-sync9" type="button" hidden>Sync now</button><button class="set-btn" id="cloud-out9" type="button" hidden>Sign out</button></div></div>
         <form id="redeem9"><label for="redeem-in9"><b>Redeem a code</b></label><p id="redeem-note9" role="status">Codes issued by the Office go here.</p><div><input id="redeem-in9" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="Code"><button class="set-btn" type="submit">Redeem</button></div></form>
         <button class="set-btn" id="set-reset" type="button">Erase everything</button>
@@ -3952,10 +3982,11 @@
   // =====================================================================
   //  DISCORD AND CODES. The Discord menu is a memo the player opens. A code is typed in Settings and pays once (G9.codes, never reset).
   //  The page is public, so it holds only a slow hash of each code (redeemHash9 of its letters and digits), never the code itself: keep it
-  //  out of this repo too. To add a code, put its hash, name and gift here. A gift that is a skin is unlocked by G9.codes[id] in SKINS9.
+  //  out of this repo too. To add a code, put its hash, name and gift here (an id and a name that don't give the code away). A gift that is a skin is unlocked by G9.codes[id] in SKINS9.
   // =====================================================================
   const DISCORD9 = 'https://discord.gg/WwaXDKtNjb';
-  const CODES9 = [{ id: 'discord', name: 'Discord members', hash: 'fcbeb14cfa0b667485deab4a2776d173', skin: 'channel' }];
+  const CODES9 = [{ id: 'discord', name: 'Discord members', hash: 'fcbeb14cfa0b667485deab4a2776d173', skin: 'channel' },
+    { id: 'color', name: 'Color mode', hash: '9081d0a9b224891c27d2c1ad385d4d08' }]; // turns on color, with a switch in Settings (section COLOR)
   async function redeemHash9(text) {
     const enc = new TextEncoder(), key = await crypto.subtle.importKey('raw', enc.encode(text.toUpperCase().replace(/[^A-Z0-9]/g, '')), 'PBKDF2', false, ['deriveBits']);
     const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('sudokrimental-codes'), iterations: 300000 }, key, 128);
@@ -3972,7 +4003,8 @@
     G9.codes[code.id] = Date.now(); logRun9('rc', code.id, -1);
     saveGame(); if (settings.cloud) { cloud9.at = 0; syncCloud9(false); }
     if (view9 === 'shop') refreshShop9();
-    showReward9(code); return '';
+    if (view9 === 'settings') refreshSettings();
+    if (code.id === 'color') showColorReward9(); else showReward9(code); return '';
   }
   function redeemNote9(text, err) { setText($('redeem-note9'), text || 'Codes issued by the Office go here.'); $('redeem-note9').classList.toggle('err', !!err); }
   function deskMemo9(id, label, html) { // a memo that is not in the Inbox: the Discord menu and a redeemed code
@@ -4003,12 +4035,25 @@
     el.classList.add('reward9'); setTimeout(() => el.classList.add('stamped'), settings.calm ? 0 : 1100);
     el.querySelector('#rw-shut9').addEventListener('click', () => office9.close && office9.close());
     el.querySelector('#rw-use9').addEventListener('click', () => { if (!office9.close) return; G9.skin = skin.id; render9(); if (view9 === 'four') paint4(); saveGame(); refreshShop9(); office9.close(); toast(skin.name + ' is on your board', 2500); });
-    const canvas = el.querySelector('canvas'); let demo = demoBoard9(), start = 0;
+    playDemo9(el.querySelector('canvas'), skin);
+  }
+  function showColorReward9() {
+    const el = deskMemo9('reward', 'Code accepted. Color is now allowed', memoHead9('CODE ACCEPTED', 'Unlicensed color').replace('@', '') +
+      '<div class="body"><div class="issue9"><canvas role="img" aria-label="A board in color"></canvas><small>NOW ALLOWED</small><span class="name9">Color</span></div>' +
+      '<p>The Office works in black and white. Your file now has an exception, which covers every page. You can switch it on and off in Settings. Please do not show it to other instances.</p></div><span class="stamp">ISSUED</span>' +
+      '<div class="wide9"><button type="button" class="go" id="rw-use9">Turn on color</button><div class="two9"><button type="button" id="rw-shut9" style="grid-column: span 2">Stay in black and white</button></div></div>');
+    el.classList.add('reward9'); setTimeout(() => el.classList.add('stamped'), settings.calm ? 0 : 1100);
+    el.querySelector('#rw-shut9').addEventListener('click', () => office9.close && office9.close());
+    el.querySelector('#rw-use9').addEventListener('click', () => { if (!office9.close) return; setColor9(true); office9.close(); });
+    playDemo9(el.querySelector('canvas'), SKINS9[0], true);
+  }
+  function playDemo9(canvas, skin, inColor) { // the demo puzzle, solved over and over until the pop-up closes
+    let demo = demoBoard9(), start = 0;
     requestAnimationFrame(function frame(now) {
       if (!canvas.isConnected) return;
       start = start || now; let t = (now - start) / 1000;
       if (t > demo.moves.length * DEMO_STEP9 + DEMO_HOLD9 + DEMO_FADE9) { demo = demoBoard9(); start = now; t = 0; }
-      paintDemo9(canvas, skin, demo, t, true); requestAnimationFrame(frame);
+      paintDemo9(canvas, skin, demo, t, true, inColor); requestAnimationFrame(frame);
     });
   }
   // The Inbox: memos are what the Office says to Instance 9. A second tab, which no memo mentions, holds the files.
@@ -4584,8 +4629,34 @@
     const skin = SKINS9.find((x) => x.id === 'grayscale');
     skin.marks.forEach((m, i) => { m.fill = SHADES9[k][i]; m.svg = markSvg9(skin, m); });
   }
+  // =====================================================================
+  //  COLOR: a gift from a code. Every page gets a hue, and the things side by side on it get nine more. Only looks: nothing here changes
+  //  the game, and nothing moves or changes size. The stylesheet part is color.css, which build.py adds. Off, the game is exactly as before.
+  //  On a canvas: orbitInk9(strength, k) draws in hue k; without k, in tint9 (set by pages.js for each thing it draws), or else the page's hue.
+  // =====================================================================
+  const HUES9 = [205, 172, 140, 95, 50, 28, 2, 325, 272]; // one per technique, Singles to Chains, and one per digit. color.css has the same nine
+  const VIEW_HUES9 = { home: 0, four: 2, rewrite: 7, compile: 5, margin: 3, recall: 8, origin: 6, auto: 1, macros: 4, leaderboard: 4, timeline: 1, achievements: 5, shop: 7, help: 0, inbox: 6, logs: 2, formula: 8, settings: 3, sudoku: 0 };
+  let color9 = false, colorHue9 = -1, tint9 = -1;
+  const viewHue9 = () => VIEW_HUES9[view9] || 0;
+  const hueInk9 = (h, a, l = 72) => 'hsla(' + h + ',85%,' + l + '%,' + a + ')';
+  const hueOf9 = (el, k) => el.style.setProperty('--hue', HUES9[k % 9]); // for the things a canvas also draws, so both are one color
+  function boardInk9(dark, on = color9, h = HUES9[viewHue9()]) { // the colors of a board on a canvas; digit(v, strong) is a digit's
+    const css = dark ? { cell: '#1a1a1a', line: '#3a3a3a', strong: '#ececec', num: '#828282' } : { cell: '#ffffff', line: '#d4d4d4', strong: '#1a1a1a', num: '#9a9a9a' };
+    if (on) Object.assign(css, { cell: 'hsl(' + h + ',28%,11%)', line: 'hsl(' + h + ',38%,28%)', strong: hueInk9(h, 1) });
+    css.digit = (v, strong) => (on ? hueInk9(HUES9[(v + 8) % 9], 1, strong ? 80 : 64) : strong ? css.strong : css.num);
+    return css;
+  }
+  function watchColor9() { // every frame: follows the switch, a loaded save and the page shown
+    const on = !!(G9.codes.color && settings.color), hue = on ? viewHue9() : -1;
+    if (hue !== colorHue9) { colorHue9 = hue; if (on) hueOf9(document.body, hue); else document.body.style.removeProperty('--hue'); }
+    if (on === color9) return;
+    color9 = on; document.body.classList.toggle('color9', on);
+    cells9.forEach((c) => { c._key = ''; }); render9(); paint4();
+  }
+  function setColor9(on) { settings.color = on; watchColor9(); refreshSettings(); saveGame(); }
   // On the page...
   function setMark9(el, v) {
+    if (color9) el.dataset.hue = v || 0;
     const m = v && skin9().marks;
     if (m) el.innerHTML = m[v - 1].svg;
     else if (v && skin9().glyphs) el.innerHTML = '<span class="rn9" data-l="' + skin9().glyphs[v - 1].length + '">' + skin9().glyphs[v - 1] + '</span>';
@@ -6623,11 +6694,11 @@
     return { given, moves };
   }
   const DEMO_STEP9 = 0.2, DEMO_HOLD9 = 1.6, DEMO_FADE9 = 0.4; // seconds
-  function paintDemo9(canvas, skin, demo, t, dark) {
+  function paintDemo9(canvas, skin, demo, t, dark, inColor) {
     const S = canvas.clientWidth, dpr = Math.min(3, window.devicePixelRatio || 1), px = Math.round(S * dpr), c = canvas.getContext('2d');
     if (!S) return;
     if (canvas.width !== px || canvas.height !== px) canvas.width = canvas.height = px;
-    const css = dark ? { cell: '#1a1a1a', line: '#3a3a3a', strong: '#ececec', num: '#828282' } : { cell: '#ffffff', line: '#d4d4d4', strong: '#1a1a1a', num: '#9a9a9a' };
+    const css = boardInk9(dark, inColor);
     const b = 1.5, n = (S - 2 * b) / 9, em = S * 0.05, at = (p) => [b + (p % 9 + 0.5) * n, b + (Math.floor(p / 9) + 0.5) * n];
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, S, S); c.globalAlpha = 1;
     c.fillStyle = css.strong; c.beginPath(); c.roundRect(0, 0, S, S, 6); c.fill();
@@ -6641,10 +6712,10 @@
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 ' + em + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
     const end = demo.moves.length * DEMO_STEP9 + DEMO_HOLD9, all = Math.min(1, t / DEMO_FADE9, Math.max(0, (end + DEMO_FADE9 - t) / DEMO_FADE9)), now = Math.floor(t / DEMO_STEP9);
     c.fillStyle = css.num; c.globalAlpha = all;
-    demo.given.forEach((v, p) => { if (v) drawMark9(c, skin, v, ...at(p), em, true); });
+    demo.given.forEach((v, p) => { c.fillStyle = css.digit(v); if (v) drawMark9(c, skin, v, ...at(p), em, true); });
     demo.moves.forEach(([p, v], i) => {
       if (i > now) return;
-      c.globalAlpha = all * (i === now ? t / DEMO_STEP9 - now : 1); c.fillStyle = i === now ? css.strong : css.num;
+      c.globalAlpha = all * (i === now ? t / DEMO_STEP9 - now : 1); c.fillStyle = css.digit(v, i === now);
       drawMark9(c, skin, v, ...at(p), em, false, i === now);
       if (i === now) { c.globalAlpha = all; c.strokeStyle = css.strong; c.lineWidth = 1.6; c.strokeRect(b + (p % 9) * n + 1, b + Math.floor(p / 9) * n + 1, n - 2, n - 2); }
     });
@@ -7152,7 +7223,7 @@
   $('st-max9').addEventListener('click', () => { if (maxSetters9()) { saveGame(); refreshSetters9(); } });
   const desks = SETTERS9.map((s, k) => {
     const row = el('div', 'desk9'), em = el('div', 'desk-icon9', pic(SETTER_PICS[k])), body = el('div', 'desk-body9', '<i class="lap9"></i><p><b></b><span></span></p>'), btn = el('button', 'rw-buy9');
-    btn.type = 'button'; body.append(btn); row.append(em, body); $('st-list9').append(row);
+    btn.type = 'button'; body.append(btn); row.append(em, body); $('st-list9').append(row); hueOf9(row, k);
     btn.addEventListener('click', () => { if (buySetter9(k)) { saveGame(); refreshSetters9(); } });
     return { row, em, body, btn, fill: body.children[0], name: body.querySelector('b'), info: body.querySelector('span'), lap: (k * 0.37) % 1, pace: 0 };
   });
@@ -7190,7 +7261,7 @@
     if (t > 1) { puzzle.length = 0; setN = 0; setFlash = 0; }
     if (t > 0 && t < 1 && !still()) for (let p = 0; p < 81; p++) { const u = (t - ((p % 9) + Math.floor(p / 9)) / 16 * 0.6) / 0.35; if (u > 0 && u < 1) { c.fillStyle = ink(0.55 * Math.sin(u * Math.PI)); c.fillRect((p % 9) * n, Math.floor(p / 9) * n, n, n); } }
     lines(c, 9, n, 3); c.textAlign = 'center'; c.textBaseline = 'middle';
-    for (const [p, at] of puzzle) { const u = Math.min(1, (now - at) / 260), out = t > 0.7 ? Math.max(0, 1 - (t - 0.7) / 0.3) : 1; c.font = '700 ' + (n * 0.82 * (1 + 0.9 * (1 - u))).toFixed(1) + 'px system-ui, sans-serif'; c.fillStyle = ink(u * out); c.fillText(SOL[p], (p % 9 + 0.5) * n, (Math.floor(p / 9) + 0.55) * n); }
+    for (const [p, at] of puzzle) { const u = Math.min(1, (now - at) / 260), out = t > 0.7 ? Math.max(0, 1 - (t - 0.7) / 0.3) : 1; c.font = '700 ' + (n * 0.82 * (1 + 0.9 * (1 - u))).toFixed(1) + 'px system-ui, sans-serif'; c.fillStyle = orbitInk9(u * out, SOL[p] - 1); c.fillText(SOL[p], (p % 9 + 0.5) * n, (Math.floor(p / 9) + 0.55) * n); }
     c.restore();
   }
   function lines(c, N, n, box, a) {
@@ -7204,6 +7275,7 @@
     const o = setBox.getBoundingClientRect(), g = gridCv.getBoundingClientRect(), at = desks.map((d) => { const r = d.em.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2]; }), end = [at[0][0], g.bottom - o.top - 6];
     size(airCv, airCx, o.width, o.height); const c = airCx, em = small() ? 15 : 18;
     desks.forEach((d, k) => { // the line between the desks
+      tint9 = k;
       const [x, y] = at[k], y2 = k ? at[k - 1][1] + em : end[1] + 6, busy = d.pace > 0;
       c.lineWidth = 1.5; c.strokeStyle = ink(busy ? 0.6 : 0.2); c.setLineDash(busy ? [] : [2, 4]); c.beginPath(); c.moveTo(x, y - em); c.lineTo(x, y2); c.stroke(); c.setLineDash([]);
       if (!busy) { d.lap = 0; if (d.fill.style.transform !== 'scaleX(0)') d.fill.style.transform = 'scaleX(0)'; return; }
@@ -7212,14 +7284,14 @@
       d.fill.style.transform = 'scaleX(' + d.lap.toFixed(3) + ')'; d.fill.style.opacity = (0.2 * Math.min(1, (1 - d.lap) / 0.12)).toFixed(3);
     });
     sheets = sheets.filter((s) => {
-      const t = (now - s.at) / 650, [x, y] = at[s.k], y2 = s.k ? at[s.k - 1][1] : end[1] - 8;
+      tint9 = s.k; const t = (now - s.at) / 650, [x, y] = at[s.k], y2 = s.k ? at[s.k - 1][1] : end[1] - 8;
       if (t >= 1) { if (!s.k) placeClue(now); else bought(desks[s.k - 1].em); return false; }
       const e = t * t * (3 - 2 * t), py = y + (y2 - y) * e; // a page, lifted off one desk and laid on the next
-      c.save(); c.translate(x, py); c.rotate(0.35 * Math.sin(t * Math.PI) * (s.k % 2 ? 1 : -1)); c.fillStyle = isDark9() ? '#ececec' : '#fff'; c.strokeStyle = isDark9() ? '#000' : '#1a1a1a'; c.lineWidth = 1.4;
+      c.save(); c.translate(x, py); c.rotate(0.35 * Math.sin(t * Math.PI) * (s.k % 2 ? 1 : -1)); c.fillStyle = isDark9() ? ink(1) : '#fff'; c.strokeStyle = isDark9() ? '#000' : '#1a1a1a'; c.lineWidth = 1.4;
       c.globalAlpha = Math.min(1, 6 * t, 6 * (1 - t)); round(c, -7, -9, 14, 18, 2); c.fill(); c.stroke(); c.strokeStyle = 'rgba(0,0,0,.55)'; c.lineWidth = 1; c.beginPath(); for (const q of [-4.5, -1, 2.5]) { c.moveTo(-4, q); c.lineTo(4, q); } c.stroke(); c.restore();
       return true;
     });
-    drawPuzzle(now);
+    tint9 = -1; drawPuzzle(now);
   }
 
   // ---------------------------------------------------------------- Variants
@@ -7281,7 +7353,7 @@
   const varBuy = $('var-buy9');
   const rules = VARIANTS9.map((v) => { const p = el('p'); p.textContent = v.rule; $('var-rules9').append(p); return p; });
   const tiles = VARIANTS9.map((v, k) => {
-    const b = el('button', 'var9', '<i class="lap9"></i><b>' + v.name + '</b><canvas></canvas><span></span>'), cv = b.querySelector('canvas'); b.type = 'button'; $('var-list9').append(b);
+    const b = el('button', 'var9', '<i class="lap9"></i><b>' + v.name + '</b><canvas></canvas><span></span>'), cv = b.querySelector('canvas'); b.type = 'button'; $('var-list9').append(b); hueOf9(b, k);
     b.addEventListener('click', () => { if (k > 1 && !variantOwned9(k - 2)) return; varPick = k; refreshVariants9(); });
     return { b, cv, cx: cv.getContext('2d'), fill: b.children[0], line: b.querySelector('span'), lap: (k * 0.31) % 1, pace: 0 };
   });
@@ -7304,7 +7376,7 @@
   };
   function frameVar(now, dt) {
     tiles.forEach((u, k) => {
-      const id = VARIANTS9[k].id, wide = WIDE.includes(id), N = wide ? 9 : 5, S = small() ? 60 : 84, n = (S - 2) / N, c = u.cx; size(u.cv, c, S, S); c.save(); c.translate(1, 1);
+      tint9 = k; const id = VARIANTS9[k].id, wide = WIDE.includes(id), N = wide ? 9 : 5, S = small() ? 60 : 84, n = (S - 2) / N, c = u.cx; size(u.cv, c, S, S); c.save(); c.translate(1, 1);
       if (u.own) { u.lap = (u.lap + u.pace * dt * (still() ? 0.3 : 1)) % 1; u.fill.style.transform = 'scaleX(' + u.lap.toFixed(3) + ')'; u.fill.style.opacity = (0.14 * Math.min(1, (1 - u.lap) / 0.1)).toFixed(3); } else u.fill.style.opacity = 0;
       const t = u.own ? u.lap : 0.9; c.globalAlpha = u.own ? Math.min(1, (1 - t) / 0.06) : 0.45; if (u.shown) RULES[id](c, n, t);
       c.globalAlpha = u.own ? 1 : 0.6; c.lineCap = 'butt'; lines(c, N, n, id === 'jigsaw' ? 0 : 3); c.restore();
@@ -7330,7 +7402,7 @@
   let autoPick = '';
   LOOPS.forEach((l) => {
     l.box = el('div', 'loop-line9'); l.lap = Math.random(); l.pace = 0; l.lit = 0;
-    l.on.forEach((id) => { const m = MACHINES[id], b = m.node = el('button', 'machine9', '<i>' + pic(m[1]) + '</i><b>' + m[0] + '</b><span></span>'); b.type = 'button'; b.addEventListener('click', () => { autoPick = id; refreshAutos9(); }); l.box.append(b); });
+    l.on.forEach((id) => { const m = MACHINES[id], b = m.node = el('button', 'machine9', '<i>' + pic(m[1]) + '</i><b>' + m[0] + '</b><span></span>'); b.type = 'button'; b.addEventListener('click', () => { autoPick = id; refreshAutos9(); }); l.box.append(b); hueOf9(b, Object.keys(MACHINES).indexOf(id)); });
     l.box.append(el('small', '', l.name)); autoBox.append(l.box);
   });
   const share = (id) => { // how much of it is on, 0 to 1
@@ -7364,11 +7436,11 @@
       if (l.box.hidden) continue;
       const r = l.box.getBoundingClientRect(), x = 3, y = r.top - o.top + 22, w = o.width - 6, h = r.height - 22, q = 14, len = 2 * (w + h - 4 * q) + 2 * Math.PI * q;
       const track = () => { c.beginPath(); c.moveTo(x + q, y); c.arcTo(x + w, y, x + w, y + h, q); c.arcTo(x + w, y + h, x, y + h, q); c.arcTo(x, y + h, x, y, q); c.arcTo(x, y, x + w, y, q); c.closePath(); };
-      track(); c.setLineDash([]); c.lineWidth = 1.5; c.strokeStyle = ink(l.lit ? 0.3 : 0.18); c.stroke();
+      tint9 = -1; track(); c.setLineDash([]); c.lineWidth = 1.5; c.strokeStyle = ink(l.lit ? 0.3 : 0.18); c.stroke();
       l.lap = (l.lap + l.pace * dt * (still() ? 0.3 : 1)) % 1;
       for (let i = 0; i < l.lit; i++) { // a light for each automation that is on
         const head = ((l.lap + i / l.lit) % 1) * len, tail = Math.min(len / l.lit * 0.85, 26 + 260 * l.pace);
-        const dash = (n, lw, a) => { c.setLineDash([n, len - n]); c.lineDashOffset = n - head; c.lineWidth = lw; c.strokeStyle = ink(a); c.stroke(); };
+        const dash = (n, lw, a) => { tint9 = LOOPS.indexOf(l) * 5 + i; c.setLineDash([n, len - n]); c.lineDashOffset = n - head; c.lineWidth = lw; c.strokeStyle = ink(a); c.stroke(); };
         for (let k = 5; k > 0; k--) dash(tail * k / 5, 2, 0.22); dash(6, 3.4, 1);
       }
     }
@@ -7386,17 +7458,18 @@
       c.beginPath(); [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([q, r], i) => c[i ? 'lineTo' : 'moveTo'](...u(q, r, y))); c.closePath(); c.fillStyle = getComputedStyle(stackCv).getPropertyValue('--cell-bg') || '#000'; c.fill(); c.lineWidth = 1.3; c.strokeStyle = ink(a); c.stroke();
       if (top) for (let i = 1; i < 9; i++) { c.lineWidth = i % 3 ? 0.4 : 1; c.strokeStyle = ink(i % 3 ? 0.35 * a : 0.8 * a); c.beginPath(); c.moveTo(...u(i / 9, 0, y)); c.lineTo(...u(i / 9, 1, y)); c.moveTo(...u(0, i / 9, y)); c.lineTo(...u(1, i / 9, y)); c.stroke(); }
     };
-    for (let i = 0; i < n; i++) { const last = i === n - 1, lift = last && stackDrop ? (1 - fall * fall) * S * 0.3 : 0; sheet(base - i * gap - lift, last, last ? 1 : 0.55); }
-    const y = h + 3 + up, edge = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], line = (from, to) => { c.beginPath(); let on = false; for (let i = 0; i < 4; i++) { const a = Math.max(from * 4 - i, 0), b = Math.min(to * 4 - i, 1); if (b <= a || a >= 1) continue; const q = (t) => u(edge[i][0] + (edge[i + 1][0] - edge[i][0]) * t, edge[i][1] + (edge[i + 1][1] - edge[i][1]) * t, y); if (!on) c.moveTo(...q(a)); on = true; c.lineTo(...q(b)); } c.stroke(); };
+    for (let i = 0; i < n; i++) { tint9 = i; const last = i === n - 1, lift = last && stackDrop ? (1 - fall * fall) * S * 0.3 : 0; sheet(base - i * gap - lift, last, last ? 1 : 0.55); }
+    tint9 = n; const y = h + 3 + up, edge = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], line = (from, to) => { c.beginPath(); let on = false; for (let i = 0; i < 4; i++) { const a = Math.max(from * 4 - i, 0), b = Math.min(to * 4 - i, 1); if (b <= a || a >= 1) continue; const q = (t) => u(edge[i][0] + (edge[i + 1][0] - edge[i][0]) * t, edge[i][1] + (edge[i + 1][1] - edge[i][1]) * t, y); if (!on) c.moveTo(...q(a)); on = true; c.lineTo(...q(b)); } c.stroke(); };
     if (stackDrop && fall < 1) return;
     if (own) { c.beginPath(); edge.slice(0, 4).forEach(([q, r], i) => c[i ? 'lineTo' : 'moveTo'](...u(q, r, y))); c.closePath(); c.fillStyle = ink(0.18 + (still() ? 0 : 0.12 * Math.sin(now / 350))); c.fill(); }
     c.lineWidth = 1; c.strokeStyle = ink(0.28); c.setLineDash([2, 3]); line(0, 1); c.setLineDash([]); c.lineWidth = 2; c.strokeStyle = ink(0.9); line(0, p);
     if (own) { c.lineWidth = 3.5; c.strokeStyle = ink(1); line(stackLap, Math.min(1, stackLap + 0.12)); }
+    tint9 = -1;
   }
   const PATHS = [{ name: 'Compiles', list: MILES9, held: () => milesHeld9(), title: (n) => 'Compile ' + n }, { name: 'Challenge tiers', of: 25, list: TIER_MILES9, held: () => trialsDone9(), title: (n) => n + ' challenge tiers' }, { name: 'Archive files', of: 81, list: FILE_MILES9, held: () => archive9().files, title: (n) => n + ' Archive files' }];
   const mapBox = $('cp-miles9'), mapCv = el('canvas'), mapCx = mapCv.getContext('2d'), mileBox = $('cp-mile9'); let milePick = null; mapCv.setAttribute('aria-hidden', 'true'); mapBox.append(mapCv);
   PATHS.forEach((l) => {
-    const box = el('div', 'path9', '<small></small>'); box.style.gridTemplateColumns = 'repeat(' + Math.min(6, l.list.length) + ', 1fr)'; l.cap = box.firstChild; l.lap = 0; mapBox.append(box);
+    const box = el('div', 'path9', '<small></small>'); hueOf9(box, PATHS.indexOf(l) * 3 + 1); box.style.gridTemplateColumns = 'repeat(' + Math.min(6, l.list.length) + ', 1fr)'; l.cap = box.firstChild; l.lap = 0; mapBox.append(box);
     l.stops = l.list.map((m) => { const b = el('button', 'mile9', '<b>' + m.n + '</b>'), text = el('div', m.from, '<b></b><p></p><em></em>'), s = { m, b, text }; b.type = 'button'; b.setAttribute('aria-label', l.title(m.n)); b.addEventListener('click', () => { milePick = s; miles(); }); box.append(b); mileBox.append(text); return s; });
   });
   function openMiles() { const l = PATHS[0], h = l.held(); milePick = l.stops.find((s) => s.m.n > h) || l.stops[l.stops.length - 1]; } // the next one
@@ -7414,7 +7487,7 @@
     frameStack(now, dt);
     const o = mapBox.getBoundingClientRect(), c = mapCx; size(mapCv, c, o.width, o.height); c.lineJoin = 'round';
     for (const l of PATHS) {
-      const at = l.stops.map((s) => { const r = s.b.firstChild.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2, r.width / 2]; }), pts = [[at[0][0] - at[0][2] - 7, at[0][1]]], ends = [], h = l.held(); // ends: how long the line is at each stop
+      tint9 = PATHS.indexOf(l) * 3 + 1; const at = l.stops.map((s) => { const r = s.b.firstChild.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2, r.width / 2]; }), pts = [[at[0][0] - at[0][2] - 7, at[0][1]]], ends = [], h = l.held(); // ends: how long the line is at each stop
       let long = 0; const to = (x, y) => { const p = pts[pts.length - 1]; long += Math.abs(x - p[0]) + Math.abs(y - p[1]); pts.push([x, y]); };
       at.forEach(([x, y, r], i) => { if (i && y > at[i - 1][1] + 4) { const [px, py, pr] = at[i - 1], mid = (py + y) / 2; to(px + pr + 7, py); to(px + pr + 7, mid); to(x - r - 7, mid); to(x - r - 7, y); } to(x, y); ends.push(long); }); // to the next row by the space between them
       const k = l.stops.findIndex((s) => s.m.n > h), n0 = k > 0 ? l.stops[k - 1].m.n : 0, d0 = k > 0 ? ends[k - 1] : 0, edge = at[0][2], lit = k < 0 ? long : d0 + (h > n0 || k === 0 && h ? edge : 0) + Math.max(0, ends[k] - d0 - 2 * edge) * (h - n0) / (l.stops[k].m.n - n0);
@@ -7427,7 +7500,7 @@
   // ---------------------------------------------------------------- Compile upgrades: a tree of boxes, wired row to row
   const upBox = $('cp-ups9'), upCv = el('canvas'), upCx = upCv.getContext('2d'); upCv.setAttribute('aria-hidden', 'true'); upBox.append(upCv);
   const EFFECT = { cases: () => fmtX9(caseSpeed9()), routine: () => fmtX9(1 + compilesFor9()), petty: () => '1,500 Rw', staff: () => fmtX9(buildsMult9()), sign: () => '\u00d73', skin: () => fmtX9(1 + compilesFor9()), threads: () => '\u00d75', copy: () => '\u00d72', proof: () => fmtX9(Math.sqrt(1 + compilesFor9())) };
-  const upRows = [1, 2, 3, 4, 5].map((row) => { const box = el('div', 'uprow9'); upBox.append(box); return { row, box, lap: row * 0.21, ups: COMPILE_UPS9.filter((u) => u.row === row).map((u) => {
+  const upRows = [1, 2, 3, 4, 5].map((row) => { const box = el('div', 'uprow9'); hueOf9(box, row * 2); upBox.append(box); return { row, box, lap: row * 0.21, ups: COMPILE_UPS9.filter((u) => u.row === row).map((u) => {
     const b = el('button', '', '<i class="lap9"></i>' + icon9(u.icon) + '<b>' + (u.label || u.name) + '</b><small></small>'), text = el('p'); b.type = 'button'; b.dataset.id = u.id; b.style.setProperty('--at', -(COMPILE_UPS9.indexOf(u) * 0.7) + 's'); b.addEventListener('click', () => { compilePick9 = u.id; refreshCompile9(); }); box.append(b); $('cp-text9').append(text); return { u, b, text, say: b.querySelector('small'), fill: b.firstChild };
   }) }; });
   function ups() {
@@ -7448,7 +7521,7 @@
     const o = upBox.getBoundingClientRect(), c = upCx; size(upCv, c, o.width, o.height);
     const box = (x) => { const r = x.b.getBoundingClientRect(); return { x: r.left - o.left + r.width / 2, t: r.top - o.top, b: r.bottom - o.top }; }, at = upRows.map((r) => r.ups.map(box));
     upRows.forEach((r, i) => {
-      r.ups.forEach((x) => { const t = (now / 2600 + r.lap) % 1; x.fill.style.transform = 'scaleX(' + (x.ready ? t.toFixed(3) : 0) + ')'; x.fill.style.opacity = (0.18 * Math.min(1, (1 - t) / 0.12)).toFixed(3); }); // what you can buy keeps filling
+      tint9 = r.row * 2; r.ups.forEach((x) => { const t = (now / 2600 + r.lap) % 1; x.fill.style.transform = 'scaleX(' + (x.ready ? t.toFixed(3) : 0) + ')'; x.fill.style.opacity = (0.18 * Math.min(1, (1 - t) / 0.12)).toFixed(3); }); // what you can buy keeps filling
       if (i === 4) return; const from = at[i], to = at[i + 1], y = (from[0].b + to[0].t) / 2, xs = [...from, ...to].map((q) => q.x), wire = (on) => { c.lineWidth = on ? 2 : 1.5; c.strokeStyle = ink(on ? 0.85 : 0.35); c.setLineDash(on ? [] : [2, 4]); };
       from.forEach((q, j) => { wire(r.ups[j].has); c.beginPath(); c.moveTo(q.x, q.b); c.lineTo(q.x, y); c.stroke(); }); wire(r.full); c.beginPath(); c.moveTo(Math.min(...xs), y); c.lineTo(Math.max(...xs), y); to.forEach((q) => { c.moveTo(q.x, y); c.lineTo(q.x, q.t); }); c.stroke(); c.setLineDash([]);
       r.lap = (r.lap + dt * (still() ? 0.15 : 0.5)) % 1; const dot = (x, yy) => { c.beginPath(); c.arc(x, yy, 2.8, 0, 7); c.fillStyle = ink(1); c.fill(); };
@@ -7458,7 +7531,7 @@
   }
   // ---------------------------------------------------------------- Compile challenges: a ring of five tiers each, and Break Compile
   const ringBox = $('cp-list9'), rings = [...TRIALS9, { id: 'break', name: 'Break Compile' }].map((t) => {
-    const b = el('button', 'ring9', '<span><canvas></canvas>' + (t.icon ? icon9(t.icon) : '<svg class="icon9" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l-2 5 4 3-3 4 2 6"/></svg>') + '</span><b>' + t.name + '</b><small></small>'), cv = b.querySelector('canvas'); b.type = 'button'; b.dataset.trial = t.id; ringBox.append(b);
+    const b = el('button', 'ring9', '<span><canvas></canvas>' + (t.icon ? icon9(t.icon) : '<svg class="icon9" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l-2 5 4 3-3 4 2 6"/></svg>') + '</span><b>' + t.name + '</b><small></small>'), cv = b.querySelector('canvas'); b.type = 'button'; b.dataset.trial = t.id; ringBox.append(b); hueOf9(b, ringBox.children.length - 1);
     const panel = el('div', 'trialtext9'); panel.dataset.about = t.id; $('cp-trial9').append(panel); return { t, b, cv, cx: cv.getContext('2d'), panel, say: b.querySelector('small'), lap: Math.random() };
   });
   function trials() { // the boxes; refreshTrials9 fills the panels
@@ -7470,8 +7543,8 @@
   }
   function frameRings(now, dt) {
     const q = parseFloat(getComputedStyle(rings[0].cv.parentNode).width), R = q / 2 - 4, P = Math.PI * 2;
-    rings.forEach((r) => {
-      const c = r.cx; size(r.cv, c, q, q); r.lap = (r.lap + dt * (r.run ? 0.55 : r.t.id === 'break' ? 0.1 : 0.06 + 0.03 * r.n) * (still() ? 0.3 : 1)) % 1; c.lineCap = 'butt'; c.save(); c.translate(q / 2, q / 2); c.rotate(-Math.PI / 2);
+    rings.forEach((r, k) => {
+      tint9 = k; const c = r.cx; size(r.cv, c, q, q); r.lap = (r.lap + dt * (r.run ? 0.55 : r.t.id === 'break' ? 0.1 : 0.06 + 0.03 * r.n) * (still() ? 0.3 : 1)) % 1; c.lineCap = 'butt'; c.save(); c.translate(q / 2, q / 2); c.rotate(-Math.PI / 2);
       const arc = (a, b, w, k) => { c.beginPath(); c.arc(0, 0, R, a * P, b * P); c.lineWidth = w; c.strokeStyle = ink(k); c.stroke(); };
       if (r.t.id === 'break') {
         if (r.done) for (let i = 0; i < 7; i++) { const a = (i + 0.5) / 7, off = 1.5 + 1.8 * Math.sin((r.lap + a) * P); c.save(); c.translate(Math.cos(a * P) * off, Math.sin(a * P) * off); arc(i / 7 + 0.018, (i + 1) / 7 - 0.018, 4, 0.95); c.restore(); } // the pieces never quite settle
@@ -7529,7 +7602,7 @@
   }, DIAL_LAP = { onescreen: 4, thinink: 5, hard: 7, norelearn: 5, single: 6, byhand: 9, slowclock: 60, blind: 6, budget: 8 }; // seconds a lap
   const dials = CHALLENGES9.map((c, k) => {
     const b = el('button', 'ch9', '<span class="dial9"><canvas></canvas>' + icon9(c.icon) + '</span><b>#' + (k + 1) + ' ' + esc9(c.name) + '</b><small></small>'), cv = b.querySelector('canvas'), seg = el('i'); b.type = 'button'; b.dataset.id = c.id; $('ch-progress9').append(seg);
-    b.addEventListener('click', () => { challengePick9 = c.id; refreshRewrite9(); }); $('ch-grid9').append(b); return { c, b, cv, cx: cv.getContext('2d'), say: b.querySelector('small'), seg, lap: Math.random() };
+    b.addEventListener('click', () => { challengePick9 = c.id; refreshRewrite9(); }); $('ch-grid9').append(b); hueOf9(b, k); hueOf9(seg, k); return { c, b, cv, cx: cv.getContext('2d'), say: b.querySelector('small'), seg, lap: Math.random() };
   });
   function challenges() {
     if (!challengePick9) challengePick9 = G9.challenge || (CHALLENGES9.find((c) => !challengeDone9(c.id) && !challengeLock9(c.id)) || CHALLENGES9[0]).id;
@@ -7542,7 +7615,7 @@
   function frameDials(now, dt) {
     const q = parseFloat(getComputedStyle(dials[0].cv.parentNode).width); if (!q) return; const R = q / 2 - 5;
     dials.forEach((d, i) => {
-      const c = d.cx, k = d.done || d.run ? 1 : d.lock ? 0.5 : 0.7; size(d.cv, c, q, q); d.lap = (d.lap + dt / DIAL_LAP[d.c.id] * (d.run ? 2.2 : 1) * (still() ? 0.3 : 1)) % 1; c.save(); c.translate(q / 2, q / 2); c.rotate(-Math.PI / 2);
+      tint9 = i; const c = d.cx, k = d.done || d.run ? 1 : d.lock ? 0.5 : 0.7; size(d.cv, c, q, q); d.lap = (d.lap + dt / DIAL_LAP[d.c.id] * (d.run ? 2.2 : 1) * (still() ? 0.3 : 1)) % 1; c.save(); c.translate(q / 2, q / 2); c.rotate(-Math.PI / 2);
       DIALS[d.c.id]((a, b, w, s) => { if (b <= a) return; c.beginPath(); c.arc(0, 0, R, a * TURN, b * TURN); c.lineWidth = w * Math.min(1, q / 54); c.strokeStyle = ink(s * k); c.stroke(); }, d.lap); c.restore();
       d.seg.style.opacity = d.done ? (0.72 + 0.28 * Math.max(0, Math.cos((now / 4000 - i / 9) * TURN))).toFixed(2) : ''; // a light along the bar
     });
@@ -7564,16 +7637,17 @@
   }
   function frameArchive(now) {
     const S = wall.offsetWidth, c = scanCx; if (!S || archivePick9 < 0) return; size(scanCv, c, S, S); const u = (S - 4) / 9, box = archivePlace9(archivePick9)[0], x = 2 + 3 * u * (box % 3), y = 2 + 3 * u * Math.floor(box / 3), L = 3 * u, t = now / 1000 * (still() ? 0.25 : 1);
-    if (archLines.length) { const f = t / 1.6, l = archLines[Math.floor(f) % archLines.length], p = (f % 1) * 13 - 2; l.forEach((k, i) => { const a = Math.max(0, 1 - Math.abs(i - p) / 2); if (a) { c.fillStyle = ink(0.42 * a); c.fillRect(2 + (k % 9) * u, 2 + Math.floor(k / 9) * u, u, u); } }); } // a light runs along each finished line in turn
+    if (archLines.length) { const f = t / 1.6, l = archLines[Math.floor(f) % archLines.length], p = (f % 1) * 13 - 2; l.forEach((k, i) => { const a = Math.max(0, 1 - Math.abs(i - p) / 2); if (a) { c.fillStyle = orbitInk9(0.42 * a, color9 ? i : -1); c.fillRect(2 + (k % 9) * u, 2 + Math.floor(k / 9) * u, u, u); } }); } // a light runs along each finished line in turn
     c.strokeStyle = ink(1); c.lineWidth = 3; c.strokeRect(x, y, L, L); c.lineWidth = 6; c.setLineDash([L * 0.5, L * 3.5]); c.lineDashOffset = -(t * 0.22 % 1) * L * 4; c.strokeRect(x, y, L, L); c.setLineDash([]); c.lineDashOffset = 0;
   }
   let prev = 0;
   function frame(now) {
-    requestAnimationFrame(frame); const dt = Math.min(0.1, Math.max(0, now - prev) / 1000); prev = now;
+    requestAnimationFrame(frame); const dt = Math.min(0.1, Math.max(0, now - prev) / 1000); prev = now; tint9 = -1;
     if (now - logAt > 700) { logAt = now; report(now); }
     if (mode !== 'nine' || !stack9El.classList.contains('active')) return;
     if (view9 === 'auto') frameAuto(now, dt); else if (onPage('tree')) frameTree(now); else if (onPage('challenges')) frameDials(now, dt); else if (view9 === 'rewrite' && rewriteTab9 === 'setters') frameSet(now, dt); else if (view9 === 'rewrite' && rewriteTab9 === 'variants') frameVar(now, dt); else if (view9 === 'compile') { if (compileTab9 === 'miles') frameMiles(now, dt); else if (compileTab9 === 'ups') frameUps(now, dt); else if (compileTab9 === 'arc') frameArchive(now); else if (compileTab9 === 'ch' && trialOpen9()) frameRings(now, dt); }
     if (!onPage('setters')) sheets.length = 0;
+    tint9 = -1;
   }
   requestAnimationFrame(frame);
   return { brief: short9, tree, challenges, archive, setters, variants, autos, did, miles, openMiles, ups, trials, panel: (id) => rings.find((r) => r.t.id === id).panel, bought: (kind, k) => { if (onPage(kind)) bought(kind === 'setters' ? desks[k].em : tiles[k].cv); } };
@@ -9130,11 +9204,11 @@
       const x = play ? v[c] : 0, k = [];
       if (play) { if (+s.clues[c]) k.push('given'); if (sdSel9 >= 0 && c !== sdSel9 && SUDOKU_PEERS9[sdSel9].includes(c)) k.push('near'); if (cur && x === cur) k.push('same'); if (c === sdSel9) k.push('sel'); if (x && SUDOKU_PEERS9[c].some((p) => v[p] === x)) k.push('bad'); }
       const notes = play && !x && s.n[c] ? '<span class="notes">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => '<i class="' + (d === cur ? 'hit' : '') + '">' + ((s.n[c] >> (d - 1)) & 1 ? d : '') + '</i>').join('') + '</span>' : '';
-      return '<button type="button" class="' + k.join(' ') + '" data-c="' + c + '" aria-label="Row ' + (Math.floor(c / 9) + 1) + ', column ' + (c % 9 + 1) + ', ' + (x || 'empty') + '">' + (x || notes || '') + '</button>';
+      return '<button type="button" class="' + k.join(' ') + '" data-hue="' + x + '" data-c="' + c + '" aria-label="Row ' + (Math.floor(c / 9) + 1) + ', column ' + (c % 9 + 1) + ', ' + (x || 'empty') + '">' + (x || notes || '') + '</button>';
     }).join('');
     $('sd-tools9').hidden = $('sd-keys9').hidden = !play; $('sd-cover9').hidden = play;
     if (play) {
-      $('sd-keys9').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => { const left = 9 - v.filter((x) => x === d).length; return '<button type="button" data-d="' + d + '"' + (left <= 0 && !sdPen9 ? ' disabled' : '') + '>' + d + '<small>' + Math.max(0, left) + '</small></button>'; }).join('');
+      $('sd-keys9').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => { const left = 9 - v.filter((x) => x === d).length; return '<button type="button" data-hue="' + d + '" data-d="' + d + '"' + (left <= 0 && !sdPen9 ? ' disabled' : '') + '>' + d + '<small>' + Math.max(0, left) + '</small></button>'; }).join('');
       $('sd-undo9').disabled = !sdUndo9.length; setText($('sd-pen9'), 'Notes: ' + (sdPen9 ? 'on' : 'off')); $('sd-pen9').classList.toggle('on', sdPen9); $('sd-pen9').setAttribute('aria-pressed', String(sdPen9));
     } else {
       const b = (id, t, main) => '<button type="button" data-sd="' + id + '"' + (main ? ' class="main"' : '') + '>' + t + '</button>', note = sdNote9 ? '<span>' + sdNote9 + '</span>' : '';
@@ -9519,7 +9593,7 @@
   // =====================================================================
   //  SAVING
   // =====================================================================
-  const GAME_VERSION9 = 139; // pack.py writes the same number to version.json
+  const GAME_VERSION9 = 140; // pack.py writes the same number to version.json
   const SAVE_KEY = 'sudokrimental_save';
   let savingOff = false;
   const settings = { introSeen: false, calm: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -9630,6 +9704,7 @@
   }
   function refreshSettings() {
     $('set-calm').setAttribute('aria-pressed', String(settings.calm)); setText($('set-calm'), 'Reduce flashing: ' + (settings.calm ? 'on' : 'off'));
+    $('set-color9').hidden = !G9.codes.color; $('set-color9').setAttribute('aria-pressed', String(!!settings.color)); setText($('set-color9'), 'Color: ' + (settings.color ? 'on' : 'off'));
     $('set-music9').setAttribute('aria-pressed', String(musicOn9())); setText($('set-music9'), 'Music: ' + (musicOn9() ? 'on' : 'off'));
     const v = Math.round(musicVolume9() * 100); if (+$('set-volume9').value !== v) $('set-volume9').value = v; setText($('set-volume-out9'), v + '%');
     $('set-volume9').disabled = !musicOn9();
@@ -9639,6 +9714,7 @@
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenu9(false); });
   $('set-calm').addEventListener('click', () => { settings.calm = !settings.calm; refreshSettings(); saveGame(); });
+  $('set-color9').addEventListener('click', () => setColor9(!settings.color));
   $('set-export').addEventListener('click', () => {
     $('save-box').hidden = false; $('save-load').hidden = true;
     $('save-text').value = btoa(JSON.stringify(saveData()));
@@ -10157,9 +10233,9 @@
     if (document.body.matches('.dev-no-number-animation, .auto-no-number-animation')) return 1;
     return Math.min(1, (performance.now() - job9.born) / job9.ms);
   }
-  function boardKey9() { return fx.dark + '|' + G9.skin + '|' + puz9.join('') + '|' + (job9 ? job9.id + '|' + pendingAlpha9().toFixed(2) : '') + '|' + board9El.dataset.statTier + document.body.classList.contains('dev-no-cell-borders'); }
+  function boardKey9() { return fx.dark + '|' + color9 + '|' + G9.skin + '|' + puz9.join('') + '|' + (job9 ? job9.id + '|' + pendingAlpha9().toFixed(2) : '') + '|' + board9El.dataset.statTier + document.body.classList.contains('dev-no-cell-borders'); }
   function paintBoard9(c, S) {
-    const css = fx.dark ? { cell: '#1a1a1a', line: '#3a3a3a', strong: '#ececec', num: '#828282' } : { cell: '#ffffff', line: '#d4d4d4', strong: '#1a1a1a', num: '#9a9a9a' };
+    const css = boardInk9(fx.dark);
     const b = 3, n = (S - 2 * b) / 9;
     const box = (x, y, s, r) => { c.beginPath(); if (c.roundRect) c.roundRect(x, y, s, s, r); else c.rect(x, y, s, s); c.fill(); };
     c.fillStyle = css.strong; box(0, 0, S, 10);
@@ -10173,10 +10249,10 @@
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = css.num;
     c.font = '700 ' + digitSize9 + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
     const skin = skin9(), put = (p, d, typing) => drawMark9(c, skin, d, b + (p % 9 + 0.5) * n, b + (Math.floor(p / 9) + 0.5) * n, digitSize9, !!given9[p], typing);
-    for (let p = 0; p < 81; p++) if (puz9[p]) put(p, puz9[p]);
+    for (let p = 0; p < 81; p++) if (puz9[p]) { c.fillStyle = css.digit(puz9[p]); put(p, puz9[p]); }
     if (!job9) return;
     const mv = job9.move;
-    if (mv.t === 'p') { c.fillStyle = css.strong; c.globalAlpha = pendingAlpha9(); put(mv.pos, mv.d, !document.body.classList.contains('instant9')); c.globalAlpha = 1; }
+    if (mv.t === 'p') { c.fillStyle = css.digit(mv.d, true); c.globalAlpha = pendingAlpha9(); put(mv.pos, mv.d, !document.body.classList.contains('instant9')); c.globalAlpha = 1; }
     if (document.body.classList.contains('dev-no-cell-borders')) return;
     const ring = (p, color, w, dash, twice) => {
       const x = b + (p % 9) * n + 0.5, y = b + Math.floor(p / 9) * n + 0.5, s = n - 1;
@@ -10237,7 +10313,7 @@
   const ORBIT9 = { edge: 8, gap: 3, room: 35 }; // px from the board to the first line, between lines, and for all nine. build.py leaves this room around the board
   const LIGHT_EVERY9 = 1500; // ms: the least time between two finished boards that light up, however fast they come
   const orbitCv9 = $('orbits9'), orbitCx9 = orbitCv9.getContext('2d'), lightCv9 = $('light9'), lightCx9 = lightCv9.getContext('2d'), gainEl9 = $('gain9');
-  const orbitInk9 = (a) => (isDark9() ? 'rgba(236,236,236,' : 'rgba(26,26,26,') + a + ')';
+  const orbitInk9 = (a, k = tint9) => (color9 ? hueInk9(k < 0 ? HUES9[viewHue9()] : HUES9[k % 9], a) : (isDark9() ? 'rgba(236,236,236,' : 'rgba(26,26,26,') + a + ')');
   const orbits9 = TECHS9.map((t, i) => ({ id: t.id, lap: (i * 0.37) % 1, pace: 0, hot: 0, fill: $('technique-grid9').children[i].querySelector('.tech-fill9') }));
   function orbitPace9(id) { // laps a second: rises with the technique's speed and levels off, so it never flickers
     return 0.07 + 0.43 * (1 - Math.exp(-Math.max(0, lg9(statB9('rate.' + id)) + 1.2) / 5));
@@ -10245,7 +10321,7 @@
   let lights9 = [], lightAt9 = -LIGHT_EVERY9, lightDrawn9 = false, orbitPrev9 = 0, orbitPaceAt9 = -1e9;
   const homeShown9 = () => view9 === 'home' && mode === 'nine' && stack9El.classList.contains('active');
   function addLight9(l) { if (settings.calm || !homeShown9()) return false; lights9.push({ at: performance.now(), ...l }); if (lights9.length > 6) lights9.shift(); return true; }
-  function lightMove9(tech, move) { addLight9({ ms: 620, pos: move.t === 'p' ? move.pos : move.cells[0], strength: move.t === 'p' ? 0.17 : 0.07 }); }
+  function lightMove9(tech, move) { addLight9({ ms: 620, tech: TECHS9.indexOf(tech), pos: move.t === 'p' ? move.pos : move.cells[0], strength: move.t === 'p' ? 0.17 : 0.07 }); }
   function lightBoard9(gain) { // gain: what the board paid, when boards are slow enough to see one by one
     const now = performance.now();
     if (now - lightAt9 < LIGHT_EVERY9 || !addLight9({ ms: 1000, board: true })) return;
@@ -10264,8 +10340,8 @@
     orbits9.forEach((o, i) => {
       if (!owned9.has(o.id)) return;
       const len = trackPath9(c, box, ORBIT9.edge + i * ORBIT9.gap), head = o.lap * len, tail = len * (0.1 + 0.9 * o.pace); // the faster it is, the longer its tail
-      const dash = (n, w, a) => { c.setLineDash([n, len - n]); c.lineDashOffset = n - head; c.lineWidth = w; c.strokeStyle = orbitInk9(a); c.stroke(); };
-      c.setLineDash([]); c.lineWidth = 1; c.strokeStyle = orbitInk9(0.16); c.stroke();
+      const dash = (n, w, a) => { c.setLineDash([n, len - n]); c.lineDashOffset = n - head; c.lineWidth = w; c.strokeStyle = orbitInk9(a, i); c.stroke(); };
+      c.setLineDash([]); c.lineWidth = 1; c.strokeStyle = orbitInk9(0.16, i); c.stroke();
       for (let k = 7; k > 0; k--) dash(tail * k / 7, 1.6, 0.2 + 0.08 * o.hot); // the tail fades in steps
       dash(7, 2.4, 1);
     });
@@ -10275,7 +10351,7 @@
   function drawRipple9(c, box, now) { // a shattered board has no rows to light, so a finished board sends out a square instead
     for (const l of lights9) if (l.board) {
       const t = lightAge9(l, now);
-      c.lineWidth = 3 * (1 - t) + 0.5; c.strokeStyle = orbitInk9(0.8 * (1 - t)); trackPath9(c, box, 90 * (1 - (1 - t) ** 2)); c.stroke();
+      c.lineWidth = 3 * (1 - t) + 0.5; c.strokeStyle = orbitInk9(0.8 * (1 - t), Math.floor(t * 9)); trackPath9(c, box, 90 * (1 - (1 - t) ** 2)); c.stroke();
     }
   }
   function drawLight9(c, S, now) {
@@ -10288,7 +10364,7 @@
         if (x !== px && y !== py && (Math.floor(x / 3) !== Math.floor(px / 3) || Math.floor(y / 3) !== Math.floor(py / 3))) continue;
         a = l.strength * bump((t - Math.max(Math.abs(x - px), Math.abs(y - py)) / 16) / 0.5); // outwards along its row, column and box
       }
-      if (a > 0) { c.fillStyle = orbitInk9(a); c.fillRect(x * n + 0.5, y * n + 0.5, n - 1, n - 1); }
+      if (a > 0) { c.fillStyle = orbitInk9(a, l.board ? (x + y) >> 1 : l.tech); c.fillRect(x * n + 0.5, y * n + 0.5, n - 1, n - 1); }
     }
   }
   function sizeCanvas9(cv, c, w, h) { // clears it too
@@ -10297,7 +10373,7 @@
     c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, w, h);
   }
   function orbitFrame9(now) {
-    requestAnimationFrame(orbitFrame9);
+    requestAnimationFrame(orbitFrame9); watchColor9();
     const dt = Math.min(0.1, Math.max(0, now - orbitPrev9) / 1000), on = homeShown9(); orbitPrev9 = now;
     if (orbitCv9.hidden === on) orbitCv9.hidden = lightCv9.hidden = !on;
     if (!on) { lights9 = []; return; }
@@ -10351,7 +10427,7 @@
     const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
     const clamp = (x) => Math.max(0, Math.min(1, x)), prog = (t, a, d) => clamp((t - a) / d), out = (x) => 1 - Math.pow(1 - x, 4), inn = (x) => x * x * x, smooth = (x) => x * x * (3 - 2 * x), mix = (a, b, x) => a + (b - a) * x;
     const hash = (a, b) => { let h = Math.imul(a + 1, 374761393) ^ Math.imul(b + 7, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-    const white = (a) => 'rgba(236,236,236,' + a + ')';
+    const white = (a) => (color9 ? orbitInk9(a, -1) : 'rgba(236,236,236,' + a + ')');
 
     // ---- lettering: light, wide capitals like the SUDOKRIMENTAL card ----
     const widths = {};
@@ -10668,6 +10744,7 @@
   //  PERKS: the little icons above the Retune button. daily Sudoku, News, Attendance, Boosts and Rewards.
   // =====================================================================
   const NEWS9 = [
+    [140, 'Polish', ['General improvements and polish across the game']],
     [139, 'What stays', ['Compile milestones are new, for every save. They come on three lists: Compiles, challenge tiers and Archive files', 'A Compile now resets the Rewrite tree, except its automation. From Compile 12 the tree buys itself back, from 14 the Setters, and from 16 the Variants. Auto Compile comes at 16 instead of 20',
       'New: levels stop using up Insight (Compile 5), Auto Rewrite raises its own Rw target (7), more Rw for every Compile (100), a Retune that resets nothing (5 tiers), and Rw every second (20 files)', 'Auto Rewrite\u2019s target now starts at 1 Rw in every Compile and doubles after each Rewrite. Change it or turn it off under Automation', 'The Archive opens at Compile 3, Compile challenges at 8 and Break Compile at 32. If Compile is already broken, it stays broken', 'Compile challenges are much easier, and a page of the Margin opens with the whole tree', 'Petty Cash pays 1,500 Rw right away the first time you buy it, so it helps in the Compile you are in. Every Compile after it still starts with 1,500 Rw',
       'In the 4\u00d74, a tap skips the pop-up of a found collectible, and the next board is ready at once',
